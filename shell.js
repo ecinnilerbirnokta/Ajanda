@@ -5,7 +5,7 @@
 'use strict';
 window.KTP_STANDALONE = true;
 const VERI = '_Kutuphane/veri', DOSYA = '_Kutuphane/dosya';
-const BIG = new Set(['items', 'cats', 'meta']);           // tek dosyada tutulan koleksiyonlar
+const BIG = new Set(['items', 'cats', 'meta', 'cop']);           // tek dosyada tutulan koleksiyonlar
 const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v) } catch { return '' } };
 try { localStorage.setItem('kutuphane.kok', '@') } catch { }  // dskPath('x') → '@/x'
 
@@ -326,6 +326,7 @@ function settings() {
     it('Kütüphane klasörünü değiştir', async () => { try { await rootPick(); location.reload() } catch (e) { } });
     it('YZ anahtarları (Claude, Gemini, GPT)', () => window.aiKeys ? window.aiKeys() : alert('Bir kitap açıp tekrar deneyin'));
     it('Görünüm: renkler ve arka plan resmi…', () => window.gorDlg?.());
+    it('Çöp Kutusu…', () => window.copDlg?.());
     it(kurulu() ? 'Uygulama olarak ekli ✓' : 'Uygulama olarak ekle…', uygEkle);
     it('Ana sayfa yap…', anaYap);
     it('Eski uygulamadan aktar…', () => { const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.zip' }); i.onchange = async () => { const f = i.files[0]; if (!f) return; try { const n = await importZip(f); alert(n + ' dosya aktarıldı. Notlarınızın Markdown kopyaları da _Kutuphane/Notlar klasörüne yazılıyor.'); location.reload() } catch (e) { alert('Aktarılamadı: ' + e.message) } }; i.click() });

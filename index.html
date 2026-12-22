@@ -220,7 +220,7 @@ main:has(.kapak){max-width:1600px;padding-bottom:12px;padding-top:14px}body:has(
 .kalt .evs{max-height:none!important;padding:14px 16px!important;font-size:14px!important}.kalt .evs h3{font-size:16px!important}.kalt .ev{padding:7px 0!important}.kalt .ev .dt b{font-size:19px!important}
 .kapak .tile.kpov{outline:2px dashed var(--band);outline-offset:2px}
 .kalt .kpinf{flex:none;margin-inline-start:auto;color:var(--mut);font-size:13px;opacity:.6;padding:0 2px}.kalt .kpinf:hover{opacity:1;color:var(--band)}
-.kpbar{display:flex;justify-content:flex-end;margin-top:-6px}
+.kpbar{display:flex;justify-content:flex-end;gap:6px;margin-top:-6px}
 .kapak .hc.serit{grid-template-columns:1fr!important}.kapak .hc.serit .hw .d{min-height:0!important;max-height:none;height:34px;flex-direction:row;align-items:center;gap:6px;padding:0 6px;white-space:nowrap}.kapak .hc.serit .hw .d>.lnk{flex:none}.kapak .hc.serit .hw .d .dlk span,.kapak .hc.serit .hw .d label.row,.kapak .hc.serit .hw .d .dn{display:none}.kapak .hc.serit .hw .d .dlk img{width:28px;height:18px}.kapak .hc.serit .hw .d .lnk.sm-t{overflow:hidden;text-overflow:ellipsis;max-width:60%}.kapak .hc.serit .dplus{position:static;margin-inline-start:auto;flex:none}.kalt ul.l li .lnk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .kalt .badge{font-size:10.5px;padding:0 4px;flex:none}
 @media(max-width:980px){.kapak .tiles{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}.kalt{grid-template-columns:1fr}.kapak .hc{grid-template-columns:1fr!important}.kapak .hw{grid-template-columns:repeat(2,minmax(0,1fr))!important}.kapak{min-height:0}}
@@ -282,7 +282,7 @@ const fmtD=s=>{if(!s)return'';const d=pd(s);return d.getDate()+' '+AY[d.getMonth
 function toast(t){const e=document.createElement('div');e.className='toast';e.textContent=t;document.body.append(e);setTimeout(()=>e.remove(),2600)}
 
 /* ---------- Durum ---------- */
-const S={items:new Map(),cats:new Map(),meta:new Map(),ok:false,dbOff:false};
+const S={items:new Map(),cats:new Map(),meta:new Map(),cop:new Map(),ok:false,dbOff:false};
 let db=null,assets=null,dict=null,dl=null,smp=null,dsk=null,dskInst='',dskOK=false;
 let V={il:(()=>{try{return localStorage.getItem('kutuphane.il')||''}catch{return ''}})(),ulke:(()=>{try{return localStorage.getItem('kutuphane.ulke')||''}catch{return ''}})(),sec:'home',cat:null,q:'',fv:{},st:'all',from:'',to:'',sel:new Set(),tab:null,day:today(),cal:'day',note:null,surah:null,group:0};
 
@@ -322,7 +322,7 @@ async function boot(){
     else if(!S.ok)$('#st').textContent='Kayıtlı kopya gösteriliyor';
     rerender();
   },e=>{$('#st').textContent='Bağlantı koptu';toast('Veri bağlantısı: '+(e.message||e.code))});
-  sub('items',S.items);sub('cats',S.cats);sub('meta',S.meta);
+  sub('items',S.items);sub('cats',S.cats);sub('meta',S.meta);sub('cop',S.cop);
   claude.use('assets').then(a=>assets=a).catch(()=>{});
   claude.use('dictation').then(d=>dict=d).catch(()=>{});
   claude.use('sample').then(x=>smp=x).catch(()=>{});
@@ -396,6 +396,27 @@ function kpHedef(i){const t=h(short(i.t)),inf=`<button class="lnk kpinf" data-op
   const u=[...(SM[i.s]?.f||[]).filter(x=>x.ty==='url').map(x=>i.f?.[x.k]),...(i.links||[]).map(l=>l.u)].find(x=>x&&safeUrl(x));
   if(u)return ytId(u)?`<button class="lnk" data-yt="${h(safeUrl(u))}" title="Oynat">${t}</button>${inf}`:`<a class="lnk" href="${h(safeUrl(u))}" target="_blank" rel="noopener">${t}</a>${inf}`;
   return `<button class="lnk" data-open="${h(i.id)}">${t}</button>`}
+/* ---------- Çöp Kutusu (kullanıcı istedi, 22 Aralık): silinen kayıt, kategori ve klasörler önce buraya düşer ----------
+   Koleksiyon 'cop' (_Kutuphane/veri/cop.json): {n:ad, tur, t:zaman, parts:[{col,id,d}]}. Geri getirince parçalar yerine yazılır.
+   Bilgisayardaki kitap dosyalarına hiç dokunulmaz. */
+const copTur=i=>i.s==='gun'?'Takvim notu':i.s==='yazi'?(S.cats.get(i.cat)?.kp===1?S.cats.get(i.cat).name:'Yazılarım'):SM[i.s]?.n||'Kayıt';
+const copData=o=>{const{id,...d}=JSON.parse(JSON.stringify(o));delete d.u;return d};
+async function copAt(n,tur,parts){await put('cop','c-'+uid(),{n:String(n||'').slice(0,200),tur,t:Date.now(),parts:parts.map(([col,o])=>({col,id:o.id,d:copData(o)}))});for(const [col,o] of parts){await del(col,o.id);if(col==='items')S.items.delete(o.id);if(col==='cats')S.cats.delete(o.id)}}
+/* Çöpteki kitabın dosyası diskte durur; Eşitle onu yeniden eklemesin */
+const copYer=()=>[...S.cop.values()].flatMap(c=>(c.parts||[]).filter(p=>p.col==='items'&&p.d?.s==='kutuphane').map(p=>p.d.f?.yer));
+const copItem=i=>copAt(i.t,copTur(i),[['items',S.items.get(i.id)||i]]);
+function copDlg(){const L=[...S.cop.values()].sort((a,b)=>(b.t||0)-(a.t||0));
+  OV.innerHTML=`<div class="ov" data-close="1"><div class="pane" style="max-width:620px"><div class="row"><h3>Çöp Kutusu</h3><span class="sp"></span>${L.length?'<button type="button" class="sm" id="copBos" style="color:var(--acc)">Çöp kutusunu boşalt</button>':''}<button type="button" class="g" data-close="1">Kapat</button></div>
+  <p class="mut sm-t" style="margin:4px 0 10px">Sildiğiniz kayıt, kategori ve klasörler burada durur; geri getirebilir yahut kalıcı silebilirsiniz. Bilgisayardaki kitap dosyalarına dokunulmaz.</p>
+  <div style="max-height:60vh;overflow:auto">${L.length?L.map(c=>`<div class="blrow"><span class="badge gr" style="flex:none">${h(c.tur||'')}</span><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${h(c.n)}">${h(c.n)}${(c.parts||[]).length>1?` <span class="mut sm-t">(${c.parts.length-1} sayfa ile)</span>`:''}</span><span class="mut sm-t" style="flex:none">${h(fmtD(ds(new Date(c.t||0))))}</span><button type="button" class="sm" data-copgeri="${h(c.id)}">Geri getir</button><button type="button" class="sm" data-copsil="${h(c.id)}" style="color:var(--acc)">Kalıcı sil</button></div>`).join(''):'<div class="empty">Çöp kutusu boş.</div>'}</div></div></div>`}
+document.addEventListener('click',async e=>{const t=e.target.closest?.('[data-copgeri],[data-copsil],#copBos,#copAc');if(!t)return;e.preventDefault();
+  if(t.id==='copAc')return copDlg();
+  if(t.id==='copBos')return ask(`Çöp kutusundaki ${S.cop.size} öğe kalıcı olarak silinsin mi? Bu geri alınamaz.`,null,async()=>{for(const id of [...S.cop.keys()]){await del('cop',id);S.cop.delete(id)}copDlg()},'Boşalt');
+  const c=S.cop.get(t.dataset.copgeri||t.dataset.copsil);if(!c)return;
+  if(t.dataset.copsil)return ask(`"${c.n}" kalıcı olarak silinsin mi? Bu geri alınamaz.`,null,async()=>{await del('cop',c.id);S.cop.delete(c.id);copDlg()},'Kalıcı sil');
+  for(const p of c.parts||[]){const d={...p.d};if(p.col==='cats'&&d.kp===2)d.kp=1;await put(p.col,p.id,d);if(p.col==='items')S.items.set(p.id,{...d,id:p.id});if(p.col==='cats')S.cats.set(p.id,{...d,id:p.id})}
+  await del('cop',c.id);S.cop.delete(c.id);toast('Geri getirildi');copDlg();render()},true);
+window.copDlg=copDlg;
 function kpCount(id){return items('yazi').filter(i=>i.cat===id).length+' sayfa'}
 function kpDlg(){const gz=kpGz(),bs=SEC.filter(s=>!s.hidden),mine=kpCats(1),gone=kpCats(2);
   OV.innerHTML=`<div class="ov" data-close="1"><form class="pane" id="kpF" style="max-width:520px"><div class="row"><h3>Kapak klasörleri</h3><span class="sp"></span><button type="button" class="g" data-close="1">Kapat</button></div>
@@ -417,7 +438,7 @@ document.addEventListener('click',async e=>{const t=e.target.closest?.('[data-kp
   const c=S.cats.get(t.dataset.kpdel||t.dataset.kpgeri||t.dataset.kpren);if(!c)return;
   if(t.dataset.kpren)return ask('Klasörün yeni adı',c.name,async v=>{if(!v)return;await saveCat({...c,id:c.id,name:v});setTimeout(kpDlg,150)});
   if(t.dataset.kpgeri){await saveCat({...c,id:c.id,kp:1});setTimeout(kpDlg,150);return}
-  if(t.dataset.kpdel)return ask(`"${c.name}" klasörü Kapak'tan silinsin mi? Sayfaları silinmez, Yazılarım'da kalır; buradan geri getirebilirsiniz.`,null,async()=>{await saveCat({...c,id:c.id,kp:2});setTimeout(kpDlg,150)},'Sil')},true);
+  if(t.dataset.kpdel)return ask(`"${c.name}" klasörü sayfalarıyla birlikte Çöp Kutusu'na taşınsın mı? Oradan geri getirebilirsiniz.`,null,async()=>{await copAt(c.name,'Klasör',[['cats',c],...items('yazi').filter(i=>i.cat===c.id).map(i=>['items',i])]);setTimeout(kpDlg,150)},'Sil')},true);
 document.addEventListener('contextmenu',e=>{const t=e.target.closest?.('.kapak .tile');if(!t)return;e.preventDefault();kpDlg()});
 function count(k){if(k==='risale'){const r=risId();return items('yazi').filter(i=>i.cat===r).length+' bölüm'}if(k==='yazi'){const r=risId();return items('yazi').filter(i=>i.cat!==r&&S.cats.get(i.cat)?.kp!==1).length+' kayıt'}if(k==='hafiz'){const p=meta('hifz').p||{};return Object.keys(p).length+' / 604 sayfa'}return items(k).length+' kayıt'}
 
@@ -489,7 +510,7 @@ function renderHome(){
   ${homeCal(ev,1)}
   ${(()=>{const T=[...SEC.filter(s=>!s.hidden&&!kpGz().includes(s.k)).map(s=>({k:'go:'+s.k,n:s.n,a:`data-go="${s.k}"`,c:count(s.k)})),...kpCats(1).map(c=>({k:'kp:'+c.id,n:c.name,a:`data-kpgo="${h(c.id)}"`,c:kpCount(c.id)}))].sort(kpSort());
    return `<div class="tiles ${T.length>14?'t3':''}">${T.map(x=>`<div class="tile" draggable="true" data-tk="${h(x.k)}" style="position:relative;padding:0"><button class="g" ${x.a} style="width:100%;height:100%;text-align:start;border:0"><b>${h(x.n)}</b><span>${h(x.c)}</span></button></div>`).join('')}`})()}</div>
-  <div class="kpbar"><button class="kpadd" id="kpAdd" title="Klasör ekle, kaldır, geri getir (kutulara sağ tıklayarak da açılır)">+ Klasör</button></div>
+  <div class="kpbar"><button class="kpadd" id="copAc" title="Silinenler burada durur">Çöp Kutusu${S.cop.size?' ('+S.cop.size+')':''}</button><button class="kpadd" id="kpAdd" title="Klasör ekle, kaldır, geri getir (kutulara sağ tıklayarak da açılır)">+ Klasör</button></div>
   <div class="kalt">
    <div class="box"><h3>Devam edenler</h3>${wip.length?`<ul class="l">${wip.map(li).join('')}</ul>`:'<p class="mut sm-t">"Okunuyor" kitaplar ile "İzleniyor" videolar burada görünür.</p>'}</div>
    <div class="box"><h3>Son eklenenler</h3>${recent.length?`<ul class="l">${recent.map(li).join('')}</ul>`:'<p class="mut sm-t">Henüz kayıt yok.</p>'}</div>
@@ -1358,7 +1379,7 @@ async function addBooks(files,cat){if(!dsk?.fs){toast('Kitap eklemek için önce
   try{if(dir)await dsk.fs.mkdir(dp,{recursive:true})}catch(e){toast('Klasöre yazılamadı: '+(e.message||e));return}
   const bar=document.createElement('div');bar.className='toast';bar.style.animation='none';document.body.append(bar);
   try{let k=0;for(const f of ok){bar.textContent=`Kopyalanıyor ${++k} / ${ok.length}: ${short(f.name)}`;try{let nm=f.name;let same=false;if(await dsk.fs.exists(dp+'/'+nm)){try{same=(await dsk.fs.stat(dp+'/'+nm)).size===f.size}catch(x){}if(!same)nm=await freeName(dp,f.name)}if(!same)await dsk.fs.writeFile(dp+'/'+nm,f);const yer=(dir?dir+'/':'')+nm;fake.push({name:nm,webkitRelativePath:'kok/'+yer,size:f.size||0})}catch(e){toast('Kopyalanamadı: '+f.name+' ('+(e.message||e)+')')}}}finally{bar.remove()}
-  const have=new Set(items('kutuphane').map(i=>i.f?.yer).filter(Boolean));const recs=[...scanRecs(fake).values()].filter(r=>!have.has(r.yer));recs.forEach(r=>r.fixCat=cat||null);
+  const have=new Set([...items('kutuphane').map(i=>i.f?.yer),...copYer()].filter(Boolean));const recs=[...scanRecs(fake).values()].filter(r=>!have.has(r.yer));recs.forEach(r=>r.fixCat=cat||null);
   if(recs.length)await folderRun(recs,[],[]);const skip=files.length-ok.length;toast(`${recs.length} kitap eklendi${dir?' · '+dir:''}${skip?` · ${skip} dosya kitap türünde olmadığı için alınmadı`:''}`)}
 const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
 function dropTarget(e){const pane=OV.querySelector('[data-ekadd]');if(pane)return {ek:pane.dataset.ekadd,el:pane.closest('.pane')};if(DR||(RD&&$('#rdr')&&!$('#rdr').hidden))return null;
@@ -1451,7 +1472,7 @@ function scanRecs(files){
   return recs}
 function folderPlan(files){const loose=files.every(f=>!f.webkitRelativePath);
   const recs=scanRecs(files);
-  const have=new Set(items('kutuphane').map(i=>i.f?.yer).filter(Boolean));const all0=[...recs.values()];
+  const have=new Set([...items('kutuphane').map(i=>i.f?.yer),...copYer()].filter(Boolean));const all0=[...recs.values()];
   const tops=[...new Set(all0.map(r=>r.segs[0]||''))].sort(tr);const off=offTops(tops);
   const pick=`<details style="margin:8px 0" open><summary>Hangi klasörler alınsın</summary><div style="columns:2;margin-top:6px">${tops.map(t=>`<label class="fl ck" style="display:flex;font-size:14px"><input type="checkbox" class="fimpTop" value="${h(t)}" ${off.has(t)?'':'checked'}> ${h(t||'(ana klasördeki dosyalar)')} <span class="mut sm-t">${all0.filter(r=>(r.segs[0]||'')===t).length}</span></label>`).join('')}</div></details>`;
   const all=loose?all0:all0.filter(r=>!off.has(r.segs[0]||''));const nw=all.filter(r=>!have.has(r.yer));
@@ -1943,7 +1964,7 @@ document.addEventListener('click',async e=>{
   if(el.id==='addBeste'){FORM.i.bestes=[...(FORM.i.bestes||[]),{icra:[]}];drawBestes();return}
   if(d.addic!==undefined){const b=FORM.i.bestes[+d.addic];b.icra=[...(b.icra||[]),{icraci:'',link:''}];drawBestes();return}
   if(d.bx!==undefined){FORM.i.bestes.splice(+d.bx,1);drawBestes();return}
-  if(el.id==='delItem'){const i=FORM.i;ask(`"${short(i.t)}" silinsin mi?`,null,async()=>{await del('items',i.id);toast('Silindi')},'Sil');return}
+  if(el.id==='delItem'){const i=FORM.i;ask(`"${short(i.t)}" Çöp Kutusu'na taşınsın mı? Oradan geri getirebilirsiniz.`,null,async()=>{await copItem(i);toast('Çöp Kutusu\'na taşındı');render()},'Sil');return}
   if(el.id==='pdfFill'){let inp=document.createElement('input');inp.type='file';inp.accept='.pdf,.epub,.djvu,.doc,.docx,application/pdf';inp.hidden=true;document.body.append(inp);
     inp.addEventListener('change',()=>{const f=inp.files[0];inp.remove();if(!f)return;const pb=parseBook(f.name);const set=(id,v)=>{const e=$('#'+id);if(e&&v!==''&&v!=null)e.value=v};
       set('f_t',pb.t);set('f_yazar',pb.yazar);set('f_yil',pb.yil);set('f_yer',f.name);const tu=$('#f_tur');if(tu&&!tu.value)tu.value='kitap';FILES.set(f.name,f);toast('Dosyadan dolduruldu: '+f.name)});inp.click();return}
@@ -1982,7 +2003,7 @@ document.addEventListener('click',async e=>{
   if(d.geri){if(V.sec==='gitgel'&&V.plc){V.plc=null;render();return}if(V.cat){V.cat=S.cats.get(V.cat)?.parent||null;render();return}if(V.q||(V.st&&V.st!=='all')){V.q='';V.st='all';render();return}go('home');return}
   if(el.id==='newcat'){const s=V.sec;ask(s==='gitgel'?'Tür adı':V.cat&&s!=='yazi'?'Alt kategori adı':s==='yazi'?'Alt başlık adı':'Kategori adı','',async v=>{if(!v)return;await saveCat({id:uid(),s,name:v,parent:s==='yazi'||s==='gitgel'?null:V.cat||null,o:Date.now()});if(s==='kutuphane')dskCatNew(v,V.cat||null)});return}
   if(d.ren){const c=S.cats.get(d.ren);const od=c.s==='kutuphane'?catDir(c.id):'';ask('Yeni ad',c.name,async v=>{if(v){await saveCat({...c,name:v});if(c.s==='kutuphane'){S.cats.set(c.id,{...S.cats.get(c.id),name:v});dskCatRen(c.id,od)}}});return}
-  if(d.delcat){const c=S.cats.get(d.delcat);const set=desc(c.id);const n=items(V.sec).filter(i=>set.has(i.cat)).length;ask(`"${c.name}" ve alt kategorileri silinsin mi? İçindeki ${n} kayıt silinmez, kategorisiz kalır.`,null,async()=>{for(const id of set)await del('cats',id);V.cat=c.parent||null;render()},'Sil');return}
+  if(d.delcat){const c=S.cats.get(d.delcat);const set=desc(c.id);const n=items(V.sec).filter(i=>set.has(i.cat)).length;ask(`"${c.name}" ve alt kategorileri silinsin mi? İçindeki ${n} kayıt silinmez, kategorisiz kalır. Kategori Çöp Kutusu'na gider, oradan geri getirebilirsiniz.`,null,async()=>{await copAt(c.name,(SM[c.s]?.n||'')+' kategorisi',[...set].map(id=>['cats',S.cats.get(id)]).filter(x=>x[1]));V.cat=c.parent||null;render()},'Sil');return}
   if(el.id==='bulk'){OV.innerHTML=`<div class="ov"><form class="pane" id="bulkF" style="max-width:640px"><h3>Toplu bağlantı ekle</h3><p class="mut sm-t">Her satıra bir bağlantı. İsterseniz satırın başına başlık yazıp bir boşluk ve bağlantıyı ekleyin.</p><label class="fl">Kategori<select id="bk_c">${catOptions('video',V.cat)}</select></label><textarea id="bk_t" style="min-height:220px;margin-top:10px" placeholder="https://www.youtube.com/watch?v=…&#10;Ders 2 https://…"></textarea><div class="row" style="margin-top:12px"><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button class="p" type="submit">Ekle</button></div></form></div>`;
     $('#bulkF').onsubmit=async ev=>{ev.preventDefault();const cat=$('#bk_c').value||null;const lines=$('#bk_t').value.split('\n').map(x=>x.trim()).filter(Boolean);closeOv();let n=0;const base=items('video').filter(i=>i.cat===cat).length;for(const l of lines){const m=l.match(/(https:\/\/\S+)/);if(!m)continue;const t=l.replace(m[1],'').trim()||('Bölüm '+(base+n+1));await saveItem({id:uid(),s:'video',t,cat,f:{},links:[{l:'İzle',u:m[1]}],o:base+n,c:Date.now()+n});n++}toast(n+' video eklendi')};return}
   if(el.id==='exp'){const s=SM[V.sec];let list=V.sec==='not'?items('not'):filtered(s,1);if(V.sel.size)list=items().filter(i=>V.sel.has(i.id));if(V.sec==='gitgel'&&V.plc&&S.items.get(V.plc))return exportDialog([S.items.get(V.plc)],S.items.get(V.plc).t,V.sec);return exportDialog(list,s.n+(V.cat?' – '+catPath(V.cat).map(c=>c.name).join(' › '):''),V.sec)}
@@ -2001,7 +2022,7 @@ document.addEventListener('click',async e=>{
   if(d.note){V.note=d.note;V.nedit=0;render();return}
   if(el.id==='n_mode'){if(V.nedit)noteAutosave();V.nedit=!V.nedit;render();return}
   if(d.tagf){V.fv.tag=V.fv.tag===d.tagf?'':d.tagf;render();return}
-  if(el.id==='delNote'){const n=S.items.get(V.note);ask(`"${n.t}" silinsin mi?`,null,async()=>{await del('items',n.id);V.note=null;render()},'Sil');return}
+  if(el.id==='delNote'){const n=S.items.get(V.note);ask(`"${n.t}" Çöp Kutusu'na taşınsın mı? Oradan geri getirebilirsiniz.`,null,async()=>{await copItem(n);V.note=null;render()},'Sil');return}
   /* Hafız */
   if(d.surah){V.surah=+d.surah;render();window.scrollTo(0,0);return}
   if(el.id==='hback'){V.surah=null;render();return}
