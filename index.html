@@ -765,6 +765,7 @@ document.addEventListener('pointerdown',e=>{const t=e.target.closest?.('[data-kp
     if(ust){Object.assign(el.style,{left:r0.x+'%',top:r0.y+'%',width:r0.w+'%',height:r0.h+'%'});toast('Parçalar üst üste binemez; boş bir yere bırakın');return}
     if(JSON.stringify(r)!==JSON.stringify(r0)){const n={...JSON.parse(JSON.stringify(D)),[k]:r};const v={...meta('kapak'),duz:n};S.meta.set('kapak',v);render();await saveMeta('kapak',v)}};
   addEventListener('pointermove',mv);addEventListener('pointerup',up)});
+let kpGun=today();setInterval(()=>{const t=today();if(t===kpGun)return;kpGun=t;const a=document.activeElement;if(V.sec==='home'&&!OV.innerHTML&&!(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))&&document.querySelector('main .kapak'))render()},60000);
 let kpRsz=null;addEventListener('resize',()=>{clearTimeout(kpRsz);kpRsz=setTimeout(()=>{if(V.sec==='home'&&!OV.innerHTML&&document.querySelector('main .kapak'))render()},250)});
 /* ---------- Kapak takvimi ---------- */
 const dayNote=d=>S.items.get('gun-'+d);
@@ -865,12 +866,12 @@ function evListe(t){const R=[];
   for(const e of items('etkinlik'))if((e.f?.tarih||'')>=t&&!e.dr)R.push({k:'i:'+e.id,d:e.f.tarih,s:e.f.saat||'',t:e.t,id:e.id,im:e.img?.[0]?imgUrl(e.img[0]):'',yer:S.items.get(e.f?.mekan)?.t||''});
   for(const n of S.items.values())if(n.s==='gun'&&n.bl?.length&&(n.f?.tarih||'')>=t)n.bl.forEach((l,j)=>{if(safeUrl(l.u)&&!l.dr)R.push({k:'l:'+n.f.tarih+':'+j,d:n.f.tarih,s:l.s||'',t:l.t,u:safeUrl(l.u),im:blImg(l)})});
   return R.sort((a,b)=>tr(a.d+(a.s||'99'),b.d+(b.s||'99')))}
-function homeCal(ev,serit,kup){const t=today(),d=V.hday||(V.hday=t),mode=V.hcal||'week';let body,title;
+function homeCal(ev,serit,kup){const t=today();/* kullanıcı istedi: hafta kendiliğinden devrilsin; elle başka haftaya gidildiyse o gün içinde orada kalır */if(!V.hday||V.hdayEl!==t){V.hday=t;V.hdayEl=''}const d=V.hday,mode=V.hcal||'week';let body,title;
   if(kup){/* Kare kare gün kutuları (kullanıcı istedi: "küp küp"): kutu yükseldikçe daha çok hafta; son sütunda Döküm karesi */
     const g=6,G=14,Hc=kup.h-44;let sz=Math.max(40,Math.min(Math.floor((Hc-g)/2),Math.floor((kup.w-3*g)/4)));
     const nb=Math.max(1,Math.floor((kup.w+G)/(4*sz+3*g+G))),nr=Math.max(1,Math.floor((Hc+G)/(2*sz+g+G))),hf=mode==='week'?1:Math.min(6,nb*nr);/* kullanıcı: hafta görünümünde tek hafta */
     let st;if(mode==='week')st=addD(d,-((pd(d).getDay()+6)%7));else{const f=pd(d);f.setDate(1);st=addD(ds(f),-((f.getDay()+6)%7))}
-    const en=addD(st,hf*7-1);title=hf===1?`${pd(st).getDate()}–${pd(en).getDate()} ${AY[pd(en).getMonth()]}`:`${pd(st).getDate()} ${AY[pd(st).getMonth()].slice(0,3)} – ${pd(en).getDate()} ${AY[pd(en).getMonth()].slice(0,3)}`;
+    const en=addD(st,hf*7-1);title=hf===1?(pd(st).getMonth()===pd(en).getMonth()?`${pd(st).getDate()}–${pd(en).getDate()} ${AY[pd(en).getMonth()]}`:`${pd(st).getDate()} ${AY[pd(st).getMonth()]} – ${pd(en).getDate()} ${AY[pd(en).getMonth()]}`):`${pd(st).getDate()} ${AY[pd(st).getMonth()].slice(0,3)} – ${pd(en).getDate()} ${AY[pd(en).getMonth()].slice(0,3)}`;
     /* Kullanıcı istedi: hafta 4 üstte 4 altta (Pzt–Per / Cum–Paz + Döküm); kutu genişledikçe yan yana, yükseldikçe alt alta daha çok hafta */
     body=`<div class="kupw" style="--s:${sz}px">${Array.from({length:hf},(_,w)=>`<div class="hw kup">${[0,1,2,3,4,5,6].map(n=>dayCell(addD(st,w*7+n),t)).join('')}${w===0?`<button class="d dkare" data-dokum="${h(d.slice(0,7))}" title="Bu ay takvime konan her şey tek sayfada">Döküm</button>`:'<span></span>'}</div>`).join('')}</div>`}
   else if(mode==='week'){const st=addD(d,-((pd(d).getDay()+6)%7));const en=addD(st,6);title=`${pd(st).getDate()} ${AY[pd(st).getMonth()]} – ${fmtD(en)}`;body=`<div class="hw ${serit===1?'hw8':''}">${[0,1,2,3,4,5,6].map(n=>dayCell(addD(st,n),t)).join('')}${serit===1?`<button class="d dkare" data-dokum="${h(d.slice(0,7))}" title="Bu ay takvime konan her şey tek sayfada">Döküm</button>`:''}</div>`}
@@ -2228,7 +2229,7 @@ document.addEventListener('click',async e=>{
   if(d.edit){const i=S.items.get(d.edit);closeOv();return editItem(i)}
   if(d.hd){return openDay(d.hd)}
   if(d.hcal){V.hcal=d.hcal;render();return}
-  if(d.hnav!==undefined){const n=+d.hnav,dd=V.hday||today();if(!n)V.hday=today();else if((V.hcal||'week')==='week')V.hday=addD(dd,7*n);else{const x=pd(dd);x.setDate(1);x.setMonth(x.getMonth()+n);V.hday=ds(x)}render();return}
+  if(d.hnav!==undefined){const n=+d.hnav,dd=V.hday||today();V.hdayEl=n?today():'';if(!n)V.hday=today();else if((V.hcal||'week')==='week')V.hday=addD(dd,7*n);else{const x=pd(dd);x.setDate(1);x.setMonth(x.getMonth()+n);V.hday=ds(x)}render();return}
   if(el.id==='dayNot'){const t=$('#d_n');t?.scrollIntoView({block:'center'});t?.focus();return}
   if(el.id==='dayFoto'){$('#imgIn')?.click();return}
   if(el.id==='dayTask'){const dd=FORM.i.f.tarih;closeOv();editTask(null);$('#t_d').value=dd;return}
