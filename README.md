@@ -1,4 +1,4 @@
-# Kütüphane
+# Ajanda
 
 Kişisel kütüphane ve ajanda. Bu depo yalnızca programı içerir; hiçbir kayıt, not yahut kitap burada durmaz.
 
