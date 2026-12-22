@@ -61,7 +61,7 @@ function metaBul(html, ad) {
 ipcMain.handle('onizle', async (e, u) => {
   if (e.sender !== win?.webContents) return null;
   let url; try { url = new URL(String(u)); if (!/^https?:$/.test(url.protocol)) return null } catch { return null }
-  let t = '', img = '';
+  let t = '', img = '', ld = '', tm = '', tx = '';
   const yt = String(u).match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
   if (yt) {
     img = `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg`;
@@ -73,9 +73,14 @@ ipcMain.handle('onizle', async (e, u) => {
       t = metaBul(html, 'og:title') || metaBul(html, 'twitter:title') || coz((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]);
       img = metaBul(html, 'og:image:secure_url') || metaBul(html, 'og:image') || metaBul(html, 'twitter:image') || metaBul(html, 'twitter:image:src') || coz((html.match(/<link\b[^>]*rel=["']image_src["'][^>]*href=["']([^"']+)/i) || [])[1]);
       if (img) { try { img = new URL(img, r.url).href } catch { img = '' } }
+      // Etkinlik tarihini bulmak için (tarih uygulamada çözülür): JSON-LD, tarih/saat meta etiketleri, <time> ve düz metin
+      ld = [...html.matchAll(/<script\b[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/gi)].map(m => m[1]).join('\n').slice(0, 80000);
+      tm = [...html.matchAll(/<meta\b[^>]*>/gi)].map(m => m[0]).filter(x => /date|time|start|tarih/i.test(x)).join('\n').slice(0, 8000)
+        + '\n' + [...html.matchAll(/<time\b[^>]*datetime\s*=\s*["']([^"']+)["']/gi)].map(m => 'time:' + m[1]).slice(0, 20).join('\n');
+      tx = coz(html.replace(/<(script|style|noscript|svg|head)\b[\s\S]*?<\/\1>/gi, ' ').replace(/<br\s*\/?>|<\/(p|div|li|h\d|tr|td|span)>/gi, ' \n ').replace(/<[^>]+>/g, ' ')).slice(0, 120000);
     }
   }
-  const o = { t: t.slice(0, 200) };
+  const o = { t: t.slice(0, 200), ld, tm, tx };
   if (img && /^https?:/.test(img)) { const r = await getir(img, 6000000, /^image\//i); if (r) { o.data = new Uint8Array(r.buf); o.type = r.ct.split(';')[0].trim() } }
   return o;
 });

@@ -184,6 +184,48 @@ main.gor-ana{position:relative;isolation:isolate;background-size:cover;backgroun
 .hw .d>button.sm.g[data-hd]{opacity:0;transition:opacity .15s}.hw .d:hover>button.sm.g[data-hd],.hw .d>button.sm.g[data-hd]:focus{opacity:1}
 .hw .d{position:relative;min-height:96px;border-radius:3px;padding:6px}.hw .d .dplus{position:absolute;right:4px;bottom:4px;min-height:0!important;min-width:0!important;width:20px;height:20px;padding:0!important;line-height:18px;text-align:center;font-size:14px;border-radius:3px!important;border:1px solid var(--line);background:var(--card);color:var(--mut);opacity:.55}.hw .d:hover .dplus{opacity:1;color:var(--band);border-color:var(--band)}
 .gswb{display:block!important}.gsws{display:block;height:20px;border-radius:2px;border:1px solid rgba(0,0,0,.15)}
+
+/* Yaklaşan etkinlikler: görselliler orta boy kart, yazılılar ince satır (kullanıcı istedi: "çok büyük olmasın") */
+.evk{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:8px 0 4px}
+.evkart{display:flex;flex-direction:column;align-items:stretch;gap:3px;padding:0!important;min-height:0!important;background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.25)!important;border-radius:4px!important;color:inherit!important;text-align:left;cursor:pointer;overflow:hidden;font:inherit}
+.evkart:hover{border-color:#fff!important}
+.evkart img{width:100%;aspect-ratio:16/10;object-fit:cover;display:block;background:rgba(255,255,255,.12)}
+.evkart .evkt{padding:4px 8px 0;font-size:13px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.evkart .evkt b{margin-inline-end:6px}
+.evkart small{padding:0 8px 6px;font-size:11.5px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kalt .evk{grid-template-columns:repeat(auto-fill,minmax(clamp(120px,10vw,170px),1fr))}
+#addbl{background:transparent;color:#fff;border-color:rgba(255,255,255,.6)}.kapak .evs #addbl{min-height:24px!important;padding:0 8px!important;font-size:12px!important}
+/* Kapak ekranı tam doldurur, kaymaz (kullanıcı istedi: "sayfaya tam yerleştir aşağı yukarı olmasın") */
+@media(min-width:981px){
+html:has(main .kapak),body:has(main .kapak){height:100%;overflow:hidden}
+body:has(main .kapak){display:flex;flex-direction:column;height:100dvh}
+body:has(main .kapak) header.top{flex:none}
+main:has(.kapak){flex:1 1 0;min-height:0;width:100%;box-sizing:border-box;display:flex;flex-direction:column;padding-bottom:10px!important;margin-bottom:0}
+.kapak{flex:1 1 0;min-height:0!important;overflow:hidden}
+.kapak>.hc,.kapak>.kpbar{flex:none}
+.kapak .tiles{flex:0 1 auto;min-height:0;grid-auto-rows:clamp(62px,12.5vh,150px)!important;margin:2px 0!important}
+.kapak .tile{min-height:0!important;overflow:hidden;display:flex}.kapak .tile button.g{min-height:0!important;flex:1;height:auto;overflow:hidden}
+.kalt{flex:1 1 0;min-height:clamp(130px,24vh,340px)!important;margin-top:0}
+.kalt>.box,.kalt>.evs{min-height:0;overflow:auto}
+}
+
+.drb{display:inline-flex;gap:2px;flex:none;margin-inline-start:auto}.drb button{min-height:0!important;width:22px;height:22px;padding:0!important;font-size:12px!important;line-height:1;border-radius:3px!important;background:transparent;color:inherit;border:1px solid currentColor;opacity:.45;cursor:pointer}.drb button:hover,.drb button.on{opacity:1}.drb button.on[data-yp=y]{background:#3c7a3a;color:#fff;border-color:#3c7a3a}.drb button.on[data-yp=n]{background:#a3342b;color:#fff;border-color:#a3342b}
+.evs .ev{align-items:center}.evs .ev>div:nth-child(2){flex:1;min-width:0}.evs .ev .drb{opacity:0;transition:opacity .15s}.evs .ev:hover .drb,.evkw:hover .drb{opacity:1}
+.evkw{position:relative;display:flex}.evkw .evkart{flex:1}.evkw .drb{position:absolute;top:4px;right:4px;opacity:0;background:rgba(0,0,0,.45);border-radius:4px;padding:2px;color:#fff}
+.drm{font-style:normal;font-weight:700;margin-inline-end:3px}.drm.y{color:#3c7a3a}.drm.n{color:#a3342b}
+.blrow .drb{margin-inline-start:6px}.drlist .task .drb{margin-inline-start:auto}
+
+.hw .d .dgost{display:none;font-size:12px;color:var(--mut);flex:none;letter-spacing:2px}.kapak .hc.serit .hw .d .dgost{display:inline}
+.kapak .hc.serit .hw .d .dplus{opacity:.8;width:22px;height:22px;font-size:15px;line-height:20px}
+.dekle .sm{font-size:13px}
+
+.kapak .tile button.g b.uz{font-size:clamp(13px,1.02vw,18px)!important;line-height:1.2}
+@media(min-width:981px){.kapak .tiles.t3{grid-auto-rows:clamp(48px,9vh,120px)!important}.kalt{min-height:110px!important}}
+
+.kapak .hc.serit .hw.hw8{grid-template-columns:repeat(7,minmax(0,1fr)) auto!important}.hw .dkare{min-height:0!important;height:34px;padding:0 12px!important;font-size:12.5px;border:1px dashed rgba(62,54,38,.45)!important;background:transparent!important;color:var(--band);border-radius:3px!important;cursor:pointer;display:flex;align-items:center}.hw .dkare:hover{border-color:var(--band)!important;background:var(--card)!important}
+.dokum .dkgun{border-top:1px solid var(--line);padding:10px 0}.dokum .dkbas{font-family:Literata,serif;font-size:16px;font-weight:600;margin-bottom:6px;display:block}
+.dokum .dkev{margin:4px 0 8px}.dokum .md{font-size:14px;line-height:1.6;white-space:normal}.dokum .dknot{margin:4px 0 8px;padding:6px 10px;border-inline-start:3px solid var(--line)}
+.dokum .dkimg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.dokum .dkimg img{height:110px;width:auto;max-width:200px;object-fit:cover;border-radius:3px}
+textarea.gunluk{min-height:42vh;resize:vertical;font-size:15px;line-height:1.65;font-family:Literata,Georgia,serif}
 </style>
 </head>
 <body>
@@ -566,7 +608,7 @@ function renderHome(){
   M.innerHTML=`<div class="kapak">${banner()}
   ${homeCal(ev,1)}
   ${(()=>{const T=[...SEC.filter(s=>!s.hidden&&!kpGz().includes(s.k)).map(s=>({k:'go:'+s.k,n:s.n,a:`data-go="${s.k}"`,c:count(s.k)})),...kpCats(1).map(c=>({k:'kp:'+c.id,n:c.name,a:`data-kpgo="${h(c.id)}"`,c:kpCount(c.id)}))].sort(kpSort());
-   return `<div class="tiles ${T.length>14?'t3':''}">${T.map(x=>`<div class="tile" draggable="true" data-tk="${h(x.k)}" style="position:relative;padding:0"><button class="g" ${x.a} style="width:100%;height:100%;text-align:start;border:0"><b>${h(x.n)}</b><span>${h(x.c)}</span></button></div>`).join('')}`})()}</div>
+   return `<div class="tiles ${T.length>14?'t3':''}">${T.map(x=>`<div class="tile" draggable="true" data-tk="${h(x.k)}" style="position:relative;padding:0"><button class="g" ${x.a} style="width:100%;height:100%;text-align:start;border:0"><b class="${x.n.length>18?'uz':''}">${h(x.n)}</b><span>${h(x.c)}</span></button></div>`).join('')}`})()}</div>
   <div class="kpbar"><button class="kpadd" id="copAc" title="Silinenler burada durur">Çöp Kutusu${S.cop.size?' ('+S.cop.size+')':''}</button><button class="kpadd" id="kpAdd" title="Klasör ekle, kaldır, geri getir (kutulara sağ tıklayarak da açılır)">+ Klasör</button></div>
   <div class="kalt">
    <div class="box"><h3>Devam edenler</h3>${wip.length?`<ul class="l">${wip.map(li).join('')}</ul>`:'<p class="mut sm-t">"Okunuyor" kitaplar ile "İzleniyor" videolar burada görünür.</p>'}</div>
@@ -578,11 +620,11 @@ const short=t=>{t=String(t||'');return t.length>80?t.slice(0,78)+'…':t};
 /* ---------- Kapak takvimi ---------- */
 const dayNote=d=>S.items.get('gun-'+d);
 function dayCell(dd,t,month){const a=tasksOn(dd),n=dayNote(dd),evs=a.filter(x=>x.ev),tk=a.filter(x=>!x.ev);
-  if(month)return `<button class="d ${dd===t?'td':''} ${pd(dd).getMonth()!==pd(V.hday).getMonth()?'o':''}" data-hd="${dd}"><b>${pd(dd).getDate()}</b>${evs.map(e=>`<span><i class="dot"></i>${h(short(e.t.t).slice(0,16))}</span>`).join('')}${tk.length?`<span class="mut">${tk.filter(x=>x.dn).length}/${tk.length} iş</span>`:''}${n?.note?`<span class="mut">✎ not</span>`:''}${dayLinks(n,1)}${n?.img?.[0]?`<img src="${h(imgUrl(n.img[0]))}" alt="">`:''}</button>`;
+  if(month)return `<button class="d ${dd===t?'td':''} ${pd(dd).getMonth()!==pd(V.hday).getMonth()?'o':''}" data-hd="${dd}"><b>${pd(dd).getDate()}</b>${evs.map(e=>`<span>${drM(e.t)||'<i class="dot"></i>'}${h(short(e.t.t).slice(0,16))}</span>`).join('')}${tk.length?`<span class="mut">${tk.filter(x=>x.dn).length}/${tk.length} iş</span>`:''}${n?.note?`<span class="mut">✎ not</span>`:''}${dayLinks(n,1)}${n?.img?.[0]?`<img src="${h(imgUrl(n.img[0]))}" alt="">`:''}</button>`;
   return `<div class="d ${dd===t?'td':''}"><button class="lnk" data-hd="${dd}"><b>${GUN[pd(dd).getDay()]} ${pd(dd).getDate()}</b></button>
-   ${evs.map(e=>`<button class="lnk sm-t" data-open="${h(e.t.id)}" style="color:var(--blue)"><i class="dot"></i>${e.t.f?.saat?h(e.t.f.saat)+' ':''}${h(short(e.t.t))}</button>`).join('')}
+   ${evs.map(e=>`<button class="lnk sm-t" data-open="${h(e.t.id)}" style="color:var(--blue)">${drM(e.t)||'<i class="dot"></i>'}${e.t.f?.saat?h(e.t.f.saat)+' ':''}${h(short(e.t.t))}</button>`).join('')}
    ${tk.map(x=>`<label class="row sm-t" style="gap:6px;flex-wrap:nowrap;${x.dn?'text-decoration:line-through;color:var(--mut)':''}"><input type="checkbox" data-tk="${h(x.t.id)}" data-d="${dd}" ${x.dn?'checked':''} style="width:18px;height:18px">${h(short(x.t.t))}</label>`).join('')}
-   ${n?.note?`<div class="dn sm-t">${h(n.note)}</div>`:''}${dayLinks(n)}${n?.img?.[0]?`<img src="${h(imgUrl(n.img[0]))}" alt="">`:''}
+   ${n?.note?`<div class="dn sm-t">${h(n.note)}</div>`:''}${(n?.note||n?.img?.length)?`<span class="dgost" title="${[n.note?'not':'',n.img?.length?n.img.length+' fotoğraf':''].filter(Boolean).join(', ')}">${n.note?'✎':''}${n.img?.length?'▣'+(n.img.length>1?n.img.length:''):''}</span>`:''}${dayLinks(n)}${n?.img?.[0]?`<img src="${h(imgUrl(n.img[0]))}" alt="">`:''}
    <button class="dplus" data-dplus="${dd}" title="Not, fotoğraf yahut etkinlik ekle" aria-label="Ekle">+</button></div>`}
 
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-dplus]');if(!b)return;e.preventDefault();e.stopPropagation();const dd=b.dataset.dplus;document.querySelector('.ksm')?.remove();const m=document.createElement('div');m.className='ksm';m.innerHTML='<button data-dp="not">Not</button><button data-dp="foto">Fotoğraf</button><button data-dp="bag">Bağlantı</button><button data-dp="ev">Etkinlik, hatırlatıcı</button>';const r=b.getBoundingClientRect();Object.assign(m.style,{left:Math.min(r.left,innerWidth-190)+'px',top:Math.min(r.bottom+4,innerHeight-140)+'px'});document.body.append(m);
@@ -591,62 +633,119 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-dplus]')
 document.addEventListener('click',e=>{const d=e.target.closest?.('.kapak .hw .d');if(!d||e.target.closest('a,button,input,label,[data-blu]'))return;const b=d.querySelector('[data-hd]');if(b)openDay(b.dataset.hd)});
 /* ---------- Takvimde güne bağlantı (kullanıcı istedi, 22 Aralık): kapak resmi + başlık; tıklayınca açılır ---------- */
 const blImg=l=>l.im?imgUrl(l.im):(l.iu&&safeUrl(l.iu))||'';
-function dayLinks(n,month){return (n?.bl||[]).filter(l=>safeUrl(l.u)).map(l=>{const src=blImg(l),in_=`${src?`<img src="${h(src)}" alt="" loading="lazy">`:''}<span>${h(l.t)}</span>`;return month?`<span class="dlk" role="link" data-blu="${h(safeUrl(l.u))}" title="${h(l.t)}">${in_}</span>`:`<a class="dlk" href="${h(safeUrl(l.u))}" target="_blank" rel="noopener" title="${h(l.t)}">${in_}</a>`}).join('')}
+function dayLinks(n,month){return (n?.bl||[]).filter(l=>safeUrl(l.u)).map(l=>{const src=blImg(l),in_=`${src?`<img src="${h(src)}" alt="" loading="lazy">`:''}${drM(l)}<span>${h(l.t)}</span>`;return month?`<span class="dlk" role="link" data-blu="${h(safeUrl(l.u))}" title="${h(l.t)}">${in_}</span>`:`<a class="dlk" href="${h(safeUrl(l.u))}" target="_blank" rel="noopener" title="${h(l.t)}">${in_}</a>`}).join('')}
 document.addEventListener('click',e=>{const x=e.target.closest?.('[data-blu]');if(!x)return;e.preventDefault();e.stopPropagation();const u=safeUrl(x.dataset.blu);if(u)window.open(u,'_blank','noopener')},true);
-function blList(it){const L=it.bl||[];return L.length?L.map((l,k)=>{const src=blImg(l);return `<div class="blrow">${src?`<img src="${h(src)}" alt="">`:''}<a href="${h(safeUrl(l.u)||'#')}" target="_blank" rel="noopener">${h(l.t)}</a><button type="button" class="sm" data-bldel="${k}">Sil</button></div>`}).join(''):'<p class="mut sm-t">Bağlantı yok.</p>'}
+function blList(it){const L=it.bl||[];return L.length?L.map((l,k)=>{const src=blImg(l);return `<div class="blrow">${src?`<img src="${h(src)}" alt="">`:''}${drM(l)}<a href="${h(safeUrl(l.u)||'#')}" target="_blank" rel="noopener">${h(l.t)}</a>${drB('f:'+k,l.dr)}<button type="button" class="sm" data-bldel="${k}">Sil</button></div>`}).join(''):'<p class="mut sm-t">Bağlantı yok.</p>'}
+/* Sayfadan etkinlik tarihi (masaüstü programı sayfayı getirir): JSON-LD/meta kesin; düz metindeki ilk gelecek tarih şüpheli sayılır */
+const AYL=['ocak','şubat','mart','nisan','mayıs','haziran','temmuz','ağustos','eylül','ekim','kasım','aralık'],AYE=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+function tarihBul(r,simdi){const t=simdi||today(),ok=d=>d>=t&&d<=addD(t,550),hm=x=>{const m=String(x||'').match(/T(\d\d):(\d\d)/);return m&&m[1]+m[2]!=='0000'?m[1]+':'+m[2]:''};
+  const iso=[...String(r.ld||'').matchAll(/"startDate"\s*:\s*"(\d{4}-\d\d-\d\d[^"]*)"/g),...String(r.tm||'').matchAll(/(?:startdate|start_time|event:start|startDate)[^>]*content\s*=\s*["'](\d{4}-\d\d-\d\d[^"']*)/gi)].map(m=>m[1]);
+  const fut=iso.filter(x=>ok(x.slice(0,10)));if(fut.length){const d=fut.sort()[0];return {d:d.slice(0,10),s:hm(d),kesin:new Set(fut.map(x=>x.slice(0,10))).size===1}}
+  const tx=String(r.tx||'').toLocaleLowerCase('tr'),C=[];const yil=(g,a)=>{let y=+g||+t.slice(0,4);let d=y+'-'+pad(a)+'-';return {y,d}};
+  const saat=i=>{const m=tx.slice(i,i+90).match(/(?:saat\s*)?\b([01]?\d|2[0-3])[:.]([0-5]\d)\b/);return m?pad(+m[1])+':'+m[2]:''};
+  const ekle=(g,a,y,i)=>{if(a<1||a>12||g<1||g>31)return;let Y=+y||+t.slice(0,4),d=Y+'-'+pad(a)+'-'+pad(g);if(!y&&d<t)d=(Y+1)+'-'+pad(a)+'-'+pad(g);if(ok(d))C.push({d,i,s:saat(i)})};
+  for(const m of tx.matchAll(/\b(\d{1,2})\s+(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)(?:\s+(\d{4}))?/g))ekle(+m[1],AYL.indexOf(m[2])+1,m[3],m.index);
+  for(const m of tx.matchAll(/\b(\d{1,2})[./](\d{1,2})[./](20\d\d)\b/g))ekle(+m[1],+m[2],m[3],m.index);
+  for(const m of tx.matchAll(/\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{1,2})(?:st|nd|rd|th)?,?\s+(20\d\d)\b/g))ekle(+m[2],AYE.indexOf(m[1])+1,m[3],m.index);
+  const tm=[...String(r.tm||'').matchAll(/time:(\d{4}-\d\d-\d\d[^\s]*)/g)].map(m=>m[1]).filter(x=>ok(x.slice(0,10)));
+  if(!C.length&&tm.length)return {d:tm[0].slice(0,10),s:hm(tm[0]),kesin:false};
+  if(!C.length)return null;C.sort((a,b)=>a.i-b.i);return {d:C[0].d,s:C[0].s,kesin:false}}
 async function linkMeta(u){
   const AMx=window.ajandaMasaustu;
-  if(AMx?.onizle){const r=await AMx.onizle(u);if(r){const o={t:r.t||''};if(r.data&&r.type)o.blob=new Blob([r.data],{type:r.type});return o}}
+  if(AMx?.onizle){const r=await AMx.onizle(u);if(r){const o={t:r.t||'',ld:r.ld||'',tm:r.tm||'',tx:r.tx||''};if(r.data&&r.type)o.blob=new Blob([r.data],{type:r.type});return o}}
   const id=ytId(u)?.id;if(id){const o={t:'',iu:`https://i.ytimg.com/vi/${id}/hqdefault.jpg`};try{const j=await (await fetch('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent(u))).json();o.t=j.title||''}catch{}return o}
   return null}
 function linkDlg(dd,after){const hadOv=!!FORM&&FORM.day;const keep=hadOv?FORM:null;
-  const box=document.createElement('div');box.className='ov';box.style.zIndex=4000;box.innerHTML=`<form class="pane" id="blF" style="max-width:480px"><h3>${h(fmtD(dd))} · Bağlantı ekle</h3><label class="fl">Adres<input id="blU" placeholder="https://…" style="width:100%"></label><label class="fl">Başlık<input id="blT" placeholder="Boş bırakırsanız sayfanın başlığı yazılır" style="width:100%"></label><div class="row" style="align-items:center;gap:10px;margin-top:8px"><div id="blP" style="width:128px;height:72px;border:1px solid var(--line);border-radius:3px;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;font-size:11px;color:var(--mut)">Kapak</div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start"><button type="button" class="sm" id="blR">Resim seç</button><span class="mut sm-t" id="blS"></span></div></div><div class="row" style="margin-top:12px"><span class="sp"></span><button type="button" id="blX">Vazgeç</button><button class="p" type="submit">Kaydet</button></div></form>`;
+  const box=document.createElement('div');box.className='ov';box.style.zIndex=4000;box.innerHTML=`<form class="pane" id="blF" style="max-width:480px"><h3>${dd?h(fmtD(dd))+' · Bağlantı ekle':'Etkinlik bağlantısı ekle'}</h3><label class="fl">Adres<input id="blU" placeholder="https://…" style="width:100%"></label><label class="fl">Başlık<input id="blT" placeholder="Boş bırakırsanız sayfanın başlığı yazılır" style="width:100%"></label><div class="row" style="gap:10px;align-items:flex-end"><label class="fl">Tarih<input type="date" id="blD" value="${h(dd||'')}"></label><label class="fl">Saat<input type="time" id="blH"></label></div><div class="mut sm-t" id="blDn" style="min-height:1.2em">${dd?'':(window.ajandaMasaustu?'Adresi yapıştırınca tarih sayfadan bulunur.':'Tarihi seçin. (Masaüstü programı tarihi sayfadan kendisi bulur.)')}</div><div class="row" style="align-items:center;gap:10px;margin-top:8px"><div id="blP" style="width:128px;height:72px;border:1px solid var(--line);border-radius:3px;background:var(--soft) center/cover no-repeat;display:grid;place-items:center;font-size:11px;color:var(--mut)">Kapak</div><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start"><button type="button" class="sm" id="blR">Resim seç</button><span class="mut sm-t" id="blS"></span></div></div><div class="row" style="margin-top:12px"><span class="sp"></span><button type="button" id="blX">Vazgeç</button><button class="p" type="submit">Kaydet</button></div></form>`;
   document.body.append(box);const q=x=>box.querySelector(x);const close=()=>box.remove();
   box.addEventListener('click',e=>{if(e.target===box)close()});q('#blX').onclick=close;
-  let file=null,meta=null,last='',busy=null;
+  let file=null,meta=null,last='',busy=null,dTouch=false;q('#blD').addEventListener('input',()=>{dTouch=true;q('#blDn').textContent=''});
   const norm=()=>{let u=q('#blU').value.trim();if(u&&!/^https?:\/\//i.test(u))u='https://'+u;return u};
   const prev=src=>{q('#blP').style.backgroundImage=src?`url("${src}")`:'';q('#blP').textContent=src?'':'Kapak'};
   const look=()=>{const u=norm();if(!u||u===last||!safeUrl(u))return busy;last=u;meta=null;q('#blS').textContent='Kapak aranıyor…';
     busy=(async()=>{let r=null;try{r=await linkMeta(u)}catch{}if(last!==u)return;meta=r;if(r?.t)q('#blT').placeholder=r.t;
+      if(r&&r.tx!==undefined){const td=tarihBul(r),n=q('#blDn');
+        if(td){if(!dTouch){q('#blD').value=td.d;if(td.s&&!q('#blH').value)q('#blH').value=td.s}
+          n.textContent=dTouch?'':(td.kesin?'Tarih sayfadan alındı: ':'Sayfada geçen tarih, doğru mu bakın: ')+fmtD(td.d)+(td.s?' · '+td.s:'')+(dd&&td.d!==dd&&!dTouch?' (gün buna göre değişti)':'')}
+        else if(!dd)n.textContent='Sayfada tarih bulunamadı; lütfen seçin.'}
       if(!file){const src=r?.blob?URL.createObjectURL(r.blob):r?.iu||'';prev(src)}
       q('#blS').textContent=(r?.blob||r?.iu)?'':(window.ajandaMasaustu?'Kapak bulunamadı; isterseniz resim seçin.':'Kapak alınamadı; isterseniz resim seçin. (Masaüstü programı kapağı kendisi alır.)')})();return busy};
   q('#blU').addEventListener('change',look);q('#blU').addEventListener('blur',look);q('#blU').addEventListener('paste',()=>setTimeout(look,0));
   q('#blR').onclick=()=>{const fi=$('#fileIn');fi.accept='image/*';fi.onchange=()=>{const f=fi.files[0];fi.value='';if(!f)return;file=f;prev(URL.createObjectURL(f));q('#blS').textContent=''};fi.click()};
   setTimeout(()=>q('#blU')?.focus(),0);
   q('#blF').onsubmit=async e=>{e.preventDefault();const u=norm();if(!u)return;if(!safeUrl(u)){toast('Adres geçersiz');return}
-    q('#blS').textContent='Kaydediliyor…';await look();
+    await look();const D=q('#blD').value;if(!/^\d{4}-\d\d-\d\d$/.test(D)){q('#blDn').textContent='Tarih seçin.';q('#blD').focus();return}
+    q('#blS').textContent='Kaydediliyor…';
     const t=q('#blT').value.trim()||meta?.t||ksHost(u).replace(/^www\./,'');
     const ids=[];let f=file;if(!f&&meta?.blob)f=new File([meta.blob],'kapak.'+((meta.blob.type.split('/')[1]||'jpg').replace('jpeg','jpg')),{type:meta.blob.type});
     if(f&&assets)await uploadImgs([f],ids);
-    const l={u,t};if(ids[0])l.im=ids[0];else if(!file&&meta?.iu)l.iu=meta.iu;
+    const l={u,t};if(ids[0])l.im=ids[0];else if(!file&&meta?.iu)l.iu=meta.iu;if(q('#blH').value)l.s=q('#blH').value;
     close();
-    if(keep&&FORM===keep){(keep.i.bl||(keep.i.bl=[])).push(l);const el=$('#blList');if(el)el.innerHTML=blList(keep.i);return}
-    const n=dayNote(dd);const it=n?JSON.parse(JSON.stringify(n)):{id:'gun-'+dd,s:'gun',t:fmtD(dd),f:{tarih:dd},note:'',img:[],c:Date.now()};
-    (it.bl||(it.bl=[])).push(l);await saveItem(it);toast('Bağlantı eklendi')}}
+    if(keep&&FORM===keep&&D===dd){(keep.i.bl||(keep.i.bl=[])).push(l);const el=$('#blList');if(el)el.innerHTML=blList(keep.i);return}
+    const n=dayNote(D);const it=n?JSON.parse(JSON.stringify(n)):{id:'gun-'+D,s:'gun',t:fmtD(D),f:{tarih:D},note:'',img:[],c:Date.now()};
+    (it.bl||(it.bl=[])).push(l);await saveItem(it);toast(D===dd?'Bağlantı eklendi':'Bağlantı '+fmtD(D)+' gününe eklendi')}}
 document.addEventListener('click',e=>{const a=e.target.closest?.('[data-bladd]');if(a){e.preventDefault();linkDlg(a.dataset.bladd);return}
   const d=e.target.closest?.('[data-bldel]');if(d&&FORM?.day){e.preventDefault();FORM.i.bl.splice(+d.dataset.bldel,1);const el=$('#blList');if(el)el.innerHTML=blList(FORM.i)}},true);
 
+/* Etkinlik ve bağlantıya Yapıldı / Yapılmadı işareti (kullanıcı istedi): i.dr yahut l.dr = 'y' | 'n'; geçen gün kendiliğinden işaretlenmez */
+const drM=x=>x?.dr==='y'?'<i class="drm y" title="Yapıldı">✓</i>':x?.dr==='n'?'<i class="drm n" title="Yapılmadı">✗</i>':'';
+const drB=(k,cur)=>`<span class="drb"><button type="button" data-yp="y" data-ypk="${h(k)}" class="${cur==='y'?'on':''}" title="Yapıldı">✓</button><button type="button" data-yp="n" data-ypk="${h(k)}" class="${cur==='n'?'on':''}" title="Yapılmadı">✗</button></span>`;
+document.addEventListener('click',async e=>{const b=e.target.closest?.('[data-yp]');if(!b)return;e.preventDefault();e.stopPropagation();const v=b.dataset.yp,k=b.dataset.ypk;
+  if(k.startsWith('f:')){const l=FORM?.i?.bl?.[+k.slice(2)];if(!l)return;l.dr=l.dr===v?undefined:v;if(!l.dr)delete l.dr;const el=$('#blList');if(el)el.innerHTML=blList(FORM.i);return}
+  let it,l;if(k.startsWith('i:'))it=S.items.get(k.slice(2));else{const [,d,n]=k.split(':');it=dayNote(d);l=it?.bl?.[+n]}
+  if(!it)return;it=JSON.parse(JSON.stringify(it));const o=k.startsWith('i:')?it:it.bl[+k.split(':')[2]];if(!o)return;
+  if(o.dr===v)delete o.dr;else o.dr=v;await saveItem(it);toast(o.dr==='y'?'Yapıldı olarak işaretlendi':o.dr==='n'?'Yapılmadı olarak işaretlendi':'İşaret kaldırıldı');
+  if(FORM?.day&&FORM.i.id===it.id){FORM.i.bl=it.bl;const el=$('#blList');if(el)el.innerHTML=blList(FORM.i)}
+  const dl=b.closest('.drlist');if(dl&&OV.innerHTML)dl.outerHTML=dayEvList(dl.dataset.d)},true);
+function dayEvList(dd){const E=items('etkinlik').filter(x=>x.f?.tarih===dd);return `<div class="drlist" data-d="${h(dd)}">${E.map(x=>`<div class="task"><span class="tm">${h(x.f?.saat||'')}</span><span class="badge bl">Etkinlik</span><button type="button" class="lnk tt" data-open="${h(x.id)}">${drM(x)}${h(x.t)}</button>${drB('i:'+x.id,x.dr)}</div>`).join('')}</div>`}
+/* Takvim dökümü (kullanıcı istedi): bir ayda takvime konan etkinlik, not, fotoğraf, bağlantı; tarih sırasıyla, işaretleriyle */
+function dokumDlg(ym){const [Y,M]=ym.split('-').map(Number),son=new Date(Y,M,0).getDate(),G=[];
+  const thumbs=I=>(I||[]).length?`<div class="dkimg">${I.map(x=>`<img src="${h(imgUrl(x))}" alt="" loading="lazy">`).join('')}</div>`:'';
+  for(let g=1;g<=son;g++){const dd=Y+'-'+pad(M)+'-'+pad(g),n=dayNote(dd),E=items('etkinlik').filter(x=>x.f?.tarih===dd).sort((a,b)=>tr(a.f.saat||'',b.f.saat||'')),P=[];
+    for(const e of E)P.push(`<div class="dkev"><div class="row" style="gap:6px"><span class="badge bl">Etkinlik</span>${e.f?.saat?`<b>${h(e.f.saat)}</b>`:''}<button class="lnk" data-open="${h(e.id)}">${drM(e)}${h(e.t)}</button>${S.items.get(e.f?.mekan)?`<span class="mut sm-t">${h(S.items.get(e.f.mekan).t)}</span>`:''}${e.dr?`<span class="mut sm-t">${e.dr==='y'?'yapıldı':'yapılmadı'}</span>`:''}</div>${e.note?`<div class="md">${md(e.note)}</div>`:''}${thumbs(e.img)}</div>`);
+    if(n?.note?.trim())P.push(`<div class="md dknot">${md(n.note)}</div>`);
+    for(const l of (n?.bl||[]).filter(l=>safeUrl(l.u))){const src=blImg(l);P.push(`<div class="blrow">${src?`<img src="${h(src)}" alt="">`:''}${drM(l)}<a href="${h(safeUrl(l.u))}" target="_blank" rel="noopener">${h(l.t)}</a>${l.s?`<span class="mut sm-t">${h(l.s)}</span>`:''}</div>`)}
+    if(n?.img?.length)P.push(thumbs(n.img));
+    if(P.length)G.push(`<section class="dkgun"><button type="button" class="lnk dkbas" data-dkgun="${dd}">${h(GUN[pd(dd).getDay()])}, ${h(fmtD(dd))}</button>${P.join('')}</section>`)}
+  const kom=k=>{const d=new Date(Y,M-1+k,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)};
+  OV.innerHTML=`<div class="ov" data-close="1"><div class="pane dokum" style="max-width:860px"><div class="row"><button type="button" class="sm" data-dokum="${kom(-1)}" aria-label="Önceki ay">‹</button><h2 style="margin:0">Takvim dökümü · ${h(AY[M-1])} ${Y}</h2><button type="button" class="sm" data-dokum="${kom(1)}" aria-label="Sonraki ay">›</button><span class="sp"></span><button type="button" class="g" data-close="1">Kapat</button></div>
+    ${G.length?G.join(''):'<p class="mut" style="margin-top:16px">Bu ay takvime bir şey eklenmemiş.</p>'}</div></div>`}
+document.addEventListener('click',e=>{const b=e.target.closest?.('[data-dokum]');if(b){e.preventDefault();e.stopPropagation();dokumDlg(b.dataset.dokum);return}
+  const g=e.target.closest?.('[data-dkgun]');if(g){e.preventDefault();e.stopPropagation();closeOv();openDay(g.dataset.dkgun)}},true);
+function evListe(t){const R=[];
+  for(const e of items('etkinlik'))if((e.f?.tarih||'')>=t&&!e.dr)R.push({k:'i:'+e.id,d:e.f.tarih,s:e.f.saat||'',t:e.t,id:e.id,im:e.img?.[0]?imgUrl(e.img[0]):'',yer:S.items.get(e.f?.mekan)?.t||''});
+  for(const n of S.items.values())if(n.s==='gun'&&n.bl?.length&&(n.f?.tarih||'')>=t)n.bl.forEach((l,j)=>{if(safeUrl(l.u)&&!l.dr)R.push({k:'l:'+n.f.tarih+':'+j,d:n.f.tarih,s:l.s||'',t:l.t,u:safeUrl(l.u),im:blImg(l)})});
+  return R.sort((a,b)=>tr(a.d+(a.s||'99'),b.d+(b.s||'99')))}
 function homeCal(ev,serit){const t=today(),d=V.hday||(V.hday=t),mode=V.hcal||'week';let body,title;
-  if(mode==='week'){const st=addD(d,-((pd(d).getDay()+6)%7));const en=addD(st,6);title=`${pd(st).getDate()} ${AY[pd(st).getMonth()]} – ${fmtD(en)}`;body=`<div class="hw">${[0,1,2,3,4,5,6].map(n=>dayCell(addD(st,n),t)).join('')}</div>`}
+  if(mode==='week'){const st=addD(d,-((pd(d).getDay()+6)%7));const en=addD(st,6);title=`${pd(st).getDate()} ${AY[pd(st).getMonth()]} – ${fmtD(en)}`;body=`<div class="hw ${serit?'hw8':''}">${[0,1,2,3,4,5,6].map(n=>dayCell(addD(st,n),t)).join('')}${serit?`<button class="d dkare" data-dokum="${h(d.slice(0,7))}" title="Bu ay takvime konan her şey tek sayfada">Döküm</button>`:''}</div>`}
   else{const f=pd(d);f.setDate(1);const st=addD(ds(f),-((f.getDay()+6)%7));title=AY[f.getMonth()]+' '+f.getFullYear();body=`<div class="hm">${['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(x=>`<div class="mut sm-t" style="text-align:center">${x}</div>`).join('')}${Array.from({length:42},(_,n)=>dayCell(addD(st,n),t,1)).join('')}</div>`}
-  const evAll=items('etkinlik').filter(e=>(e.f?.tarih||'')>=t).sort((a,b)=>tr(a.f.tarih+(a.f.saat||''),b.f.tarih+(b.f.saat||'')));
+  const evAll=evListe(t);
   const left=x=>{const n=Math.round((pd(x)-pd(t))/864e5);return n===0?'Bugün':n===1?'Yarın':n+' gün sonra'};
-  const EVS=`<aside class="evs"><div class="row"><h3>Yaklaşan etkinlikler</h3><span class="sp"></span><button class="sm" id="addev" style="background:#fff;color:var(--band);border-color:#fff">+ Etkinlik</button></div>
-   ${evAll.length?evAll.slice(0,serit?7:5).map((e,k)=>`<div class="ev ${k?'':'first'}"><div class="dt"><b>${pd(e.f.tarih).getDate()}</b><span>${AY[pd(e.f.tarih).getMonth()].slice(0,3)}</span></div><div><button class="lnk" data-open="${h(e.id)}">${h(e.t)}</button><div class="cd">${h(left(e.f.tarih))}${e.f.saat?' · '+h(e.f.saat):''}${S.items.get(e.f?.mekan)?' · '+h(S.items.get(e.f.mekan).t):''}</div></div></div>`).join(''):'<p style="opacity:.85">Yaklaşan etkinlik yok. Gösterim ya da konser eklemek için "+ Etkinlik".</p>'}</aside>`;if(serit===2)return EVS;
-  return `<section class="hc ${serit?'serit':''}"><div><div class="row" style="margin-bottom:10px"><h2>Takvim</h2><button class="sm" data-hnav="-1" aria-label="Önceki">‹</button><b>${h(title)}</b><button class="sm" data-hnav="1" aria-label="Sonraki">›</button><button class="sm" data-hnav="0">Bugün</button><span class="sp"></span>
+  const L=serit===2?evAll:evAll.slice(0,serit?7:5),K=L.filter(e=>e.im),Y=L.filter(e=>!e.im);
+  const ac=e=>e.id?`data-open="${h(e.id)}"`:`data-blu="${h(e.u)}"`,alt=e=>`${h(left(e.d))}${e.s?' · '+h(e.s):''}${e.yer?' · '+h(e.yer):''}`;
+  const EVS=`<aside class="evs"><div class="row"><h3>Yaklaşan etkinlikler</h3><span class="sp"></span><button class="sm" id="addbl" title="Etkinliğin sayfa adresini yapıştırın; tarihi sayfadan bulunur">+ Bağlantı</button><button class="sm" id="addev" style="background:#fff;color:var(--band);border-color:#fff">+ Etkinlik</button></div>
+   ${L.length?`${K.length?`<div class="evk">${K.map(e=>`<div class="evkw"><button type="button" class="evkart" ${ac(e)} title="${h(e.t)}"><img src="${h(e.im)}" alt="" loading="lazy"><span class="evkt"><b>${pd(e.d).getDate()} ${AY[pd(e.d).getMonth()].slice(0,3)}</b>${h(e.t)}</span><small>${alt(e)}</small></button>${drB(e.k)}</div>`).join('')}</div>`:''}${Y.map((e,k)=>`<div class="ev ${k||K.length?'':'first'}"><div class="dt"><b>${pd(e.d).getDate()}</b><span>${AY[pd(e.d).getMonth()].slice(0,3)}</span></div><div><button class="lnk" ${ac(e)}>${h(e.t)}</button><div class="cd">${alt(e)}</div></div>${drB(e.k)}</div>`).join('')}`:'<p style="opacity:.85">Yaklaşan etkinlik yok. Konser yahut seminer eklemek için "+ Etkinlik", sayfasını yapıştırmak için "+ Bağlantı".</p>'}</aside>`;if(serit===2)return EVS;
+  return `<section class="hc ${serit?'serit':''}"><div><div class="row" style="margin-bottom:10px"><h2>Takvim</h2><button class="sm" data-hnav="-1" aria-label="Önceki">‹</button><b>${h(title)}</b><button class="sm" data-hnav="1" aria-label="Sonraki">›</button><button class="sm" data-hnav="0">Bugün</button><button class="sm" data-dokum="${h(d.slice(0,7))}" title="Bu ay takvime konan her şey tek sayfada">Döküm</button><span class="sp"></span>
    <div class="tabs" style="margin:0;border:0">${[['week','Hafta'],['month','Ay']].map(([k,l])=>`<button data-hcal="${k}" class="${mode===k?'on':''}">${l}</button>`).join('')}</div></div>${body}</div>
    ${serit?'':EVS}</section>`}
 function openDay(dd){const n=dayNote(dd);const it=n?JSON.parse(JSON.stringify(n)):{id:'gun-'+dd,s:'gun',t:fmtD(dd),f:{tarih:dd},note:'',img:[],c:Date.now()};FORM={i:it,s:{k:'gun'},day:1};
   const a=tasksOn(dd);
   OV.innerHTML=`<div class="ov"><form class="pane" id="frm" style="max-width:640px"><div class="row"><h2>${h(GUN[pd(dd).getDay()])}, ${h(fmtD(dd))}</h2><span class="sp"></span><button type="button" class="g" data-close="1">Kapat</button></div>
-  ${a.length?`<div style="margin-top:10px">${taskList(a,dd)}</div>`:''}
-  <div class="row" style="margin-top:12px"><button type="button" class="sm" id="dayTask">+ Bu güne iş</button><button type="button" class="sm" id="dayEv">+ Bu güne etkinlik</button></div>
-  <div class="row" style="margin:16px 0 6px"><h3>Günün notu</h3><span class="sp"></span>${micBtn('d_n')}</div>
-  <textarea id="d_n" style="min-height:160px" placeholder="Bu güne not yazın.">${h(it.note||'')}</textarea>
+  ${a.filter(x=>!x.ev).length?`<div style="margin-top:10px">${taskList(a.filter(x=>!x.ev),dd)}</div>`:''}${a.some(x=>x.ev)?`<div style="margin-top:8px">${dayEvList(dd)}</div>`:''}
+  <div class="row dekle" style="margin-top:12px"><button type="button" class="sm" id="dayNot">✎ Not</button><button type="button" class="sm" id="dayFoto">▣ Fotoğraf</button><button type="button" class="sm" data-bladd="${dd}">⧉ Bağlantı</button><button type="button" class="sm" id="dayEv">+ Etkinlik</button><button type="button" class="sm" id="dayTask">+ İş</button></div>
+  <div class="row" style="margin:16px 0 6px"><h3>Günün notu</h3><span class="mut sm-t" id="d_st"></span><span class="sp"></span>${micBtn('d_n')}</div>
+  <textarea id="d_n" class="gunluk" placeholder="Bu güne not yahut günlük yazın. Yazdıkça kendiliğinden kaydedilir.">${h(it.note||'')}</textarea>
   <div class="row" style="margin:14px 0 6px"><h3>Bağlantılar</h3><span class="sp"></span><button type="button" class="sm" data-bladd="${dd}">+ Bağlantı</button></div><div id="blList">${blList(it)}</div>
   <h3 style="margin:14px 0 6px">Resimler</h3><div class="thumbs" id="imgs"></div><div class="row" style="margin-top:6px"><input type="file" id="imgIn" accept="image/*" multiple style="max-width:320px"><span class="mut sm-t" id="imgSt">${assets?'':'Resim yükleme bu görünümde kullanılamıyor.'}</span></div>
   <div class="row" style="margin-top:16px">${n?'<button type="button" class="g" id="delItem" style="color:var(--acc)">Notu sil</button>':''}<span class="sp"></span><button class="p" type="submit">Kaydet</button></div></form></div>`;drawImgs()}
-async function submitDay(e){e.preventDefault();const it=FORM.i;it.note=$('#d_n').value;if(!it.note.trim()&&!(it.img||[]).length&&!(it.bl||[]).length){closeOv();if(S.items.has(it.id))await del('items',it.id);return}closeOv();await saveItem(it);toast('Kaydedildi')}
+async function submitDay(e){e.preventDefault();clearTimeout(gunT);const it=FORM.i;it.note=$('#d_n').value;if(!it.note.trim()&&!(it.img||[]).length&&!(it.bl||[]).length){closeOv();if(S.items.has(it.id))await del('items',it.id);gunlukMd(it);return}closeOv();await saveItem(it);gunlukMd(it);toast('Kaydedildi')}
+/* Günlük gibi uzun not: yazdıkça kendiliğinden kaydedilir, klasöre Markdown olarak da yazılır (_Kutuphane/Gunluk/YYYY-MM/YYYY-MM-DD.md) */
+let gunT=null;
+document.addEventListener('input',e=>{if(e.target.id!=='d_n'||!FORM?.day)return;const F=FORM,ta=e.target;$('#d_st')&&($('#d_st').textContent='yazılıyor…');clearTimeout(gunT);
+  gunT=setTimeout(async()=>{if(FORM!==F)return;F.i.note=ta.value;const c=JSON.parse(JSON.stringify(F.i));if(!c.note.trim()&&!(c.img||[]).length&&!(c.bl||[]).length)return;await saveItem(c);ta.defaultValue=ta.value;gunlukMd(c);const st=$('#d_st');if(st&&FORM===F)st.textContent='kaydedildi'},1200)});
+async function gunlukMd(it){try{const fs=window.KTP?.FS,d=it.f?.tarih;if(!fs||!d)return;const p=`_Kutuphane/Gunluk/${d.slice(0,7)}/${d}.md`;const n=(it.note||'').trim(),L=(it.bl||[]).filter(l=>safeUrl(l.u));
+  if(!n&&!L.length){await fs.rm(p,{force:true});return}
+  await fs.writeFile(p,`# ${GUN[pd(d).getDay()]}, ${fmtD(d)}\n\n${n}\n${L.length?`\n## Bağlantılar\n${L.map(l=>`- ${l.dr==='y'?'[x] ':l.dr==='n'?'[ ] (yapılmadı) ':''}[${l.t}](${l.u})`).join('\n')}\n`:''}`)}catch(e){console.warn('gunluk',e)}}
 /* ---------- Genel arama ---------- */
 function renderSearch(){
   const q=low(V.q).trim();
@@ -1963,6 +2062,7 @@ document.addEventListener('click',async e=>{
   if(d.tab){V.tab=d.tab;render();return}
   if(el.id==='add'){return editItem(null,V.sec)}
   if(el.id==='addev')return editItem(null,'etkinlik');
+  if(el.id==='addbl')return linkDlg(null);
   if(el.id==='ilx'){setIl('');return}
   if(el.id==='ilv'){const ul=$('#ilList');if(ul.hidden){showIlList('');$('#il').focus()}else hideIlList();return}
   if(d.ilpick!==undefined){setIl(d.ilpick);return}
@@ -1973,6 +2073,8 @@ document.addEventListener('click',async e=>{
   if(d.hd){return openDay(d.hd)}
   if(d.hcal){V.hcal=d.hcal;render();return}
   if(d.hnav!==undefined){const n=+d.hnav,dd=V.hday||today();if(!n)V.hday=today();else if((V.hcal||'week')==='week')V.hday=addD(dd,7*n);else{const x=pd(dd);x.setDate(1);x.setMonth(x.getMonth()+n);V.hday=ds(x)}render();return}
+  if(el.id==='dayNot'){const t=$('#d_n');t?.scrollIntoView({block:'center'});t?.focus();return}
+  if(el.id==='dayFoto'){$('#imgIn')?.click();return}
   if(el.id==='dayTask'){const dd=FORM.i.f.tarih;closeOv();editTask(null);$('#t_d').value=dd;return}
   if(el.id==='dayEv'){const dd=FORM.i.f.tarih;closeOv();editItem(null,'etkinlik');$('#f_tarih').value=dd;return}
   if(el.id==='mddb'){V.mddOpen=!V.mddOpen;$('#mddp').hidden=!V.mddOpen;el.setAttribute('aria-expanded',V.mddOpen);return}
