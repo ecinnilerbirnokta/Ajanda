@@ -795,7 +795,7 @@ function evListe(t){const R=[];
 function homeCal(ev,serit,kup){const t=today(),d=V.hday||(V.hday=t),mode=V.hcal||'week';let body,title;
   if(kup){/* Kare kare gün kutuları (kullanıcı istedi: "küp küp"): kutu yükseldikçe daha çok hafta; son sütunda Döküm karesi */
     const g=6,G=14,Hc=kup.h-44;let sz=Math.max(40,Math.min(150,Math.floor((Hc-g)/2),Math.floor((kup.w-3*g)/4)));
-    const nb=Math.max(1,Math.floor((kup.w+G)/(4*sz+3*g+G))),nr=Math.max(1,Math.floor((Hc+G)/(2*sz+g+G))),hf=Math.min(6,nb*nr);
+    const nb=Math.max(1,Math.floor((kup.w+G)/(4*sz+3*g+G))),nr=Math.max(1,Math.floor((Hc+G)/(2*sz+g+G))),hf=mode==='week'?1:Math.min(6,nb*nr);/* kullanıcı: hafta görünümünde tek hafta */
     let st;if(mode==='week')st=addD(d,-((pd(d).getDay()+6)%7));else{const f=pd(d);f.setDate(1);st=addD(ds(f),-((f.getDay()+6)%7))}
     const en=addD(st,hf*7-1);title=hf===1?`${pd(st).getDate()}–${pd(en).getDate()} ${AY[pd(en).getMonth()]}`:`${pd(st).getDate()} ${AY[pd(st).getMonth()].slice(0,3)} – ${pd(en).getDate()} ${AY[pd(en).getMonth()].slice(0,3)}`;
     /* Kullanıcı istedi: hafta 4 üstte 4 altta (Pzt–Per / Cum–Paz + Döküm); kutu genişledikçe yan yana, yükseldikçe alt alta daha çok hafta */
