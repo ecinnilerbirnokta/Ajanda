@@ -265,6 +265,25 @@ async function importZip(file) {
   return n;
 }
 
+/* ---------- Uygulama olarak ekle / ana sayfa yap ---------- */
+let KURP = null; addEventListener('beforeinstallprompt', e => { e.preventDefault(); KURP = e });
+const kurulu = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+function bilgi(baslik, html) {
+  document.getElementById('ktpInfo')?.remove(); const o = document.createElement('div'); o.id = 'ktpInfo';
+  o.style.cssText = 'position:fixed;inset:0;z-index:3400;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px';
+  o.innerHTML = '<div style="background:#f8f2e7;color:#1d1d1b;border-radius:4px;max-width:520px;width:100%;padding:16px 18px;font:14px/1.55 system-ui;box-shadow:0 10px 40px rgba(0,0,0,.4)"><h3 style="margin:0 0 8px;font:600 17px Literata,serif"></h3><div class="ib"></div><div style="text-align:right;margin-top:12px"><button style="background:#4b5a2a;color:#fff;border:0;border-radius:3px;padding:6px 14px;cursor:pointer">Tamam</button></div></div>';
+  o.querySelector('h3').textContent = baslik; o.querySelector('.ib').innerHTML = html; o.onclick = e => { if (e.target === o || e.target.tagName === 'BUTTON') o.remove() }; document.body.append(o) }
+const ADRES = location.origin + location.pathname.replace(/index\.html$/, '');
+async function uygEkle() {
+  if (kurulu()) { bilgi('Uygulama olarak ekli', 'Ajanda bu cihazda zaten uygulama olarak açık. Başlat menüsünde ve görev çubuğunda "Ajanda" adıyla bulunur; görev çubuğundaki simgesine sağ tıklayıp <b>Görev çubuğuna sabitle</b> diyebilirsiniz.'); return }
+  if (KURP) { KURP.prompt(); try { await KURP.userChoice } catch { } KURP = null; return }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), and = /android/i.test(navigator.userAgent);
+  bilgi('Uygulama olarak ekle', ios ? 'Safari\'de alttaki <b>Paylaş</b> düğmesine basın, sonra <b>Ana Ekrana Ekle</b> deyin.' : and ? 'Chrome\'da sağ üstteki <b>⋮</b> menüsünden <b>Ana ekrana ekle</b> yahut <b>Uygulamayı yükle</b> deyin.' : 'Edge\'de sağ üstteki <b>…</b> menüsünden <b>Uygulamalar › Bu siteyi uygulama olarak yükle</b> deyin. Chrome\'da adres çubuğunun sağındaki yükleme simgesine yahut <b>⋮ › Yayınla, kaydet ve paylaş › Sayfayı uygulama olarak yükle</b> yoluna basın. Ajanda kendi penceresinde açılır, Başlat menüsüne ve görev çubuğuna eklenir.') }
+function anaYap() {
+  try { navigator.clipboard?.writeText(ADRES)?.catch?.(() => { }) } catch { }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), and = /android/i.test(navigator.userAgent);
+  bilgi('Ana sayfa yap', 'Adres panoya kopyalandı: <code style="user-select:all">' + ADRES + '</code><br><br>' + (ios || and ? 'Telefonda en kolayı uygulama olarak eklemektir; Ajanda ana ekranda simge olarak durur.' :
+    '<b>Edge:</b> Ayarlar › Başlangıç, ana sayfa ve yeni sekmeler › "Bu sayfaları aç" › Yeni sayfa ekle › adresi yapıştırın. Aynı yerde "Ana sayfa düğmesini göster" de bu adres olabilir.<br><b>Chrome:</b> Ayarlar › Başlangıçta › Belirli bir sayfayı yahut sayfaları aç › Yeni sayfa ekle › adresi yapıştırın.<br><br><b>Bilgisayar açılınca kendiliğinden açılsın:</b> Önce uygulama olarak ekleyin; sonra Edge\'de <b>edge://apps</b> sayfasında Ajanda\'nın ayrıntılarına girip "Cihaz oturum açınca başlat"ı açın.')) }
 /* ---------- Ayarlar menüsü (üst çubukta ⚙) ---------- */
 function settings() {
   const top = document.querySelector('header.top .hr1') || document.querySelector('header.top .in'); if (!top || document.getElementById('ktpSet')) return;
@@ -280,6 +299,8 @@ function settings() {
     it('Kütüphane klasörünü değiştir', async () => { try { await rootPick(); location.reload() } catch (e) { } });
     it('YZ anahtarları (Claude, Gemini, GPT)', () => window.aiKeys ? window.aiKeys() : alert('Bir kitap açıp tekrar deneyin'));
     it('Görünüm: renkler ve arka plan resmi…', () => window.gorDlg?.());
+    it(kurulu() ? 'Uygulama olarak ekli ✓' : 'Uygulama olarak ekle…', uygEkle);
+    it('Ana sayfa yap…', anaYap);
     it('Eski uygulamadan aktar…', () => { const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.zip' }); i.onchange = async () => { const f = i.files[0]; if (!f) return; try { const n = await importZip(f); alert(n + ' dosya aktarıldı. Notlarınızın Markdown kopyaları da _Kutuphane/Notlar klasörüne yazılıyor.'); location.reload() } catch (e) { alert('Aktarılamadı: ' + e.message) } }; i.click() });
     it('Kapat', () => { });
     document.body.append(m);
