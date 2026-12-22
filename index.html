@@ -270,13 +270,15 @@ main .kapak.duzen .kpar{outline:2px dashed var(--band);outline-offset:-2px}
 .kdzbar{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);z-index:40;display:flex;gap:8px;align-items:center;background:#f8f2e7;border:1px solid var(--band);padding:6px 10px;border-radius:4px;box-shadow:0 4px 18px rgba(0,0,0,.25);font-size:13px;white-space:nowrap}
 }
 
-main .serbest .kpar>.hc .hw.kup{display:grid;grid-template-columns:repeat(8,var(--s))!important;grid-auto-rows:var(--s)!important;gap:6px!important;overflow:hidden!important;flex:none!important}
+main .serbest .kpar>.hc .kupw{display:flex;flex-wrap:wrap;gap:6px 14px;align-content:flex-start;overflow:hidden;flex:1 1 0;min-height:0}main .serbest .kpar>.hc .hw.kup{display:grid;grid-template-columns:repeat(4,var(--s))!important;grid-auto-rows:var(--s)!important;gap:6px!important;overflow:hidden!important;flex:none!important}
 main .kapak .kup .d{min-height:0!important;max-height:none!important;height:auto;position:relative;overflow:hidden;padding:4px 6px;font-size:11.5px;display:flex;flex-direction:column;gap:2px;border-radius:4px}
 main .kapak .kup .d>*:not(.dplus){position:relative;z-index:1}main .kapak .kup .d .dplus{z-index:2}
 main .kapak .kup .d>img,main .kapak .kup .d .dlk:first-of-type img{position:absolute!important;inset:0;width:100%!important;height:100%!important;object-fit:cover;opacity:.32;z-index:0;pointer-events:none;border-radius:0}
 main .kapak .kup .d .dlk{display:flex;gap:4px;align-items:center;font-size:11.5px}main .kapak .kup .d .dn{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
 main .kapak .kup .d .dgost{display:inline}main .kapak .kup .dkare{height:auto!important;justify-content:center;font-size:14px;font-family:Literata,serif}
 main .kapak .kup .d .lnk{font-size:12px!important;line-height:1.3;text-align:start}
+main .serbest .kpar>.hc.tam>div>.row{margin-bottom:4px!important;flex-wrap:nowrap;overflow:hidden;gap:4px}main .serbest .kpar>.hc.tam>div>.row h2{font-size:14px}main .serbest .kpar>.hc.tam>div>.row b{font-size:12.5px;white-space:nowrap}main .serbest .kpar>.hc.tam>div>.row button{min-height:24px!important;padding:0 7px!important;font-size:12px!important}main .serbest .kpar>.hc.tam .tabs button{padding:0 6px!important}
+main .kapak .kup .d{font-size:11px}main .kapak .kup .d>.lnk b{font-size:11.5px}
 </style>
 </head>
 <body>
@@ -792,10 +794,12 @@ function evListe(t){const R=[];
   return R.sort((a,b)=>tr(a.d+(a.s||'99'),b.d+(b.s||'99')))}
 function homeCal(ev,serit,kup){const t=today(),d=V.hday||(V.hday=t),mode=V.hcal||'week';let body,title;
   if(kup){/* Kare kare gün kutuları (kullanıcı istedi: "küp küp"): kutu yükseldikçe daha çok hafta; son sütunda Döküm karesi */
-    const g=6,sW=(kup.w-7*g)/8,Hc=kup.h-50,rows=Math.max(1,Math.min(6,Math.floor((Hc+g)/(sW+g)))),sz=Math.floor(Math.min(sW,(Hc-(rows-1)*g)/rows));
+    const g=6,G=14,Hc=kup.h-44;let sz=Math.max(40,Math.min(150,Math.floor((Hc-g)/2),Math.floor((kup.w-3*g)/4)));
+    const nb=Math.max(1,Math.floor((kup.w+G)/(4*sz+3*g+G))),nr=Math.max(1,Math.floor((Hc+G)/(2*sz+g+G))),hf=Math.min(6,nb*nr);
     let st;if(mode==='week')st=addD(d,-((pd(d).getDay()+6)%7));else{const f=pd(d);f.setDate(1);st=addD(ds(f),-((f.getDay()+6)%7))}
-    const en=addD(st,rows*7-1);title=mode==='week'||rows<4?`${pd(st).getDate()} ${AY[pd(st).getMonth()]} – ${fmtD(en)}`:AY[pd(d).getMonth()]+' '+pd(d).getFullYear();
-    body=`<div class="hw kup" style="--s:${sz}px">${Array.from({length:rows},(_,r)=>[0,1,2,3,4,5,6].map(n=>dayCell(addD(st,r*7+n),t)).join('')+(r===0?`<button class="d dkare" data-dokum="${h(d.slice(0,7))}" title="Bu ay takvime konan her şey tek sayfada">Döküm</button>`:'<span></span>')).join('')}</div>`}
+    const en=addD(st,hf*7-1);title=hf===1?`${pd(st).getDate()}–${pd(en).getDate()} ${AY[pd(en).getMonth()]}`:`${pd(st).getDate()} ${AY[pd(st).getMonth()].slice(0,3)} – ${pd(en).getDate()} ${AY[pd(en).getMonth()].slice(0,3)}`;
+    /* Kullanıcı istedi: hafta 4 üstte 4 altta (Pzt–Per / Cum–Paz + Döküm); kutu genişledikçe yan yana, yükseldikçe alt alta daha çok hafta */
+    body=`<div class="kupw" style="--s:${sz}px">${Array.from({length:hf},(_,w)=>`<div class="hw kup">${[0,1,2,3,4,5,6].map(n=>dayCell(addD(st,w*7+n),t)).join('')}${w===0?`<button class="d dkare" data-dokum="${h(d.slice(0,7))}" title="Bu ay takvime konan her şey tek sayfada">Döküm</button>`:'<span></span>'}</div>`).join('')}</div>`}
   else if(mode==='week'){const st=addD(d,-((pd(d).getDay()+6)%7));const en=addD(st,6);title=`${pd(st).getDate()} ${AY[pd(st).getMonth()]} – ${fmtD(en)}`;body=`<div class="hw ${serit===1?'hw8':''}">${[0,1,2,3,4,5,6].map(n=>dayCell(addD(st,n),t)).join('')}${serit===1?`<button class="d dkare" data-dokum="${h(d.slice(0,7))}" title="Bu ay takvime konan her şey tek sayfada">Döküm</button>`:''}</div>`}
   else{const f=pd(d);f.setDate(1);const st=addD(ds(f),-((f.getDay()+6)%7));title=AY[f.getMonth()]+' '+f.getFullYear();body=`<div class="hm">${['Pzt','Sal','Çar','Per','Cum','Cmt','Paz'].map(x=>`<div class="mut sm-t" style="text-align:center">${x}</div>`).join('')}${Array.from({length:42},(_,n)=>dayCell(addD(st,n),t,1)).join('')}</div>`}
   const evAll=evListe(t);
