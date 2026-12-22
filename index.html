@@ -307,7 +307,7 @@ main .kpar.ps-koyu :is(.tile,.box,.d,.evs,.tile b,.tile span,.box h3,.d b,.lnk,.
 main .kpar.ps-cer :is(.tile,.box,.d:not(.td),.evs){border:var(--cer)!important}
 main .kpar.ps-yf :is(p,li,span,a,button,small,label,div,.lnk,b:not(.tile b)){font-family:var(--p-yf)!important}main .kpar.ps-yr :is(p,li,span,a,small,label,.lnk,div.d,.d b,.tile span,.hc .row b,.ev,.cd){color:var(--p-yr)!important}
 main .kpar.ps-yk :is(p,li,span,a,small,label,.lnk,.d b){font-weight:700!important}main .kpar.ps-yi :is(p,li,span,a,small,label,.lnk){font-style:italic!important}
-main .kapak .kpar.ps-bf :is(.evs h3,h2,h3,.tile b){font-family:var(--p-bf)!important}main .kapak .kpar.ps-br :is(.evs h3,h2,h3,.tile b){color:var(--p-br)!important}main .kapak .kpar.ps-bk :is(.evs h3,h2,h3,.tile b){font-weight:800!important}main .kapak .kpar.ps-bi :is(.evs h3,h2,h3,.tile b){font-style:italic!important}
+main .kapak .kpar.ps-bf.ps-bf :is(.evs h3,h2,h3,.tile b){font-family:var(--p-bf)!important}main .kapak .kpar.ps-br.ps-br :is(.evs h3,h2,h3,.tile b){color:var(--p-br)!important}main .kapak .kpar.ps-bk.ps-bk :is(.evs h3,h2,h3,.tile b){font-weight:800!important}main .kapak .kpar.ps-bi.ps-bi :is(.evs h3,h2,h3,.tile b){font-style:italic!important}
 main .kapak.serbest .kpar.ps-yb>:not(i):not(.kpgor){zoom:var(--p-z)!important}
 .pgor{position:fixed;z-index:80;background:#fbf6ec;color:#222;border:1px solid #9a8a70;border-radius:5px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:10px;font-size:12.5px;width:min(430px,94vw)}.pgor .rkh{display:flex;align-items:center;gap:6px;margin-bottom:8px}.pgr{display:grid;grid-template-columns:auto 52px 1fr;gap:6px 8px;align-items:center}.pgr .gkos{display:flex;align-items:center;gap:5px;flex-wrap:wrap}.pgr label.gkos{flex-wrap:nowrap}.pgr label.gkos input{flex:1}.pgr select{min-height:28px;padding:1px 4px;font-size:12.5px;max-width:150px}.pgr .gkw{min-height:26px!important;padding:1px 7px!important;font-size:12px!important}
 .sagm{position:fixed;z-index:6000;background:#fbf6ec;border:1px solid #9a8a70;border-radius:4px;box-shadow:0 6px 20px rgba(0,0,0,.3);padding:3px;display:flex;flex-direction:column;min-width:200px}.sagm button{all:unset;cursor:pointer;padding:6px 10px;font-size:13px;color:#222;border-radius:3px}.sagm button:hover{background:#e9dcc3}
@@ -323,6 +323,8 @@ main .kapak .kpar.ps-dyf :is(.d,.d *){font-family:var(--p-yf)!important}main .ka
 .gorp{max-width:400px!important;padding:12px 14px!important;font-size:12.5px}.gorp h3{font-size:14px!important}.gorp .gsw{grid-template-columns:repeat(5,1fr)!important;gap:4px!important;margin:6px 0!important}.gorp .gswb{padding:2px!important;font-size:10.5px}.gorp .gswb small{font-size:10.5px}.gorp .gsws{height:14px!important}.gorp .gtablo .gsws{height:14px!important}
 .gorp .gcb{width:28px!important;height:20px!important}.gorp button:not(.gcb):not(.gswb){min-height:24px!important;padding:2px 8px!important;font-size:12px!important}.gorp select{min-height:24px!important;height:24px;font-size:12px!important;max-width:150px}.gorp .gyz{grid-template-columns:auto 1fr 28px auto auto!important;gap:4px 6px!important}
 .gorp .row{gap:6px}.gorp label,.gorp .row>span:first-child{font-size:12.5px}
+main .kapak .kpar.ps-bz :is(.tile b,.box>h3,.evs>.row){background:var(--p-uk)!important;box-shadow:0 0 0 100vmax var(--p-uk);clip-path:inset(-100vmax -100vmax 0 -100vmax);padding-bottom:6px!important;margin-bottom:6px}
+body.bs-r main.gor-koyu :is(.box h3,.tile b,.evs h3,.kapak h2,.hc h2){color:var(--bs-r)!important}
 </style>
 </head>
 <body>
@@ -828,7 +830,8 @@ function parStil(k){const c=(gorM().par||{})[k]||{},cl=[],st=[];const v=(n,x)=>s
   if(c.kk){cl.push('ps-kk');v('--card',hexA(c.kk,(c.ko??100)/100));if(lum(c.kk)<.5){cl.push('ps-koyu');v('--ink',c.yr||'#f4efe6');v('--mut','#ddd5c6')}}
   if(c.kb||c.kw!=null){cl.push('ps-cer');v('--cer',c.kw===0?'0 solid transparent':`${c.kw??1}px solid ${c.kb||'#b3261e'}`)}
   const d=k==='takvim'?'d':'';
-  if(c.uk){cl.push('ps-uk');v('--p-uk',c.uk);if(!c.ur&&lum(c.uk)<.5){cl.push('ps-ur');v('--p-ur','#f4efe6')}}if(c.ur){cl.push('ps-ur');v('--p-ur',c.ur)}if(c.uf){cl.push('ps-uf');v('--p-uf',c.uf)}if(c.uB)cl.push('ps-uB');if(c.uI)cl.push('ps-uI');
+  if(c.uk&&!d){cl.push('ps-bz');v('--p-uk',c.uk);if(!c.br&&lum(c.uk)<.5){cl.push('ps-br');v('--p-br','#f4efe6')}}
+  if(c.uk&&d){cl.push('ps-uk');v('--p-uk',c.uk);if(!c.ur&&lum(c.uk)<.5){cl.push('ps-ur');v('--p-ur','#f4efe6')}}if(c.ur){cl.push('ps-ur');v('--p-ur',c.ur)}if(c.uf){cl.push('ps-uf');v('--p-uf',c.uf)}if(c.uB)cl.push('ps-uB');if(c.uI)cl.push('ps-uI');
   if(c.yf){cl.push('ps-'+d+'yf');v('--p-yf',c.yf)}if(c.yr){cl.push('ps-'+d+'yr');v('--p-yr',c.yr)}if(c.bf){cl.push('ps-bf');v('--p-bf',c.bf)}if(c.br){cl.push('ps-br');v('--p-br',c.br)}
   if(c.yk)cl.push('ps-'+d+'yk');if(c.yi)cl.push('ps-'+d+'yi');if(c.bk)cl.push('ps-bk');if(c.bi)cl.push('ps-bi');if(c.yb&&c.yb!==100){cl.push('ps-yb');v('--p-z',c.yb/100)}
   return {cl:cl.join(' '),st:st.join(';').replace(/"/g,'')}}
@@ -840,11 +843,12 @@ function parDlg(k,btn){document.querySelector('.pgor')?.remove();const W=documen
     const tg=(key,l,t)=>`<button type="button" class="gkw ${c[key]?'on':''}" data-pt="${key}" title="${t}">${l}</button>`;
     const sel=key=>`<select data-pf="${key}">${YTIP.map(([v,n])=>`<option value="${h(v)}" ${(c[key]||'')===v?'selected':''} style="font-family:${h(v||'inherit')}">${h(n)}</option>`).join('')}</select>`;
     W.innerHTML=`<div class="rkh"><b style="font-size:14px">${h(KPADG[k])}: görünüş</b><span class="sp"></span><button type="button" class="sm p" data-pok="1">Tamam</button></div>
-    <div class="pgr">${k==='takvim'?'<b class="pgh">Günler</b>':''}<span>Kutu</span>${rb('kk',c.kk||'#f8f2e7','Kutu rengi')}<label class="gkos" title="Saydamlık">${c.kk?`<input type="range" min="30" max="100" step="2" value="${c.ko??100}" data-pr="ko">`:'<small class="mut">renk seçince saydamlık</small>'}</label>
+    <div class="pgr">${k==='takvim'?'<b class="pgh">Günler</b>':`<b class="pgh">Başlık</b><span>Zemin</span>${rb('uk',c.uk||'#f8f2e7','Başlığın zemin rengi')}<span class="gkos">${c.uk?'<button type="button" class="gkw" data-pt0="uk">Zemin yok</button>':''}</span>
+    <span>Yazı</span>${rb('br',c.br||'#1d1d1b','Başlığın yazı rengi')}<span class="gkos">${sel('bf')}${tg('bk','<b>K</b>','Kalın')}${tg('bi','<i>E</i>','Eğik')}</span><b class="pgh">Kutu içi</b>`}<span>Kutu</span>${rb('kk',c.kk||'#f8f2e7','Kutu rengi')}<label class="gkos" title="Saydamlık">${c.kk?`<input type="range" min="30" max="100" step="2" value="${c.ko??100}" data-pr="ko">`:'<small class="mut">renk seçince saydamlık</small>'}</label>
     <span>Çerçeve</span>${rb('kb',c.kb||'#b3261e','Çerçeve rengi')}<span class="gkos">${[0,1,2,3].map(n=>`<button type="button" class="gkw ${(c.kw??(c.kb?1:-1))===n?'on':''}" data-pw="${n}">${n?n+' px':'Yok'}</button>`).join('')}</span>
     <span>Yazı</span>${rb('yr',c.yr||'#1d1d1b','Yazı rengi')}<span class="gkos">${sel('yf')}${tg('yk','<b>K</b>','Kalın')}${tg('yi','<i>E</i>','Eğik')}</span>
     ${k==='takvim'?`<b class="pgh">Üst şerit</b><span>Zemin</span>${rb('uk',c.uk||'#f8f2e7','Üst şeridin zemin rengi')}<span class="gkos">${c.uk?'<button type="button" class="gkw" data-pt0="uk">Zemin yok</button>':''}</span>
-    <span>Yazı</span>${rb('ur',c.ur||'#1d1d1b','Üst şeridin yazı rengi')}<span class="gkos">${sel('uf')}${tg('uB','<b>K</b>','Kalın')}${tg('uI','<i>E</i>','Eğik')}</span>`:`<span>Başlık</span>${rb('br',c.br||'#1d1d1b','Başlık rengi')}<span class="gkos">${sel('bf')}${tg('bk','<b>K</b>','Kalın')}${tg('bi','<i>E</i>','Eğik')}</span>`}
+    <span>Yazı</span>${rb('ur',c.ur||'#1d1d1b','Üst şeridin yazı rengi')}<span class="gkos">${sel('uf')}${tg('uB','<b>K</b>','Kalın')}${tg('uI','<i>E</i>','Eğik')}</span>`:''}
     <span>Boyut</span><span></span><label class="gkos"><input type="range" min="70" max="160" step="5" value="${c.yb||100}" data-pr="yb"><b>%${c.yb||100}</b></label></div>
     <div class="row" style="margin-top:6px"><button type="button" class="sm" data-pgen="1">Genel ayara döndür</button><span class="sp"></span><small class="mut">Öteki alanlar değişmez.</small></div>`;
     W.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{let son=null;renkSec(b,b.dataset.v,x=>{son=x;b.style.background=x;parSave(k,{[b.dataset.pc]:x,...(b.dataset.pc==='kb'&&c.kw==null?{kw:1}:{})})},()=>{if(son)ciz()},gorCfg('home').ki)});
