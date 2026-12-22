@@ -368,7 +368,7 @@ function yenilemeUygun() {
   for (const x of document.querySelectorAll('textarea,input:not([type=checkbox]):not([type=radio]):not([type=file])')) if (x.value !== x.defaultValue) return false;
   return true;
 }
-async function ktpYenile() { try { await window.KTP?.flushAll?.() } catch { } try { sessionStorage.setItem('ktp.guncellendi', '1') } catch { } location.reload() }
+async function ktpYenile() { try { await window.KTP?.flushAll?.() } catch { } try { sessionStorage.setItem('ktp.guncellendi', '1') } catch { } try { await Promise.all(['./', 'index.html', 'shell.js', 'sw.js'].map(f => fetch(f, { cache: 'reload' }))) } catch { } try { const r = await navigator.serviceWorker?.getRegistration(); await r?.update() } catch { } location.reload() }
 async function surumBak() {
   const y = await surumOku(); if (!y) return;
   if (!KTP_SURUM.y) { KTP_SURUM.y = y; return }

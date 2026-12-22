@@ -1,5 +1,5 @@
 /* Kütüphane hizmet işçisi: uygulama dosyalarını çevrimdışı saklar, _blob/<id> resimlerini sayfadan ister. */
-const SURUM = 'ktp-31';
+const SURUM = 'ktp-32';
 const KABUK = ['./', 'index.html', 'shell.js', 'lib/anthropic.js', 'manifest.webmanifest?v=2', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SURUM).then(c => c.addAll(KABUK)).then(() => self.skipWaiting())) });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== SURUM).map(k => caches.delete(k)))).then(() => self.clients.claim())) });
@@ -20,5 +20,7 @@ self.addEventListener('fetch', e => {
   if (m) { e.respondWith(blobFrom(e.clientId, decodeURIComponent(m[1])).then(b => b ? new Response(b, { headers: { 'Content-Type': b.type || 'image/jpeg', 'Cache-Control': 'no-store' } }) : new Response('', { status: 404 }))); return }
   if (e.request.method !== 'GET') return;
   // Önce ağ, olmazsa önbellek (güncellemeler hemen gelsin)
-  e.respondWith(fetch(e.request).then(r => { if (r.ok && (u.pathname.endsWith('/') || /\.(html|js|json|txt|png|webmanifest|wasm)$/.test(u.pathname))) { const k = r.clone(); caches.open(SURUM).then(c => c.put(e.request, k)) } return r }).catch(() => caches.match(e.request).then(r => r || new Response('Çevrimdışı', { status: 503 }))));
+  // Sunucu dosyaları 10 dakika önbellekte tutuyor; yeni sürüm hemen gelsin diye her seferinde sorulur (değişmediyse kısa cevap döner)
+  const al = (e.request.mode === 'navigate' || /\.(html|js|json|webmanifest)$/.test(u.pathname) || u.pathname.endsWith('/')) ? fetch(u.href, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(e.request);
+  e.respondWith(al.then(r => { if (r.ok && (u.pathname.endsWith('/') || /\.(html|js|json|txt|png|webmanifest|wasm)$/.test(u.pathname))) { const k = r.clone(); caches.open(SURUM).then(c => c.put(e.request, k)) } return r }).catch(() => caches.match(e.request).then(r => r || new Response('Çevrimdışı', { status: 503 }))));
 });
