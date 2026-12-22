@@ -279,6 +279,7 @@ function settings() {
     const info = document.createElement('div'); info.style.cssText = 'padding:6px 10px 8px;color:#555;font-size:12.5px;border-bottom:1px solid #e0d3bb;margin-bottom:4px'; info.textContent = ROOT.h ? 'Klasör: ' + ROOT.name + (ROOT.ok ? '' : ' (onay bekliyor)') : 'Klasör seçilmedi'; m.append(info);
     it('Kütüphane klasörünü değiştir', async () => { try { await rootPick(); location.reload() } catch (e) { } });
     it('YZ anahtarları (Claude, Gemini, GPT)', () => window.aiKeys ? window.aiKeys() : alert('Bir kitap açıp tekrar deneyin'));
+    it('Görünüm: renkler ve arka plan resmi…', () => window.gorDlg?.());
     it('Eski uygulamadan aktar…', () => { const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.zip' }); i.onchange = async () => { const f = i.files[0]; if (!f) return; try { const n = await importZip(f); alert(n + ' dosya aktarıldı. Notlarınızın Markdown kopyaları da _Kutuphane/Notlar klasörüne yazılıyor.'); location.reload() } catch (e) { alert('Aktarılamadı: ' + e.message) } }; i.click() });
     it('Kapat', () => { });
     document.body.append(m);
