@@ -174,13 +174,14 @@ input,select,textarea{border-radius:3px;padding:6px 9px;font-size:14px}
 .ksec .in{padding-top:12px;padding-bottom:2px}.ksbar{display:flex;flex-wrap:wrap;gap:8px}.ks{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:78px;min-height:70px;padding:8px 4px;border:1px solid var(--line);border-radius:3px;background:var(--card);text-decoration:none;color:inherit;font-size:12px;line-height:1.2}.ks:hover{border-color:var(--band)}.ks img{width:28px;height:28px}.ks span{max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ksadd{font:inherit;font-size:12px;cursor:pointer;color:var(--mut,#666)}.ksadd b{font-size:22px;line-height:28px;font-weight:400}.ksm{position:fixed;z-index:3300;background:var(--card);border:1px solid var(--line);border-radius:3px;box-shadow:0 6px 20px rgba(0,0,0,.25);display:flex;flex-direction:column;padding:4px;min-width:150px}.ksm button{border:0;background:none;text-align:left;padding:7px 10px;min-height:0}.ksm button:hover{background:var(--bg)}
 #gq{flex:0 1 220px!important;min-width:120px!important}.ksh{display:flex;gap:4px;flex:1 1 300px;flex-wrap:wrap;align-items:center}.ksi{width:30px;height:30px;display:inline-flex;align-items:center;justify-content:center;border-radius:3px;background:rgba(255,255,255,.9);border:1px solid rgba(255,255,255,.3);padding:0;min-height:0;color:var(--band);font-size:18px;line-height:1;text-decoration:none;cursor:pointer}.ksi:hover{background:#fff;outline:1px solid #fff}.ksi img{width:18px;height:18px}
 .textLayer.selecting .endOfContent{top:0}
+header.top .in{flex-direction:column;align-items:stretch;gap:6px;padding:8px 16px}header.top .hr1,header.top .hr2{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header.top .hr1 .sp{flex:1}header.top .hdate{font-size:15px;opacity:.92;font-family:Literata,serif}#gq{flex:0 1 260px!important}
+header.top .in{flex-wrap:nowrap!important;gap:4px!important;padding:6px 16px 8px!important}.hero{padding:2px 16px 10px!important;font-size:14px}.tiles{grid-template-columns:repeat(auto-fill,minmax(118px,1fr))!important;gap:8px!important;margin:12px 0 18px!important}.tile{min-height:0!important;background:var(--card)!important;border:1px solid rgba(179,38,30,.5)!important;transition:box-shadow .15s,border-color .15s}.tile:hover{border-color:var(--band)!important;box-shadow:0 2px 10px rgba(75,90,42,.18)}.tile button.g{padding:9px 10px!important;display:flex!important;flex-direction:column;gap:2px;min-height:48px}.tile button.g b{font-size:15px!important;line-height:1.25;font-weight:600!important}.tile button.g span{font-size:11.5px!important;letter-spacing:.02em}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
-<a class="home" href="#home">Kapak</a>
-<input id="gq" type="search" placeholder="Ara…" aria-label="Genel arama"><div id="ksh" class="ksh"></div>
-<span class="st" id="st">Yükleniyor…</span>
+<div class="hr1"><a class="home" href="#home" title="Kapak">Ajanda</a><span class="hdate" id="hdate"></span><span class="sp"></span><span class="st" id="st">Yükleniyor…</span></div>
+<div class="hr2"><input id="gq" type="search" placeholder="Bütün bölümlerde ara…" aria-label="Genel arama"><div id="ksh" class="ksh"></div></div>
 </div></header>
 <main id="main"><p class="mut">Ajanda açılıyor…</p></main>
 <div id="ovr"></div>
@@ -310,7 +311,7 @@ function backlinks(i){const key='[['+low(i.t).trim()+']]';return items().filter(
 async function openWiki(t){const f=findByTitle(t);if(f)return openItem(f.id);const n={id:uid(),s:'not',t,note:'',c:Date.now()};await saveItem(n);closeOv();go('not',{note:n.id})}
 
 /* ---------- Ana çizim ---------- */
-function render(){try{ksHead()}catch(e){}
+function render(){try{ksHead();const hd=document.getElementById('hdate');if(hd)hd.textContent=GUN[new Date().getDay()]+', '+fmtD(today())}catch(e){}
   const sec=V.sec;
   if(sec==='home')return renderHome();
   if(sec==='ara')return renderSearch();
@@ -346,8 +347,8 @@ function renderHome(){
   const wip=items().filter(i=>i.wip&&!i.done).slice(0,8);
   const vids=videoProgress().filter(v=>v.done>0&&v.done<v.total).slice(0,4);
   const recent=items().filter(i=>!['eylem','etkinlik','gun'].includes(i.s)).sort((a,b)=>(b.c||0)-(a.c||0)).slice(0,8);
-  M.innerHTML=`<section class="hero"><div class="in"><h1>${h(GUN[new Date().getDay()])}, ${h(fmtD(t))}</h1>
-  <p style="margin:.4em 0 0;opacity:.9">${tasks.filter(x=>!x.dn).length} iş bekliyor · ${items().filter(i=>i.done&&i.doneAt===t).length} kayıt bugün tamamlandı</p></div></section>
+  M.innerHTML=`<section class="hero"><div class="in">
+  <p style="margin:0;opacity:.9">${tasks.filter(x=>!x.dn).length} iş bekliyor · ${items().filter(i=>i.done&&i.doneAt===t).length} kayıt bugün tamamlandı</p></div></section>
   ${banner()}
   <div class="tiles">${SEC.filter(s=>!s.hidden).map(s=>`<div class="tile" style="position:relative;padding:0"><button class="g" data-go="${s.k}" style="width:100%;height:100%;text-align:start;padding:14px;padding-inline-end:52px;border:0"><b>${h(s.n)}</b><span>${h(count(s.k))}</span></button>${s.k==='hafiz'?'':''}</div>`).join('')}</div>
   <div class="cols">

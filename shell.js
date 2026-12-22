@@ -267,7 +267,7 @@ async function importZip(file) {
 
 /* ---------- Ayarlar menüsü (üst çubukta ⚙) ---------- */
 function settings() {
-  const top = document.querySelector('header.top .in'); if (!top || document.getElementById('ktpSet')) return;
+  const top = document.querySelector('header.top .hr1') || document.querySelector('header.top .in'); if (!top || document.getElementById('ktpSet')) return;
   const bt = document.createElement('button'); bt.id = 'ktpSet'; bt.textContent = '⚙'; bt.title = 'Ayarlar'; bt.setAttribute('aria-label', 'Ayarlar');
   bt.style.cssText = 'background:transparent;color:inherit;border:1px solid rgba(255,255,255,.4);border-radius:3px;min-height:30px;padding:2px 10px;font-size:16px;cursor:pointer';
   top.append(bt);
