@@ -282,6 +282,11 @@ main .kapak .kup .d{font-size:11px}main .kapak .kup .d>.lnk b{font-size:11.5px}
 main.gor-kutu .tile,main.gor-kutu .box,main.gor-kutu .d,main.gor-kutu .evs,main.gor-kutu .kpadd{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}main.gor-kutu .evs{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)}main.gor-kutu .evs h3{color:var(--band)}main.gor-kutu .evs button.sm:not(#addev){color:var(--band)!important;border-color:var(--band)!important;background:transparent!important}main.gor-kutu .evs #addev{background:var(--band)!important;color:#fff!important;border-color:var(--band)!important}main.gor-kutu .evs .cd,main.gor-kutu .evs small{color:var(--mut)}main.gor-kutu .evs .lnk{color:var(--ink)}main.gor-kutu .kpadd,main.gor-kutu .dkare{background:var(--card)!important;color:var(--ink)!important;border-color:var(--band)!important;opacity:1!important}main.gor-kutu .mddp{background:var(--kutu-tam)}main.gor-kutu .kapak .hc>div>.row,main.gor-kutu .kapak h2{text-shadow:0 0 6px rgba(255,250,235,.9)}main.gor-kutu .kapak .hc>div>.row{background:var(--card);border-radius:4px;padding:2px 6px}
 .tsor{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:30;display:flex;gap:8px;align-items:center;background:var(--kutu-tam,var(--card));border:1px solid var(--band);border-radius:4px;padding:6px 10px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:13px}main .kapak:not(.serbest) .tsor{position:static;transform:none;margin-bottom:8px}
 .gtablo{width:100%;margin-top:10px}.gtablo .gsws{height:28px}
+main.gor-cer .tile,main.gor-cer .box,main.gor-cer .d:not(.td),main.gor-cer .evs{border:var(--cer)!important}main.gor-koyu .tile,main.gor-koyu .box,main.gor-koyu .d,main.gor-koyu .evs,main.gor-koyu .tile b,main.gor-koyu .tile span,main.gor-koyu .box h3,main.gor-koyu .d b,main.gor-koyu .kapak .hc>div>.row{color:var(--ink)!important}main.gor-koyu .tile span,main.gor-koyu .mut{color:var(--mut)!important}main.gor-kutu.gor-koyu .evs h3{color:var(--ink)}
+.gkos{display:flex;gap:4px;align-items:center}.gkos input[type=range]{width:100%}.gkw{min-height:26px!important;padding:1px 7px!important;font-size:12px!important}.gkw.on{background:var(--band)!important;color:#fff!important}.gpal{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-top:10px;font-size:12.5px}.gpal:empty{display:none}.gpc{width:24px;height:24px;min-height:0!important;padding:0!important;border-radius:3px!important;border:1px solid rgba(0,0,0,.25)!important}.gpal small{width:100%}
+main.gor-koyu .kapak .hc>div>.row,main.gor-koyu .kapak h2{text-shadow:none!important}main.gor-koyu .d .lnk,main.gor-koyu .d .lnk b,main.gor-koyu .evs .lnk,main.gor-koyu .box .lnk,main.gor-koyu .box a{color:var(--ink)!important}main.gor-koyu .evs button.sm:not(#addev),main.gor-koyu .kpadd,main.gor-koyu .dkare,main.gor-koyu .hc .row button{color:var(--ink)!important;border-color:var(--mut)!important}
+.gcb{width:52px;height:30px;min-height:0!important;padding:0!important;border:1px solid rgba(0,0,0,.3)!important;border-radius:3px!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.rks{position:fixed;z-index:5000;width:min(470px,94vw);max-height:92vh;overflow:auto;background:#fbf6ec;color:#222;border:1px solid #9a8a70;border-radius:5px;box-shadow:0 10px 30px rgba(0,0,0,.35);padding:10px;display:flex;flex-direction:column;gap:6px;font-size:12.5px}.rkh{display:flex;gap:6px;align-items:center}.rkon{width:34px;height:30px;border-radius:3px;border:1px solid rgba(0,0,0,.3);flex:none}.rkhex{width:86px!important;font:13px ui-monospace,monospace!important;padding:3px 6px!important;min-height:30px}.rks .sm{min-height:30px;padding:2px 8px;font-size:12.5px}.rkser{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:4px;cursor:pointer;background:#fff;position:relative;overflow:hidden}.rkser input{position:absolute;inset:0;opacity:0;cursor:pointer}.rkb{font-weight:600;color:#5a4a36;margin-top:2px}.rkg{display:flex;flex-wrap:wrap;gap:4px}.rkg i,.rkt i{display:block;width:24px;height:22px;border-radius:2px;border:1px solid rgba(0,0,0,.18);cursor:pointer}.rkt{display:grid;grid-template-columns:repeat(16,1fr);gap:2px}.rkt i{width:auto;height:20px}.rks i.on{outline:2px solid #222;outline-offset:1px}.rkk{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:6px}.rkk input{width:100%;padding:0;min-height:0}.rks [hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -624,20 +629,60 @@ const gorM=()=>S.meta.get('gorunum')||{};
 const gorCfg=sec=>{const m=gorM();return {...(m.all||{}),...((m.s||{})[sec]||{})}};
 const hexA=(x,a)=>{const m=/^#?([0-9a-f]{6})$/i.exec(x||'');if(!m)return '';const n=parseInt(m[1],16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`};
 const lum=x=>{const m=/^#?([0-9a-f]{6})$/i.exec(x||'');if(!m)return 1;const n=parseInt(m[1],16);return((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114)/255};
-function gorApply(){const c=gorCfg(V.sec),r=document.documentElement.style,b=document.body.style,mn=document.getElementById('main');
+const TABLO={band:'#4a3424',kc:'#d9c7a6',kk:'#efc29a',ko:82,kb:'#9a5a36',kw:1,ac:'#f6ecd4',ao:88};/* kullanıcı: kutular tablodaki turuncu tonlarından biri */
+function gorApply(){{const m=gorM();if(m.tablo&&m.all?.kk==='#f6ecd4'&&!m.tv2){const n=JSON.parse(JSON.stringify(m));n.all={...n.all,kk:TABLO.kk,ko:TABLO.ko,kb:TABLO.kb,kw:TABLO.kw};n.tv2=1;S.meta.set('gorunum',n);saveMeta('gorunum',n)}}
+  const c=gorCfg(V.sec),r=document.documentElement.style,b=document.body.style,mn=document.getElementById('main');
   c.band?r.setProperty('--band',c.band):r.removeProperty('--band');c.kc?r.setProperty('--bg',c.kc):r.removeProperty('--bg');
   b.backgroundImage=c.ki?`url("${imgUrl(c.ki)}")`:'';b.backgroundSize=c.ki?'cover':'';b.backgroundAttachment=c.ki?'fixed':'';b.backgroundPosition=c.ki?'center 22%':'';
   const dark=(c.ac||c.kc)&&lum(c.ac||c.kc)<.35;document.body.classList.toggle('gor-dark',!!dark);for(const [k,v] of [['--ink','#ecebe6'],['--mut','#b9b6ad'],['--line','#4a4d52'],['--card',hexA(c.ac||c.kc,1)],['--soft','#3a3d42']])dark?r.setProperty(k,v):r.removeProperty(k);
   if(!mn)return;const on=!!((c.ac&&c.ao!==0)||c.ai);mn.classList.toggle('gor-ana',on);mn.style.backgroundColor=c.ac?(c.ao!=null?hexA(c.ac,c.ao/100):c.ac):'';
   /* Kutular: resimden alınan tek renk, hafif saydam (kullanıcı istedi: "kutucukları da içinden bi renk yap") */
-  mn.classList.toggle('gor-kutu',!!c.kk);c.kk?mn.style.setProperty('--card',hexA(c.kk,(c.ko??85)/100)):mn.style.removeProperty('--card');c.kk?mn.style.setProperty('--kutu-tam',c.kk):mn.style.removeProperty('--kutu-tam');mn.style.backgroundImage=c.ai?`url("${imgUrl(c.ai)}")`:'';
+  mn.classList.toggle('gor-kutu',!!c.kk);c.kk?mn.style.setProperty('--card',hexA(c.kk,(c.ko??85)/100)):mn.style.removeProperty('--card');c.kk?mn.style.setProperty('--kutu-tam',c.kk):mn.style.removeProperty('--kutu-tam');
+  /* Kutu koyuysa yazı açık olur; çerçeve rengi ve kalınlığı (0 = çerçevesiz) */
+  const kd=!!c.kk&&lum(c.kk)<.5;mn.classList.toggle('gor-koyu',kd);for(const [k,v] of [['--ink','#f4efe6'],['--mut','#ddd5c6'],['--line','rgba(255,255,255,.28)']])kd?mn.style.setProperty(k,v):mn.style.removeProperty(k);
+  const cer=!!(c.kb||c.kw!=null);mn.classList.toggle('gor-cer',cer);cer?mn.style.setProperty('--cer',c.kw===0?'0 solid transparent':`${c.kw??1}px solid ${c.kb||'#b3261e'}`):mn.style.removeProperty('--cer');mn.style.backgroundImage=c.ai?`url("${imgUrl(c.ai)}")`:'';
   mn.style.setProperty('--gor-perde',c.ai?hexA(c.ac||c.kc||'#f8f2e7',(c.ap??70)/100):'transparent')}
 /* Tablo teması (kullanıcı istedi, 22 Aralık): gönderdiği tablo bütün ekranın arka planı; kutular gökyüzündeki krem, üst çubuk topraktaki koyu kahve. Resim yalnızca kullanıcının klasöründe (_Kutuphane/dosya) durur. */
-const TABLO={band:'#4a3424',kc:'#d9c7a6',kk:'#f6ecd4',ko:80,ac:'#f6ecd4',ao:88};
+
 async function tabloTema(){const m=gorM();const uyg=async id=>{const n=JSON.parse(JSON.stringify(gorM()));n.all={...TABLO,ki:id};n.s=n.s||{};n.s.home={...(n.s.home||{}),ao:0};delete n.s.home.ac;delete n.s.home.ai;n.tablo=id;n.tabloSor=1;S.meta.set('gorunum',n);gorApply();await saveMeta('gorunum',n);if(V.sec==='home'||!V.sec)render?.()};
   if(m.tablo){await uyg(m.tablo);return true}
   return new Promise(res=>{const inp=Object.assign(document.createElement('input'),{type:'file',accept:'image/*'});inp.onchange=async()=>{const f=inp.files[0];if(!f)return res(false);const L=[];await uploadImgs([f],L);if(L[0]){await uyg(L[0]);toast('Tablo teması kuruldu');res(true)}else res(false)};inp.click()})}
 window.tabloTema=tabloTema;
+/* Resimden renkler: resmi küçültüp en sık görülen, birbirinden ayrı tonlar; her biri olduğu gibi ve açığıyla */
+const gorPalC={};
+async function gorPalet(id){if(!id)return [];if(gorPalC[id])return gorPalC[id];try{const im=new Image();im.src=imgUrl(id);await im.decode();const cv=document.createElement('canvas');cv.width=48;cv.height=40;const x=cv.getContext('2d');x.drawImage(im,0,0,48,40);const d=x.getImageData(0,0,48,40).data,B={};
+  for(let i=0;i<d.length;i+=4){const k=(d[i]>>4)+','+(d[i+1]>>4)+','+(d[i+2]>>4);(B[k]=B[k]||{n:0,r:0,g:0,b:0}).n++;B[k].r+=d[i];B[k].g+=d[i+1];B[k].b+=d[i+2]}
+  const L=Object.values(B).sort((a,b)=>b.n-a.n).map(o=>[o.r/o.n,o.g/o.n,o.b/o.n]),S2=[];for(const c of L){if(S2.every(o=>Math.hypot(o[0]-c[0],o[1]-c[1],o[2]-c[2])>40))S2.push(c);if(S2.length>=8)break}
+  const hx=c=>'#'+c.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join(''),ac=c=>c.map(v=>v+(255-v)*.55);
+  const cn=c=>{const [H,S,L]=hex2hsl(hx(c));return hsl2hex(H,Math.min(100,S*1.9+12),Math.max(45,Math.min(72,L)))};
+  return gorPalC[id]=[...S2.map(hx),...S2.map(cn),...S2.map(c=>hx(ac(c)))]}catch(e){return []}}
+/* Renk seçici (kullanıcı istedi: "serbest çok sayıda renk olsun ton ayarı vs"): resimden renkler, ekrandan al, son kullanılanlar, renk tablosu, ton / açık-koyu / canlı-soluk */
+function hex2hsl(x){const m=/^#?([0-9a-f]{6})$/i.exec(x||'');if(!m)return [0,0,50];const n=parseInt(m[1],16);let r=(n>>16&255)/255,g=(n>>8&255)/255,b=(n&255)/255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2;let H=0,S=0;if(mx!==mn){const d=mx-mn;S=l>.5?d/(2-mx-mn):d/(mx+mn);H=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;H*=60}return [Math.round(H),Math.round(S*100),Math.round(l*100)]}
+function hsl2hex(H,S,L){S/=100;L/=100;const k=n=>(n+H/30)%12,a=S*Math.min(L,1-L),f=n=>L-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return '#'+[f(0),f(8),f(4)].map(v=>Math.round(v*255).toString(16).padStart(2,'0')).join('')}
+const sonRenk=()=>{try{return JSON.parse(localStorage.getItem('ktp.sonRenk')||'[]')}catch(e){return []}};
+function renkSec(btn,cur,onPick,onDone,resim){document.querySelector('.rks')?.remove();let v=/^#[0-9a-f]{6}$/i.test(cur||'')?cur.toLowerCase():'#e0a070';
+  const HU=[0,15,25,35,45,60,80,110,150,175,195,215,240,270,300,330],LI=[90,80,70,60,50,40,30];
+  const W=document.createElement('div');W.className='rks';W.innerHTML=`<div class="rkh"><span class="rkon"></span><input class="rkhex" maxlength="7" spellcheck="false" aria-label="Renk kodu">${window.EyeDropper?'<button type="button" class="sm" data-rkd="1" title="Ekranın herhangi bir yerinden, resimden de renk alır">Ekrandan al</button>':''}<label class="sm rkser">Başka…<input type="color"></label><span class="sp"></span><button type="button" class="sm p" data-rkok="1">Tamam</button></div>
+    <div class="rkb rkres" hidden>Resimden renkler</div><div class="rkg rkres" hidden></div>
+    <div class="rkb rkson" hidden>Son kullanılanlar</div><div class="rkg rkson" hidden></div>
+    <div class="rkb">Renk tablosu</div><div class="rkt">${LI.map(L=>HU.map(H=>{const x=hsl2hex(H,L>80?55:65,L);return `<i data-rk="${x}" style="background:${x}"></i>`}).join('')).join('')}${Array.from({length:16},(_,i)=>{const x=hsl2hex(30,6,Math.round(97-i*6));return `<i data-rk="${x}" style="background:${x}"></i>`}).join('')}</div>
+    <label class="rkk">Renk <input type="range" min="0" max="359" data-rkh="0"></label><label class="rkk">Koyu ← → Açık <input type="range" min="4" max="97" data-rkh="2"></label><label class="rkk">Soluk ← → Canlı <input type="range" min="0" max="100" data-rkh="1"></label>`;
+  document.body.appendChild(W);const yer=()=>{const R=btn.getBoundingClientRect();W.style.left=Math.max(8,Math.min(innerWidth-W.offsetWidth-8,R.left))+'px';W.style.top=Math.max(8,Math.min(innerHeight-W.offsetHeight-8,R.bottom+6))+'px'};yer();
+  const hx=W.querySelector('.rkhex'),sl=[...W.querySelectorAll('[data-rkh]')];
+  const goster=(x,kay)=>{v=x;W.querySelector('.rkon').style.background=x;hx.value=x;if(kay!==false){const [H,S,L]=hex2hsl(x);sl[0].value=H;sl[2].value=S;sl[1].value=L}W.querySelectorAll('[data-rk]').forEach(i=>i.classList.toggle('on',i.dataset.rk===x))};
+  const sec=(x,kay)=>{goster(x,kay);onPick(x)};
+  const sw=L=>L.map(x=>`<i data-rk="${x}" style="background:${x}" title="${x}"></i>`).join('');
+  const son=sonRenk();if(son.length){W.querySelectorAll('.rkson').forEach(e=>e.hidden=false);W.querySelector('div.rkg.rkson').innerHTML=sw(son)}
+  if(resim)gorPalet(resim).then(L=>{if(!L.length)return;W.querySelectorAll('.rkres').forEach(e=>e.hidden=false);W.querySelector('div.rkg.rkres').innerHTML=sw(L);goster(v,false);yer()});
+  W.addEventListener('click',e=>{const i=e.target.closest('[data-rk]');if(i)sec(i.dataset.rk)});
+  sl.forEach(r=>r.oninput=()=>sec(hsl2hex(+sl[0].value,+sl[2].value,+sl[1].value),false));
+  hx.oninput=()=>{const x=hx.value.trim();if(/^#[0-9a-f]{6}$/i.test(x))sec(x.toLowerCase())};
+  W.querySelector('.rkser input').oninput=e=>sec(e.target.value);
+  W.querySelector('[data-rkd]')?.addEventListener('click',async()=>{try{const r=await new EyeDropper().open();if(r?.sRGBHex)sec(r.sRGBHex.toLowerCase())}catch(e){}});
+  const kapa=()=>{if(!W.isConnected)return;W.remove();document.removeEventListener('pointerdown',dis,true);const L=[v,...sonRenk().filter(x=>x!==v)].slice(0,16);localStorage.setItem('ktp.sonRenk',JSON.stringify(L));onDone?.()};
+  const dis=e=>{if(!W.contains(e.target)&&e.target!==btn)kapa()};setTimeout(()=>document.addEventListener('pointerdown',dis,true),0);
+  W.querySelector('[data-rkok]').onclick=kapa;goster(v)}
+window.renkSec=renkSec;
 async function gorSave(scope,patch,clear){const m=JSON.parse(JSON.stringify(gorM()));let t;if(scope==='all'){m.all=m.all||{};t=m.all}else{m.s=m.s||{};m.s[scope]=m.s[scope]||{};t=m.s[scope]}
   if(clear){if(scope==='all')m.all={};else delete m.s[scope]}else for(const [k,v] of Object.entries(patch)){if(v===''||v==null)delete t[k];else t[k]=v}
   S.meta.set('gorunum',m);gorApply();await saveMeta('gorunum',m)}
@@ -647,21 +692,27 @@ function gorDlg(){const sec=V.sec||'home',nm=sec==='home'?'Kapak':(SM[sec]?.t||S
     <div class="row gsc"><label><input type="radio" name="gsc" value="all" ${scope==='all'?'checked':''}> Bütün bölümler</label><label><input type="radio" name="gsc" value="${h(sec)}" ${scope!=='all'?'checked':''}> Yalnız bu bölüm: ${h(nm)}</label></div>
     <button class="gswb gtablo" data-gtablo="1" title="Gönderdiğiniz tablo bütün ekranın arka planı olur; kutular tablodaki krem renkte"><span class="gsws" style="background:linear-gradient(90deg,#7f97ad,#e6b7ae 30%,#f1dc8c 52%,#3b5441 74%,#674a36)"></span><small>Tablo${gorM().tablo?'':' (resmi seçin)'}</small></button>
     <div class="gsw">${GORP.map((p,k)=>`<button class="gswb" data-gp="${k}" title="${h(p[0])}"><span class="gsws" style="background:linear-gradient(90deg,${p[1]} 0 34%,${p[2]} 34% 67%,${p[3]} 67%)"></span><small>${h(p[0])}</small></button>`).join('')}</div>
-    <div class="gtab"><span>Üst çubuk</span><input type="color" data-gc="band" value="${h(c.band||'#4b5a2a')}"><span></span><span></span>
-    <span>Kenarlar</span><input type="color" data-gc="kc" value="${h(c.kc||'#ece1cf')}"><button data-gi="ki">${c.ki?'Resmi değiştir':'Resim seç'}</button>${c.ki?'<button data-gx="ki">Resmi kaldır</button>':'<span></span>'}
-    <span>Kutular</span><input type="color" data-gc="kk" value="${h(c.kk||'#f8f2e7')}"><span class="gkos">${c.kk?`<input type="range" min="40" max="100" step="2" value="${c.ko??85}" id="gko" title="Saydamlık">`:''}</span>${c.kk?'<button data-gx="kk">Kaldır</button>':'<span></span>'}
-    <span>Ana alan</span><input type="color" data-gc="ac" value="${h(c.ac||c.kc||'#ece1cf')}"><button data-gi="ai">${c.ai?'Resmi değiştir':'Resim seç'}</button>${c.ai?'<button data-gx="ai">Resmi kaldır</button>':'<span></span>'}</div>
+    <div class="gtab"><span>Üst çubuk</span><button type="button" class="gcb" data-gc="band" data-v="${h(c.band||'#4b5a2a')}" style="background:${h(c.band||'#4b5a2a')}" title="Renk seç"></button><span></span><span></span>
+    <span>Fon</span><button type="button" class="gcb" data-gc="kc" data-v="${h(c.kc||'#ece1cf')}" style="background:${h(c.kc||'#ece1cf')}" title="Renk seç"></button><button data-gi="ki">${c.ki?'Resmi değiştir':'Resim seç'}</button>${c.ki?'<button data-gx="ki">Resmi kaldır</button>':'<span></span>'}
+    <span>Kutular</span><button type="button" class="gcb" data-gc="kk" data-v="${h(c.kk||'#f8f2e7')}" style="background:${h(c.kk||'#f8f2e7')}" title="Renk seç"></button><label class="gkos" title="Saydamlık: sola çektikçe fon görünür">${c.kk?`<input type="range" min="40" max="100" step="2" value="${c.ko??85}" id="gko">`:'<small class="mut">renk seçince saydamlık</small>'}</label>${c.kk?'<button data-gx="kk">Kaldır</button>':'<span></span>'}
+    <span>Çerçeve</span><button type="button" class="gcb" data-gc="kb" data-v="${h(c.kb||'#b3261e')}" style="background:${h(c.kb||'#b3261e')}" title="Renk seç"></button><label class="gkos" title="Kalınlık">${[0,1,2,3].map(n=>`<button type="button" class="gkw ${(c.kw??(c.kb?1:-1))===n?'on':''}" data-gkw="${n}">${n?n+' px':'Yok'}</button>`).join('')}</label>${c.kb||c.kw!=null?'<button data-gcx="1">Kaldır</button>':'<span></span>'}
+    <span>Ana alan</span><button type="button" class="gcb" data-gc="ac" data-v="${h(c.ac||c.kc||'#ece1cf')}" style="background:${h(c.ac||c.kc||'#ece1cf')}" title="Renk seç"></button><button data-gi="ai">${c.ai?'Resmi değiştir':'Resim seç'}</button>${c.ai?'<button data-gx="ai">Resmi kaldır</button>':'<span></span>'}</div>
     ${c.ai?`<label class="fl">Resmin üstündeki perde (yazı okunsun diye): <b id="gapv">${c.ap??70}%</b><input type="range" min="0" max="95" step="5" value="${c.ap??70}" id="gap"></label>`:''}
+    <div class="gpal" id="gpal"></div>
     <p class="mut" style="font-size:12px;margin:6px 0 0">Resimler kütüphane klasörünüzde (_Kutuphane/dosya) saklanır.</p>
-    <div class="row" style="margin-top:10px"><button data-gr="1">${scope==='all'?'Varsayılana dön':'Bu bölümü genel ayara döndür'}</button><span class="sp"></span><button class="p" data-close="1">Tamam</button></div></div></div>`;
+    <div class="row" style="margin-top:10px"><button data-gr="1">${scope==='all'?'İlk hâline döndür':'Bu bölümü genel ayara döndür'}</button><span class="sp"></span><button class="p" data-close="1">Tamam</button></div></div></div>`;
     const P=OV.querySelector('.gorp');
     P.querySelectorAll('[name=gsc]').forEach(r=>r.onchange=()=>{scope=r.value;draw()});
-    P.querySelectorAll('[data-gc]').forEach(i=>i.oninput=()=>gorSave(scope,{[i.dataset.gc]:i.value}));
+    P.querySelectorAll('[data-gc]').forEach(b=>b.onclick=()=>renkSec(b,b.dataset.v,x=>{b.style.background=x;b.dataset.v=x;gorSave(scope,{[b.dataset.gc]:x})},()=>draw(),c.ki||c.ai));
     P.querySelectorAll('[data-gp]').forEach(b=>b.onclick=async()=>{const p=GORP[+b.dataset.gp];await gorSave(scope,{band:p[1],kc:p[2],ac:p[3]});draw()});
     P.querySelectorAll('[data-gx]').forEach(b=>b.onclick=async()=>{await gorSave(scope,{[b.dataset.gx]:''});draw()});
     P.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>{const inp=Object.assign(document.createElement('input'),{type:'file',accept:'image/*'});inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const L=[];await uploadImgs([f],L);if(L[0]){await gorSave(scope,{[b.dataset.gi]:L[0]});draw()}};inp.click()});
     P.querySelector('[data-gtablo]').onclick=async()=>{if(await tabloTema())draw()};
     const gk=P.querySelector('#gko');if(gk)gk.oninput=()=>gorSave(scope,{ko:+gk.value});
+    P.querySelectorAll('[data-gkw]').forEach(b=>b.onclick=async()=>{await gorSave(scope,{kw:+b.dataset.gkw,kb:c.kb||P.querySelector('[data-gc=kb]').dataset.v});draw()});
+    P.querySelector('[data-gcx]')?.addEventListener('click',async()=>{await gorSave(scope,{kb:'',kw:''});draw()});
+    const pr=c.ki||c.ai;if(pr)gorPalet(pr).then(L=>{const g=P.querySelector('#gpal');if(!g||!L.length)return;g.innerHTML=`<span>Resimden renkler:</span>${L.map(x=>`<button type="button" class="gpc" style="background:${x}" data-gpc="${x}" title="${x}"></button>`).join('')}<small class="mut">Tıklayınca kutulara; sağ tık çerçeveye.</small>`;
+      g.querySelectorAll('[data-gpc]').forEach(b=>{b.onclick=async()=>{await gorSave(scope,{kk:b.dataset.gpc});draw()};b.oncontextmenu=async e=>{e.preventDefault();await gorSave(scope,{kb:b.dataset.gpc,kw:c.kw||1});draw()}})});
     const rg=P.querySelector('#gap');if(rg)rg.oninput=()=>{P.querySelector('#gapv').textContent=rg.value+'%';gorSave(scope,{ap:+rg.value})};
     P.querySelector('[data-gr]').onclick=async()=>{await gorSave(scope,{},true);if(scope!=='all')scope='all';draw()}};
   draw()}
