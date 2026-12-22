@@ -279,6 +279,9 @@ main .kapak .kup .d .dgost{display:inline}main .kapak .kup .dkare{height:auto!im
 main .kapak .kup .d .lnk{font-size:12px!important;line-height:1.3;text-align:start}
 main .serbest .kpar>.hc.tam>div>.row{margin-bottom:4px!important;flex-wrap:nowrap;overflow:hidden;gap:4px}main .serbest .kpar>.hc.tam>div>.row h2{font-size:14px}main .serbest .kpar>.hc.tam>div>.row b{font-size:12.5px;white-space:nowrap}main .serbest .kpar>.hc.tam>div>.row button{min-height:24px!important;padding:0 7px!important;font-size:12px!important}main .serbest .kpar>.hc.tam .tabs button{padding:0 6px!important}
 main .kapak .kup .d{font-size:11px}main .kapak .kup .d>.lnk b{font-size:11.5px}
+main.gor-kutu .tile,main.gor-kutu .box,main.gor-kutu .d,main.gor-kutu .evs,main.gor-kutu .kpadd{backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}main.gor-kutu .evs{background:var(--card)!important;color:var(--ink)!important;border:1px solid var(--line)}main.gor-kutu .evs h3{color:var(--band)}main.gor-kutu .evs button.sm:not(#addev){color:var(--band)!important;border-color:var(--band)!important;background:transparent!important}main.gor-kutu .evs #addev{background:var(--band)!important;color:#fff!important;border-color:var(--band)!important}main.gor-kutu .evs .cd,main.gor-kutu .evs small{color:var(--mut)}main.gor-kutu .evs .lnk{color:var(--ink)}main.gor-kutu .kpadd,main.gor-kutu .dkare{background:var(--card)!important;color:var(--ink)!important;border-color:var(--band)!important;opacity:1!important}main.gor-kutu .mddp{background:var(--kutu-tam)}main.gor-kutu .kapak .hc>div>.row,main.gor-kutu .kapak h2{text-shadow:0 0 6px rgba(255,250,235,.9)}main.gor-kutu .kapak .hc>div>.row{background:var(--card);border-radius:4px;padding:2px 6px}
+.tsor{position:absolute;left:50%;top:6px;transform:translateX(-50%);z-index:30;display:flex;gap:8px;align-items:center;background:var(--kutu-tam,var(--card));border:1px solid var(--band);border-radius:4px;padding:6px 10px;box-shadow:0 4px 14px rgba(0,0,0,.25);font-size:13px}main .kapak:not(.serbest) .tsor{position:static;transform:none;margin-bottom:8px}
+.gtablo{width:100%;margin-top:10px}.gtablo .gsws{height:28px}
 </style>
 </head>
 <body>
@@ -613,6 +616,7 @@ function ksMenu(k,x,y){document.querySelector('.ksm')?.remove();const m=document
   m.addEventListener('click',async e=>{const b=e.target.closest('[data-km]');if(!b)return;m.remove();document.removeEventListener('pointerdown',off,true);const L=ksList().slice(),a=b.dataset.km;
     if(a==='ed')return ksDlg(k);if(a==='del'){L.splice(k,1);return ksSave(L)}const j=a==='l'?k-1:k+1;if(j<0||j>=L.length)return;[L[k],L[j]]=[L[j],L[k]];ksSave(L)})}
 document.addEventListener('click',e=>{if(e.target.closest?.('#ksAdd')){e.preventDefault();ksDlg()}});
+document.addEventListener('click',async e=>{if(e.target.closest?.('#tsorSec')){await tabloTema()}else if(e.target.closest?.('#tsorKapa')){const n=JSON.parse(JSON.stringify(gorM()));n.tabloSor=1;S.meta.set('gorunum',n);await saveMeta('gorunum',n);e.target.closest('.tsor')?.remove()}});
 document.addEventListener('contextmenu',e=>{const a=e.target.closest?.('[data-ks]');if(!a)return;e.preventDefault();ksMenu(+a.dataset.ks,e.clientX,e.clientY)});
 /* ---------- Görünüm: renk paleti ve arka plan resmi (bütün bölümler yahut yalnız bir bölüm) ---------- */
 const GORP=[['Koyu kahve','#3e3626','#ece1cf','#f8f2e7'],['Ceviz','#4b5a2a','#ece1cf','#f8f2e7'],['Lacivert','#1f3a5f','#e3e8ef','#f6f8fb'],['Bordo','#6e1f2a','#efe2df','#faf4f2'],['Kahve','#5a3e2b','#eadccb','#f8f1e7'],['Zeytin','#5b6b3a','#e9ead9','#f7f8ee'],['Gri','#44474b','#e4e4e2','#f6f6f4'],['Firuze','#1f6b6b','#dfeceb','#f3f9f8'],['Krem','#7a5c2e','#f3ead8','#fbf6ec']];
@@ -622,20 +626,30 @@ const hexA=(x,a)=>{const m=/^#?([0-9a-f]{6})$/i.exec(x||'');if(!m)return '';cons
 const lum=x=>{const m=/^#?([0-9a-f]{6})$/i.exec(x||'');if(!m)return 1;const n=parseInt(m[1],16);return((n>>16&255)*.299+(n>>8&255)*.587+(n&255)*.114)/255};
 function gorApply(){const c=gorCfg(V.sec),r=document.documentElement.style,b=document.body.style,mn=document.getElementById('main');
   c.band?r.setProperty('--band',c.band):r.removeProperty('--band');c.kc?r.setProperty('--bg',c.kc):r.removeProperty('--bg');
-  b.backgroundImage=c.ki?`url("${imgUrl(c.ki)}")`:'';b.backgroundSize=c.ki?'cover':'';b.backgroundAttachment=c.ki?'fixed':'';b.backgroundPosition=c.ki?'center':'';
+  b.backgroundImage=c.ki?`url("${imgUrl(c.ki)}")`:'';b.backgroundSize=c.ki?'cover':'';b.backgroundAttachment=c.ki?'fixed':'';b.backgroundPosition=c.ki?'center 22%':'';
   const dark=(c.ac||c.kc)&&lum(c.ac||c.kc)<.35;document.body.classList.toggle('gor-dark',!!dark);for(const [k,v] of [['--ink','#ecebe6'],['--mut','#b9b6ad'],['--line','#4a4d52'],['--card',hexA(c.ac||c.kc,1)],['--soft','#3a3d42']])dark?r.setProperty(k,v):r.removeProperty(k);
-  if(!mn)return;const on=!!(c.ac||c.ai);mn.classList.toggle('gor-ana',on);mn.style.backgroundColor=c.ac||'';mn.style.backgroundImage=c.ai?`url("${imgUrl(c.ai)}")`:'';
+  if(!mn)return;const on=!!((c.ac&&c.ao!==0)||c.ai);mn.classList.toggle('gor-ana',on);mn.style.backgroundColor=c.ac?(c.ao!=null?hexA(c.ac,c.ao/100):c.ac):'';
+  /* Kutular: resimden alınan tek renk, hafif saydam (kullanıcı istedi: "kutucukları da içinden bi renk yap") */
+  mn.classList.toggle('gor-kutu',!!c.kk);c.kk?mn.style.setProperty('--card',hexA(c.kk,(c.ko??85)/100)):mn.style.removeProperty('--card');c.kk?mn.style.setProperty('--kutu-tam',c.kk):mn.style.removeProperty('--kutu-tam');mn.style.backgroundImage=c.ai?`url("${imgUrl(c.ai)}")`:'';
   mn.style.setProperty('--gor-perde',c.ai?hexA(c.ac||c.kc||'#f8f2e7',(c.ap??70)/100):'transparent')}
+/* Tablo teması (kullanıcı istedi, 22 Aralık): gönderdiği tablo bütün ekranın arka planı; kutular gökyüzündeki krem, üst çubuk topraktaki koyu kahve. Resim yalnızca kullanıcının klasöründe (_Kutuphane/dosya) durur. */
+const TABLO={band:'#4a3424',kc:'#d9c7a6',kk:'#f6ecd4',ko:80,ac:'#f6ecd4',ao:88};
+async function tabloTema(){const m=gorM();const uyg=async id=>{const n=JSON.parse(JSON.stringify(gorM()));n.all={...TABLO,ki:id};n.s=n.s||{};n.s.home={...(n.s.home||{}),ao:0};delete n.s.home.ac;delete n.s.home.ai;n.tablo=id;n.tabloSor=1;S.meta.set('gorunum',n);gorApply();await saveMeta('gorunum',n);if(V.sec==='home'||!V.sec)render?.()};
+  if(m.tablo){await uyg(m.tablo);return true}
+  return new Promise(res=>{const inp=Object.assign(document.createElement('input'),{type:'file',accept:'image/*'});inp.onchange=async()=>{const f=inp.files[0];if(!f)return res(false);const L=[];await uploadImgs([f],L);if(L[0]){await uyg(L[0]);toast('Tablo teması kuruldu');res(true)}else res(false)};inp.click()})}
+window.tabloTema=tabloTema;
 async function gorSave(scope,patch,clear){const m=JSON.parse(JSON.stringify(gorM()));let t;if(scope==='all'){m.all=m.all||{};t=m.all}else{m.s=m.s||{};m.s[scope]=m.s[scope]||{};t=m.s[scope]}
   if(clear){if(scope==='all')m.all={};else delete m.s[scope]}else for(const [k,v] of Object.entries(patch)){if(v===''||v==null)delete t[k];else t[k]=v}
   S.meta.set('gorunum',m);gorApply();await saveMeta('gorunum',m)}
-function gorDlg(){const sec=V.sec||'home',nm=sec==='home'?'Kapak':(SM[sec]?.t||SM[sec]?.n||sec);let scope=(gorM().s||{})[sec]?sec:'all';
+function gorDlg(){const sec=V.sec||'home',nm=sec==='home'?'Kapak':(SM[sec]?.t||SM[sec]?.n||sec);let scope=Object.keys((gorM().s||{})[sec]||{}).some(k=>k!=='ao')?sec:'all';
   const draw=()=>{const c=scope==='all'?(gorM().all||{}):{...(gorM().all||{}),...((gorM().s||{})[sec]||{})};
     OV.innerHTML=`<div class="ov" data-close="1"><div class="pane gorp" style="max-width:520px"><div class="row"><h3 style="margin:0">Görünüm</h3><span class="sp"></span><button data-close="1" aria-label="Kapat">×</button></div>
     <div class="row gsc"><label><input type="radio" name="gsc" value="all" ${scope==='all'?'checked':''}> Bütün bölümler</label><label><input type="radio" name="gsc" value="${h(sec)}" ${scope!=='all'?'checked':''}> Yalnız bu bölüm: ${h(nm)}</label></div>
+    <button class="gswb gtablo" data-gtablo="1" title="Gönderdiğiniz tablo bütün ekranın arka planı olur; kutular tablodaki krem renkte"><span class="gsws" style="background:linear-gradient(90deg,#7f97ad,#e6b7ae 30%,#f1dc8c 52%,#3b5441 74%,#674a36)"></span><small>Tablo${gorM().tablo?'':' (resmi seçin)'}</small></button>
     <div class="gsw">${GORP.map((p,k)=>`<button class="gswb" data-gp="${k}" title="${h(p[0])}"><span class="gsws" style="background:linear-gradient(90deg,${p[1]} 0 34%,${p[2]} 34% 67%,${p[3]} 67%)"></span><small>${h(p[0])}</small></button>`).join('')}</div>
     <div class="gtab"><span>Üst çubuk</span><input type="color" data-gc="band" value="${h(c.band||'#4b5a2a')}"><span></span><span></span>
     <span>Kenarlar</span><input type="color" data-gc="kc" value="${h(c.kc||'#ece1cf')}"><button data-gi="ki">${c.ki?'Resmi değiştir':'Resim seç'}</button>${c.ki?'<button data-gx="ki">Resmi kaldır</button>':'<span></span>'}
+    <span>Kutular</span><input type="color" data-gc="kk" value="${h(c.kk||'#f8f2e7')}"><span class="gkos">${c.kk?`<input type="range" min="40" max="100" step="2" value="${c.ko??85}" id="gko" title="Saydamlık">`:''}</span>${c.kk?'<button data-gx="kk">Kaldır</button>':'<span></span>'}
     <span>Ana alan</span><input type="color" data-gc="ac" value="${h(c.ac||c.kc||'#ece1cf')}"><button data-gi="ai">${c.ai?'Resmi değiştir':'Resim seç'}</button>${c.ai?'<button data-gx="ai">Resmi kaldır</button>':'<span></span>'}</div>
     ${c.ai?`<label class="fl">Resmin üstündeki perde (yazı okunsun diye): <b id="gapv">${c.ap??70}%</b><input type="range" min="0" max="95" step="5" value="${c.ap??70}" id="gap"></label>`:''}
     <p class="mut" style="font-size:12px;margin:6px 0 0">Resimler kütüphane klasörünüzde (_Kutuphane/dosya) saklanır.</p>
@@ -646,6 +660,8 @@ function gorDlg(){const sec=V.sec||'home',nm=sec==='home'?'Kapak':(SM[sec]?.t||S
     P.querySelectorAll('[data-gp]').forEach(b=>b.onclick=async()=>{const p=GORP[+b.dataset.gp];await gorSave(scope,{band:p[1],kc:p[2],ac:p[3]});draw()});
     P.querySelectorAll('[data-gx]').forEach(b=>b.onclick=async()=>{await gorSave(scope,{[b.dataset.gx]:''});draw()});
     P.querySelectorAll('[data-gi]').forEach(b=>b.onclick=()=>{const inp=Object.assign(document.createElement('input'),{type:'file',accept:'image/*'});inp.onchange=async()=>{const f=inp.files[0];if(!f)return;const L=[];await uploadImgs([f],L);if(L[0]){await gorSave(scope,{[b.dataset.gi]:L[0]});draw()}};inp.click()});
+    P.querySelector('[data-gtablo]').onclick=async()=>{if(await tabloTema())draw()};
+    const gk=P.querySelector('#gko');if(gk)gk.oninput=()=>gorSave(scope,{ko:+gk.value});
     const rg=P.querySelector('#gap');if(rg)rg.oninput=()=>{P.querySelector('#gapv').textContent=rg.value+'%';gorSave(scope,{ap:+rg.value})};
     P.querySelector('[data-gr]').onclick=async()=>{await gorSave(scope,{},true);if(scope!=='all')scope='all';draw()}};
   draw()}
@@ -661,9 +677,10 @@ function renderHome(){
   const KD=kapakDuz(),KB=KD?.klasor?kparPx(KD.klasor):null;
   const TL=`${(()=>{const T=[...SEC.filter(s=>!s.hidden&&!kpGz().includes(s.k)).map(s=>({k:'go:'+s.k,n:s.n,a:`data-go="${s.k}"`,c:count(s.k)})),...kpCats(1).map(c=>({k:'kp:'+c.id,n:c.name,a:`data-kpgo="${h(c.id)}"`,c:kpCount(c.id)}))].sort(kpSort());
    const n=T.length,KC=kpKolon(n,KB);return `<div class="tiles ${T.length>14?'t3':''} ${KC>8?'cok':''}" style="--kc:${KC}">${T.map(x=>`<div class="tile" draggable="true" data-tk="${h(x.k)}" style="position:relative;padding:0"><button class="g" ${x.a} style="width:100%;height:100%;text-align:start;border:0"><b class="${x.n.length>18?'uz':''}">${h(x.n)}</b><span>${h(x.c)}</span></button></div>`).join('')}`})()}</div>`,KPB=`<div class="kpbar"><button class="kpadd" id="copAc" title="Silinenler burada durur">Çöp Kutusu${S.cop.size?' ('+S.cop.size+')':''}</button><button class="kpadd" id="kpAdd" title="Klasör ekle, kaldır, geri getir (kutulara sağ tıklayarak da açılır)">+ Klasör</button><button class="kpadd" id="kdzAc" title="Kapak parçalarını taşıyın, büyütün">Yerleşim</button></div>`,DV=`<div class="box"><h3>Devam edenler</h3>${wip.length?`<ul class="l">${wip.map(li).join('')}</ul>`:'<p class="mut sm-t">"Okunuyor" kitaplar ile "İzleniyor" videolar burada görünür.</p>'}</div>`;
+  const TSOR=!gorM().tabloSor&&!V.kdz?`<div class="tsor"><b>Gönderdiğiniz tabloyu ekran teması yapmak için resmi bir kez seçin.</b><button type="button" class="sm p" id="tsorSec">Resmi seç</button><button type="button" class="sm" id="tsorKapa">İstemiyorum</button></div>`:'';
   if(KD){const tk=kparPx(KD.takvim).h;const TKp=kparPx(KD.takvim);const P={klasor:TL+KPB,takvim:homeCal(ev,tk>150?3:1,tk>150?TKp:null),devam:DV,etk:homeCal(ev,2)};
-    M.innerHTML=`<div class="kapak serbest ${V.kdz?'duzen':''}">${banner()}${V.kdz?`<div class="kdzbar"><b>Yerleşimi düzenliyorsunuz.</b> Parçayı tutup taşıyın, sağ alt köşesinden çekip büyütün yahut küçültün.<span class="sp"></span><button type="button" class="sm" id="kdzIlk">İlk hâline döndür</button><button type="button" class="sm" id="kdzVaz">Vazgeç</button><button type="button" class="sm p" id="kdzBitti">Bitti</button></div>`:''}${KPAR.map(k=>{const r=KD[k];return `<div class="kpar ${k==='devam'||k==='etk'?'kalt':''}" data-par="${k}" style="left:${r.x}%;top:${r.y}%;width:${r.w}%;height:${r.h}%">${P[k]}${V.kdz?`<i class="kptas" data-kptas="${k}" title="Taşı"></i><i class="kpbuy" data-kpbuy="${k}" title="Büyüt, küçült"></i><span class="kpad">${h(KPAD[k])}</span>`:''}</div>`}).join('')}</div>`;return}
-  M.innerHTML=`<div class="kapak">${banner()}${TL}${KPB}${homeCal(ev,1)}<div class="kalt">${DV}${homeCal(ev,2)}</div></div>`;
+    M.innerHTML=`<div class="kapak serbest ${V.kdz?'duzen':''}">${banner()}${TSOR}${V.kdz?`<div class="kdzbar"><b>Yerleşimi düzenliyorsunuz.</b> Parçayı tutup taşıyın, sağ alt köşesinden çekip büyütün yahut küçültün.<span class="sp"></span><button type="button" class="sm" id="kdzIlk">İlk hâline döndür</button><button type="button" class="sm" id="kdzVaz">Vazgeç</button><button type="button" class="sm p" id="kdzBitti">Bitti</button></div>`:''}${KPAR.map(k=>{const r=KD[k];return `<div class="kpar ${k==='devam'||k==='etk'?'kalt':''}" data-par="${k}" style="left:${r.x}%;top:${r.y}%;width:${r.w}%;height:${r.h}%">${P[k]}${V.kdz?`<i class="kptas" data-kptas="${k}" title="Taşı"></i><i class="kpbuy" data-kpbuy="${k}" title="Büyüt, küçült"></i><span class="kpad">${h(KPAD[k])}</span>`:''}</div>`}).join('')}</div>`;return}
+  M.innerHTML=`<div class="kapak">${banner()}${TSOR}${TL}${KPB}${homeCal(ev,1)}<div class="kalt">${DV}${homeCal(ev,2)}</div></div>`;
 }
 const short=t=>{t=String(t||'');return t.length>80?t.slice(0,78)+'…':t};
 
