@@ -39,6 +39,9 @@ ipcMain.handle('fs', (e, op, a, b) => { if (e.sender !== win?.webContents || !IS
 ipcMain.handle('rootName', e => e.sender === win?.webContents && cfg.kok ? path.basename(cfg.kok) : null);
 ipcMain.handle('pickRoot', async e => { if (e.sender !== win?.webContents) return null; return klasorSec() });
 ipcMain.on('pasif', e => { if (e.sender === win?.webContents) pasif() });
+// Pasifte fare yalnız "Aktif" düğmesinin üstündeyken pencereye geçer; geri kalan fon tıklanmaz.
+ipcMain.on('fare', (e, ac) => { if (e.sender !== win?.webContents || mod !== 'pasif') return; ac ? win.setIgnoreMouseEvents(false) : win.setIgnoreMouseEvents(true, { forward: true }) });
+ipcMain.on('aktifIste', e => { if (e.sender === win?.webContents && mod === 'pasif') kilitAc() });
 
 async function klasorSec() {
   const tahmin = [path.join(app.getPath('home'), 'OneDrive', 'e-Kütüphane'), path.join(app.getPath('home'), 'OneDrive')].find(p => fs.existsSync(p));
@@ -78,10 +81,11 @@ function anaPencere() {
 }
 function pasif() {
   if (!win) return; mod = 'pasif';
-  win.setIgnoreMouseEvents(true); win.setFocusable(false); win.setSkipTaskbar(true);
+  win.setIgnoreMouseEvents(true, { forward: true }); win.setFocusable(false); win.setSkipTaskbar(true);
   if (!win.isVisible() || win.isMinimized()) win.showInactive();
   win.blur(); altaAl(); trayMenu();
   win.webContents.send('mod', 'pasif');
+  if (hazirGuncelleme) kurVeYenidenAc();
 }
 function aktif() {
   if (!win) return; mod = 'aktif';
@@ -101,7 +105,7 @@ function kilitAc() {
   kilit.setMenu(null);
   kilit.loadFile(path.join(__dirname, 'kilit.html'));
   kilit.once('ready-to-show', () => { kilit.show(); kilit.focus() });
-  kilit.on('closed', () => { kilit = null });
+  kilit.on('closed', () => { kilit = null; if (mod === 'pasif' && win) win.setIgnoreMouseEvents(true, { forward: true }) });
 }
 const kilitten = e => kilit && e.sender === kilit.webContents;
 ipcMain.handle('kilit-durum', e => kilitten(e) ? { yeni: !cfg.sifre, klasor: !!cfg.kok } : null);
@@ -150,12 +154,35 @@ function baslangic() {
   cfg.eskiKisayol = 1; kaydet();
 }
 
+/* ---------- Kendiliğinden güncelleme ---------- */
+// Yeni sürüm arka planda iner; Ajanda pasifken sessizce kurulur ve şifre sormadan pasif açılır. Şifre ve ayarlar korunur.
+let hazirGuncelleme = false, guncelleyici = null;
+const BAYRAK = () => path.join(app.getPath('userData'), 'guncellendi');
+function kurVeYenidenAc() {
+  if (!guncelleyici || mod !== 'pasif' || (kilit && !kilit.isDestroyed())) return;
+  try { fs.writeFileSync(BAYRAK(), '1') } catch { }
+  app.isQuitting = true; guncelleyici.quitAndInstall(true, true);
+}
+function guncelle() {
+  if (!app.isPackaged) return;
+  try {
+    const { autoUpdater } = require('electron-updater');
+    guncelleyici = autoUpdater; autoUpdater.autoDownload = true; autoUpdater.autoInstallOnAppQuit = true;
+    autoUpdater.on('error', e => console.error('güncelleme:', e && e.message));
+    autoUpdater.on('update-downloaded', () => { hazirGuncelleme = true; kurVeYenidenAc() });
+    const bak = () => autoUpdater.checkForUpdates().catch(() => { });
+    setTimeout(bak, 60 * 1000); setInterval(bak, 4 * 3600 * 1000);
+  } catch (e) { console.error(e) }
+}
+
 app.on('second-instance', () => { if (mod === 'aktif') { win?.show(); win?.focus() } else kilitAc() });
 app.whenReady().then(() => {
   if (process.platform === 'win32') app.setAppUserModelId('io.github.ecinnilerbirnokta.ajanda');
   baslangic();
   anaPencere();
-  kilitAc();
+  let sessiz = false; try { sessiz = fs.existsSync(BAYRAK()); if (sessiz) fs.unlinkSync(BAYRAK()) } catch { }
+  if (!sessiz) kilitAc();
+  guncelle();
   try { tray = new Tray(nativeImage.createFromPath(IKON).resize({ width: 16, height: 16 })); tray.on('click', () => mod === 'aktif' ? (win.show(), win.focus()) : kilitAc()); trayMenu() } catch (e) { console.error(e) }
   try { globalShortcut.register(KISAYOL, () => mod === 'aktif' ? pasif() : kilitAc()) } catch { }
 });

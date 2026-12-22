@@ -4,5 +4,7 @@ contextBridge.exposeInMainWorld('ajandaMasaustu', {
   rootName: () => ipcRenderer.invoke('rootName'),
   pickRoot: () => ipcRenderer.invoke('pickRoot'),
   pasif: () => ipcRenderer.send('pasif'),
+  aktif: () => ipcRenderer.send('aktifIste'),
+  fare: ac => ipcRenderer.send('fare', !!ac),
 });
 ipcRenderer.on('mod', (e, m) => { try { document.documentElement.dataset.masaustu = m } catch { } });

@@ -308,7 +308,15 @@ function settings() {
   const bt = document.createElement('button'); bt.id = 'ktpSet'; bt.textContent = '⚙'; bt.title = 'Ayarlar'; bt.setAttribute('aria-label', 'Ayarlar');
   bt.style.cssText = 'background:transparent;color:inherit;border:1px solid rgba(255,255,255,.4);border-radius:3px;min-height:30px;padding:2px 10px;font-size:16px;cursor:pointer';
   top.append(bt);
-  if (AM && !document.getElementById('ktpPasif')) { const pb = document.createElement('button'); pb.id = 'ktpPasif'; pb.textContent = 'Pasif'; pb.title = 'Ajanda fon olur, tıklanmaz; Ctrl+Alt+A yahut sağ alttaki simgeyle yeniden açılır'; pb.style.cssText = bt.style.cssText + ';font-size:13px'; pb.onclick = () => AM.pasif(); top.insertBefore(pb, bt) }
+  if (AM && !document.getElementById('ktpPasif')) {
+    const dg = (id, t, ti) => { const b = document.createElement('button'); b.id = id; b.textContent = t; b.title = ti; b.style.cssText = bt.style.cssText + ';font-size:13px'; top.insertBefore(b, bt); return b };
+    const ab = AM.aktif ? dg('ktpAktif', 'Aktif', 'Şifreyi girip Ajanda\'yı açar') : null;
+    const pb = dg('ktpPasif', 'Pasif', 'Ajanda fon olur, tıklanmaz; yanındaki "Aktif" ile yeniden açılır');
+    pb.onclick = () => AM.pasif();
+    if (ab) { ab.onclick = () => AM.aktif(); ab.onmouseenter = () => AM.fare(true); ab.onmouseleave = () => AM.fare(false) }
+    const boya = () => { const m = document.documentElement.dataset.masaustu || 'aktif'; for (const [b, on] of [[ab, m === 'aktif'], [pb, m === 'pasif']]) if (b) { b.style.background = on ? '#f8f2e7' : 'transparent'; b.style.color = on ? '#3b4720' : 'inherit'; b.style.fontWeight = on ? '600' : '400' } };
+    boya(); new MutationObserver(boya).observe(document.documentElement, { attributes: true, attributeFilter: ['data-masaustu'] });
+  }
   bt.onclick = () => {
     document.getElementById('ktpMenu')?.remove();
     const m = document.createElement('div'); m.id = 'ktpMenu';

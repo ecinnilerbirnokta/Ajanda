@@ -17,13 +17,18 @@ jobs:
         with:
           node-version: 22
       - run: npm ci
+      - name: Sürüm numarası
+        shell: bash
+        run: npm version 1.0.${{ github.run_number }} --no-git-tag-version
       - run: npx electron-builder --win nsis --x64 --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - run: ls dist
+        shell: bash
       - name: Kurulum dosyasını sürüme koy
         shell: bash
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release delete masaustu -y --cleanup-tag || true
-          gh release create masaustu dist/Ajanda-Masaustu-Kurulum.exe --title "Ajanda Masaüstü" --notes "Ajanda'yı bilgisayarın ana ekranı yapan program. İndirip çift tıklayın."
+          gh release create masaustu dist/Ajanda-Masaustu-Kurulum.exe dist/Ajanda-Masaustu-Kurulum.exe.blockmap dist/latest.yml --title "Ajanda Masaüstü" --notes "Ajanda'yı bilgisayarın ana ekranı yapan program. İndirip çift tıklayın."
