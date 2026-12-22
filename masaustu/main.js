@@ -41,6 +41,44 @@ ipcMain.handle('pickRoot', async e => { if (e.sender !== win?.webContents) retur
 ipcMain.on('pasif', e => { if (e.sender === win?.webContents) pasif() });
 // Pasifte fare yalnız "Aktif" düğmesinin üstündeyken pencereye geçer; geri kalan fon tıklanmaz.
 ipcMain.on('fare', (e, ac) => { if (e.sender !== win?.webContents || mod !== 'pasif') return; ac ? win.setIgnoreMouseEvents(false) : win.setIgnoreMouseEvents(true, { forward: true }) });
+// Takvime eklenen bağlantının kapak resmi ve başlığı (tarayıcı başka sitelerin sayfasını okuyamaz; program okur)
+const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36';
+async function getir(u, max, tur) {
+  const { net } = require('electron'); const ac = new AbortController(); const zt = setTimeout(() => ac.abort(), 12000);
+  try {
+    const r = await net.fetch(u, { headers: { 'user-agent': UA, 'accept-language': 'tr,en;q=0.8' }, signal: ac.signal, redirect: 'follow' });
+    if (!r.ok) return null; const ct = r.headers.get('content-type') || ''; if (tur && !tur.test(ct)) return null;
+    const rd = r.body.getReader(); const parts = []; let n = 0;
+    for (; ;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); n += value.length; if (n > max) { try { rd.cancel() } catch { } ; if (tur && !/html/i.test(String(tur))) return null; break } }
+    return { buf: Buffer.concat(parts.map(x => Buffer.from(x))), ct, url: r.url || u };
+  } catch { return null } finally { clearTimeout(zt) }
+}
+const coz = t => String(t || '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#(\d+);/g, (m, d) => String.fromCodePoint(+d)).replace(/\s+/g, ' ').trim();
+function metaBul(html, ad) {
+  for (const m of html.matchAll(/<meta\b[^>]*>/gi)) { const tag = m[0]; const k = (tag.match(/\b(?:property|name|itemprop)\s*=\s*["']([^"']+)["']/i) || [])[1]; if (k && k.toLowerCase() === ad) { const v = (tag.match(/\bcontent\s*=\s*"([^"]*)"/i) || tag.match(/\bcontent\s*=\s*'([^']*)'/i) || [])[1]; if (v) return coz(v) } }
+  return '';
+}
+ipcMain.handle('onizle', async (e, u) => {
+  if (e.sender !== win?.webContents) return null;
+  let url; try { url = new URL(String(u)); if (!/^https?:$/.test(url.protocol)) return null } catch { return null }
+  let t = '', img = '';
+  const yt = String(u).match(/(?:youtube\.com\/(?:watch\?(?:[^#]*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/);
+  if (yt) {
+    img = `https://i.ytimg.com/vi/${yt[1]}/hqdefault.jpg`;
+    const j = await getir('https://www.youtube.com/oembed?format=json&url=' + encodeURIComponent(u), 200000); try { t = JSON.parse(j.buf.toString('utf8')).title || '' } catch { }
+  } else {
+    const r = await getir(url.href, 1500000, /html/i);
+    if (r) {
+      const html = r.buf.toString('utf8');
+      t = metaBul(html, 'og:title') || metaBul(html, 'twitter:title') || coz((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1]);
+      img = metaBul(html, 'og:image:secure_url') || metaBul(html, 'og:image') || metaBul(html, 'twitter:image') || metaBul(html, 'twitter:image:src') || coz((html.match(/<link\b[^>]*rel=["']image_src["'][^>]*href=["']([^"']+)/i) || [])[1]);
+      if (img) { try { img = new URL(img, r.url).href } catch { img = '' } }
+    }
+  }
+  const o = { t: t.slice(0, 200) };
+  if (img && /^https?:/.test(img)) { const r = await getir(img, 6000000, /^image\//i); if (r) { o.data = new Uint8Array(r.buf); o.type = r.ct.split(';')[0].trim() } }
+  return o;
+});
 ipcMain.on('aktifIste', e => { if (e.sender === win?.webContents && mod === 'pasif') kilitAc() });
 
 async function klasorSec() {

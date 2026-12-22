@@ -6,5 +6,6 @@ contextBridge.exposeInMainWorld('ajandaMasaustu', {
   pasif: () => ipcRenderer.send('pasif'),
   aktif: () => ipcRenderer.send('aktifIste'),
   fare: ac => ipcRenderer.send('fare', !!ac),
+  onizle: u => ipcRenderer.invoke('onizle', String(u)),
 });
 ipcRenderer.on('mod', (e, m) => { try { document.documentElement.dataset.masaustu = m } catch { } });

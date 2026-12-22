@@ -289,7 +289,7 @@ const kurulu = () => matchMedia('(display-mode: standalone)').matches || navigat
 function bilgi(baslik, html) {
   document.getElementById('ktpInfo')?.remove(); const o = document.createElement('div'); o.id = 'ktpInfo';
   o.style.cssText = 'position:fixed;inset:0;z-index:3400;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:16px';
-  o.innerHTML = '<div style="background:#f8f2e7;color:#1d1d1b;border-radius:4px;max-width:520px;width:100%;padding:16px 18px;font:14px/1.55 system-ui;box-shadow:0 10px 40px rgba(0,0,0,.4)"><h3 style="margin:0 0 8px;font:600 17px Literata,serif"></h3><div class="ib"></div><div style="text-align:right;margin-top:12px"><button style="background:#4b5a2a;color:#fff;border:0;border-radius:3px;padding:6px 14px;cursor:pointer">Tamam</button></div></div>';
+  o.innerHTML = '<div style="background:#f8f2e7;color:#1d1d1b;border-radius:4px;max-width:520px;width:100%;padding:16px 18px;font:14px/1.55 system-ui;box-shadow:0 10px 40px rgba(0,0,0,.4)"><h3 style="margin:0 0 8px;font:600 17px Literata,serif"></h3><div class="ib"></div><div style="text-align:right;margin-top:12px"><button style="background:#3e3626;color:#fff;border:0;border-radius:3px;padding:6px 14px;cursor:pointer">Tamam</button></div></div>';
   o.querySelector('h3').textContent = baslik; o.querySelector('.ib').innerHTML = html; o.onclick = e => { if (e.target === o || e.target.tagName === 'BUTTON') o.remove() }; document.body.append(o) }
 const ADRES = location.origin + location.pathname.replace(/index\.html$/, '');
 async function uygEkle() {
@@ -341,7 +341,7 @@ function setState(t) { if (!stEl) return; stEl.textContent = t; stEl.hidden = !t
 function banner() {
   if (ROOT.ok) return;
   const b = document.createElement('div'); b.id = 'ktpRoot';
-  b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:5000;background:#4b5a2a;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:14px system-ui';
+  b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:5000;background:#3e3626;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:14px system-ui';
   const msg = ROOT.h ? `“${ROOT.name}” klasörüne erişim için onay gerekiyor.` : 'Başlamak için kütüphane klasörünüzü seçin (OneDrive içindeki e-Kütüphane). Notlarınız bu klasörde _Kutuphane altında saklanır.';
   b.innerHTML = `<span style="flex:1;min-width:200px"></span><button style="background:#f8f2e7;color:#1d1d1b;border:0;border-radius:3px;padding:6px 12px;cursor:pointer"></button>`;
   b.querySelector('span').textContent = msg; const bt = b.querySelector('button'); bt.textContent = ROOT.h ? 'Devam' : 'Klasörü seç';
