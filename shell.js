@@ -1,0 +1,311 @@
+/* Kütüphane, bağımsız sürüm: Claude artifact ortamının yerine geçen katman.
+   Veriler kullanıcının seçtiği kütüphane klasöründe (OneDrive/e-Kütüphane) _Kutuphane/ altında dosya olarak durur.
+   Uygulama kodu window.claude.use(...) ile aynı arayüzü görür: db, assets, sample, downloads, dictation, desktop. */
+(() => {
+'use strict';
+window.KTP_STANDALONE = true;
+const VERI = '_Kutuphane/veri', DOSYA = '_Kutuphane/dosya';
+const BIG = new Set(['items', 'cats', 'meta']);           // tek dosyada tutulan koleksiyonlar
+const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v) } catch { return '' } };
+try { localStorage.setItem('kutuphane.kok', '@') } catch { }  // dskPath('x') → '@/x'
+
+/* ---------- IndexedDB: önbellek, klasör tutamağı, dosya kopyaları ---------- */
+const idb = (() => {
+  let p;
+  const open = () => p || (p = new Promise((res, rej) => {
+    const r = indexedDB.open('kutuphane', 1);
+    r.onupgradeneeded = () => { r.result.createObjectStore('kv'); r.result.createObjectStore('blob') };
+    r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error);
+  }));
+  const run = async (st, mode, fn) => { const d = await open(); return new Promise((res, rej) => { const t = d.transaction(st, mode); const q = fn(t.objectStore(st)); t.oncomplete = () => res(q && q.result); t.onerror = () => rej(t.error); t.onabort = () => rej(t.error) }) };
+  return { get: (st, k) => run(st, 'readonly', s => s.get(k)), set: (st, k, v) => run(st, 'readwrite', s => s.put(v, k)), del: (st, k) => run(st, 'readwrite', s => s.delete(k)) };
+})();
+
+/* ---------- Kütüphane klasörü (File System Access API) ---------- */
+const ROOT = { h: null, ok: false, name: '', waiters: [] };
+const okNow = () => { ROOT.ok = true; ROOT.waiters.splice(0).forEach(f => f()); window.dispatchEvent(new Event('ktp-root')) };
+const rootReady = () => ROOT.ok ? Promise.resolve() : new Promise(r => ROOT.waiters.push(r));
+async function rootInit() {
+  if (window.KTP_TEST_OPFS) { ROOT.h = await navigator.storage.getDirectory(); ROOT.name = 'test'; okNow(); return }
+  try { ROOT.h = await idb.get('kv', 'root') } catch { }
+  if (!ROOT.h) return;
+  ROOT.name = ROOT.h.name;
+  try { if ((await ROOT.h.queryPermission({ mode: 'readwrite' })) === 'granted') okNow() } catch { }
+}
+async function rootPick() {
+  const h = await window.showDirectoryPicker({ id: 'ekutuphane', mode: 'readwrite', startIn: 'documents' });
+  await idb.set('kv', 'root', h); ROOT.h = h; ROOT.name = h.name; okNow();
+}
+async function rootAsk() { if (!ROOT.h) return rootPick(); if ((await ROOT.h.requestPermission({ mode: 'readwrite' })) === 'granted') okNow() }
+
+const parts = p => String(p || '').replace(/\\/g, '/').replace(/^@\/?/, '').replace(/^~\/OneDrive\/e-Kütüphane\/?/, '').split('/').filter(x => x && x !== '.');
+async function dirOf(ps, create) { let d = ROOT.h; for (const x of ps) d = await d.getDirectoryHandle(x, { create: !!create }); return d }
+async function handle(p) { const ps = parts(p); if (!ps.length) return ROOT.h; const d = await dirOf(ps.slice(0, -1)); const n = ps[ps.length - 1]; try { return await d.getFileHandle(n) } catch (e) { if (e.name === 'TypeMismatchError') return d.getDirectoryHandle(n); throw e } }
+const FS = {
+  async exists(p) { try { await handle(p); return true } catch { return false } },
+  async stat(p) { const h = await handle(p); if (h.kind === 'file') { const f = await h.getFile(); return { size: f.size, mtimeMs: f.lastModified, isFile: true, isDirectory: false } } return { size: 0, isFile: false, isDirectory: true } },
+  async readFile(p, enc) { const f = await (await handle(p)).getFile(); return enc ? f.text() : new Uint8Array(await f.arrayBuffer()) },
+  async file(p) { return (await handle(p)).getFile() },
+  async writeFile(p, data) { const ps = parts(p); const d = await dirOf(ps.slice(0, -1), true); const fh = await d.getFileHandle(ps[ps.length - 1], { create: true }); const w = await fh.createWritable(); await w.write(data); await w.close() },
+  async mkdir(p) { await dirOf(parts(p), true) },
+  async readdir(p) { const d = await dirOf(parts(p)); const out = []; for await (const [name, h] of d.entries()) out.push({ name, isFile: h.kind === 'file', isDirectory: h.kind === 'directory' }); return out },
+  async rm(p, o = {}) { const ps = parts(p); try { const d = await dirOf(ps.slice(0, -1)); await d.removeEntry(ps[ps.length - 1], { recursive: true }) } catch (e) { if (!o.force) throw e } },
+  async rename(a, b) {
+    const h = await handle(a), pb = parts(b), nd = await dirOf(pb.slice(0, -1), true), nn = pb[pb.length - 1];
+    if (h.move) { try { await h.move(nd, nn); return } catch (e) { if (e.name !== 'NotSupportedError' && e.name !== 'TypeError') throw e } }
+    const copy = async (src, dst, name) => {
+      if (src.kind === 'file') { const fh = await dst.getFileHandle(name, { create: true }); const w = await fh.createWritable(); await w.write(await src.getFile()); await w.close(); return }
+      const sub = await dst.getDirectoryHandle(name, { create: true }); for await (const [n, c] of src.entries()) await copy(c, sub, n);
+    };
+    await copy(h, nd, nn); await FS.rm(a);
+  },
+};
+
+/* ---------- Veritabanı: bellek + IndexedDB önbelleği + klasördeki JSON dosyaları ---------- */
+const MEM = {}, SUBS = {}, LOADED = {}, MT = {}, TIMERS = {};
+const col = c => MEM[c] || (MEM[c] = new Map());
+const live = c => [...col(c).entries()].filter(([, d]) => !d._d);
+function emit(c) { const docs = live(c).map(([id, d]) => ({ id, exists: true, data: () => strip(d) })); const snap = { docs, metadata: { fromCache: !LOADED[c] } }; (SUBS[c] || []).forEach(f => { try { f(snap) } catch (e) { console.error(e) } }) }
+const strip = d => { const { _u, _d, ...r } = d; return JSON.parse(JSON.stringify(r)) };
+const stamp = d => d._u || d.u || 0;
+function merge(c, obj) { let ch = false; const m = col(c); for (const [id, d] of Object.entries(obj || {})) { const o = m.get(id); if (!o || stamp(d) > stamp(o)) { m.set(id, d); ch = true } } return ch }
+const bigPath = c => VERI + '/' + c + '.json', docPath = (c, id) => VERI + '/' + c + '/' + encodeURIComponent(id) + '.json';
+async function loadBig(c) {
+  try { const cached = await idb.get('kv', 'col:' + c); if (cached) merge(c, cached) } catch { }
+  emit(c);
+  await rootReady();
+  await pullBig(c, true);
+}
+async function pullBig(c, first) {
+  try {
+    const f = await FS.file(bigPath(c));
+    if (!first && f.lastModified === MT[c]) return;
+    const txt = await f.text(); MT[c] = f.lastModified;
+    const ch = merge(c, JSON.parse(txt || '{}'));
+    LOADED[c] = true; if (ch || first) { emit(c); cacheBig(c) }
+    // bellekte dosyada olmayan yeni kayıt varsa yaz
+    if (first) { const obj = JSON.parse(txt || '{}'); if ([...col(c).entries()].some(([id, d]) => !obj[id] || stamp(obj[id]) < stamp(d))) schedule(c) }
+  } catch (e) {
+    if (e.name === 'NotFoundError') { LOADED[c] = true; emit(c); if (col(c).size) schedule(c) }
+    else console.warn('okuma', c, e);
+  }
+}
+const cacheBig = c => idb.set('kv', 'col:' + c, Object.fromEntries(col(c))).catch(() => { });
+function schedule(c) { clearTimeout(TIMERS[c]); TIMERS[c] = setTimeout(() => flushBig(c), 1200) }
+const writing = {};
+async function flushBig(c) {
+  if (!ROOT.ok) return; if (writing[c]) { schedule(c); return } writing[c] = true;
+  try {
+    try { const f = await FS.file(bigPath(c)); await dailyBackup(c, f); if (f.lastModified !== MT[c]) { if (merge(c, JSON.parse((await f.text()) || '{}'))) emit(c) } } catch { }
+    await FS.writeFile(bigPath(c), JSON.stringify(Object.fromEntries(col(c))));
+    try { MT[c] = (await FS.file(bigPath(c))).lastModified } catch { }
+    setState('');
+  } catch (e) { console.warn('yazma', c, e); setState('Kaydedilemedi: ' + (e.message || e.name)); schedule(c) }
+  finally { writing[c] = false }
+}
+// Günlük yedek: her koleksiyonun o günkü ilk hali _Kutuphane/yedek/<koleksiyon>-YYYY-AA-GG.json; son 30 gün tutulur
+const YEDEK = '_Kutuphane/yedek';
+async function dailyBackup(c, f) {
+  const d = new Date(), day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  if (LS('kutuphane.yedek.' + c) === day) return;
+  const name = YEDEK + '/' + c + '-' + day + '.json';
+  if (!(await FS.exists(name))) await FS.writeFile(name, f);
+  LS('kutuphane.yedek.' + c, day);
+  try { const old = (await FS.readdir(YEDEK)).filter(e => e.isFile && e.name.startsWith(c + '-')).map(e => e.name).sort(); for (const n of old.slice(0, Math.max(0, old.length - 30))) await FS.rm(YEDEK + '/' + n, { force: true }) } catch { }
+}
+async function getDoc(c, id) {
+  if (BIG.has(c)) return col(c).get(id);
+  let d = col(c).get(id);
+  if (ROOT.ok) { try { const r = JSON.parse(await FS.readFile(docPath(c, id), 'utf8')); if (!d || stamp(r) >= stamp(d)) d = r; col(c).set(id, d) } catch { } }
+  if (!d) { try { d = await idb.get('kv', 'doc:' + c + '/' + id); if (d) col(c).set(id, d) } catch { } }
+  return d;
+}
+async function setDoc(c, id, data, del) {
+  const d = del ? { _d: 1, _u: Date.now() } : { ...JSON.parse(JSON.stringify(data)), _u: Date.now() };
+  col(c).set(id, d);
+  if (c === 'ann') mdQueue(id); else if (c === 'items' && data) { if (data.s === 'kutuphane') mdQueue(id); else if (data.s === 'iktibas' && data.f?.kitap) mdQueue(data.f.kitap) }
+  if (BIG.has(c)) { cacheBig(c); schedule(c); emit(c); return }
+  idb.set('kv', 'doc:' + c + '/' + id, d).catch(() => { });
+  if (!ROOT.ok) { pending.add(c + '\n' + id); return }
+  await FS.writeFile(docPath(c, id), JSON.stringify(d));
+}
+const pending = new Set(), mdQ = new Set(); let mdT = null;
+function mdQueue(id) { mdQ.add(id); clearTimeout(mdT); mdT = setTimeout(async () => { if (!ROOT.ok) return; for (const x of [...mdQ]) { mdQ.delete(x); try { await window.ktpNotesMd?.(x) } catch (e) { console.warn('md', e) } } }, 2500) }
+async function flushPending() { for (const k of [...pending]) { const [c, id] = k.split('\n'); const d = col(c).get(id); if (d) { try { await FS.writeFile(docPath(c, id), JSON.stringify(d)); pending.delete(k) } catch { } } } }
+const db = {
+  collection(c) {
+    return {
+      doc(id) {
+        return {
+          async get() { const d = await getDoc(c, id); return { id, exists: !!(d && !d._d), data: () => d && !d._d ? strip(d) : undefined } },
+          set(data) { return setDoc(c, id, data) },
+          delete() { return setDoc(c, id, null, true) },
+        }
+      },
+      onSnapshot(cb, err) { (SUBS[c] = SUBS[c] || []).push(cb); if (!loadStarted[c]) { loadStarted[c] = true; loadBig(c).catch(e => err && err(e)) } else emit(c); return () => { SUBS[c] = SUBS[c].filter(f => f !== cb) } },
+    }
+  },
+};
+const loadStarted = {};
+// Başka cihazdan (OneDrive) gelen değişiklikler
+setInterval(() => { if (ROOT.ok && document.visibilityState === 'visible') for (const c of BIG) if (LOADED[c]) pullBig(c) }, 20000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ROOT.ok) for (const c of BIG) if (LOADED[c]) pullBig(c); else if (document.visibilityState === 'hidden') for (const c of BIG) if (TIMERS[c]) { clearTimeout(TIMERS[c]); flushBig(c) } });
+window.addEventListener('ktp-root', () => flushPending());
+
+/* ---------- Dosyalar (resimler): _Kutuphane/dosya/<id> ---------- */
+const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+async function blobGet(id) {
+  let b = null; try { b = await idb.get('blob', id) } catch { }
+  if (b) return b;
+  if (!ROOT.ok) return null;
+  try { const f = await FS.file(DOSYA + '/' + id); b = new Blob([await f.arrayBuffer()], { type: f.type || guessType(id) }); idb.set('blob', id, b).catch(() => { }); return b } catch { return null }
+}
+const guessType = n => /\.png$/i.test(n) ? 'image/png' : /\.webp$/i.test(n) ? 'image/webp' : /\.pdf$/i.test(n) ? 'application/pdf' : 'image/jpeg';
+const assets = {
+  async upload(file) {
+    const ext = (file.name && /\.[a-z0-9]{2,5}$/i.exec(file.name)?.[0]) || (file.type === 'image/png' ? '.png' : file.type === 'application/pdf' ? '.pdf' : '.jpg');
+    const id = rid() + ext.toLowerCase();
+    await idb.set('blob', id, file);
+    if (ROOT.ok) await FS.writeFile(DOSYA + '/' + id, file);
+    return { id, size: file.size, contentType: file.type };
+  },
+};
+// Hizmet işçisi _blob/<id> isteklerini buraya sorar
+navigator.serviceWorker?.addEventListener('message', async e => {
+  if (e.data?.t !== 'blob') return; const b = await blobGet(e.data.id); e.ports[0]?.postMessage(b ? { blob: b } : { none: 1 });
+});
+
+/* ---------- Claude (kendi API anahtarıyla) ---------- */
+async function sample(prompt, o = {}) {
+  const key = LS('kutuphane.ai.claude.key'); const model = LS('kutuphane.ai.claude.m') || 'claude-opus-5-6';
+  if (!key) { const e = new Error('Claude anahtarı girilmemiş. Ayarlar > Anahtarlar’dan girin.'); e.code = 'not_granted'; window.aiKeys?.(); throw e }
+  const content = [];
+  for (const im of o.images || []) { const b64 = await blobB64(im); content.push({ type: 'image', source: { type: 'base64', media_type: im.type || 'image/jpeg', data: b64 } }) }
+  content.push({ type: 'text', text: String(prompt) });
+  const client = new window.Anthropic({ apiKey: key, dangerouslyAllowBrowser: true });
+  try {
+    const stream = client.messages.stream({ model, max_tokens: 32000, output_config: { effort: 'low' }, messages: [{ role: 'user', content }] }, { signal: o.signal });
+    let text = '';
+    stream.on('text', d => { text += d; o.onText && o.onText({ text }) });
+    const msg = await stream.finalMessage();
+    if (msg.stop_reason === 'refusal') { const e = new Error('Claude bu isteği reddetti.'); e.code = 'refused'; throw e }
+    return { text: msg.content.filter(b => b.type === 'text').map(b => b.text).join('') };
+  } catch (e) {
+    if (e.code) throw e;
+    const x = new Error(e?.status === 401 ? 'Claude anahtarı geçersiz.' : e?.status === 429 ? 'Kullanım sınırına ulaşıldı; biraz sonra deneyin.' : (e?.name === 'AbortError' || /abort/i.test(e?.message || '')) ? 'Durduruldu.' : 'Claude: ' + (e?.message || e));
+    x.code = e?.status === 429 ? 'rate_limited' : (e?.name === 'AbortError' || /abort/i.test(e?.message || '')) ? 'cancelled' : 'error'; throw x;
+  }
+}
+sample.limits = async () => ({ images: { maxCount: 2 } });
+const blobB64 = b => new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(String(r.result).split(',')[1]); r.onerror = () => rej(r.error); r.readAsDataURL(b) });
+
+/* ---------- İndirme ---------- */
+const downloads = { async save({ filename, data }) { const b = data instanceof Blob ? data : new Blob([data]); const u = URL.createObjectURL(b); const a = Object.assign(document.createElement('a'), { href: u, download: filename }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 4000) } };
+
+/* ---------- Sesle yazma (Web Speech API) ---------- */
+function dictation() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition; if (!SR) return null;
+  let r = null; const h = { p: () => { }, f: () => { }, s: () => { } };
+  return {
+    onPartial(f) { h.p = f }, onFinal(f) { h.f = f }, onState(f) { h.s = f },
+    async start(o = {}) { r = new SR(); r.lang = o.lang || 'tr-TR'; r.continuous = true; r.interimResults = true; r.onresult = e => { for (let i = e.resultIndex; i < e.results.length; i++) { const t = e.results[i][0].transcript; if (e.results[i].isFinal) h.f({ text: t }); else h.p({ text: t }) } }; r.onstart = () => h.s({ state: 'listening' }); r.onend = () => h.s({ state: 'idle' }); r.onerror = e => h.s({ state: 'error', error: e.error }); r.start() },
+    async stop() { try { r?.stop() } catch { } },
+  };
+}
+
+/* ---------- Masaüstü yerine: klasör erişimi ---------- */
+const desktop = {
+  fs: FS,
+  shell: { async openPath(p) { try { const f = await FS.file(p); downloads.save({ filename: f.name, data: f }) } catch (e) { throw e } } },
+  os: { platform: async () => 'web', tmpdir: async () => '@/_Kutuphane/gecici' },
+  permissions: { state: async () => ROOT.ok ? 'granted' : 'prompt', request: async () => { await rootAsk(); return ROOT.ok ? 'granted' : 'denied' } },
+  app: { dock: { setIcon: async () => { } } },
+  install: { state: async () => 'installed', request: async () => { }, open: async () => { } },
+};
+
+/* ---------- claude.use yerine ---------- */
+window.claude = {
+  async use(name) {
+    switch (name) {
+      case 'db': return db;
+      case 'assets': return assets;
+      case 'sample': return sample;
+      case 'downloads': return downloads;
+      case 'dictation': return dictation();
+      case 'desktop': await rootReady(); return desktop;
+      default: return null;
+    }
+  },
+};
+window.KTP = { importZip, FS, ROOT, rootPick, rootAsk, rootReady, idb, blobGet, flushAll: () => Promise.all([...BIG].map(flushBig)) };
+
+/* ---------- Eski uygulamadan aktarma (kutuphane-aktarim.zip, sıkıştırmasız) ---------- */
+function unzipStore(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf), td = new TextDecoder(); let e = u8.length - 22;
+  while (e >= 0 && dv.getUint32(e, true) !== 0x06054b50) e--; if (e < 0) throw new Error('zip dosyası değil');
+  const n = dv.getUint16(e + 10, true); let o = dv.getUint32(e + 16, true); const out = [];
+  for (let i = 0; i < n; i++) {
+    const meth = dv.getUint16(o + 10, true), size = dv.getUint32(o + 20, true), nl = dv.getUint16(o + 28, true), xl = dv.getUint16(o + 30, true), cl = dv.getUint16(o + 32, true), lo = dv.getUint32(o + 42, true);
+    const name = td.decode(u8.subarray(o + 46, o + 46 + nl)); if (meth !== 0) throw new Error('sıkıştırılmış zip desteklenmiyor: ' + name);
+    const ls = lo + 30 + dv.getUint16(lo + 26, true) + dv.getUint16(lo + 28, true); out.push([name, u8.subarray(ls, ls + size)]); o += 46 + nl + xl + cl;
+  }
+  return out;
+}
+async function importZip(file) {
+  if (!ROOT.ok) throw new Error('Önce kütüphane klasörünü seçin.');
+  const F = unzipStore(await file.arrayBuffer()), td = new TextDecoder(); let n = 0;
+  for (const [name, data] of F) {
+    if (!name.startsWith('_Kutuphane/')) continue;
+    const m = name.match(/^_Kutuphane\/veri\/(items|cats|meta)\.json$/);
+    if (m) { merge(m[1], JSON.parse(td.decode(data))); cacheBig(m[1]); await flushBig(m[1]); emit(m[1]); n++; continue }
+    if (/^_Kutuphane\/dosya\//.test(name)) { if (!(await FS.exists(name))) await FS.writeFile(name, data); n++; continue }
+    if (/^_Kutuphane\/veri\/(ann|ocr)\//.test(name)) { let keep = true; try { const old = JSON.parse(await FS.readFile(name, 'utf8')); keep = stamp(JSON.parse(td.decode(data))) >= stamp(old) } catch { } if (keep) await FS.writeFile(name, data); n++ }
+  }
+  for (const [id, d] of col('items')) if (!d._d && d.s === 'kutuphane') mdQueue(id);
+  return n;
+}
+
+/* ---------- Ayarlar menüsü (üst çubukta ⚙) ---------- */
+function settings() {
+  const top = document.querySelector('header.top .in'); if (!top || document.getElementById('ktpSet')) return;
+  const bt = document.createElement('button'); bt.id = 'ktpSet'; bt.textContent = '⚙'; bt.title = 'Ayarlar'; bt.setAttribute('aria-label', 'Ayarlar');
+  bt.style.cssText = 'background:transparent;color:inherit;border:1px solid rgba(255,255,255,.4);border-radius:3px;min-height:30px;padding:2px 10px;font-size:16px;cursor:pointer';
+  top.append(bt);
+  bt.onclick = () => {
+    document.getElementById('ktpMenu')?.remove();
+    const m = document.createElement('div'); m.id = 'ktpMenu';
+    m.style.cssText = 'position:fixed;top:52px;right:12px;z-index:3300;background:#f8f2e7;color:#1d1d1b;border:1px solid #c9b48a;border-radius:3px;box-shadow:0 8px 30px rgba(0,0,0,.35);padding:6px;display:flex;flex-direction:column;min-width:240px;font:14px system-ui';
+    const it = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'text-align:left;background:none;border:0;padding:8px 10px;cursor:pointer;border-radius:3px;font:inherit;color:inherit'; b.onmouseenter = () => b.style.background = '#ece1cf'; b.onmouseleave = () => b.style.background = 'none'; b.onclick = () => { m.remove(); f() }; m.append(b) };
+    const info = document.createElement('div'); info.style.cssText = 'padding:6px 10px 8px;color:#555;font-size:12.5px;border-bottom:1px solid #e0d3bb;margin-bottom:4px'; info.textContent = ROOT.h ? 'Klasör: ' + ROOT.name + (ROOT.ok ? '' : ' (onay bekliyor)') : 'Klasör seçilmedi'; m.append(info);
+    it('Kütüphane klasörünü değiştir', async () => { try { await rootPick(); location.reload() } catch (e) { } });
+    it('YZ anahtarları (Claude, Gemini, GPT)', () => window.aiKeys ? window.aiKeys() : alert('Bir kitap açıp tekrar deneyin'));
+    it('Eski uygulamadan aktar…', () => { const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.zip' }); i.onchange = async () => { const f = i.files[0]; if (!f) return; try { const n = await importZip(f); alert(n + ' dosya aktarıldı. Notlarınızın Markdown kopyaları da _Kutuphane/Notlar klasörüne yazılıyor.'); location.reload() } catch (e) { alert('Aktarılamadı: ' + e.message) } }; i.click() });
+    it('Kapat', () => { });
+    document.body.append(m);
+    setTimeout(() => document.addEventListener('click', function f(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', f) } }), 0);
+  };
+}
+
+/* ---------- Durum ve klasör bağlama şeridi ---------- */
+let stEl = null;
+function setState(t) { if (!stEl) return; stEl.textContent = t; stEl.hidden = !t }
+function banner() {
+  if (ROOT.ok) return;
+  const b = document.createElement('div'); b.id = 'ktpRoot';
+  b.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:5000;background:#4b5a2a;color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font:14px system-ui';
+  const msg = ROOT.h ? `“${ROOT.name}” klasörüne erişim için onay gerekiyor.` : 'Başlamak için kütüphane klasörünüzü seçin (OneDrive içindeki e-Kütüphane). Notlarınız bu klasörde _Kutuphane altında saklanır.';
+  b.innerHTML = `<span style="flex:1;min-width:200px"></span><button style="background:#f8f2e7;color:#1d1d1b;border:0;border-radius:3px;padding:6px 12px;cursor:pointer"></button>`;
+  b.querySelector('span').textContent = msg; const bt = b.querySelector('button'); bt.textContent = ROOT.h ? 'Devam' : 'Klasörü seç';
+  bt.onclick = async () => { try { if (ROOT.h) await rootAsk(); else await rootPick(); if (ROOT.ok) b.remove() } catch (e) { if (e.name !== 'AbortError') alert('Klasör açılamadı: ' + e.message) } };
+  if (!window.showDirectoryPicker && !window.KTP_TEST_OPFS) { b.querySelector('span').textContent = 'Bu tarayıcı klasör erişimini desteklemiyor. Bilgisayarda Edge yahut Chrome ile açın.'; bt.remove() }
+  document.body.append(b);
+}
+addEventListener('DOMContentLoaded', () => {
+  stEl = document.createElement('div'); stEl.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:5001;background:#7b1e2b;color:#fff;padding:6px 10px;border-radius:3px;font:13px system-ui'; stEl.hidden = true; document.body.append(stEl);
+  setTimeout(banner, 300); settings();
+});
+addEventListener('beforeunload', e => { if (Object.values(TIMERS).some(Boolean) && ROOT.ok) for (const c of BIG) flushBig(c) });
+
+if ('serviceWorker' in navigator && !window.KTP_NO_SW) navigator.serviceWorker.register('sw.js').catch(e => console.warn('sw', e));
+window.KTP_BOOT = rootInit();
+})();
