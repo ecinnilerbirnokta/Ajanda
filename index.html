@@ -188,13 +188,13 @@ main.gor-ana{position:relative;isolation:isolate;background-size:cover;backgroun
 </head>
 <body>
 <header class="top"><div class="in">
-<div class="hr1"><a class="home" href="#home" title="Kapak">Ajanda</a><span class="hdate" id="hdate"></span><span class="sp"></span><span class="st" id="st">Yükleniyor…</span></div>
+<div class="hr1"><button class="hgeri" id="hGeri" title="Geri (Alt+Sol ok, farenin geri tuşu)" hidden>‹ Geri</button><a class="home" href="#home" title="Kapak">Ajanda</a><span class="hdate" id="hdate"></span><span class="sp"></span><span class="st" id="st">Yükleniyor…</span><button class="hgeri" id="sonBtn" title="Son eklenen 5 kayıt" aria-haspopup="true">Son eklenenler</button></div>
 <div class="hr2"><input id="gq" type="search" placeholder="Bütün bölümlerde ara…" aria-label="Genel arama"><div id="ksh" class="ksh"></div></div>
 </div></header>
 <main id="main"><p class="mut">Ajanda açılıyor…</p></main>
 <div id="ovr"></div>
 <style>/* Kapak: masaüstü fonu düzeni (22 Aralık) */
-.kapak{display:flex;flex-direction:column;gap:clamp(8px,1.6vh,14px);min-height:calc(100vh - 124px)}
+.kapak{display:flex;flex-direction:column;gap:clamp(8px,1.6vh,14px);min-height:calc(100vh - 86px)}
 main:has(.kapak){max-width:1600px;padding-bottom:12px;padding-top:14px}body:has(.kapak) header.top .in{max-width:1600px}
 .kapak .hc{margin-top:0;grid-template-columns:minmax(0,1fr) minmax(0,250px)!important;gap:12px}
 .kapak .hc h2{font-size:16px;margin:0}
@@ -213,13 +213,18 @@ main:has(.kapak){max-width:1600px;padding-bottom:12px;padding-top:14px}body:has(
 .kapak .tile button.g span{font-size:13px!important;color:var(--mut)}
 .kapak .kpadd{min-height:0!important;padding:3px 10px!important;font-size:13px;border-radius:3px;color:var(--mut);background:transparent!important;border:1px dashed rgba(62,54,38,.35)!important;box-shadow:none!important;cursor:pointer}.kapak .kpadd:hover{color:var(--band);border-color:var(--band)!important}
 .kapak .tiles.t3 .tile button.g{min-height:clamp(50px,8vh,92px)!important}
-.kalt{display:grid;grid-template-columns:1fr 1fr 1.15fr;gap:14px;margin-top:auto;align-items:stretch;min-height:clamp(150px,26vh,330px)}
+.kalt{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;margin-top:auto;align-items:stretch;min-height:clamp(150px,26vh,330px)}
 .kalt .box{padding:14px 16px;border-radius:4px;min-width:0}
 .kalt h3{font-size:16px;margin:0 0 6px}
 .kalt ul.l li{font-size:13.5px!important;gap:6px;padding:4px 0!important}
 .kalt .evs{max-height:none!important;padding:14px 16px!important;font-size:14px!important}.kalt .evs h3{font-size:16px!important}.kalt .ev{padding:7px 0!important}.kalt .ev .dt b{font-size:19px!important}
 .kapak .tile.kpov{outline:2px dashed var(--band);outline-offset:2px}
 .kalt .kpinf{flex:none;margin-inline-start:auto;color:var(--mut);font-size:13px;opacity:.6;padding:0 2px}.kalt .kpinf:hover{opacity:1;color:var(--band)}
+.md ul.mdcl{list-style:none;padding-inline-start:2px;margin:4px 0}.md ul.mdcl li{display:flex;gap:7px;align-items:baseline;padding:1px 0}.md .mdck{width:15px;height:15px;margin:0;flex:none;position:relative;top:2px;accent-color:var(--band);cursor:pointer}.md .ckd{text-decoration:line-through;color:var(--mut)}
+.ckbtn{position:fixed;z-index:6000;width:24px;height:24px;min-height:0!important;padding:0!important;font-size:15px;line-height:22px;text-align:center;border:1px solid var(--line);border-radius:3px;background:var(--card);color:var(--band);opacity:.85;cursor:pointer}.ckbtn:hover{opacity:1;border-color:var(--band)}
+header.top .hdate{display:none!important}
+header.top .in{flex-direction:row!important;align-items:center!important;flex-wrap:nowrap!important;gap:10px!important;padding:7px 16px!important}header.top .hr1,header.top .hr2{display:contents!important}header.top .home{order:1}header.top .hgeri{order:0}header.top .hr2>*{order:2}header.top .hr1 .sp{order:3;flex:1}header.top .st{order:4}header.top #sonBtn{order:5}header.top #ktpAktif,header.top #ktpPasif,header.top #ktpSet{order:6}#sonMenu{position:fixed;z-index:3400;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:4px;box-shadow:0 8px 30px rgba(0,0,0,.3);padding:8px 10px;width:min(440px,92vw)}#sonMenu h3{font-size:14px;margin:0 0 4px}#sonMenu ul.l li{font-size:13.5px!important;gap:6px}#sonMenu .lnk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}#sonMenu .badge{flex:none;white-space:nowrap}#sonMenu .kpinf{flex:none;margin-inline-start:auto;color:var(--mut);opacity:.6}header.top #gq{flex:0 1 280px!important;min-width:120px}
+header.top .hgeri{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.4);border-radius:3px;min-height:28px!important;padding:2px 10px!important;font-size:13px;cursor:pointer}header.top .hgeri[hidden]{display:none}.kapak .hw .d.td{border-color:var(--acc)!important;box-shadow:inset 0 0 0 1px var(--acc)}.kapak .hw .d.td>.lnk b{color:var(--acc)}
 .kpbar{display:flex;justify-content:flex-end;gap:6px;margin-top:-6px}
 .kapak .hc.serit{grid-template-columns:1fr!important}.kapak .hc.serit .hw .d{min-height:0!important;max-height:none;height:34px;flex-direction:row;align-items:center;gap:6px;padding:0 6px;white-space:nowrap}.kapak .hc.serit .hw .d>.lnk{flex:none}.kapak .hc.serit .hw .d .dlk span,.kapak .hc.serit .hw .d label.row,.kapak .hc.serit .hw .d .dn{display:none}.kapak .hc.serit .hw .d .dlk img{width:28px;height:18px}.kapak .hc.serit .hw .d .lnk.sm-t{overflow:hidden;text-overflow:ellipsis;max-width:60%}.kapak .hc.serit .dplus{position:static;margin-inline-start:auto;flex:none}.kalt ul.l li .lnk{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
 .kalt .badge{font-size:10.5px;padding:0 4px;flex:none}
@@ -340,26 +345,70 @@ addEventListener('hashchange',()=>{closeOv();const k=location.hash.slice(1)||'ho
 
 /* ---------- Markdown + [[bağlantı]] ---------- */
 function findByTitle(t){t=low(t).trim();for(const i of S.items.values())if(low(i.t).trim()===t)return i;return null}
+/* ---------- Not alanlarında yapılacaklar listesi (kullanıcı istedi, 22 Aralık): "- [ ] " kutucuk, "- [x] " tikli ----------
+   Yazarken: not kutusunun köşesindeki ☐ düğmesi satır başına kutucuk koyar; Enter yeni kutucuk açar, boş kutucukta Enter listeyi bitirir.
+   Okurken: kutucuğa tıklayınca tik konur ve kaydedilir (data-mdref olan yerlerde). */
+const CKRE=/^(\s*)[-*] \[( |x|X)\] ?/;
+function ckToggleLines(ta){const v=ta.value,s=ta.selectionStart,e=ta.selectionEnd;const a=v.lastIndexOf('\n',s-1)+1;let b=v.indexOf('\n',Math.max(e-1,s));if(b<0)b=v.length;
+  const L=v.slice(a,b).split('\n');const all=L.every(l=>CKRE.test(l));const N=L.map(l=>all?l.replace(CKRE,'$1'):'- [ ] '+l.replace(/^\s*[-*] (?!\[)/,''));const rep=N.join('\n');
+  ta.setRangeText(rep,a,b,'end');if(!all&&L.length===1&&!L[0].trim())ta.setSelectionRange(a+6,a+6);ta.dispatchEvent(new Event('input',{bubbles:true}));ta.focus()}
+document.addEventListener('keydown',e=>{const ta=e.target;if(e.key!=='Enter'||e.shiftKey||e.ctrlKey||e.metaKey||e.isComposing||!(ta instanceof HTMLTextAreaElement))return;
+  const v=ta.value,s=ta.selectionStart;if(s!==ta.selectionEnd)return;const a=v.lastIndexOf('\n',s-1)+1;const line=v.slice(a,s);const m=line.match(CKRE);if(!m)return;e.preventDefault();
+  if(!line.replace(CKRE,'').trim()){ta.setRangeText('',a,s,'end')}else ta.setRangeText('\n'+m[1]+'- [ ] ',s,s,'end');ta.dispatchEvent(new Event('input',{bubbles:true}))},true);
+let ckBtn=null,ckTa=null;
+function ckPlace(){if(!ckBtn||!ckTa||!document.contains(ckTa)){ckBtn&&(ckBtn.hidden=true);return}const r=ckTa.getBoundingClientRect();if(r.width<120||r.height<40){ckBtn.hidden=true;return}ckBtn.hidden=false;ckBtn.style.left=(r.right-30)+'px';ckBtn.style.top=(r.top+4)+'px'}
+document.addEventListener('focusin',e=>{const ta=e.target;if(!(ta instanceof HTMLTextAreaElement)||ta.id==='askQ'||ta.closest('#rdr .rq'))return;ckTa=ta;
+  if(!ckBtn){ckBtn=document.createElement('button');ckBtn.type='button';ckBtn.className='ckbtn';ckBtn.textContent='☐';ckBtn.title='Kutucuklu liste (satır başına kutucuk koyar; Enter yenisini açar)';ckBtn.setAttribute('aria-label','Kutucuklu liste');
+    ckBtn.addEventListener('pointerdown',ev=>ev.preventDefault());ckBtn.addEventListener('click',ev=>{ev.preventDefault();ev.stopPropagation();if(ckTa)ckToggleLines(ckTa)});document.body.append(ckBtn)}
+  ckPlace()});
+document.addEventListener('focusout',e=>{if(e.target===ckTa)setTimeout(()=>{if(document.activeElement!==ckTa&&ckBtn)ckBtn.hidden=true},150)});
+addEventListener('scroll',()=>ckPlace(),true);addEventListener('resize',()=>ckPlace());
+document.addEventListener('click',async e=>{const c=e.target.closest?.('.mdck');if(!c)return;const box=c.closest('[data-mdref]');if(!box){e.preventDefault();return}
+  const [id,f,k]=box.dataset.mdref.split('|');const it0=S.items.get(id);if(!it0)return;const it=JSON.parse(JSON.stringify(it0));
+  const get=()=>f==='notes'?it.notes?.[+k]?.t:it[f];const L=String(get()||'').split('\n');const n=+c.dataset.ln;if(!CKRE.test(L[n]||''))return;
+  L[n]=L[n].replace(/\[( |x|X)\]/,c.checked?'[x]':'[ ]');const v=L.join('\n');if(f==='notes')it.notes[+k].t=v;else it[f]=v;await saveItem(it);
+  const sp=c.nextElementSibling;if(sp)sp.classList.toggle('ckd',c.checked)});
+/* ---------- Her yerde Geri (kullanıcı istedi, 22 Aralık): üst çubukta ‹ Geri, Alt+Sol ok, farenin geri tuşu; "Ajanda" yazısı Kapak'a götürür ---------- */
+const HST=[];let hstSkip=false;
+addEventListener('hashchange',e=>{if(hstSkip){hstSkip=false;return}try{const o=new URL(e.oldURL).hash.slice(1)||'home';if(HST[HST.length-1]!==o)HST.push(o);if(HST.length>50)HST.shift()}catch{}},true);
+function geri(){
+  const rb=document.querySelector('#rdr [data-rd="geri"]');if(rb){rb.click();return}
+  const db=document.querySelector('[data-dr="geri"]');if(db){db.click();return}
+  const lb=document.getElementById('lb');if(lb){lb.remove();return}
+  if(OV.innerHTML){const f=OV.querySelector('form');if(f&&[...f.querySelectorAll('textarea,input:not([type=checkbox]):not([type=radio]):not([type=file])')].some(x=>x.value!==x.defaultValue)){toast('Yazdıklarınız kaybolmasın: önce kaydedin yahut "Vazgeç"e basın.');return}
+    const g=OV.querySelector('.geri,[data-close]');if(g)g.click();else closeOv();return}
+  const pg=M.querySelector('[data-geri],#hback');if(pg){pg.click();return}
+  if(V.sec==='not'&&V.note){V.note=null;render();return}
+  if(V.sec==='home')return;
+  const prev=HST.pop();hstSkip=true;if(prev&&prev!==V.sec)location.hash=prev==='home'?'':prev;else{hstSkip=false;go('home')}}
+document.addEventListener('click',e=>{if(e.target.closest?.('#hGeri')){e.preventDefault();geri()}});
+document.addEventListener('keydown',e=>{if(e.altKey&&e.key==='ArrowLeft'){e.preventDefault();geri()}},true);
+document.addEventListener('mouseup',e=>{if(e.button===3){e.preventDefault();geri()}},true);
+document.addEventListener('mousedown',e=>{if(e.button===3)e.preventDefault()},true);
+function hGeriShow(){const b=document.getElementById('hGeri');if(b)b.hidden=V.sec==='home'&&!OV.innerHTML}
+new MutationObserver(()=>hGeriShow()).observe(OV,{childList:true});
 function md(src){
   const lines=String(src||'').split('\n');let out='',inList=false;
   const inl=s=>h(s).replace(/\[\[([^\]]+)\]\]/g,(m,t)=>{const tt=t.replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>');const f=findByTitle(tt);return `<button class="wl${f?'':' new'}" data-wl="${h(tt)}">${t}</button>`})
    .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<i>$2</i>')
    .replace(/(^|\s)#([\p{L}\p{N}_-]+)/gu,'$1<span class="tag">#$2</span>')
    .replace(/(https:\/\/[^\s<]+)/g,(m,u)=>ytId(u)?`<a href="${u}" target="_blank" rel="noopener" data-yt="${u}">▶ ${u}</a>`:`<a href="${u}" target="_blank" rel="noopener">${u}</a>`);
-  for(const l of lines){
-    if(/^\s*[-*] /.test(l)){if(!inList){out+='<ul>';inList=true}out+='<li>'+inl(l.replace(/^\s*[-*] /,''))+'</li>';continue}
+  let inCk=false;lines.forEach((l,ln)=>{
+    const ck=l.match(CKRE);if(ck){if(inList){out+='</ul>';inList=false}if(!inCk){out+='<ul class="mdcl">';inCk=true}const x=ck[2]!==' ';out+=`<li><input type="checkbox" class="mdck" data-ln="${ln}" ${x?'checked':''}><span class="${x?'ckd':''}">${inl(l.replace(CKRE,''))}</span></li>`;return}
+    if(inCk){out+='</ul>';inCk=false}
+    if(/^\s*[-*] /.test(l)){if(!inList){out+='<ul>';inList=true}out+='<li>'+inl(l.replace(/^\s*[-*] /,''))+'</li>';return}
     if(inList){out+='</ul>';inList=false}
     const m=l.match(/^(#{1,3}) (.*)/);
     if(m)out+=`<h3>${inl(m[2])}</h3>`;else if(l.trim())out+='<p>'+inl(l)+'</p>';
-  }
-  if(inList)out+='</ul>';return out;
+  });
+  if(inList||inCk)out+='</ul>';return out;
 }
 function textOf(i){return [i.t,i.note,...(i.notes||[]).map(n=>n.t),i.body,...Object.values(i.f||{}).filter(v=>typeof v==='string'),i.poem&&Object.values(i.poem).join(' ')].join(' ')}
 function backlinks(i){const key='[['+low(i.t).trim()+']]';return items().filter(x=>x.id!==i.id&&low(textOf(x)).includes(key))}
 async function openWiki(t){const f=findByTitle(t);if(f)return openItem(f.id);const n={id:uid(),s:'not',t,note:'',c:Date.now()};await saveItem(n);closeOv();go('not',{note:n.id})}
 
 /* ---------- Ana çizim ---------- */
-function render(){try{gorApply()}catch(e){}try{ksHead();const hd=document.getElementById('hdate');if(hd)hd.textContent=GUN[new Date().getDay()]+', '+fmtD(today())}catch(e){}
+function render(){try{gorApply()}catch(e){}try{hGeriShow()}catch(e){}try{ksHead();const hd=document.getElementById('hdate');if(hd)hd.textContent=GUN[new Date().getDay()]+', '+fmtD(today())}catch(e){}
   const sec=V.sec;
   if(sec==='home')return renderHome();
   if(sec==='ara')return renderSearch();
@@ -417,6 +466,14 @@ document.addEventListener('click',async e=>{const t=e.target.closest?.('[data-co
   for(const p of c.parts||[]){const d={...p.d};if(p.col==='cats'&&d.kp===2)d.kp=1;await put(p.col,p.id,d);if(p.col==='items')S.items.set(p.id,{...d,id:p.id});if(p.col==='cats')S.cats.set(p.id,{...d,id:p.id})}
   await del('cop',c.id);S.cop.delete(c.id);toast('Geri getirildi');copDlg();render()},true);
 window.copDlg=copDlg;
+/* Son eklenenler üst çubukta açılır liste (kullanıcı istedi) */
+function sonMenu(btn){const old=document.getElementById('sonMenu');if(old){old.remove();return}
+  const recent=items().filter(i=>!['eylem','etkinlik','gun'].includes(i.s)).sort((a,b)=>(b.c||0)-(a.c||0)).slice(0,5);
+  const m=document.createElement('div');m.id='sonMenu';m.innerHTML=`<h3>Son eklenenler</h3>${recent.length?`<ul class="l">${recent.map(i=>`<li><span class="badge gr">${h(i.s==='yazi'&&S.cats.get(i.cat)?.kp===1?S.cats.get(i.cat).name:i.s==='yazi'&&i.cat===risId()?'Risale':SM[i.s]?.n||'')}</span>${kpHedef(i)}</li>`).join('')}</ul>`:'<p class="mut sm-t">Henüz kayıt yok.</p>'}`;
+  const r=btn.getBoundingClientRect();Object.assign(m.style,{top:(r.bottom+6)+'px',left:Math.max(8,Math.min(r.right-440,innerWidth-450))+'px'});document.body.append(m);
+  const off=ev=>{if(!m.contains(ev.target)&&ev.target!==btn){m.remove();document.removeEventListener('pointerdown',off,true)}};setTimeout(()=>document.addEventListener('pointerdown',off,true),0);
+  m.addEventListener('click',ev=>{if(ev.target.closest('button,a'))setTimeout(()=>m.remove(),0)})}
+document.addEventListener('click',e=>{const b=e.target.closest?.('#sonBtn');if(b){e.preventDefault();sonMenu(b)}});
 function kpCount(id){return items('yazi').filter(i=>i.cat===id).length+' sayfa'}
 function kpDlg(){const gz=kpGz(),bs=SEC.filter(s=>!s.hidden),mine=kpCats(1),gone=kpCats(2);
   OV.innerHTML=`<div class="ov" data-close="1"><form class="pane" id="kpF" style="max-width:520px"><div class="row"><h3>Kapak klasörleri</h3><span class="sp"></span><button type="button" class="g" data-close="1">Kapat</button></div>
@@ -513,7 +570,6 @@ function renderHome(){
   <div class="kpbar"><button class="kpadd" id="copAc" title="Silinenler burada durur">Çöp Kutusu${S.cop.size?' ('+S.cop.size+')':''}</button><button class="kpadd" id="kpAdd" title="Klasör ekle, kaldır, geri getir (kutulara sağ tıklayarak da açılır)">+ Klasör</button></div>
   <div class="kalt">
    <div class="box"><h3>Devam edenler</h3>${wip.length?`<ul class="l">${wip.map(li).join('')}</ul>`:'<p class="mut sm-t">"Okunuyor" kitaplar ile "İzleniyor" videolar burada görünür.</p>'}</div>
-   <div class="box"><h3>Son eklenenler</h3>${recent.length?`<ul class="l">${recent.map(li).join('')}</ul>`:'<p class="mut sm-t">Henüz kayıt yok.</p>'}</div>
   ${homeCal(ev,2)}</div></div>`;
 }
 const short=t=>{t=String(t||'');return t.length>80?t.slice(0,78)+'…':t};
@@ -999,7 +1055,7 @@ document.addEventListener('drop',async e=>{if(!DRAG)return;const t=e.target.clos
 let BN=null;
 async function fillBN(i){const id=i.id;let p={};try{if(db){const sn=await db.collection('ann').doc(id).get();if(sn.exists)p=JSON.parse(JSON.stringify(sn.data().p||{}))}}catch(e){}
   const box=$('#bnList');if(!box)return;const L=[];for(const [n,arr] of Object.entries(p))for(const a of arr)if(a.t)L.push({n:+n,a});L.sort((x,y)=>x.n-y.n||x.a.d-y.a.d);BN={id,p,L};
-  const old=(i.notes||[]).map((n,k)=>`<li style="flex-direction:column;align-items:stretch;gap:4px"><div class="md">${ytBtn(n)}${md(n.t)}</div><div class="row sm-t" style="gap:6px"><span class="mut">Not · ${h(fmtD(n.d))}</span><span class="sp"></span><button class="sm g" data-delnote="${h(id)}" data-k="${k}">Sil</button></div></li>`).join('');
+  const old=(i.notes||[]).map((n,k)=>`<li style="flex-direction:column;align-items:stretch;gap:4px"><div class="md" data-mdref="${h(id)}|notes|${k}">${ytBtn(n)}${md(n.t)}</div><div class="row sm-t" style="gap:6px"><span class="mut">Not · ${h(fmtD(n.d))}</span><span class="sp"></span><button class="sm g" data-delnote="${h(id)}" data-k="${k}">Sil</button></div></li>`).join('');
   const norm=t=>String(t||'').replace(/\s+/g,' ').trim();const ik=items('iktibas').filter(x=>x.f?.kitap===id);const ikk=new Set(ik.map(x=>norm(x.t)+'|'+(parseInt(x.f.sayfa)||0)));
   const R=[...L.filter(({n,a})=>!(a.k==='q'&&ikk.has(norm(a.t)+'|'+n))).map(({n,a})=>({n,a})),...ik.map(x=>({n:parseInt(x.f.sayfa)||0,ik:x}))].sort((x,y)=>x.n-y.n||((x.a||x.ik).d||(x.ik?.c)||0)-((y.a||y.ik).d||(y.ik?.c)||0));
   const row=({n,a,ik})=>{const nv=ik||a.k==='q';const tx=ik?ik.t:a.t;const lab=ik?'İktibas':a.q!=null?'Yorum':(ANNK[a.k]||'');
@@ -1619,10 +1675,10 @@ function openItem(id){
   </div></div>
   ${i.img?.length>1?`<div class="thumbs" style="margin-top:12px">${i.img.slice(1).map(x=>`<img src="${h(imgUrl(x))}" alt="">`).join('')}</div>`:''}
   ${i.s==='kutuphane'?`<div class="row" style="margin-top:18px;align-items:center"><h3 style="margin:0" id="bnSec">Notlar ve alıntılar</h3></div>
-  ${i.note?`<div class="md">${md(i.note)}</div>`:''}
+  ${i.note?`<div class="md" data-mdref="${h(i.id)}|note">${md(i.note)}</div>`:''}
   <div id="bnList"><p class="mut sm-t">Yükleniyor…</p></div>`:`<h3 style="margin-top:18px">Notlar</h3>
-  ${i.note?`<div class="md">${md(i.note)}</div>`:''}
-  ${(i.notes||[]).map((n,k)=>`<div class="box" style="margin:8px 0;padding:12px"><div class="row"><span class="mut sm-t">${h(fmtD(n.d))}</span><span class="sp"></span><button class="sm g" data-delnote="${h(i.id)}" data-k="${k}">Sil</button></div><div class="md">${ytBtn(n)}${md(n.t)}</div></div>`).join('')}
+  ${i.note?`<div class="md" data-mdref="${h(i.id)}|note">${md(i.note)}</div>`:''}
+  ${(i.notes||[]).map((n,k)=>`<div class="box" style="margin:8px 0;padding:12px"><div class="row"><span class="mut sm-t">${h(fmtD(n.d))}</span><span class="sp"></span><button class="sm g" data-delnote="${h(i.id)}" data-k="${k}">Sil</button></div><div class="md" data-mdref="${h(i.id)}|notes|${k}">${ytBtn(n)}${md(n.t)}</div></div>`).join('')}
   <div class="box" style="margin-top:8px;padding:12px"><textarea id="qnote" placeholder="Yeni not yazın. [[Başlık]] ile başka kayıtlara bağlanabilir, #etiket kullanılabilir." style="min-height:90px"></textarea><div class="row" style="margin-top:8px">${micBtn('qnote')}<span class="sp"></span><button class="p sm" data-savenote="${h(i.id)}">Notu kaydet</button></div></div>`}
   ${ekHtml(i)}
   ${extra}
@@ -1775,7 +1831,7 @@ function renderNot(){const q=low(V.q).trim();let ns=items('not').sort((a,b)=>(b.
    ${tags.size?`<div class="chips">${[...tags].sort(tr).map(t=>`<button class="chip sm ${tag===t?'on':''}" data-tagf="${h(t)}">#${h(t)}</button>`).join('')}</div>`:''}
    <ul class="l" style="margin-top:8px">${ns.map(n=>`<li><button class="lnk" data-note="${h(n.id)}" style="${n.id===V.note?'color:var(--acc)':''}">${h(n.t)}</button></li>`).join('')||'<li class="mut">Not yok.</li>'}</ul></div>
    <div>${cur?`<div class="box"><div class="row"><input id="n_t" value="${h(cur.t)}" style="font-family:Literata,serif;font-size:22px;font-weight:650;border:0;padding:4px 0"><button class="sm" id="n_mode">${V.nedit?'Önizle':'Düzenle'}</button>${micBtn('n_b')}</div>
-    ${V.nedit?`<textarea id="n_b" style="min-height:320px">${h(cur.note||'')}</textarea><div class="row" style="margin-top:8px"><button class="g" id="delNote" style="color:var(--acc)">Sil</button><span class="sp"></span><span class="mut sm-t" id="n_st">Yazdıkça kaydedilir</span></div>`:`<div class="md">${md(cur.note)||'<p class="mut">Boş not. "Düzenle" ile yazın.</p>'}</div>`}</div>
+    ${V.nedit?`<textarea id="n_b" style="min-height:320px">${h(cur.note||'')}</textarea><div class="row" style="margin-top:8px"><button class="g" id="delNote" style="color:var(--acc)">Sil</button><span class="sp"></span><span class="mut sm-t" id="n_st">Yazdıkça kaydedilir</span></div>`:`<div class="md" data-mdref="${h(cur.id)}|note">${md(cur.note)||'<p class="mut">Boş not. "Düzenle" ile yazın.</p>'}</div>`}</div>
     <div class="box" style="margin-top:12px"><h3>Bu nota bağlananlar</h3>${(b=>b.length?`<ul class="l">${b.map(x=>`<li><span class="badge gr">${h(SM[x.s]?.n||'')}</span><button class="lnk" data-open="${h(x.id)}">${h(short(x.t))}</button></li>`).join('')}</ul>`:'<p class="mut sm-t">Henüz yok.</p>')(backlinks(cur))}</div>`:'<div class="empty">Soldan bir not seçin ya da yeni not açın. [[Başlık]] yazınca bağlantı olur; olmayan bir başlığa tıklanınca yeni not açılır.</div>'}</div></div>`;
 }
 let nT=null;function noteAutosave(){clearTimeout(nT);const st=$('#n_st');if(st)st.textContent='Yazılıyor…';nT=setTimeout(async()=>{const cur=S.items.get(V.note);if(!cur)return;const t=$('#n_t')?.value.trim()||cur.t,b=$('#n_b')?$('#n_b').value:cur.note;if(t===cur.t&&b===cur.note)return;await saveItem({...JSON.parse(JSON.stringify(cur)),t,note:b});const s2=$('#n_st');if(s2)s2.textContent='Kaydedildi'},900)}
