@@ -257,7 +257,7 @@ async function importZip(file) {
   for (const [name, data] of F) {
     if (!name.startsWith('_Kutuphane/')) continue;
     const m = name.match(/^_Kutuphane\/veri\/(items|cats|meta)\.json$/);
-    if (m) { merge(m[1], JSON.parse(td.decode(data))); cacheBig(m[1]); await flushBig(m[1]); emit(m[1]); n++; continue }
+    if (m) { const M = col(m[1]), now = Date.now(); for (const [id, d] of Object.entries(JSON.parse(td.decode(data)) || {})) { if (d && d._d) continue; const o = M.get(id); M.set(id, o && !o._d ? { ...o, ...d, ...(o.f || d.f ? { f: { ...(o.f || {}), ...(d.f || {}) } } : {}), _u: now } : { ...d, _u: now }) } cacheBig(m[1]); await flushBig(m[1]); emit(m[1]); n++; continue }
     if (/^_Kutuphane\/dosya\//.test(name)) { if (!(await FS.exists(name))) await FS.writeFile(name, data); n++; continue }
     if (/^_Kutuphane\/veri\/(ann|ocr)\//.test(name)) { let keep = true; try { const old = JSON.parse(await FS.readFile(name, 'utf8')); keep = stamp(JSON.parse(td.decode(data))) >= stamp(old) } catch { } if (keep) await FS.writeFile(name, data); n++ }
   }
