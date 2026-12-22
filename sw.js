@@ -1,5 +1,5 @@
 /* Kütüphane hizmet işçisi: uygulama dosyalarını çevrimdışı saklar, _blob/<id> resimlerini sayfadan ister. */
-const SURUM = 'ktp-40';
+const SURUM = 'ktp-41';
 const KABUK = ['./', 'index.html', 'shell.js', 'lib/anthropic.js', 'manifest.webmanifest?v=2', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SURUM).then(c => c.addAll(KABUK)).then(() => self.skipWaiting())) });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== SURUM).map(k => caches.delete(k)))).then(() => self.clients.claim())) });

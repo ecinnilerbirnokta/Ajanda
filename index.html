@@ -325,6 +325,9 @@ main .kapak .kpar.ps-dyf :is(.d,.d *){font-family:var(--p-yf)!important}main .ka
 .gorp .row{gap:6px}.gorp label,.gorp .row>span:first-child{font-size:12.5px}
 main .kapak .kpar.ps-bz :is(.tile b,.box>h3,.evs>.row){background:var(--p-uk)!important;box-shadow:0 0 0 100vmax var(--p-uk);clip-path:inset(-100vmax -100vmax 0 -100vmax);padding-bottom:6px!important;margin-bottom:6px}
 body.bs-r main.gor-koyu :is(.box h3,.tile b,.evs h3,.kapak h2,.hc h2){color:var(--bs-r)!important}
+main .kapak .kpar.ps-lc .ev{border-top-color:var(--line)!important}main .kapak .kpar.ps-lc ul.l li{border-bottom-color:var(--line)!important}
+main .kapak .kpar.ps-bl.ps-bl :is(.tile b,.box>h3,.evs>.row,.tkust){border-bottom:var(--p-blw) solid var(--p-bl)!important}
+main .kapak .kpar.ps-bl.ps-bl :is(.tkust button.sm,.evs>.row button.sm){border-color:var(--p-bl)!important}main .kapak .kpar.ps-bl.ps-bl .tkust .tabs button.on{border-bottom-color:var(--p-bl)!important}
 </style>
 </head>
 <body>
@@ -827,7 +830,9 @@ function kpKolon(n,KB){if(!KB)return n<=7?Math.max(n,4):n<=14?Math.ceil(n/2):Mat
 const KPKEN=['n','s','e','w','ne','nw','se','sw'];/* kullanıcı: her kenar ve köşeden daraltıp genişletilebilsin */
 /* Her alana ayrı görünüş (kullanıcı istedi: "her alanı farklı renk farklı yazı yapabilmeliyim"): meta gorunum.par[alan] */
 function parStil(k){const c=(gorM().par||{})[k]||{},cl=[],st=[];const v=(n,x)=>st.push(`${n}:${x}`);
-  if(c.kk){cl.push('ps-kk');v('--card',hexA(c.kk,(c.ko??100)/100));if(lum(c.kk)<.5){cl.push('ps-koyu');v('--ink',c.yr||'#f4efe6');v('--mut','#ddd5c6')}}
+  if(c.kk){cl.push('ps-kk');v('--card',hexA(c.kk,(c.ko??100)/100));if(lum(c.kk)<.5){cl.push('ps-koyu');v('--ink',c.yr||'#f4efe6');v('--mut','#ddd5c6');v('--line','rgba(255,255,255,.28)')}else{v('--ink',c.yr||'#1d1d1b');v('--mut','#6b6458');v('--line','rgba(0,0,0,.14)')}}
+  if(c.bl){cl.push('ps-bl');v('--p-bl',(c.blw??1)===0?'transparent':c.bl);v('--p-blw',(c.blw??1)+'px')}
+  if(c.lc){cl.push('ps-lc');v('--line',c.lc==='yok'?'transparent':c.lc)}
   if(c.kb||c.kw!=null){cl.push('ps-cer');v('--cer',c.kw===0?'0 solid transparent':`${c.kw??1}px solid ${c.kb||'#b3261e'}`)}
   const d=k==='takvim'?'d':'';
   if(c.uk&&!d){cl.push('ps-bz');v('--p-uk',c.uk);if(!c.br&&lum(c.uk)<.5){cl.push('ps-br');v('--p-br','#f4efe6')}}
@@ -844,15 +849,21 @@ function parDlg(k,btn){document.querySelector('.pgor')?.remove();const W=documen
     const sel=key=>`<select data-pf="${key}">${YTIP.map(([v,n])=>`<option value="${h(v)}" ${(c[key]||'')===v?'selected':''} style="font-family:${h(v||'inherit')}">${h(n)}</option>`).join('')}</select>`;
     W.innerHTML=`<div class="rkh"><b style="font-size:14px">${h(KPADG[k])}: görünüş</b><span class="sp"></span><button type="button" class="sm p" data-pok="1">Tamam</button></div>
     <div class="pgr">${k==='takvim'?'<b class="pgh">Günler</b>':`<b class="pgh">Başlık</b><span>Zemin</span>${rb('uk',c.uk||'#f8f2e7','Başlığın zemin rengi')}<span class="gkos">${c.uk?'<button type="button" class="gkw" data-pt0="uk">Zemin yok</button>':''}</span>
-    <span>Yazı</span>${rb('br',c.br||'#1d1d1b','Başlığın yazı rengi')}<span class="gkos">${sel('bf')}${tg('bk','<b>K</b>','Kalın')}${tg('bi','<i>E</i>','Eğik')}</span><b class="pgh">Kutu içi</b>`}<span>Kutu</span>${rb('kk',c.kk||'#f8f2e7','Kutu rengi')}<label class="gkos" title="Saydamlık">${c.kk?`<input type="range" min="30" max="100" step="2" value="${c.ko??100}" data-pr="ko">`:'<small class="mut">renk seçince saydamlık</small>'}</label>
+    <span>Yazı</span>${rb('br',c.br||'#1d1d1b','Başlığın yazı rengi')}<span class="gkos">${sel('bf')}${tg('bk','<b>K</b>','Kalın')}${tg('bi','<i>E</i>','Eğik')}</span>
+    <span>Çizgi</span>${rb('bl',c.bl||'#b3261e','Başlık şeridindeki çizgilerin rengi')}<span class="gkos">${[0,1,2,3].map(n=>`<button type="button" class="gkw ${c.bl!=null&&(c.blw??1)===n?'on':''}" data-pbw="${n}">${n?n+' px':'Yok'}</button>`).join('')}${c.bl?'<button type="button" class="gkw" data-pt0b="1">Kendiliğinden</button>':''}</span><b class="pgh">Kutu içi</b>`}<span>Kutu</span>${rb('kk',c.kk||'#f8f2e7','Kutu rengi')}<label class="gkos" title="Saydamlık">${c.kk?`<input type="range" min="30" max="100" step="2" value="${c.ko??100}" data-pr="ko">`:'<small class="mut">renk seçince saydamlık</small>'}</label>
     <span>Çerçeve</span>${rb('kb',c.kb||'#b3261e','Çerçeve rengi')}<span class="gkos">${[0,1,2,3].map(n=>`<button type="button" class="gkw ${(c.kw??(c.kb?1:-1))===n?'on':''}" data-pw="${n}">${n?n+' px':'Yok'}</button>`).join('')}</span>
     <span>Yazı</span>${rb('yr',c.yr||'#1d1d1b','Yazı rengi')}<span class="gkos">${sel('yf')}${tg('yk','<b>K</b>','Kalın')}${tg('yi','<i>E</i>','Eğik')}</span>
+    ${k==='devam'||k==='etk'?`<span>Ara çizgi</span>${rb('lc',c.lc&&c.lc!=='yok'?c.lc:'#d8cab0','Satırlar arasındaki çizginin rengi')}<span class="gkos"><button type="button" class="gkw ${c.lc==='yok'?'on':''}" data-plc="yok">Yok</button>${c.lc?'<button type="button" class="gkw" data-pt0="lc">Kendiliğinden</button>':''}</span>`:''}
     ${k==='takvim'?`<b class="pgh">Üst şerit</b><span>Zemin</span>${rb('uk',c.uk||'#f8f2e7','Üst şeridin zemin rengi')}<span class="gkos">${c.uk?'<button type="button" class="gkw" data-pt0="uk">Zemin yok</button>':''}</span>
-    <span>Yazı</span>${rb('ur',c.ur||'#1d1d1b','Üst şeridin yazı rengi')}<span class="gkos">${sel('uf')}${tg('uB','<b>K</b>','Kalın')}${tg('uI','<i>E</i>','Eğik')}</span>`:''}
+    <span>Yazı</span>${rb('ur',c.ur||'#1d1d1b','Üst şeridin yazı rengi')}<span class="gkos">${sel('uf')}${tg('uB','<b>K</b>','Kalın')}${tg('uI','<i>E</i>','Eğik')}</span>
+    <span>Çizgi</span>${rb('bl',c.bl||'#b3261e','Başlık şeridindeki çizgilerin rengi')}<span class="gkos">${[0,1,2,3].map(n=>`<button type="button" class="gkw ${c.bl!=null&&(c.blw??1)===n?'on':''}" data-pbw="${n}">${n?n+' px':'Yok'}</button>`).join('')}${c.bl?'<button type="button" class="gkw" data-pt0b="1">Kendiliğinden</button>':''}</span>`:''}
     <span>Boyut</span><span></span><label class="gkos"><input type="range" min="70" max="160" step="5" value="${c.yb||100}" data-pr="yb"><b>%${c.yb||100}</b></label></div>
     <div class="row" style="margin-top:6px"><button type="button" class="sm" data-pgen="1">Genel ayara döndür</button><span class="sp"></span><small class="mut">Öteki alanlar değişmez.</small></div>`;
     W.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{let son=null;renkSec(b,b.dataset.v,x=>{son=x;b.style.background=x;parSave(k,{[b.dataset.pc]:x,...(b.dataset.pc==='kb'&&c.kw==null?{kw:1}:{})})},()=>{if(son)ciz()},gorCfg('home').ki)});
     W.querySelectorAll('[data-pt]').forEach(b=>b.onclick=async()=>{await parSave(k,{[b.dataset.pt]:c[b.dataset.pt]?'':1});ciz()});
+    W.querySelectorAll('[data-pbw]').forEach(b=>b.onclick=async()=>{await parSave(k,{blw:+b.dataset.pbw,bl:c.bl||'#b3261e'});ciz()});
+    W.querySelectorAll('[data-pt0b]').forEach(b=>b.onclick=async()=>{await parSave(k,{bl:'',blw:''});ciz()});
+    W.querySelectorAll('[data-plc]').forEach(b=>b.onclick=async()=>{await parSave(k,{lc:c.lc==='yok'?'':'yok'});ciz()});
     W.querySelectorAll('[data-pt0]').forEach(b=>b.onclick=async()=>{await parSave(k,{[b.dataset.pt0]:''});ciz()});
     W.querySelectorAll('[data-pw]').forEach(b=>b.onclick=async()=>{await parSave(k,{kw:+b.dataset.pw,kb:c.kb||'#b3261e'});ciz()});
     W.querySelectorAll('[data-pf]').forEach(x=>x.onchange=()=>parSave(k,{[x.dataset.pf]:x.value}));
