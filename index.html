@@ -226,6 +226,29 @@ main:has(.kapak){flex:1 1 0;min-height:0;width:100%;box-sizing:border-box;displa
 .dokum .dkev{margin:4px 0 8px}.dokum .md{font-size:14px;line-height:1.6;white-space:normal}.dokum .dknot{margin:4px 0 8px;padding:6px 10px;border-inline-start:3px solid var(--line)}
 .dokum .dkimg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.dokum .dkimg img{height:110px;width:auto;max-width:200px;object-fit:cover;border-radius:3px}
 textarea.gunluk{min-height:42vh;resize:vertical;font-size:15px;line-height:1.65;font-family:Literata,Georgia,serif}
+
+/* Kapak yerleşimi (kullanıcı istedi, 17:35): klasörler üstte alanı doldurur; altta takvim şeridi; en altta solda dar Devam edenler (~5 cm × 6 cm), yanında Yaklaşan etkinlikler (6 cm boy) */
+.kapak>.hc.serit{order:0}
+@media(min-width:981px){
+.kapak .tiles{flex:1 1 0!important;grid-auto-rows:minmax(0,1fr)!important}
+.kapak .tiles.t3{grid-auto-rows:minmax(0,1fr)!important}
+.kalt{flex:0 0 auto!important;height:min(6cm,30vh);min-height:0!important;grid-template-columns:min(5cm,22vw) 1fr!important}
+.kalt>.box{padding:10px 12px!important}.kalt>.box h3{font-size:15px}
+.kalt>.box ul.l li .badge{display:none}.kalt>.box ul.l li{font-size:13px!important;padding:3px 0!important}
+.kalt .evs{padding:10px 14px!important}
+.kalt .evk{grid-template-columns:repeat(auto-fill,minmax(clamp(110px,8.5vw,150px),1fr))}
+.kalt .evkart img{aspect-ratio:16/9}
+}
+@media(min-width:981px){.kalt>.box ul.l li .lnk{white-space:normal!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.3}}
+/* Klasör eklendikçe kutular kendiliğinden küçülür: en çok 3 sıra, sütun sayısı artar (kullanıcı istedi) */
+@media(min-width:981px){.kapak .tiles{grid-template-columns:repeat(var(--kc,7),minmax(0,1fr))!important}
+.kapak .tiles.cok{gap:8px!important}.kapak .tiles.cok .tile button.g{padding:8px 10px!important}.kapak .tiles.cok .tile button.g b{font-size:clamp(13px,1vw,17px)!important}.kapak .tiles.cok .tile button.g span{font-size:11.5px!important}
+/* Devam edenler ~5 cm, Yaklaşan etkinlikler ~4 cm en, ikisi 6 cm boy; sağ alt boş kalır (kullanıcı istedi, 17:36) */
+.kalt{grid-template-columns:min(5cm,22vw) min(4cm,18vw)!important;justify-content:start}
+.kalt .evs>.row{flex-wrap:wrap;gap:4px}.kalt .evs>.row h3{width:100%;margin-bottom:2px!important;font-size:15px!important}.kalt .evs>.row .sp{display:none}
+.kalt .evs #addbl,.kalt .evs #addev{min-height:22px!important;padding:0 4px!important;font-size:11px!important}.kalt .evs>.row{gap:3px!important}
+.kalt .evs{padding:8px 10px!important}.kalt .evk{grid-template-columns:1fr!important;gap:8px}
+.kalt .ev{gap:8px!important}.kalt .ev .dt{width:40px}.kalt .ev .dt b{font-size:16px!important}.kalt .ev .lnk{font-size:13px}.kalt .ev .cd{font-size:11.5px}}
 </style>
 </head>
 <body>
@@ -248,7 +271,7 @@ main:has(.kapak){max-width:1600px;padding-bottom:12px;padding-top:14px}body:has(
 .kapak .evs{padding:8px 12px;position:static;border-radius:4px;font-size:13px;max-height:clamp(96px,16vh,200px);overflow:auto}
 .kapak .evs h3{font-size:14px}.kapak .evs #addev{min-height:24px!important;padding:0 8px!important;font-size:12px!important}
 .kapak .ev{padding:5px 0;gap:8px}.kapak .ev .dt b{font-size:16px}
-.kapak .tiles{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:14px!important;margin:6px 0!important}
+.kapak .tiles{grid-template-columns:repeat(var(--kc,7),minmax(0,1fr))!important;gap:14px!important;margin:6px 0!important}
 .kapak .tile{border-radius:6px!important;box-shadow:0 1px 6px rgba(60,50,30,.12)}
 .kapak .tile button.g{min-height:clamp(64px,11vh,112px)!important;padding:clamp(10px,1.6vh,16px) 18px!important;justify-content:space-between;gap:8px!important}
 .kapak .tiles{grid-auto-rows:1fr}.kapak .tile button.g b{font-size:clamp(15px,1.25vw,21px)!important;font-family:Literata,serif;font-weight:500!important}
@@ -606,10 +629,10 @@ function renderHome(){
   const recent=items().filter(i=>!['eylem','etkinlik','gun'].includes(i.s)).sort((a,b)=>(b.c||0)-(a.c||0)).slice(0,5);
   const li=i=>`<li><span class="badge gr">${h(i.s==='kutuphane'?(i.wip&&!i.done?'Okunuyor':'Kütüphane'):i.s==='video'&&i.wip&&!i.done?'İzleniyor':i.s==='yazi'&&i.cat===risId()?'Risale':i.s==='yazi'&&S.cats.get(i.cat)?.kp===1?S.cats.get(i.cat).name:SM[i.s]?.n||'')}</span>${kpHedef(i)}</li>`;
   M.innerHTML=`<div class="kapak">${banner()}
-  ${homeCal(ev,1)}
   ${(()=>{const T=[...SEC.filter(s=>!s.hidden&&!kpGz().includes(s.k)).map(s=>({k:'go:'+s.k,n:s.n,a:`data-go="${s.k}"`,c:count(s.k)})),...kpCats(1).map(c=>({k:'kp:'+c.id,n:c.name,a:`data-kpgo="${h(c.id)}"`,c:kpCount(c.id)}))].sort(kpSort());
-   return `<div class="tiles ${T.length>14?'t3':''}">${T.map(x=>`<div class="tile" draggable="true" data-tk="${h(x.k)}" style="position:relative;padding:0"><button class="g" ${x.a} style="width:100%;height:100%;text-align:start;border:0"><b class="${x.n.length>18?'uz':''}">${h(x.n)}</b><span>${h(x.c)}</span></button></div>`).join('')}`})()}</div>
+   const n=T.length,KC=n<=7?Math.max(n,4):n<=14?Math.ceil(n/2):Math.ceil(n/3);return `<div class="tiles ${T.length>14?'t3':''} ${KC>8?'cok':''}" style="--kc:${KC}">${T.map(x=>`<div class="tile" draggable="true" data-tk="${h(x.k)}" style="position:relative;padding:0"><button class="g" ${x.a} style="width:100%;height:100%;text-align:start;border:0"><b class="${x.n.length>18?'uz':''}">${h(x.n)}</b><span>${h(x.c)}</span></button></div>`).join('')}`})()}</div>
   <div class="kpbar"><button class="kpadd" id="copAc" title="Silinenler burada durur">Çöp Kutusu${S.cop.size?' ('+S.cop.size+')':''}</button><button class="kpadd" id="kpAdd" title="Klasör ekle, kaldır, geri getir (kutulara sağ tıklayarak da açılır)">+ Klasör</button></div>
+  ${homeCal(ev,1)}
   <div class="kalt">
    <div class="box"><h3>Devam edenler</h3>${wip.length?`<ul class="l">${wip.map(li).join('')}</ul>`:'<p class="mut sm-t">"Okunuyor" kitaplar ile "İzleniyor" videolar burada görünür.</p>'}</div>
   ${homeCal(ev,2)}</div></div>`;
