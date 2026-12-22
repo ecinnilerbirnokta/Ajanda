@@ -25,7 +25,9 @@ const idb = (() => {
 const ROOT = { h: null, ok: false, name: '', waiters: [] };
 const okNow = () => { ROOT.ok = true; ROOT.waiters.splice(0).forEach(f => f()); window.dispatchEvent(new Event('ktp-root')) };
 const rootReady = () => ROOT.ok ? Promise.resolve() : new Promise(r => ROOT.waiters.push(r));
+const AM = window.ajandaMasaustu || null;
 async function rootInit() {
+  if (AM) { const n = await AM.rootName(); if (n) { ROOT.h = { name: n, kind: 'directory' }; ROOT.name = n; okNow() } return }
   if (window.KTP_TEST_OPFS) { ROOT.h = await navigator.storage.getDirectory(); ROOT.name = 'test'; okNow(); return }
   try { ROOT.h = await idb.get('kv', 'root') } catch { }
   if (!ROOT.h) return;
@@ -33,10 +35,11 @@ async function rootInit() {
   try { if ((await ROOT.h.queryPermission({ mode: 'readwrite' })) === 'granted') okNow() } catch { }
 }
 async function rootPick() {
+  if (AM) { const n = await AM.pickRoot(); if (!n) throw Object.assign(new Error('iptal'), { name: 'AbortError' }); ROOT.h = { name: n, kind: 'directory' }; ROOT.name = n; okNow(); return }
   const h = await window.showDirectoryPicker({ id: 'ekutuphane', mode: 'readwrite', startIn: 'documents' });
   await idb.set('kv', 'root', h); ROOT.h = h; ROOT.name = h.name; okNow();
 }
-async function rootAsk() { if (!ROOT.h) return rootPick(); if ((await ROOT.h.requestPermission({ mode: 'readwrite' })) === 'granted') okNow() }
+async function rootAsk() { if (!ROOT.h || AM) return rootPick(); if ((await ROOT.h.requestPermission({ mode: 'readwrite' })) === 'granted') okNow() }
 
 const parts = p => String(p || '').replace(/\\/g, '/').replace(/^@\/?/, '').replace(/^~\/OneDrive\/e-Kütüphane\/?/, '').split('/').filter(x => x && x !== '.');
 async function dirOf(ps, create) { let d = ROOT.h; for (const x of ps) d = await d.getDirectoryHandle(x, { create: !!create }); return d }
@@ -60,6 +63,21 @@ const FS = {
     await copy(h, nd, nn); await FS.rm(a);
   },
 };
+/* Ajanda Masaüstü (Windows programı): klasöre izin sormadan doğrudan erişim */
+if (AM) {
+  const u8 = async b => typeof b === 'string' ? new TextEncoder().encode(b) : b instanceof Blob ? new Uint8Array(await b.arrayBuffer()) : b instanceof ArrayBuffer ? new Uint8Array(b) : ArrayBuffer.isView(b) ? new Uint8Array(b.buffer, b.byteOffset, b.byteLength) : new TextEncoder().encode(String(b ?? ''));
+  Object.assign(FS, {
+    exists: p => AM.fs('exists', parts(p)),
+    stat: p => AM.fs('stat', parts(p)),
+    async readFile(p, enc) { const b = await AM.fs('read', parts(p)); return enc ? new TextDecoder().decode(b) : b },
+    async file(p) { const ps = parts(p), r = await AM.fs('readf', ps), n = ps[ps.length - 1]; return new File([r.data], n, { type: /\.(png|webp|jpe?g|pdf)$/i.test(n) ? guessType(n) : '', lastModified: r.mtime }) },
+    async writeFile(p, data) { return AM.fs('write', parts(p), await u8(data)) },
+    mkdir: p => AM.fs('mkdir', parts(p)),
+    readdir: p => AM.fs('readdir', parts(p)),
+    async rm(p, o = {}) { try { await AM.fs('rm', parts(p)) } catch (e) { if (!o.force) throw e } },
+    rename: (a, b) => AM.fs('rename', parts(a), parts(b)),
+  });
+}
 
 /* ---------- Veritabanı: bellek + IndexedDB önbelleği + klasördeki JSON dosyaları ---------- */
 const MEM = {}, SUBS = {}, LOADED = {}, MT = {}, TIMERS = {};
@@ -290,6 +308,7 @@ function settings() {
   const bt = document.createElement('button'); bt.id = 'ktpSet'; bt.textContent = '⚙'; bt.title = 'Ayarlar'; bt.setAttribute('aria-label', 'Ayarlar');
   bt.style.cssText = 'background:transparent;color:inherit;border:1px solid rgba(255,255,255,.4);border-radius:3px;min-height:30px;padding:2px 10px;font-size:16px;cursor:pointer';
   top.append(bt);
+  if (AM && !document.getElementById('ktpPasif')) { const pb = document.createElement('button'); pb.id = 'ktpPasif'; pb.textContent = 'Pasif'; pb.title = 'Ajanda fon olur, tıklanmaz; Ctrl+Alt+A yahut sağ alttaki simgeyle yeniden açılır'; pb.style.cssText = bt.style.cssText + ';font-size:13px'; pb.onclick = () => AM.pasif(); top.insertBefore(pb, bt) }
   bt.onclick = () => {
     document.getElementById('ktpMenu')?.remove();
     const m = document.createElement('div'); m.id = 'ktpMenu';

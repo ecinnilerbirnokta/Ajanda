@@ -1,0 +1,163 @@
+// Ajanda Masaüstü: Ajanda'yı bilgisayarın ana ekranı yapan küçük Windows programı.
+// Açılışta tam ekran ve pasif gelir, şifreyle aktif olur; "Pasif" deyince tıklanmayan bir fon olup öteki pencerelerin altında durur.
+const { app, BrowserWindow, ipcMain, dialog, Tray, Menu, globalShortcut, screen, nativeImage, shell } = require('electron');
+const path = require('path'), fs = require('fs'), fsp = fs.promises, crypto = require('crypto');
+
+const ADRES = process.env.AJANDA_ADRES || 'https://ecinnilerbirnokta.github.io/Ajanda/';
+const KISAYOL = 'Control+Alt+A';
+const IKON = path.join(__dirname, 'icon.png');
+
+if (process.env.AJANDA_VERI) app.setPath('userData', process.env.AJANDA_VERI);
+if (!app.requestSingleInstanceLock()) { app.quit(); return }
+
+/* ---------- Ayar dosyası (klasör yolu, şifre özeti) ---------- */
+const AYAR = () => path.join(app.getPath('userData'), 'ayar.json');
+let cfg = {};
+try { cfg = JSON.parse(fs.readFileSync(AYAR(), 'utf8')) } catch { cfg = {} }
+const kaydet = () => { try { fs.mkdirSync(path.dirname(AYAR()), { recursive: true }); fs.writeFileSync(AYAR(), JSON.stringify(cfg, null, 2)) } catch (e) { console.error(e) } };
+const ozet = (pw, salt) => crypto.scryptSync(String(pw), Buffer.from(salt, 'hex'), 32).toString('hex');
+
+/* ---------- Klasör erişimi (yalnızca seçilen e-Kütüphane klasörünün içi) ---------- */
+function yol(segs) {
+  if (!cfg.kok) throw new Error('Klasör seçilmedi');
+  const kok = path.resolve(cfg.kok), p = path.resolve(kok, ...(segs || []).map(String));
+  if (p !== kok && !p.startsWith(kok + path.sep)) throw new Error('Klasörün dışına çıkılamaz');
+  return p;
+}
+const ISLEM = {
+  async exists(a) { try { await fsp.access(yol(a)); return true } catch { return false } },
+  async stat(a) { const s = await fsp.stat(yol(a)); return { size: s.size, mtimeMs: s.mtimeMs, isFile: s.isFile(), isDirectory: s.isDirectory() } },
+  async read(a) { return new Uint8Array(await fsp.readFile(yol(a))) },
+  async readf(a) { const p = yol(a), s = await fsp.stat(p); return { data: new Uint8Array(await fsp.readFile(p)), mtime: s.mtimeMs } },
+  async write(a, data) { const p = yol(a); await fsp.mkdir(path.dirname(p), { recursive: true }); const t = p + '.yaziliyor'; await fsp.writeFile(t, Buffer.from(data)); await fsp.rename(t, p) },
+  async mkdir(a) { await fsp.mkdir(yol(a), { recursive: true }) },
+  async readdir(a) { return (await fsp.readdir(yol(a), { withFileTypes: true })).map(d => ({ name: d.name, isFile: d.isFile(), isDirectory: d.isDirectory() })) },
+  async rm(a) { const p = yol(a); if (p === path.resolve(cfg.kok)) throw new Error('Kök silinemez'); await fsp.rm(p, { recursive: true }) },
+  async rename(a, b) { const pa = yol(a), pb = yol(b); await fsp.mkdir(path.dirname(pb), { recursive: true }); await fsp.rename(pa, pb) },
+};
+ipcMain.handle('fs', (e, op, a, b) => { if (e.sender !== win?.webContents || !ISLEM[op]) throw new Error('İzin yok'); return ISLEM[op](a, b) });
+ipcMain.handle('rootName', e => e.sender === win?.webContents && cfg.kok ? path.basename(cfg.kok) : null);
+ipcMain.handle('pickRoot', async e => { if (e.sender !== win?.webContents) return null; return klasorSec() });
+ipcMain.on('pasif', e => { if (e.sender === win?.webContents) pasif() });
+
+async function klasorSec() {
+  const tahmin = [path.join(app.getPath('home'), 'OneDrive', 'e-Kütüphane'), path.join(app.getPath('home'), 'OneDrive')].find(p => fs.existsSync(p));
+  const r = await dialog.showOpenDialog(win && !win.isDestroyed() && mod === 'aktif' ? win : undefined, { title: 'e-Kütüphane klasörünü seçin', defaultPath: tahmin, properties: ['openDirectory'] });
+  if (r.canceled || !r.filePaths[0]) return null;
+  cfg.kok = r.filePaths[0]; kaydet(); return path.basename(cfg.kok);
+}
+
+/* ---------- Pencere: aktif / pasif ---------- */
+let win = null, kilit = null, tray = null, mod = 'pasif';
+let altaAl = () => { };
+try {
+  if (process.platform === 'win32') {
+    const koffi = require('koffi'), user32 = koffi.load('user32.dll');
+    const SetWindowPos = user32.func('bool __stdcall SetWindowPos(intptr_t hWnd, intptr_t hAfter, int X, int Y, int cx, int cy, uint32_t uFlags)');
+    altaAl = () => { try { const b = win.getNativeWindowHandle(); const h = b.length >= 8 ? b.readBigInt64LE(0) : BigInt(b.readInt32LE(0)); SetWindowPos(h, 1n, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010 | 0x0200) } catch (e) { console.error(e) } };
+  }
+} catch (e) { console.error('koffi', e) }
+
+function alan() { return screen.getPrimaryDisplay().workArea }
+function anaPencere() {
+  const a = alan();
+  win = new BrowserWindow({
+    x: a.x, y: a.y, width: a.width, height: a.height, frame: false, show: false, resizable: false, movable: false, minimizable: true, maximizable: false,
+    skipTaskbar: true, focusable: false, backgroundColor: '#ece1cf', icon: IKON, title: 'Ajanda',
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false },
+  });
+  win.setMenu(null);
+  win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:|^mailto:/i.test(url)) shell.openExternal(url); return { action: 'deny' } });
+  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(ADRES)) { e.preventDefault(); if (/^https?:/i.test(url)) shell.openExternal(url) } });
+  win.webContents.on('did-fail-load', (e, code, desc, url, main) => { if (main && code !== -3) setTimeout(() => win && !win.isDestroyed() && win.loadURL(ADRES), 5000) });
+  win.webContents.on('did-finish-load', () => win.webContents.send('mod', mod));
+  win.loadURL(ADRES);
+  win.once('ready-to-show', () => { if (mod === 'pasif') pasif() });
+  win.on('closed', () => { win = null });
+  screen.on('display-metrics-changed', () => { if (win) win.setBounds(alan()) });
+}
+function pasif() {
+  if (!win) return; mod = 'pasif';
+  win.setIgnoreMouseEvents(true); win.setFocusable(false); win.setSkipTaskbar(true);
+  if (!win.isVisible() || win.isMinimized()) win.showInactive();
+  win.blur(); altaAl(); trayMenu();
+  win.webContents.send('mod', 'pasif');
+}
+function aktif() {
+  if (!win) return; mod = 'aktif';
+  win.setIgnoreMouseEvents(false); win.setFocusable(true); win.setSkipTaskbar(false);
+  if (win.isMinimized()) win.restore();
+  win.show(); win.focus(); trayMenu();
+  win.webContents.send('mod', 'aktif');
+}
+
+/* ---------- Şifre penceresi ---------- */
+function kilitAc() {
+  if (kilit && !kilit.isDestroyed()) { kilit.show(); kilit.focus(); return }
+  kilit = new BrowserWindow({
+    width: 380, height: 270, frame: false, resizable: false, alwaysOnTop: true, skipTaskbar: false, show: false, center: true, backgroundColor: '#f8f2e7', icon: IKON, title: 'Ajanda',
+    webPreferences: { preload: path.join(__dirname, 'kilit-preload.js'), contextIsolation: true, sandbox: true },
+  });
+  kilit.setMenu(null);
+  kilit.loadFile(path.join(__dirname, 'kilit.html'));
+  kilit.once('ready-to-show', () => { kilit.show(); kilit.focus() });
+  kilit.on('closed', () => { kilit = null });
+}
+const kilitten = e => kilit && e.sender === kilit.webContents;
+ipcMain.handle('kilit-durum', e => kilitten(e) ? { yeni: !cfg.sifre, klasor: !!cfg.kok } : null);
+let deneme = 0, bekle = 0;
+ipcMain.handle('kilit-dene', async (e, pw) => {
+  if (!kilitten(e) || !cfg.sifre) return { ok: false };
+  if (Date.now() < bekle) return { ok: false, msg: 'Biraz bekleyip tekrar deneyin.' };
+  const ok = crypto.timingSafeEqual(Buffer.from(ozet(pw, cfg.sifre.salt), 'hex'), Buffer.from(cfg.sifre.hash, 'hex'));
+  if (!ok) { deneme++; if (deneme >= 5) { bekle = Date.now() + 30000; deneme = 0 } return { ok: false, msg: 'Şifre yanlış.' } }
+  deneme = 0; await acildi(); return { ok: true };
+});
+ipcMain.handle('kilit-kur', async (e, pw) => {
+  if (!kilitten(e) || cfg.sifre || String(pw || '').length < 4) return { ok: false, msg: 'Şifre en az 4 karakter olmalı.' };
+  const salt = crypto.randomBytes(16).toString('hex'); cfg.sifre = { salt, hash: ozet(pw, salt) }; kaydet();
+  await acildi(); return { ok: true };
+});
+ipcMain.on('kilit-kapat', e => { if (kilitten(e)) kilit.close() });
+async function acildi() {
+  if (kilit && !kilit.isDestroyed()) kilit.close();
+  aktif();
+  if (!cfg.kok) { const n = await klasorSec(); if (n) win.webContents.reload() }
+}
+
+/* ---------- Sağ alttaki simge ve kısayol tuşu ---------- */
+function trayMenu() {
+  if (!tray) return;
+  tray.setToolTip(mod === 'aktif' ? 'Ajanda (aktif)' : 'Ajanda (pasif) · açmak için tıklayın yahut Ctrl+Alt+A');
+  tray.setContextMenu(Menu.buildFromTemplate([
+    mod === 'aktif' ? { label: 'Pasif yap', click: pasif } : { label: 'Aktif et (şifre)', click: kilitAc },
+    { label: 'Kütüphane klasörünü değiştir…', click: async () => { if (mod !== 'aktif') return kilitAc(); const n = await klasorSec(); if (n && win) win.webContents.reload() } },
+    { label: 'Sayfayı yenile', click: () => win?.webContents.reload() },
+    { type: 'separator' },
+    { label: 'Ajanda\'dan çık', click: () => { app.isQuitting = true; app.quit() } },
+  ]));
+}
+
+/* ---------- Açılışta başlama, eski Chrome kısayolunu kaldırma ---------- */
+function baslangic() {
+  if (!app.isPackaged || process.platform !== 'win32') return;
+  try { app.setLoginItemSettings({ openAtLogin: true }) } catch { }
+  if (cfg.eskiKisayol) return;
+  try {
+    const dir = path.join(process.env.APPDATA || '', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup');
+    for (const n of fs.readdirSync(dir)) if (/ajanda/i.test(n) && /\.lnk$/i.test(n)) { try { fs.unlinkSync(path.join(dir, n)) } catch { } }
+  } catch { }
+  cfg.eskiKisayol = 1; kaydet();
+}
+
+app.on('second-instance', () => { if (mod === 'aktif') { win?.show(); win?.focus() } else kilitAc() });
+app.whenReady().then(() => {
+  if (process.platform === 'win32') app.setAppUserModelId('io.github.ecinnilerbirnokta.ajanda');
+  baslangic();
+  anaPencere();
+  kilitAc();
+  try { tray = new Tray(nativeImage.createFromPath(IKON).resize({ width: 16, height: 16 })); tray.on('click', () => mod === 'aktif' ? (win.show(), win.focus()) : kilitAc()); trayMenu() } catch (e) { console.error(e) }
+  try { globalShortcut.register(KISAYOL, () => mod === 'aktif' ? pasif() : kilitAc()) } catch { }
+});
+app.on('window-all-closed', () => { if (app.isQuitting || !win) app.quit() });
+app.on('will-quit', () => globalShortcut.unregisterAll());

@@ -1,0 +1,29 @@
+name: Ajanda Masaüstü
+on:
+  push:
+    paths: ['masaustu/**', '.github/workflows/masaustu.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  derle:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: masaustu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx electron-builder --win nsis --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - name: Kurulum dosyasını sürüme koy
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete masaustu -y --cleanup-tag || true
+          gh release create masaustu dist/Ajanda-Masaustu-Kurulum.exe --title "Ajanda Masaüstü" --notes "Ajanda'yı bilgisayarın ana ekranı yapan program. İndirip çift tıklayın."
