@@ -250,6 +250,7 @@ const SEC=[
  {k:'arzuhane',n:'Arzuhane',d:'Aldım',t:'Ad',f:[T('tur','Tür'),T('nereden','Nereden alınabilir'),SL('oncelik','Öncelik',['Yüksek','Orta','Düşük'])],flt:['tur','oncelik']},
  {k:'hafiz',n:'Hafızlık cetveli',special:1},
  {k:'yazi',n:'Yazılarım',special:1},
+ {k:'risale',n:'Bir Garip Tasavvuf Risalesi',special:1},
 ];
 const SM=Object.fromEntries(SEC.map(s=>[s.k,s]));
 const POEM=[T('ilkMisra','İlk mısra'),P('sair','Şair'),A('metin','Şiirin özgün metni'),A('ceviri','Çeviri'),T('nazim','Nazım şekli'),T('kaynakSiir','Şiirin kaynağı (divan, kitap, neşir)')];
@@ -359,10 +360,13 @@ function render(){try{gorApply()}catch(e){}try{ksHead();const hd=document.getEle
   if(sec==='not')return renderNot();
   if(sec==='hafiz')return renderHafiz();
   if(sec==='yazi')return renderYazi();
+  if(sec==='risale')return renderYazi(1);
   renderSection(s);if(sec==='kutuphane')setTimeout(covWatch,0);
 }
 const banner=()=>S.dbOff?'<div class="bnr">Veritabanına bağlanılamadı. Kayıtlar görünmeyebilir ve yeni kayıt saklanmaz. Claude hesabınızla giriş yapıp sayfayı açın.</div>':'';
-function count(k){if(k==='hafiz'){const p=meta('hifz').p||{};return Object.keys(p).length+' / 604 sayfa'}return items(k).length+' kayıt'}
+/* Kullanıcının kendi risalesi (22 Aralık): Yazılarım'ın altında ayrı bir alt başlık; sayfaları risalenin bölümleri */
+const RISALE_AD='Bir Garip Tasavvuf Risalesi',risId=()=>cats('yazi').find(c=>/garip tasavvuf risalesi/i.test(String(c.name).toLocaleLowerCase('tr')))?.id||'yazi-risale';
+function count(k){if(k==='risale'){const r=risId();return items('yazi').filter(i=>i.cat===r).length+' bölüm'}if(k==='yazi'){const r=risId();return items('yazi').filter(i=>i.cat!==r).length+' kayıt'}if(k==='hafiz'){const p=meta('hifz').p||{};return Object.keys(p).length+' / 604 sayfa'}return items(k).length+' kayıt'}
 
 /* ---------- Kapak: site kısayolları (bilgisayar ana ekranı gibi) ---------- */
 const KS0=[['Claude','https://claude.ai'],['ChatGPT','https://chatgpt.com'],['Gemini','https://gemini.google.com'],['DeepSeek','https://chat.deepseek.com'],['Google Çeviri','https://translate.google.com'],['YouTube','https://www.youtube.com'],['TDV İslâm Ansiklopedisi','https://islamansiklopedisi.org.tr'],['Haritalar','https://www.google.com/maps/d/viewer?mid=1Rp2RbOz06H5y59tVRJeIqg0z4klV_aA&ll=41.02616235893502%2C28.987179749999974&z=10']].map(([t,u])=>({t,u}));
@@ -427,9 +431,9 @@ function renderHome(){
   /* Kullanıcı istedi (22 Aralık): Devam edenler = "Okunuyor" kitaplar + "İzleniyor" videolar; Son eklenenler = son 5 kayıt */
   const wip=items().filter(i=>i.wip&&!i.done&&(i.s==='kutuphane'||i.s==='video')).sort((a,b)=>(b.u||b.c||0)-(a.u||a.c||0)).slice(0,6);
   const recent=items().filter(i=>!['eylem','etkinlik','gun'].includes(i.s)).sort((a,b)=>(b.c||0)-(a.c||0)).slice(0,5);
-  const li=i=>`<li><span class="badge gr">${h(i.s==='kutuphane'?(i.wip&&!i.done?'Okunuyor':'Kütüphane'):i.s==='video'&&i.wip&&!i.done?'İzleniyor':SM[i.s]?.n||'')}</span><button class="lnk" data-open="${h(i.id)}">${h(short(i.t))}</button></li>`;
+  const li=i=>`<li><span class="badge gr">${h(i.s==='kutuphane'?(i.wip&&!i.done?'Okunuyor':'Kütüphane'):i.s==='video'&&i.wip&&!i.done?'İzleniyor':i.s==='yazi'&&i.cat===risId()?'Risale':SM[i.s]?.n||'')}</span><button class="lnk" data-open="${h(i.id)}">${h(short(i.t))}</button></li>`;
   M.innerHTML=`<div class="kapak">${banner()}
-  ${homeCal(ev,`${tasks.filter(x=>!x.dn).length} iş bekliyor · ${items().filter(i=>i.done&&i.doneAt===t).length} kayıt bugün tamamlandı`)}
+  ${homeCal(ev)}
   <div class="tiles">${SEC.filter(s=>!s.hidden).map(s=>`<div class="tile" style="position:relative;padding:0"><button class="g" data-go="${s.k}" style="width:100%;height:100%;text-align:start;border:0"><b>${h(s.n)}</b><span>${h(count(s.k))}</span></button></div>`).join('')}</div>
   <div class="kalt"><div class="kalt-sol">
    <div class="box"><h3>Devam edenler</h3>${wip.length?`<ul class="l">${wip.map(li).join('')}</ul>`:'<p class="mut sm-t">"Okunuyor" kitaplar ile "İzleniyor" videolar burada görünür.</p>'}</div>
@@ -1714,13 +1718,14 @@ let hBusy=Promise.resolve();
 function hifzSet(pg,fn){hBusy=hBusy.then(async()=>{const m=JSON.parse(JSON.stringify(meta('hifz')));m.p=m.p||{};fn(m.p,pg,m);S.meta.set('hifz',{...m,id:'hifz'});render();const{id,...rest}=m;await saveMeta('hifz',rest)}).catch(()=>{})}
 
 /* ---------- Yazılarım ---------- */
-function renderYazi(){const cs=kids('yazi',null);if(!V.cat&&cs[0])V.cat=cs[0].id;const cur=S.cats.get(V.cat);
+function renderYazi(rs){const RISALE=risId();if(rs&&!S.cats.get(RISALE)){M.innerHTML='';saveCat({id:RISALE,s:'yazi',name:RISALE_AD,parent:null,o:0}).then(()=>render());return}
+  const cs=kids('yazi',null).filter(c=>rs||c.id!==RISALE);if(rs)V.cat=RISALE;else if((!V.cat||V.cat===RISALE)&&cs[0])V.cat=cs[0].id;const cur=S.cats.get(V.cat);
   const isG=cur&&/günlük/i.test(cur.name);
   let ps=items('yazi').filter(i=>i.cat===V.cat);ps.sort(isG?(a,b)=>tr(b.f?.tarih,a.f?.tarih):(a,b)=>(a.o??0)-(b.o??0)||(a.c||0)-(b.c||0));
-  M.innerHTML=`${banner()}<div class="row"><h2>Yazılarım</h2><span class="sp"></span><button id="newcat">Alt başlık aç</button></div>
-  <div class="chips" style="margin-top:12px">${cs.map(c=>`<button class="chip ${c.id===V.cat?'on':''}" data-cat="${h(c.id)}">${h(c.name)} <span class="sm-t">${items('yazi').filter(i=>i.cat===c.id).length}</span></button>`).join('')}</div>
-  ${cur?`<div class="row" style="margin:10px 0"><h3>${h(cur.name)}</h3><button class="sm g" data-ren="${h(cur.id)}">Yeniden adlandır</button><span class="sp"></span>${isG?`<input type="date" id="from" value="${h(V.from)}" style="max-width:170px" aria-label="Başlangıç"><input type="date" id="to" value="${h(V.to)}" style="max-width:170px" aria-label="Bitiş">`:''}<button id="expY">Çıktı al</button><button class="p" id="addY">${isG?'Bugünün sayfası':'Yeni sayfa'}</button></div>
-  ${ps.length?`<ul class="l">${ps.map((p,n)=>`<li>${!isG?`<button class="sm g" data-up="${h(p.id)}" ${n?'':'disabled'} aria-label="Yukarı">↑</button><button class="sm g" data-dn="${h(p.id)}" ${n<ps.length-1?'':'disabled'} aria-label="Aşağı">↓</button>`:`<span class="badge gr">${h(fmtD(p.f?.tarih))}</span>`}<button class="lnk" data-open="${h(p.id)}" style="flex:1">${h(p.t)}</button>${p.f?.durum?`<span class="badge ${p.f.durum==='bitti'?'ok':p.f.durum==='taslak'?'gr':'bl'}">${h(p.f.durum)}</span>`:''}</li>`).join('')}</ul>`:'<div class="empty">Bu alt başlıkta sayfa yok.</div>'}`:'<div class="empty">Alt başlık yok. "Alt başlık aç" ile başlayın.</div>'}`}
+  M.innerHTML=`${banner()}<div class="row"><h2>${rs?h(RISALE_AD):'Yazılarım'}</h2><span class="sp"></span>${rs?'':'<button id="newcat">Alt başlık aç</button>'}</div>
+  <div class="chips" style="margin-top:12px;${rs?'display:none':''}">${cs.map(c=>`<button class="chip ${c.id===V.cat?'on':''}" data-cat="${h(c.id)}">${h(c.name)} <span class="sm-t">${items('yazi').filter(i=>i.cat===c.id).length}</span></button>`).join('')}</div>
+  ${cur?`<div class="row" style="margin:10px 0">${rs?'<h3>Bölümler</h3>':`<h3>${h(cur.name)}</h3><button class="sm g" data-ren="${h(cur.id)}">Yeniden adlandır</button>`}<span class="sp"></span>${isG?`<input type="date" id="from" value="${h(V.from)}" style="max-width:170px" aria-label="Başlangıç"><input type="date" id="to" value="${h(V.to)}" style="max-width:170px" aria-label="Bitiş">`:''}<button id="expY">Çıktı al</button><button class="p" id="addY">${isG?'Bugünün sayfası':rs?'Yeni bölüm':'Yeni sayfa'}</button></div>
+  ${ps.length?`<ul class="l">${ps.map((p,n)=>`<li>${!isG?`<button class="sm g" data-up="${h(p.id)}" ${n?'':'disabled'} aria-label="Yukarı">↑</button><button class="sm g" data-dn="${h(p.id)}" ${n<ps.length-1?'':'disabled'} aria-label="Aşağı">↓</button>`:`<span class="badge gr">${h(fmtD(p.f?.tarih))}</span>`}<button class="lnk" data-open="${h(p.id)}" style="flex:1">${h(p.t)}</button>${p.f?.durum?`<span class="badge ${p.f.durum==='bitti'?'ok':p.f.durum==='taslak'?'gr':'bl'}">${h(p.f.durum)}</span>`:''}</li>`).join('')}</ul>`:`<div class="empty">${rs?'Henüz bölüm yok. "Yeni bölüm" ile yazmaya başlayın.':'Bu alt başlıkta sayfa yok.'}</div>`}`:'<div class="empty">Alt başlık yok. "Alt başlık aç" ile başlayın.</div>'}`}
 function editYazi(p){const isNew=!p.c||!S.items.has(p.id);p=JSON.parse(JSON.stringify(p));FORM={i:p,s:{k:'yazi'},yazi:1};
   OV.innerHTML=`<div class="ov"><form class="pane" id="frm" style="max-width:980px"><div class="row"><span class="badge gr">${h(S.cats.get(p.cat)?.name||'Yazılarım')}</span><span class="sp"></span><button type="button" class="g" data-close="1">Kapat</button></div>
   <input id="y_t" required value="${h(p.t)}" placeholder="Başlık" style="font-family:Literata,serif;font-size:26px;font-weight:650;border:0;padding:8px 0;margin-top:6px">
