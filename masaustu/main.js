@@ -197,7 +197,7 @@ function kilitAc() {
   kilit.setMenu(null);
   kilit.loadFile(path.join(__dirname, 'kilit.html'));
   kilit.once('ready-to-show', () => { kilit.show(); kilit.focus() });
-  kilit.on('closed', () => { kilit = null; if (mod === 'pasif' && win) win.setIgnoreMouseEvents(true, { forward: true }) });
+  kilit.on('closed', () => { kilit = null; if (mod === 'pasif' && win) { win.setIgnoreMouseEvents(true, { forward: true }); if (hazirGuncelleme) setTimeout(kurVeYenidenAc, 1500) } });
 }
 const kilitten = e => kilit && e.sender === kilit.webContents;
 ipcMain.handle('kilit-durum', e => kilitten(e) ? { yeni: !cfg.sifre, klasor: !!cfg.kok } : null);
@@ -224,13 +224,14 @@ async function acildi() {
 /* ---------- Sağ alttaki simge ve kısayol tuşu ---------- */
 function trayMenu() {
   if (!tray) return;
-  tray.setToolTip(mod === 'aktif' ? 'Ajanda (aktif)' : 'Ajanda (pasif) · açmak için tıklayın yahut Ctrl+Alt+A');
+  tray.setToolTip((mod === 'aktif' ? 'Ajanda (aktif)' : 'Ajanda (pasif) · açmak için tıklayın yahut Ctrl+Alt+A') + ' · sürüm ' + app.getVersion());
   tray.setContextMenu(Menu.buildFromTemplate([
     mod === 'aktif' ? { label: 'Pasif yap', click: pasif } : { label: 'Aktif et (şifre)', click: kilitAc },
     { label: 'Kütüphane klasörünü değiştir…', click: async () => { if (mod !== 'aktif') return kilitAc(); const n = await klasorSec(); if (n && win) win.webContents.reload() } },
     { label: 'Sayfayı yenile', click: () => win?.webContents.reload() },
     duvarAcik() ? { label: 'Duvar kâğıdını eski hâline getir', click: duvarEski } : { label: 'Ajanda görünümünü duvar kâğıdı yap', click: duvarAc },
     { type: 'separator' },
+    { label: 'Sürüm ' + app.getVersion() + (hazirGuncelleme ? ' (yenisi indi, kuruluyor)' : ''), enabled: false },
     { label: 'Ajanda\'dan çık', click: () => { app.isQuitting = true; app.quit() } },
   ]));
 }
@@ -272,9 +273,9 @@ function guncelle() {
     const { autoUpdater } = require('electron-updater');
     guncelleyici = autoUpdater; autoUpdater.autoDownload = true; autoUpdater.autoInstallOnAppQuit = true;
     autoUpdater.on('error', e => console.error('güncelleme:', e && e.message));
-    autoUpdater.on('update-downloaded', () => { hazirGuncelleme = true; kurVeYenidenAc() });
+    autoUpdater.on('update-downloaded', () => { hazirGuncelleme = true; trayMenu(); kurVeYenidenAc() });
     const bak = () => autoUpdater.checkForUpdates().catch(() => { });
-    setTimeout(bak, 60 * 1000); setInterval(bak, 4 * 3600 * 1000);
+    setTimeout(bak, 15 * 1000); setInterval(bak, 2 * 3600 * 1000);
   } catch (e) { console.error(e) }
 }
 
