@@ -2392,7 +2392,8 @@ function eyIsler(l,dn){
   if(l.tur==='gun')return tasksOn(dn.d).filter(x=>!x.ev&&!(x.rec&&eyL().some(k=>k.tur==='tekrar'))).sort((a,b)=>tr(a.t.f?.saat||'99',b.t.f?.saat||'99')||(a.t.c||0)-(b.t.c||0)).map(x=>({i:x.t,dn:x.dn,d:dn.d,rec:x.rec}));
   const f=l.tur==='liste'?(i=>i.f?.liste===l.id):(i=>i.f?.donem===dn.key);
   return items('eylem').filter(f).sort((a,b)=>(a.c||0)-(b.c||0)).map(i=>({i,dn:!!i.done,d:today()}))}
-function eySatir(x){return `<div class="eyt ${x.dn?'dn':''}" draggable="true" data-drag="${h(x.i.id)}"><input type="checkbox" data-tk="${h(x.i.id)}" data-d="${h(x.d)}" ${x.dn?'checked':''} aria-label="Yapıldı"><button class="lnk tt" data-etask="${h(x.i.id)}">${h(x.i.t)}</button>${x.rec&&!x.tl?'<span class="mut sm-t" title="Tekrarlayan iş">↻</span>':''}${x.i.f?.saat?`<span class="mut sm-t">${h(x.i.f.saat)}</span>`:''}${x.rec&&!x.tl?'':`<button type="button" class="eyx" data-eysil=""${h(x.i.id)}" title="Satırı sil (Çöp Kutusu'na)" aria-label="Sil">×</button>`}</div>`}
+function eyKadar(d){const x=pd(d),a=AY[x.getMonth()];return x.getFullYear()!==pd(today()).getFullYear()?`${x.getDate()} ${a} ${x.getFullYear()} tarihine kadar`:`${x.getDate()} ${a}'${/[eiöü][^aeıioöuü]*$/.test(a)?'e':'a'} kadar`}
+function eySatir(x){return `<div class="eyt ${x.dn?'dn':''}" draggable="true" data-drag="${h(x.i.id)}"><input type="checkbox" data-tk="${h(x.i.id)}" data-d="${h(x.d)}" ${x.dn?'checked':''} aria-label="Yapıldı"><button class="lnk tt" data-etask="${h(x.i.id)}">${h(x.i.t)}</button>${x.rec&&!x.tl?'<span class="mut sm-t" title="Tekrarlayan iş">↻</span>':''}${x.i.f?.saat?`<span class="mut sm-t">${h(x.i.f.saat)}</span>`:''}${x.rec&&x.i.f?.son?`<span class="mut sm-t" title="Bu tarihten sonra tekrar etmez">${h(eyKadar(x.i.f.son))}</span>`:''}${x.rec&&!x.tl?'':`<button type="button" class="eyx" data-eysil="${h(x.i.id)}" title="Satırı sil (Çöp Kutusu'na)" aria-label="Sil">×</button>`}</div>`}
 function renderEylem(){
   const t=today(),L=eyL();
   const over=items('eylem').filter(x=>!x.f?.tekrar&&!x.done&&x.f?.tarih&&x.f.tarih<t);
@@ -2452,7 +2453,8 @@ function editTask(t,pre={}){const isNew=!t;t=t?JSON.parse(JSON.stringify(t)):{id
   OV.innerHTML=`<div class="ov"><form class="pane" id="frm">${datalists()}<div class="row"><h2>${isNew?'Yeni iş':'İşi düzenle'}</h2><span class="sp"></span><button type="button" class="g" data-close="1">Vazgeç</button></div>
   <div class="fg" style="margin-top:14px"><label class="w">İş<input id="t_t" required value="${h(t.t)}"></label>
   <label>Tekrar<select id="t_rec"><option value="">Tek sefer</option>${[['gunluk','Her gün'],['haftaici','Hafta içi'],['haftalik','Haftanın belli günleri']].map(([k,l])=>`<option value="${k}" ${f.tekrar===k?'selected':''}>${l}</option>`).join('')}</select></label>
-  <label>Tarih (tek seferse) / başlangıç<input type="date" id="t_d" value="${h(f.tekrar?f.bas||'':f.tarih||'')}"></label>
+  <label>Tarih (tek seferse) / tekrarın başlangıcı<input type="date" id="t_d" value="${h(f.tekrar?f.bas||'':f.tarih||'')}"></label>
+  <label>Tekrarın bitişi (boşsa süresiz)<input type="date" id="t_son" value="${h(f.son||'')}"></label>
   <label>Saat (boşsa saatsiz)<input type="time" id="t_s" value="${h(f.saat||'')}"></label>
   <label>Süre hedefi (dakika)<input type="number" id="t_m" value="${h(f.sure||'')}" min="0"></label>
   <label class="w">Günler (haftalık tekrar)<span class="row">${[1,2,3,4,5,6,0].map(g=>`<label class="fl ck" style="font-size:14px"><input type="checkbox" data-g="${g}" ${(f.gunler||[]).includes(g)?'checked':''}>${['Paz','Pzt','Sal','Çar','Per','Cum','Cmt'][g]}</label>`).join('')}</span></label>
@@ -2461,7 +2463,8 @@ function editTask(t,pre={}){const isNew=!t;t=t?JSON.parse(JSON.stringify(t)):{id
   <div class="row" style="margin-top:16px">${!isNew?'<button type="button" class="g" id="delItem" style="color:var(--acc)">Sil</button>':''}<span class="sp"></span><button class="p" type="submit">Kaydet</button></div></form></div>`}
 async function submitTask(e){e.preventDefault();const t=FORM.i;t.t=$('#t_t').value.trim();if(!t.t)return;const rec=$('#t_rec').value;const d=$('#t_d').value;
   t.f={...t.f,tekrar:rec,saat:$('#t_s').value,sure:$('#t_m').value?+$('#t_m').value:'',gunler:[...document.querySelectorAll('[data-g]')].filter(x=>x.checked).map(x=>+x.dataset.g)};
-  if(rec){t.f.bas=d||today();delete t.f.tarih;delete t.f.donem;delete t.f.liste}else{if(d||!(t.f.donem||t.f.liste))t.f.tarih=d||today();delete t.f.bas}
+  const son=$('#t_son').value;if(rec&&son&&son<(d||today())){toast('Bitiş tarihi başlangıçtan önce olamaz');return}
+  if(rec){t.f.bas=d||today();if(son)t.f.son=son;else delete t.f.son;delete t.f.tarih;delete t.f.donem;delete t.f.liste}else{if(d||!(t.f.donem||t.f.liste))t.f.tarih=d||today();delete t.f.bas}
   const rv=$('#t_ref').value.trim();t.f.ref=rv?(items().find(i=>low(short(i.t))===low(rv))?.id||''):'';t.note=$('#t_n').value;closeOv();await saveItem(t);toast('Kaydedildi')}
 
 /* ---------- Not ---------- */
