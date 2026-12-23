@@ -1487,6 +1487,7 @@ const KPKEN=['n','s','e','w','ne','nw','se','sw'];/* kullanıcı: her kenar ve k
 /* Her alana ayrı görünüş (kullanıcı istedi: "her alanı farklı renk farklı yazı yapabilmeliyim"): meta gorunum.par[alan] */
 const SKL=[['','Dikdörtgen'],['yuv','Yuvarlak köşe'],['oval','Oval'],['kemer','Kemer'],['besgen','Beşgen'],['altigen','Altıgen']];
 const SKP={besgen:'polygon(50% 0,100% 36%,81% 100%,19% 100%,0 36%)',altigen:'polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)'};
+const kdrVars=(k,c)=>{const z=c.kk||(gorM().all||{}).kk||(k==='etk'?'#3e3626':'#f8f2e7');return lum(z)<.5?'#f4efe6':'#3e3626'};
 function parStil(k){const c=(gorM().par||{})[k]||{},A=gorM().all||{},cl=[],st=[];const v=(n,x)=>st.push(`${n}:${x}`);
   /* kullanıcı istedi: kutu biçimi (şekil, iç çerçeve) her kutuda; genel ayar ⚙ > Görünüm, tek tek ⋯ > Düzenle */
   const sk=(c.sk==='_'?'':c.sk)??A.sk??'',ic=c.ic??A.ic,icw=c.icw??A.icw??0;if(sk){cl.push('ps-sk-'+sk);if(SKP[sk]){cl.push('ps-skp');v('--sk',SKP[sk]);v('--skb',(c.kw??A.kw)===0?'transparent':(c.kb||A.kb||'#b3261e'));v('--skw',((c.kw??A.kw??1)||0)+'px')}}
@@ -1500,6 +1501,13 @@ function parStil(k){const c=(gorM().par||{})[k]||{},A=gorM().all||{},cl=[],st=[]
   if(c.uk&&d){cl.push('ps-uk');v('--p-uk',c.uk);if(!c.ur){cl.push('ps-ur');v('--p-ur',lum(c.uk)<.5?'#f4efe6':'#1d1d1b')}}if(c.ur){cl.push('ps-ur');v('--p-ur',c.ur)}if(c.uf){cl.push('ps-uf');v('--p-uf',c.uf)}if(c.uB)cl.push('ps-uB');if(c.uI)cl.push('ps-uI');
   if(c.yf){cl.push('ps-'+d+'yf');v('--p-yf',c.yf)}if(c.yr){cl.push('ps-'+d+'yr');v('--p-yr',c.yr)}if(c.bf){cl.push('ps-bf');v('--p-bf',c.bf)}if(c.br){cl.push('ps-br');v('--p-br',c.br)}
   if(c.yk)cl.push('ps-'+d+'yk');if(c.yi)cl.push('ps-'+d+'yi');if(c.bk)cl.push('ps-bk');if(c.bi)cl.push('ps-bi');if(c.yb&&c.yb!==100){cl.push('ps-yb');v('--p-z',c.yb/100)}
+  /* kullanıcı istedi: kutunun her parçası Düzenle'den (kartlar, seçili sekme, desen) */
+  if(c.ck){cl.push('ps-ck');v('--p-ck',hexA(c.ck,(c.cko??100)/100))}
+  if(c.cb||c.cbw!=null){cl.push('ps-cb');v('--p-cb',c.cbw===0?'0 solid transparent':`${c.cbw??1}px solid ${c.cb||'#b3261e'}`)}
+  if(c.cr){cl.push('ps-cr');v('--p-cr',c.cr)}if(c.ct){cl.push('ps-ct');v('--p-ct',c.ct)}if(c.so){cl.push('ps-so');v('--p-so',c.so)}
+  if(c.cw){cl.push('ps-cw');v('--p-cw',c.cw+'px')}if(c.cg){cl.push('ps-cg');v('--p-cg',`100/${c.cg}`)}
+  if(c.crd!=null){cl.push('ps-crd');v('--p-crd',c.crd+'px')}if(c.cgp!=null){cl.push('ps-cgp');v('--p-cgp',c.cgp+'px')}
+  if(c.kd){const u=desenUrl(c.kd,c.kdr||kdrVars(k,c),c.kdo,c.kds);if(u){cl.push('ps-kd');v('--p-kdi',"url('"+u.url.slice(5,-2).replace(/[()']/g,x=>({'(':'%28',')':'%29',"'":'%27'})[x])+"')");v('--p-kds',u.size)}}
   return {cl:cl.join(' '),st:st.join(';').replace(/"/g,'')}}
 async function parSave(k,patch,temizle){const m=JSON.parse(JSON.stringify(gorM()));m.par=m.par||{};if(temizle)delete m.par[k];else{const t=m.par[k]=m.par[k]||{};for(const [x,y] of Object.entries(patch)){if(y===''||y==null)delete t[x];else t[x]=y}}
   S.meta.set('gorunum',m);render();await saveMeta('gorunum',m)}
@@ -1511,10 +1519,11 @@ function parEf(k){const P=document.querySelector(`.kapak .kpar[data-par="${k}"]`
   const zemin=e=>{for(let x=e;x;x=x.parentElement){const c=rgb(getComputedStyle(x).backgroundColor);if(c&&c[3]>.95)return c}return [246,236,212,1]};
   const hx=(v,e)=>{const c=rgb(v);if(!c||c[3]<.05)return '';const z=c[3]<1?zemin(e.parentElement||e):c;return '#'+[0,1,2].map(i=>Math.round(c[i]*c[3]+z[i]*(1-c[3])).toString(16).padStart(2,'0')).join('')};
   const cs=(x,pr)=>{const e=typeof x==='string'?q(x):x;return e?hx(getComputedStyle(e)[pr],e):''};
-  const S={klasor:['.tile','.tile b','.tile span','.tile b'],devam:['.box','.box>h3','ul.l li .lnk, .box p, .box','.box>h3'],etk:['.evs','.evs h3','.ev .lnk, .evs p, .evs','.evs>.row'],takvim:['.d:not(.dkare)','.tkust h2','.d b','.tkust']}[k]||[];
+  const S={klasor:['.tile','.tile b','.tile span','.tile b'],devam:['.box','.box>h3','ul.l li .lnk, .box p, .box','.box>h3'],etk:['.evs','.etsek>button.on, .evs h3','.ev .lnk, .evs p, .evs','.evs>.row'],takvim:['.d:not(.dkare)','.tkust h2','.d b','.tkust']}[k]||[];
   const pick=s=>s&&s.split(',').map(x=>q(x.trim())).find(Boolean);
   return {kk:cs(pick(S[0]),'backgroundColor'),kb:cs(pick(S[0]),'borderTopColor'),br:cs(pick(S[1]),'color'),yr:cs(pick(S[2]),'color'),uk:cs(pick(S[3]),'backgroundColor'),bl:cs(pick(S[3]),'borderBottomColor')||cs('.tkust .tabs button.on','borderBottomColor'),
-    ur:cs('.tkust b','color'),lc:cs('ul.l li','borderBottomColor')||cs('.ev','borderTopColor')}}
+    ur:cs('.tkust b','color'),lc:cs('ul.l li','borderBottomColor')||cs('.ev','borderTopColor'),
+    ck:cs('.etk1','backgroundColor'),cb:cs('.etk1','borderTopColor'),cr:cs('.etk1 .etad','color'),ct:cs('.etk1 .ettr','color'),so:cs('.etsek>button.on','borderBottomColor')}}
 function parDlg(k,btn){document.querySelector('.pgor')?.remove();const W=document.createElement('div');W.className='pgor';document.body.appendChild(W);
   const ciz=()=>{const c=(gorM().par||{})[k]||{},ef=parEf(k);/* uygulamalardaki gibi: pencere her zaman ekrandaki gerçek rengi gösterir; elle verilen renkte ↺ ile genele dönülür */
     const rb=(key,val,t)=>{const v=c[key]&&c[key]!=='yok'?c[key]:(ef[key]||val);return `<span class="pcb"><button type="button" class="gcb" data-pc="${key}" data-v="${h(v)}" style="background:${h(v)}" title="${t}${c[key]?'':' (şu an genel ayardan)'}"></button>${c[key]?`<i class="prs" data-prs="${key}" title="Bu rengi kaldır, genel ayara dön">↺</i>`:''}</span>`};
@@ -1523,10 +1532,20 @@ function parDlg(k,btn){document.querySelector('.pgor')?.remove();const W=documen
     W.innerHTML=`<div class="rkh"><b style="font-size:14px">${h(parAd(k))}: görünüş</b><span class="sp"></span><button type="button" class="sm p" data-pok="1">Tamam</button></div>
     <div class="pgr">${k==='takvim'?'<b class="pgh">Günler</b>':`<b class="pgh">Başlık</b><span>Zemin</span>${rb('uk',c.uk||'#f8f2e7','Başlığın zemin rengi')}<span class="gkos"></span>
     <span>Yazı</span>${rb('br',c.br||'#1d1d1b','Başlığın yazı rengi')}<span class="gkos">${sel('bf')}${tg('bk','<b>K</b>','Kalın')}${tg('bi','<i>E</i>','Eğik')}</span>
-    <span>Çizgi</span>${rb('bl',c.bl||'#b3261e','Başlık şeridindeki çizgilerin rengi')}<span class="gkos">${[0,1,2,3].map(n=>`<button type="button" class="gkw ${c.bl!=null&&(c.blw??1)===n?'on':''}" data-pbw="${n}">${n?n+' px':'Yok'}</button>`).join('')}</span><b class="pgh">Kutu içi</b>`}<span>Kutu</span>${rb('kk',c.kk||'#f8f2e7','Kutu rengi')}<label class="gkos" title="Saydamlık">${c.kk?`<input type="range" min="30" max="100" step="2" value="${c.ko??100}" data-pr="ko">`:'<small class="mut">renk seçince saydamlık</small>'}</label>
+    <span>Çizgi</span>${rb('bl',c.bl||'#b3261e','Başlık şeridindeki çizgilerin rengi')}<span class="gkos">${[0,1,2,3].map(n=>`<button type="button" class="gkw ${c.bl!=null&&(c.blw??1)===n?'on':''}" data-pbw="${n}">${n?n+' px':'Yok'}</button>`).join('')}</span>${k==='etk'?`<span>Seçili sekme</span>${rb('so',c.so||'#1d1d1b','Seçili sekmenin yazısı ve alt çizgisi')}<span class="gkos"></span>`:''}<b class="pgh">Kutu içi</b>`}<span>Kutu</span>${rb('kk',c.kk||'#f8f2e7','Kutu rengi')}<label class="gkos" title="Saydamlık">${c.kk?`<input type="range" min="30" max="100" step="2" value="${c.ko??100}" data-pr="ko">`:'<small class="mut">renk seçince saydamlık</small>'}</label>
     <span>Çerçeve</span>${rb('kb',c.kb||'#b3261e','Çerçeve rengi')}<span class="gkos">${[0,1,2,3].map(n=>`<button type="button" class="gkw ${(c.kw??(c.kb?1:-1))===n?'on':''}" data-pw="${n}">${n?n+' px':'Yok'}</button>`).join('')}</span>
     <span>Yazı</span>${rb('yr',c.yr||'#1d1d1b','Yazı rengi')}<span class="gkos">${sel('yf')}${tg('yk','<b>K</b>','Kalın')}${tg('yi','<i>E</i>','Eğik')}</span>
     ${k!=='klasor'&&k!=='takvim'?`<span>Satır çizgisi</span>${rb('lc',c.lc&&c.lc!=='yok'?c.lc:'#d8cab0','Satırlar arasındaki çizginin rengi')}<span class="gkos">${[0,1,2,3].map(n=>`<button type="button" class="gkw ${c.lc&&((c.lc==='yok'||c.lcw===0)?0:(c.lcw||1))===n?'on':''}" data-plw="${n}">${n?n+' px':'Yok'}</button>`).join('')}</span>`:''}
+    <span>Desen</span><span></span><span class="gkos"><select data-pds="1"><option value="">Desen yok</option>${DESEN.map(([id,ad])=>`<option value="${id}" ${c.kd===id?'selected':''}>${h(ad)}</option>`).join('')}</select></span>
+    ${c.kd?`<span>Desen rengi</span>${rb('kdr',c.kdr||kdrVars(k,c),'Desenin rengi')}<span class="gkos"><label title="Yoğunluk">Yoğunluk <input type="range" min="5" max="100" step="5" value="${c.kdo??35}" data-pr="kdo"></label><label title="Ölçek">Ölçek <input type="range" min="40" max="300" step="10" value="${c.kds||100}" data-pr="kds"></label></span>`:''}
+    ${k==='etk'?`<b class="pgh">Kartlar</b><span>Zemin</span>${rb('ck',c.ck||'#f8f2e7','Kartların zemin rengi')}<label class="gkos" title="Saydamlık">${c.ck?`<input type="range" min="0" max="100" step="5" value="${c.cko??100}" data-pr="cko">`:'<small class="mut">renk seçince saydamlık</small>'}</label>
+    <span>Çerçeve</span>${rb('cb',c.cb||'#b3261e','Kartların çerçeve rengi')}<span class="gkos">${[0,1,2,3].map(n=>`<button type="button" class="gkw ${(c.cbw??(c.cb?1:-1))===n?'on':''}" data-pcw="${n}">${n?n+' px':'Yok'}</button>`).join('')}</span>
+    <span>Ad</span>${rb('cr',c.cr||'#1d1d1b','Etkinlik adının rengi')}<span class="gkos"></span>
+    <span>Tarih</span>${rb('ct',c.ct||'#1d1d1b','Tarihin rengi')}<span class="gkos"></span>
+    <span>Genişlik</span><span></span><label class="gkos"><input type="range" min="100" max="360" step="10" value="${c.cw||150}" data-pr="cw" data-u="px"><b>${c.cw||150} px</b></label>
+    <span>Görsel boyu</span><span></span><label class="gkos"><input type="range" min="30" max="120" step="5" value="${c.cg||62}" data-pr="cg"><b>%${c.cg||62}</b></label>
+    <span>Köşe</span><span></span><label class="gkos"><input type="range" min="0" max="20" step="1" value="${c.crd??4}" data-pr="crd" data-u="px"><b>${c.crd??4} px</b></label>
+    <span>Ara boşluk</span><span></span><label class="gkos"><input type="range" min="0" max="30" step="1" value="${c.cgp??8}" data-pr="cgp" data-u="px"><b>${c.cgp??8} px</b></label>`:''}
     ${k==='takvim'?`<b class="pgh">Üst şerit</b><span>Zemin</span>${rb('uk',c.uk||'#f8f2e7','Üst şeridin zemin rengi')}<span class="gkos"></span>
     <span>Yazı</span>${rb('ur',c.ur||'#1d1d1b','Üst şeridin yazı rengi')}<span class="gkos">${sel('uf')}${tg('uB','<b>K</b>','Kalın')}${tg('uI','<i>E</i>','Eğik')}</span>
     <span>Çizgi</span>${rb('bl',c.bl||'#b3261e','Başlık şeridindeki çizgilerin rengi')}<span class="gkos">${[0,1,2,3].map(n=>`<button type="button" class="gkw ${c.bl!=null&&(c.blw??1)===n?'on':''}" data-pbw="${n}">${n?n+' px':'Yok'}</button>`).join('')}</span>`:''}
@@ -1536,14 +1555,16 @@ function parDlg(k,btn){document.querySelector('.pgor')?.remove();const W=documen
     <div class="row" style="margin-top:6px"><button type="button" class="sm" data-pgen="1">Genel ayara döndür</button><span class="sp"></span><small class="mut">Öteki alanlar değişmez.</small></div>`;
     W.querySelectorAll('[data-pc]').forEach(b=>b.onclick=()=>{let son=null;renkSec(b,b.dataset.v,x=>{son=x;b.style.background=x;parSave(k,{[b.dataset.pc]:x,...(b.dataset.pc==='kb'&&c.kw==null?{kw:1}:{})})},()=>{if(son)ciz()},gorCfg('home').ki)});
     W.querySelectorAll('[data-pt]').forEach(b=>b.onclick=async()=>{await parSave(k,{[b.dataset.pt]:c[b.dataset.pt]?'':1});ciz()});
-    W.querySelectorAll('[data-prs]').forEach(b=>b.onclick=async()=>{const x=b.dataset.prs,p={[x]:''};if(x==='kk')p.ko='';if(x==='kb')p.kw='';if(x==='bl')p.blw='';await parSave(k,p);ciz()});
+    W.querySelectorAll('[data-prs]').forEach(b=>b.onclick=async()=>{const x=b.dataset.prs,p={[x]:''};if(x==='kk')p.ko='';if(x==='kb')p.kw='';if(x==='bl')p.blw='';if(x==='ck')p.cko='';if(x==='cb')p.cbw='';await parSave(k,p);ciz()});
     W.querySelectorAll('[data-pbw]').forEach(b=>b.onclick=async()=>{await parSave(k,{blw:+b.dataset.pbw,bl:c.bl||'#b3261e'});ciz()});
     W.querySelectorAll('[data-pt0b]').forEach(b=>b.onclick=async()=>{await parSave(k,{bl:'',blw:''});ciz()});
     W.querySelectorAll('[data-plw]').forEach(b=>b.onclick=async()=>{const n=+b.dataset.plw;await parSave(k,{lcw:n,lc:c.lc&&c.lc!=='yok'?c.lc:(parEf(k).lc||'#d8cab0')});ciz()});
     W.querySelectorAll('[data-pt0]').forEach(b=>b.onclick=async()=>{await parSave(k,{[b.dataset.pt0]:''});ciz()});
     W.querySelectorAll('[data-pw]').forEach(b=>b.onclick=async()=>{await parSave(k,{kw:+b.dataset.pw,kb:c.kb||'#b3261e'});ciz()});
+    W.querySelectorAll('[data-pcw]').forEach(b=>b.onclick=async()=>{await parSave(k,{cbw:+b.dataset.pcw,cb:c.cb||'#b3261e'});ciz()});
+    W.querySelectorAll('[data-pds]').forEach(x=>x.onchange=async()=>{await parSave(k,x.value?{kd:x.value}:{kd:'',kdr:'',kdo:'',kds:''});ciz()});
     W.querySelectorAll('[data-pf]').forEach(x=>x.onchange=()=>parSave(k,{[x.dataset.pf]:x.value}));
-    W.querySelectorAll('[data-pr]').forEach(x=>{x.oninput=()=>{const l=x.nextElementSibling;if(l?.tagName==='B')l.textContent='%'+x.value};x.onchange=()=>parSave(k,{[x.dataset.pr]:x.dataset.pr==='yb'&&+x.value===100?'':+x.value})});
+    W.querySelectorAll('[data-pr]').forEach(x=>{x.oninput=()=>{const l=x.nextElementSibling;if(l?.tagName==='B')l.textContent=x.dataset.u?x.value+' '+x.dataset.u:'%'+x.value};x.onchange=()=>parSave(k,{[x.dataset.pr]:x.dataset.pr==='yb'&&+x.value===100?'':+x.value})});
     W.querySelector('[data-pgen]').onclick=async()=>{await parSave(k,{},true);ciz()};
     W.querySelector('[data-psk]').onchange=async e=>{await parSave(k,{sk:e.target.value});ciz()};
     W.querySelectorAll('[data-piw]').forEach(b=>b.onclick=async()=>{await parSave(k,{icw:+b.dataset.piw,ic:c.ic||'#9a5a36'});ciz()});
@@ -3726,7 +3747,21 @@ header.top .hr1{height:30px!important}
 .tkpp .tkdz{font-size:16px!important;padding:0 8px!important}.tkpp .tkkapa{position:absolute;right:10px;top:8px;z-index:3;min-height:0!important;padding:0 8px!important;font-size:22px!important;line-height:1.2;background:transparent!important;border:0!important;color:inherit!important;cursor:pointer}
 .tkpp .tk2b>.hw.tk2h{display:grid!important;grid-template-columns:repeat(4,var(--s,110px))!important;grid-auto-rows:var(--s,110px);gap:8px;justify-content:center;align-content:center;height:100%}
 .tkpp .tk2b>.tk2h>.d{min-height:0!important;height:var(--s)!important;overflow:hidden;color:#1d1d1b;font-size:13px}
-.etk2>.etsek>button[data-tkpen]{opacity:.75}.etk2>.etsek>button[data-tkpen]:hover{opacity:1}
+.etk2>.etsek>button[data-tkpen]{opacity:.75}
+main .kapak .kpar.ps-br.ps-br .etsek>button{color:var(--p-br)!important}
+main .kapak .kpar.ps-bf.ps-bf .etsek>button{font-family:var(--p-bf)!important}
+main .kapak .kpar.ps-bk.ps-bk .etsek>button{font-weight:800!important}
+main .kapak .kpar.ps-bi.ps-bi .etsek>button{font-style:italic!important}
+main .kapak .kpar.ps-so.ps-so .etsek>button.on{color:var(--p-so)!important;border-bottom-color:var(--p-so)!important;opacity:1}
+main .kpar.ps-ck.ps-ck .etk1{background:var(--p-ck)!important}
+main .kpar.ps-cb.ps-cb .etk1{border:var(--p-cb)!important}
+main .kpar.ps-cr.ps-cr .etk1 .etad{color:var(--p-cr)!important}
+main .kpar.ps-ct.ps-ct .etk1 .ettr{color:var(--p-ct)!important;opacity:1}
+main .kpar.ps-cw.ps-cw .etpano{grid-template-columns:repeat(auto-fill,minmax(min(100%,var(--p-cw)),1fr))!important}
+main .kpar.ps-cg.ps-cg .etk1.gorsel img{aspect-ratio:var(--p-cg)!important}
+main .kpar.ps-crd.ps-crd .etk1{border-radius:var(--p-crd)!important}
+main .kpar.ps-cgp.ps-cgp .etpano{gap:var(--p-cgp)!important}
+main .kpar.ps-kd.ps-kd :is(.tile,.box,.d,.evs,.kpadd),main .kpar.ps-kd.ps-kd.evs{background-image:var(--p-kdi)!important;background-size:var(--p-kds)!important;background-repeat:repeat!important}.etk2>.etsek>button[data-tkpen]:hover{opacity:1}
 header.top .hgeri,.geri,button.geri{min-height:0!important;height:20px!important;width:auto!important;padding:0 5px!important;font-size:16px!important;line-height:1!important;background:transparent!important;border:0!important;box-shadow:none!important;opacity:.7;cursor:pointer}
 header.top .hgeri{color:inherit!important}header.top .hgeri:hover,.geri:hover{opacity:1}
 header.top a.home{font-size:21px!important;letter-spacing:.02em;font-weight:600}
