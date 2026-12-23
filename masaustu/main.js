@@ -348,7 +348,9 @@ function guncelle() {
   if (!app.isPackaged) return;
   try {
     const { autoUpdater } = require('electron-updater');
-    guncelleyici = autoUpdater; autoUpdater.autoDownload = true; autoUpdater.autoInstallOnAppQuit = true;
+    guncelleyici = autoUpdater; autoUpdater.autoDownload = true;
+    // Programdan çıkınca kurulum YAPILMAZ: çıkıştan hemen sonra program yeniden açılınca kurulum onu kapatıyordu (kullanıcı: "şifreyi bile giremiyorum, kapatıyor kendini"). Kurulum yalnız bilgisayar boştayken yapılır ve program kendiliğinden yeniden açılır.
+    autoUpdater.autoInstallOnAppQuit = false;
     autoUpdater.on('checking-for-update', () => gYaz('Güncelleme denetleniyor…'));
     autoUpdater.on('update-not-available', () => gYaz('Güncel (' + saat() + ' denetlendi)'));
     autoUpdater.on('update-available', i => gYaz('Yeni sürüm ' + (i && i.version || '') + ' iniyor…'));
