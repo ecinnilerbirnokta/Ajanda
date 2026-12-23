@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-97">
+<meta name="ktp-surum" content="ktp-98">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -4221,6 +4221,16 @@ document.addEventListener('keydown',e=>{if(V.sec!=='home'||e.target.closest?.('i
   if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='a'){e.preventDefault();e.stopImmediatePropagation();V.ksec=new Set(kpTileKeys());bSecBoya();toast(V.ksec.size+' klasör seçildi; birini sürükleyin yahut ⋯ > Biçimlendir')}
   else if(e.key==='Escape'&&V.ksec.size&&!document.querySelector('.bpan,.rks2,#sagMenu')){kpSecTemizle()}
   else if(V.ksec.size&&kpSerbest()&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();const {W,H}=kapakBoyut(),st=e.shiftKey?10:1,T=JSON.parse(JSON.stringify(kpTp()));for(const k of V.ksec){const r=T[k];if(!r)continue;if(e.key==='ArrowLeft')r.x=Math.max(0,r.x-st/W*100);if(e.key==='ArrowRight')r.x=Math.min(100-r.w,r.x+st/W*100);if(e.key==='ArrowUp')r.y=Math.max(0,r.y-st/H*100);if(e.key==='ArrowDown')r.y=Math.min(100-r.h,r.y+st/H*100);r.x=+r.x.toFixed(2);r.y=+r.y.toFixed(2)}kpTpYaz(T,1,'Oklarla taşıma');bicimTazele()}},true);
+/* TOPLU BOYUTLAMA (kullanıcı: "klasörleri toplu boyutlandırırken mesafeler de aynı oranla olmalı, üst üste biniyor"): seçili kutular grup olarak ölçeklenir; sürüklenen kutunun büyüme oranı hepsine, aralara ve konumlara uygulanır (karşı kenar sabit). */
+function grupBoy(kim,T0,T,ana,ax,dx,dy,mn,kil,ust){const a=T0[ana];if(!a)return false;const L=kim.filter(k=>T0[k]);if(L.length<2)return false;
+  const bx0=Math.min(...L.map(k=>T0[k].x)),by0=Math.min(...L.map(k=>T0[k].y)),bx1=Math.max(...L.map(k=>T0[k].x+T0[k].w)),by1=Math.max(...L.map(k=>T0[k].y+T0[k].h));
+  let sx=1,sy=1;if(ax.includes('e'))sx=(a.w+dx)/a.w;if(ax.includes('w'))sx=(a.w-dx)/a.w;if(ax.includes('s'))sy=(a.h+dy)/a.h;if(ax.includes('n'))sy=(a.h-dy)/a.h;
+  if(kil){const f=Math.abs(sx-1)>Math.abs(sy-1)?sx:sy;sx=sy=f}
+  const enk=Math.min(...L.map(k=>T0[k].w)),enh=Math.min(...L.map(k=>T0[k].h));sx=Math.max(sx,mn.w/enk);sy=Math.max(sy,mn.h/enh);
+  const W=bx1-bx0,H=by1-by0;const ux=ust?.x??100,uy=ust?.y??Infinity;if(ax.includes('e'))sx=Math.min(sx,(ux-bx0)/W);if(ax.includes('w'))sx=Math.min(sx,bx1/W);if(ax.includes('s'))sy=Math.min(sy,(uy-by0)/H);if(ax.includes('n'))sy=Math.min(sy,by1/H);
+  const yx=ax.includes('w')?bx1:bx0,yy=ax.includes('n')?by1:by0;
+  for(const k of L){const o=T0[k],r=T[k];const nx=ax.includes('e')||ax.includes('w')?yx+(o.x-yx)*sx:o.x,ny=ax.includes('s')||ax.includes('n')?yy+(o.y-yy)*sy:o.y,nw=ax.includes('e')||ax.includes('w')?o.w*sx:o.w,nh=ax.includes('s')||ax.includes('n')?o.h*sy:o.h;
+    Object.assign(r,{x:+Math.max(0,nx).toFixed(2),y:+Math.max(0,ny).toFixed(2),w:+nw.toFixed(2),h:+nh.toFixed(2)})}return true}
 /* sürükleyerek taşıma ve kenarlardan boyutlama (seçiliyse hepsi birlikte), hizalama kılavuzları */
 document.addEventListener('pointerdown',e=>{if(V.sec!=='home'||e.button!==0||V.boyaci)return;const ten=e.target.closest?.('.kptk');const t=e.target.closest?.('.kapak .tile[data-tk], .kapak .kpt');if(!t||e.target.closest('.uc3,.kplogo,.kpk,.kptut')||(e.ctrlKey||e.metaKey||e.shiftKey))return;if(!kapakDuz())return;
   const x0=e.clientX,y0=e.clientY;let bas=false,kim=null,T0=null,K=null,ax=ten?.dataset.kax||'';const id=e.pointerId;
@@ -4230,6 +4240,7 @@ document.addEventListener('pointerdown',e=>{if(V.sec!=='home'||e.button!==0||V.b
     const dx=(ev.clientX-x0)/K.width*100,dy=(ev.clientY-y0)/K.height*100,T=JSON.parse(JSON.stringify(T0));
     if(!ax){/* taşıma: kılavuza yapış */let ddx=dx,ddy=dy;const g=kpKilavuz(kim,T0,dx,dy,K);ddx=g.dx;ddy=g.dy;
       for(const k of kim){const r=T[k];if(!r)continue;r.x=+Math.max(0,Math.min(100-r.w,T0[k].x+ddx)).toFixed(2);r.y=+Math.max(0,Math.min(100-r.h,T0[k].y+ddy)).toFixed(2)}}
+    else if(kim.length>1&&grupBoy(kim,T0,T,(t.dataset.kpt||t.dataset.tk||'+'),ax,dx,dy,{w:30/K.width*100,h:24/K.height*100},yzKay('oran')&&ax.length===2,{x:100,y:100})){}
     else{const mn={w:30/K.width*100,h:24/K.height*100},kil=yzKay('oran')&&ax.length===2;for(const k of kim){const a=T0[k],r=T[k];if(!a)continue;let {x,y,w,h:hh}=a;
       if(ax.includes('e'))w=Math.max(mn.w,a.w+dx);if(ax.includes('s'))hh=Math.max(mn.h,a.h+dy);if(ax.includes('w')){w=Math.max(mn.w,a.w-dx);x=a.x+a.w-w}if(ax.includes('n')){hh=Math.max(mn.h,a.h-dy);y=a.y+a.h-hh}
       if(kil){const o=a.w/a.h;if(Math.abs(w-a.w)>Math.abs(hh-a.h)*o)hh=w/o;else w=hh*o;if(ax.includes('w'))x=a.x+a.w-w;if(ax.includes('n'))y=a.y+a.h-hh}
@@ -4320,6 +4331,7 @@ document.addEventListener('pointerdown',e=>{if(!V.sec||V.sec==='home')return;V.a
       if(!V.asec.has(id0))V.asec=new Set([id0]);kim=[...V.asec];T0=JSON.parse(JSON.stringify(aklTp()));B=document.querySelector('#main .akl').getBoundingClientRect();aklBoya();document.body.classList.add('kptasiyor')}
     if(!T0)return;const dx=(ev.clientX-x0)/B.width*100,dy=ev.clientY-y0,T=JSON.parse(JSON.stringify(T0));
     if(!ax){const g=aklKilavuz(kim,T0,dx,dy,B);for(const k of kim){const r=T[k];if(!r)continue;r.x=+Math.max(0,Math.min(100-r.w,T0[k].x+g.dx)).toFixed(2);r.y=Math.max(0,Math.round(T0[k].y+g.dy))}}
+    else if(kim.length>1&&grupBoy(kim,T0,T,id0,ax,dx,dy,{w:70/B.width*100,h:40},yzKay('oran')&&ax.length===2,{x:100,y:Infinity})){for(const k of kim){const r=T[k];if(r){r.y=Math.round(r.y);r.h=Math.round(r.h)}}}
     else{const mn={w:70/B.width*100,h:40},kil=yzKay('oran')&&ax.length===2;for(const k of kim){const a=T0[k],r=T[k];if(!a)continue;let {x,y,w,h:hh}=a;const dxp=dx;
       if(ax.includes('e'))w=Math.max(mn.w,a.w+dxp);if(ax.includes('s'))hh=Math.max(mn.h,a.h+dy);if(ax.includes('w')){w=Math.max(mn.w,a.w-dxp);x=a.x+a.w-w}if(ax.includes('n')){hh=Math.max(mn.h,a.h-dy);y=a.y+a.h-hh}
       if(kil){const o=(a.w*B.width/100)/a.h;const wp=w*B.width/100;if(Math.abs(w-a.w)*B.width/100>Math.abs(hh-a.h)*o)hh=wp/o;else w=hh*o/B.width*100;if(ax.includes('w'))x=a.x+a.w-w;if(ax.includes('n'))y=a.y+a.h-hh}
