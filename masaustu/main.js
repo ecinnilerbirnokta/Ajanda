@@ -6,6 +6,8 @@ const path = require('path'), fs = require('fs'), fsp = fs.promises, crypto = re
 const ADRES = process.env.AJANDA_ADRES || 'https://ecinnilerbirnokta.github.io/Ajanda/';
 const KISAYOL = 'Control+Alt+A';
 const IKON = path.join(__dirname, 'icon.png');
+// Bilgisayar açılırken başlatıldıysa (oturum açılışı) şifre sorulmaz, doğrudan pasif fon olarak gelir.
+const BASLANGIC = process.argv.includes('--baslangic');
 
 if (process.env.AJANDA_VERI) app.setPath('userData', process.env.AJANDA_VERI);
 if (!app.requestSingleInstanceLock()) { app.quit(); return }
@@ -115,9 +117,11 @@ function anaPencere() {
   win.setMenu(null);
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:|^mailto:/i.test(url)) shell.openExternal(url); return { action: 'deny' } });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(ADRES)) { e.preventDefault(); if (/^https?:/i.test(url)) shell.openExternal(url) } });
-  win.webContents.on('did-fail-load', (e, code, desc, url, main) => { if (main && code !== -3) setTimeout(() => win && !win.isDestroyed() && win.loadURL(ADRES), 5000) });
+  win.webContents.on('did-fail-load', (e, code, desc, url, main) => { if (main && code !== -3) setTimeout(() => win && !win.isDestroyed() && win.loadURL(ADRES), 2000) });
   win.webContents.on('did-finish-load', () => win.webContents.send('mod', mod));
   win.loadURL(ADRES);
+  // Sayfanın yüklenmesi beklenmez: pencere hemen fon rengiyle gelir, sayfa (önbellekten) hemen ardından çizilir.
+  if (mod === 'pasif') pasif();
   win.once('ready-to-show', () => { if (mod === 'pasif') pasif() });
   win.on('closed', () => { win = null });
   screen.on('display-metrics-changed', () => { if (win) win.setBounds(alan()) });
@@ -188,7 +192,17 @@ function trayMenu() {
 /* ---------- Açılışta başlama, eski Chrome kısayolunu kaldırma ---------- */
 function baslangic() {
   if (!app.isPackaged || process.platform !== 'win32') return;
-  try { app.setLoginItemSettings({ openAtLogin: true }) } catch { }
+  try { app.setLoginItemSettings({ openAtLogin: true, args: ['--baslangic'] }) } catch { }
+  // Windows, oturum açılışında "Başlangıç" programlarını birkaç saniye (çoğu zaman 10 saniyeden fazla) bekletir.
+  // Oturum açılışında çalışan bir Görev Zamanlayıcı görevi bu beklemeye girmez. Kurulamazsa bu kullanıcı için başlangıç gecikmesi kapatılır.
+  const exe = process.execPath, gv = 'v1|' + exe;
+  if (cfg.gorev !== gv) {
+    const { execFile } = require('child_process');
+    execFile('schtasks', ['/Create', '/F', '/SC', 'ONLOGON', '/TN', 'Ajanda Masaustu', '/TR', `"${exe}" --baslangic`, '/RL', 'LIMITED'], { windowsHide: true, timeout: 15000 }, err => {
+      if (!err) { cfg.gorev = gv; kaydet(); return }
+      execFile('reg', ['add', 'HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Serialize', '/v', 'StartupDelayInMSec', '/t', 'REG_DWORD', '/d', '0', '/f'], { windowsHide: true, timeout: 15000 }, e2 => { if (!e2) { cfg.gorev = 'reg|' + exe; kaydet() } });
+    });
+  }
   if (cfg.eskiKisayol) return;
   try {
     const dir = path.join(process.env.APPDATA || '', 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'Startup');
@@ -218,13 +232,15 @@ function guncelle() {
   } catch (e) { console.error(e) }
 }
 
-app.on('second-instance', () => { if (mod === 'aktif') { win?.show(); win?.focus() } else kilitAc() });
+app.on('second-instance', (e, argv) => {
+  if ((argv || []).includes('--baslangic')) return; // açılışta iki yoldan başlatıldıysa ikincisi sessizce kapanır
+  if (mod === 'aktif') { win?.show(); win?.focus() } else kilitAc() });
 app.whenReady().then(() => {
   if (process.platform === 'win32') app.setAppUserModelId('io.github.ecinnilerbirnokta.ajanda');
   baslangic();
   anaPencere();
   let sessiz = false; try { sessiz = fs.existsSync(BAYRAK()); if (sessiz) fs.unlinkSync(BAYRAK()) } catch { }
-  if (!sessiz) kilitAc();
+  if (!sessiz && !BASLANGIC) kilitAc();
   guncelle();
   try { tray = new Tray(nativeImage.createFromPath(IKON).resize({ width: 16, height: 16 })); tray.on('click', () => mod === 'aktif' ? (win.show(), win.focus()) : kilitAc()); trayMenu() } catch (e) { console.error(e) }
   try { globalShortcut.register(KISAYOL, () => mod === 'aktif' ? pasif() : kilitAc()) } catch { }

@@ -1,5 +1,5 @@
 /* Kütüphane hizmet işçisi: uygulama dosyalarını çevrimdışı saklar, _blob/<id> resimlerini sayfadan ister. */
-const SURUM = 'ktp-42';
+const SURUM = 'ktp-43';
 const KABUK = ['./', 'index.html', 'shell.js', 'lib/anthropic.js', 'manifest.webmanifest?v=2', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SURUM).then(c => c.addAll(KABUK)).then(() => self.skipWaiting())) });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== SURUM).map(k => caches.delete(k)))).then(() => self.clients.claim())) });
@@ -13,6 +13,7 @@ async function blobFrom(clientId, id) {
   }
   return null;
 }
+let agYavas = 0; // ağ yavaş kaldıysa sonraki dosyalar bir süre doğrudan önbellekten gelir
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (u.origin !== location.origin) return;
@@ -22,5 +23,15 @@ self.addEventListener('fetch', e => {
   // Önce ağ, olmazsa önbellek (güncellemeler hemen gelsin)
   // Sunucu dosyaları 10 dakika önbellekte tutuyor; yeni sürüm hemen gelsin diye her seferinde sorulur (değişmediyse kısa cevap döner)
   const al = (e.request.mode === 'navigate' || /\.(html|js|json|webmanifest)$/.test(u.pathname) || u.pathname.endsWith('/')) ? fetch(u.href, { cache: 'no-cache', credentials: 'same-origin' }) : fetch(e.request);
-  e.respondWith(al.then(r => { if (r.ok && (u.pathname.endsWith('/') || /\.(html|js|json|txt|png|webmanifest|wasm)$/.test(u.pathname))) { const k = r.clone(); caches.open(SURUM).then(c => c.put(e.request, k)) } return r }).catch(() => caches.match(e.request).then(r => r || new Response('Çevrimdışı', { status: 503 }))));
+  const ag = al.then(r => { if (r.ok && (u.pathname.endsWith('/') || /\.(html|js|json|txt|png|webmanifest|wasm)$/.test(u.pathname))) { const k = r.clone(); caches.open(SURUM).then(c => c.put(e.request, k)) } return r });
+  e.waitUntil(ag.catch(() => { }));
+  // Bilgisayar yeni açıldığında ağ hazır değilse sayfa beklemez: 2 saniyede cevap gelmezse önbellekteki kopya açılır, yenisi arkada iner.
+  e.respondWith((async () => {
+    if (Date.now() - agYavas < 15000) { const c = await caches.match(e.request); if (c) return c }
+    const z = await Promise.race([ag.catch(() => null), new Promise(r => setTimeout(() => r('zaman'), 2000))]);
+    if (z && z !== 'zaman') return z;
+    agYavas = Date.now();
+    const c = await caches.match(e.request); if (c) return c;
+    try { return await ag } catch { return new Response('Çevrimdışı', { status: 503 }) }
+  })());
 });
