@@ -361,7 +361,7 @@ addEventListener('DOMContentLoaded', () => {
 addEventListener('beforeunload', e => { if (Object.values(TIMERS).some(Boolean) && ROOT.ok) for (const c of BIG) flushBig(c) });
 
 /* Yeni sürüm yayınlanınca kendiliğinden yenilenme (kullanıcı nasıl yenileyeceğini bilemedi): yazı yazılırken, okuyucu yahut pencere açıkken beklenir */
-const KTP_SURUM = { y: null, bekliyor: false };
+const KTP_SURUM = { y: document.querySelector('meta[name=ktp-surum]')?.content || null, bekliyor: false, ag: null };
 async function surumOku() { try { const t = await (await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' })).text(); return (t.match(/SURUM\s*=\s*'([^']+)'/) || [])[1] || null } catch { return null } }
 function yenilemeUygun() {
   if (document.querySelector('#rdr, #lb, #sonMenu, #ktpMenu')) return false;
@@ -370,11 +370,16 @@ function yenilemeUygun() {
   for (const x of document.querySelectorAll('textarea,input:not([type=checkbox]):not([type=radio]):not([type=file])')) if (x.value !== x.defaultValue) return false;
   return true;
 }
-async function ktpYenile() { try { await window.KTP?.flushAll?.() } catch { } try { sessionStorage.setItem('ktp.guncellendi', '1') } catch { } try { await Promise.all(['./', 'index.html', 'shell.js', 'sw.js'].map(f => fetch(f, { cache: 'reload' }))) } catch { } try { const r = await navigator.serviceWorker?.getRegistration(); await r?.update() } catch { } location.reload() }
+/* Yenilemede eski kopya gelmesin: ağ varsa önbellekteki sayfa dosyaları silinir, sayfa ağdan yeniden iner (ağ yoksa önbellek korunur) */
+async function ktpYenile() { try { await window.KTP?.flushAll?.() } catch { } try { sessionStorage.setItem('ktp.guncellendi', '1') } catch { }
+  const ag = await surumOku(); if (ag) { KTP_SURUM.ag = ag; try { const k = 'ktp.yd.' + ag; sessionStorage.setItem(k, String((+sessionStorage.getItem(k) || 0) + 1)) } catch { }
+    try { for (const ad of await caches.keys()) { const c = await caches.open(ad); for (const f of ['./', 'index.html', 'shell.js', 'lib/anthropic.js', 'lib/logolar.js']) await c.delete(new URL(f, location.href).href, { ignoreSearch: true }) } } catch { } }
+  try { await Promise.all(['./', 'index.html', 'shell.js', 'sw.js'].map(f => fetch(f, { cache: 'reload' }))) } catch { } try { const r = await navigator.serviceWorker?.getRegistration(); await r?.update() } catch { } location.reload() }
 async function surumBak() {
-  const y = await surumOku(); if (!y) return;
+  const y = await surumOku(); if (!y) return; KTP_SURUM.ag = y;
   if (!KTP_SURUM.y) { KTP_SURUM.y = y; return }
-  if (y !== KTP_SURUM.y) KTP_SURUM.bekliyor = true;
+  /* sayfanın kendi sürümü (meta ktp-surum) ağdakinden farklıysa yenilenir; sunucu eski dosya verirse aynı oturumda en çok 3 deneme */
+  if (y !== KTP_SURUM.y) { let n = 0; try { n = +sessionStorage.getItem('ktp.yd.' + y) || 0 } catch { } if (n >= 3) return; KTP_SURUM.bekliyor = true }
   if (KTP_SURUM.bekliyor && yenilemeUygun()) ktpYenile();
 }
 if (!window.KTP_TEST_OPFS || window.KTP_TEST_SURUM) {
@@ -383,6 +388,7 @@ if (!window.KTP_TEST_OPFS || window.KTP_TEST_SURUM) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) surumBak() });
 }
 window.ktpSurumBak = surumBak;
+navigator.serviceWorker?.addEventListener('message', e => { if (e.data && e.data.t === 'surum') surumBak() });
 // F5 / Ctrl+R masaüstü programında da çalışsın (önce bekleyen kayıtlar yazılır)
 document.addEventListener('keydown', e => { if (e.key === 'F5' || ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'r' || e.key === 'R'))) { e.preventDefault(); ktpYenile() } });
 try { if (sessionStorage.getItem('ktp.guncellendi')) { sessionStorage.removeItem('ktp.guncellendi'); window.addEventListener('load', () => setTimeout(() => { const t = document.createElement('div'); t.textContent = (window.KTP_AD || 'Analecta') + ' yenilendi'; t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d1d1b;color:#fff;padding:8px 14px;border-radius:3px;font:14px system-ui;z-index:5000'; document.body.append(t); setTimeout(() => t.remove(), 2500) }, 800)) } } catch { }
