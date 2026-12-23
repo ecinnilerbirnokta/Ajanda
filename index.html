@@ -1624,13 +1624,14 @@ document.addEventListener('load',e=>{const im=e.target;if(im?.tagName!=='IMG'||(
 const sbAcik=()=>{try{return JSON.parse(localStorage.getItem('ktp.sbac')||'[]')}catch(e){return []}};
 const siteSuz=()=>{const e=V.fv?.etiket;return items('site').filter(i=>!e||low(i.f?.etiket||'')===low(e))};
 function siteEtSel(){const o=distinct(SM.site,'etiket'),v=V.fv?.etiket||'';return o.length?`<select data-fv="etiket" class="sbet" aria-label="Etiket"><option value="">Etiket: hepsi</option>${o.map(x=>`<option value="${h(x)}" ${low(v)===low(x)?'selected':''}>${h(x)}</option>`).join('')}</select>`:''}
-function siteBaslik(arr){const ac=sbAcik(),G=new Map();const yol=i=>catPath(i.cat).map(c=>c.name);
+function siteBaslik(arr,ic){const ac=sbAcik(),G=new Map();const yol=i=>catPath(i.cat).map(c=>c.name);
   for(const i of arr){const y=yol(i),r=y[0]||'Klasörsüz';if(!G.has(r))G.set(r,[]);G.get(r).push({i,alt:y.slice(1).join(' › ')})}
   const sira=[...SITE_KAT.filter(k=>G.has(k)),...[...G.keys()].filter(k=>!SITE_KAT.includes(k)).sort(tr)];
+  if(ic)return `<div class="sbw sbic">${sira.map(r=>{const L=G.get(r).sort((a,b)=>tr(a.alt,b.alt)||tr(a.i.t,b.i.t));let son=null;return `<section class="sbg"><ul class="sbl">${L.map(({i,alt})=>{const bas=alt&&alt!==son?`<li class="sbalt">${h(alt)}</li>`:'';son=alt;const u=safeUrl(i.f?.adres);return `${bas}<li class="sbr" data-rid="${h(i.id)}"><a class="sbn" ${u?`href="${h(u)}" target="_blank" rel="noopener"`:''} title="${h(i.t)}${u?' · '+h(ksHost(u)):''}">${u?siteLogoImg(i,u):''}<b>${h(i.t)}</b></a>${i.f?.aciklama?`<small>${h(i.f.aciklama)}</small>`:''}</li>`}).join('')}</ul></section>`}).join('')||'<p class="mut">Bu klasörde site yok.</p>'}</div>`;
   return `<div class="sbw"><div class="sbust"><div class="sbk1"><input id="sbq" type="search" value="${h(V.sbq||'')}" placeholder="Sitelerde ara" autocomplete="off" aria-label="Sitelerde ara (Google ve sitelerin kendi aramaları)" title="Kelimeyi Google'da ve sitelerin kendi arama sayfalarında arar"><button type="button" class="p" id="sbAra" title="İlk satırı (Google) açar">Ara</button></div><div class="sbk2"><input id="sbq2" type="search" value="${h(V.sbq2||'')}" placeholder="Tüm siteler (${arr.length})" autocomplete="off" aria-label="Tüm siteler arasında ara" title="Bütün siteler açılır liste olarak gelir; yazdıkça süzülür"><span class="sbsay">${arr.length} site</span><button type="button" class="sbdk" id="sbDk" aria-label="Bütün siteleri listele" title="Bütün siteleri listele">▾</button><div class="sbdd" id="sbDD" hidden></div></div>${siteEtSel()}</div>
    <div class="sbsonuc" id="sbL" hidden></div>
    <div class="sbbas ${sira.every(r=>ac.includes(r))?'':'kapali'}"><button type="button" class="sbh sbtum" id="sbHep" title="Bütün başlıkları birden açar yahut kapatır"><span class="sbok">▾</span><b>Tüm siteler</b><small>${arr.length}</small></button></div>
-   ${sira.map(r=>{const L=G.get(r).sort((a,b)=>tr(a.alt,b.alt)||tr(a.i.t,b.i.t));let son=null;return `<section class="sbg ${ac.includes(r)?'':'kapali'}" data-sbg="${h(r)}"><button type="button" class="sbh" data-sbt="${h(r)}" title="Tıklayınca adlı ve açıklamalı liste açılır"><span class="sbok">▾</span><span class="sbgi">${skatIk(r)}</span>${h(r)}<small>${L.length}</small></button>${siteAmblem(L.map(x=>x.i))}<ul class="sbl">${L.map(({i,alt})=>{const bas=alt&&alt!==son?`<li class="sbalt">${h(alt)}</li>`:'';son=alt;const u=safeUrl(i.f?.adres);return `${bas}<li class="sbr" data-rid="${h(i.id)}" data-sbk="${h(katla(i.t+' '+(i.f?.aciklama||'')+' '+(i.f?.etiket||'')+' '+(u?ksHost(u):'')+' '+r+' '+alt))}"><a class="sbn" ${u?`href="${h(u)}" target="_blank" rel="noopener"`:''} title="${h(i.t)}${u?' · '+h(ksHost(u)):''}">${u?siteLogoImg(i,u):''}<b>${h(i.t)}</b></a>${i.f?.aciklama?`<small>${h(i.f.aciklama)}</small>`:''}</li>`}).join('')}</ul></section>`}).join('')}</div>`}
+   ${sira.map(r=>{const L=G.get(r).sort((a,b)=>tr(a.alt,b.alt)||tr(a.i.t,b.i.t));let son=null;return `<section class="sbg sbsatir kapali" data-sbg="${h(r)}">${(()=>{const c=cats('site').find(c=>!c.parent&&c.name===r);return `<button type="button" class="sbh" ${c?`data-cat="${h(c.id)}" title="${h(r)} klasörünü aç: adlı ve açıklamalı liste"`:''}><span class="sbgi">${skatIk(r)}</span><span class="sbad">${h(r)}</span><small>${L.length}</small></button>`})()}${siteAmblem(L.map(x=>x.i))}<ul class="sbl">${L.map(({i,alt})=>{const bas=alt&&alt!==son?`<li class="sbalt">${h(alt)}</li>`:'';son=alt;const u=safeUrl(i.f?.adres);return `${bas}<li class="sbr" data-rid="${h(i.id)}" data-sbk="${h(katla(i.t+' '+(i.f?.aciklama||'')+' '+(i.f?.etiket||'')+' '+(u?ksHost(u):'')+' '+r+' '+alt))}"><a class="sbn" ${u?`href="${h(u)}" target="_blank" rel="noopener"`:''} title="${h(i.t)}${u?' · '+h(ksHost(u)):''}">${u?siteLogoImg(i,u):''}<b>${h(i.t)}</b></a>${i.f?.aciklama?`<small>${h(i.f.aciklama)}</small>`:''}</li>`}).join('')}</ul></section>`}).join('')}</div>`}
 function sbAraCiz(){const inp=document.getElementById('sbq');if(!inp)return;const raw=inp.value.trim();V.sbq=inp.value;const L=document.getElementById('sbL');L.hidden=!raw;L.innerHTML=raw?saSatirlar(raw):''}
 function sbSuz(){const inp=document.getElementById('sbq2'),w=document.querySelector('.sbw');if(!w||!inp)return;const raw=inp.value.trim();V.sbq2=inp.value;const t=katla(raw).split(/\s+/).filter(Boolean);
   w.querySelectorAll('.sbr').forEach(r=>{r.hidden=!!t.length&&!t.every(x=>r.dataset.sbk.includes(x))});w.querySelectorAll('.amb').forEach(a=>{a.hidden=!!t.length&&!t.every(x=>a.dataset.ab.includes(x))});requestAnimationFrame(ksOkDurum);w.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));
@@ -1976,7 +1977,7 @@ function filtered(s,deep){
   const q=low(V.q).trim();if(q){const ws=q.split(/\s+/);arr=arr.filter(i=>{const t=low(textOf(i)+(s.k==='kutuphane'?' '+catPath(i.cat).map(c=>c.name).join(' '):''));return ws.every(w=>t.includes(w))})}
   for(const[k,v]of Object.entries(V.fv))if(v)arr=arr.filter(i=>s.k==='kutuphane'?low(fv(i,k)).includes(low(v).trim()):low(fv(i,k))===low(v));
   /* kullanıcı: "alttaki serbest listeye gerek yok": Siteler'de arama ve etiket yokken alt klasörlerin siteleri kutularda durur, listede yalnız bu klasörün kendi siteleri */
-  if(s.k==='site'&&!deep&&!q&&!Object.values(V.fv).some(Boolean)&&kids(s.k,V.cat).length&&!aklD().lst)arr=arr.filter(i=>(i.cat||null)===(V.cat||null));
+  
   if(s.k==='kutuphane'&&V.fc){const set=desc(V.fc);arr=arr.filter(i=>set.has(i.cat))}
   if(s.k==='kutuphane'&&!deep&&V.st==='all'&&!q&&!V.fc&&!Object.values(V.fv).some(Boolean))arr=arr.filter(i=>V.cat?i.cat===V.cat:(!i.cat||!S.cats.has(i.cat)));
   if(V.st==='done')arr=arr.filter(i=>i.done&&(!V.from||(i.doneAt||'')>=V.from)&&(!V.to||(i.doneAt||'')<=V.to));
@@ -2041,7 +2042,7 @@ function listView(s,arr){
   if(!arr.length)return `<div class="empty">${V.q||V.fc||Object.values(V.fv).some(Boolean)||V.st!=='all'?'Bu süzgece uyan kayıt yok.':'Bu bölümde henüz kayıt yok. "Yeni kayıt" ile başlayın.'}</div>`;
   if(s.k==='ashane'&&V.group){const g={};arr.forEach(i=>(g[i.f?.ulke||'Belirtilmemiş']=g[i.f?.ulke||'Belirtilmemiş']||[]).push(i));return Object.keys(g).sort(tr).map(k=>`<h3 style="margin:18px 0 8px">${h(k)}</h3>${cardGrid(s,g[k])}`).join('')}
   if(s.k==='gitgel'){const ht=[V.cat?(S.cats.get(V.cat)?.name||''):'',{done:'gidilenler',open:'gidilmeyenler',fav:'sevilenler'}[V.st]||''].filter(Boolean).join(' · ');return `<div class="glist">${ht?`<h3 style="margin:14px 0 6px;font-size:16px">${h(ht)} <span class="mut sm-t">${arr.length}</span></h3>`:'<div style="height:8px"></div>'}${rowList(s,arr)}</div>`}
-  const v=lvP(s.k).v||(s.k==='site'?'baslik':s.grid?'izgara':'liste');if(s.k==='site'&&v==='baslik')return siteBaslik(V.cat?arr:items('site'));arr=lvSirala(s,arr);
+  const v=lvP(s.k).v||(s.k==='site'?'baslik':s.grid?'izgara':'liste');if(s.k==='site'&&v==='baslik')return siteBaslik(V.cat?arr:items('site'),!!V.cat);arr=lvSirala(s,arr);
   if(v==='izgara')return s.k==='kutuphane'?kitapGrid(s,arr):cardGrid(s,arr);
   return rowList(s,arr,v==='yazi');
 }
@@ -4167,7 +4168,7 @@ function aklBoya(){if(V.aklK!==aklKey()){V.aklK=aklKey();V.asec.clear()}document
 function aklSecTemizle(){if(!V.asec.size)return;V.asec.clear();aklBoya()}
 function aklSay(s,c){const set=desc(c.id),a=items(s.k).filter(i=>set.has(i.cat));return (s.d&&s.k!=='kutuphane'?a.filter(i=>i.done).length+' / ':'')+a.length}
 /* renderSection'dan çağrılır; liste görünümü seçildiyse boş döner (eski liste çizilir) */
-function altKlHtml(s,ch){const d=aklD();if(d.lst)return '';const serb=!!d.ks,T={...(d.tp||{})};
+function altKlHtml(s,ch){const d=aklD();if(d.lst||s.k==='site')return '';const serb=!!d.ks,T={...(d.tp||{})};
   if(serb){const R=Object.values(T);const w0=R[0]?.w||14,h0=R[0]?.h||92;let x=0,y=R.length?Math.max(...R.map(r=>r.y+r.h))+10:0,yeni=false;
     for(const c of ch)if(!T[c.id]){if(x+w0>100){x=0;y+=h0+10}T[c.id]={x:+x.toFixed(2),y,w:w0,h:h0};x+=w0+1;yeni=true}
     if(yeni){const k=aklKey();setTimeout(()=>{const n={...aklM(),[k]:{...(aklM()[k]||{}),tp:T}};S.meta.set('altkl',n);saveMeta('altkl',n)},0)}}
@@ -4188,7 +4189,7 @@ function aklMenu(id,x,y){kimMenu('ct:'+id,x,y,aklMenuEk(id))}
 /* ⋯ düğmesi alt klasör kutularına da konur */
 const ucEkle0=ucEkle;ucEkle=function(){ucEkle0();document.querySelectorAll('#main .akl .tile[data-ctk]').forEach(t=>{if(t.querySelector(':scope > .uc3'))return;const b=document.createElement('button');b.type='button';b.className='uc3 uc3-kart';b.dataset.uc3='kart';b.title='Biçimlendir, adını değiştir, logo…';b.setAttribute('aria-label','Menü');b.textContent='⋯';t.appendChild(b)});try{aklBoya()}catch(e){}};
 /* bölüm başlığının ⋯ menüsünde görünüm seçimi */
-const kimMenu0=kimMenu;kimMenu=function(k,x,y,ek){if(V.sec&&V.sec!=='home'&&V.sec!=='gitgel'&&k==='go:'+V.sec&&kids(V.sec,V.cat).length&&!(V.sec==='site'&&!V.cat&&(lvP('site').v||'baslik')==='baslik')){const d=aklD();ek=[...(ek||[]),d.lst?['Alt klasörleri kutu olarak göster',()=>aklYaz({...d,lst:0},'Kutu görünümü')]:['Alt klasörleri liste olarak göster',()=>aklYaz({...d,lst:1},'Liste görünümü')]]}if(k==='go:site'){const v=lvP('site').v||'baslik';ek=[...(ek||[]),...[['baslik','Başlıklar'],['liste','Liste'],['izgara','Izgara'],['yazi','Yalnız yazı']].filter(([x])=>x!==v).map(([x,l])=>['Görünüm: '+l,()=>lvSet('site',{v:x})])]}return kimMenu0(k,x,y,ek)};
+const kimMenu0=kimMenu;kimMenu=function(k,x,y,ek){if(V.sec&&V.sec!=='home'&&V.sec!=='gitgel'&&k==='go:'+V.sec&&kids(V.sec,V.cat).length&&V.sec!=='site'){const d=aklD();ek=[...(ek||[]),d.lst?['Alt klasörleri kutu olarak göster',()=>aklYaz({...d,lst:0},'Kutu görünümü')]:['Alt klasörleri liste olarak göster',()=>aklYaz({...d,lst:1},'Liste görünümü')]]}if(k==='go:site'){const v=lvP('site').v||'baslik';ek=[...(ek||[]),...[['baslik','Başlıklar'],['liste','Liste'],['izgara','Izgara'],['yazi','Yalnız yazı']].filter(([x])=>x!==v).map(([x,l])=>['Görünüm: '+l,()=>lvSet('site',{v:x})])]}return kimMenu0(k,x,y,ek)};
 document.addEventListener('click',e=>{const u=e.target.closest?.('#main .akl .tile[data-ctk] > button.uc3');if(u){e.preventDefault();e.stopPropagation();const R=u.getBoundingClientRect();aklMenu(u.parentElement.dataset.ctk,R.left,R.bottom+2);return}
   if(V.aklSur){e.preventDefault();e.stopPropagation();V.aklSur=false;return}
   const t=e.target.closest?.('#main .akl .aklt');
@@ -4286,6 +4287,7 @@ header.top .kso:hover{opacity:1;background:rgba(255,255,255,.15)!important}heade
 .sbr{display:flex;flex-direction:column;padding:4px 6px 5px 24px;border-radius:3px;position:relative;min-width:0}
 .sbr:hover,.sbr.on{background:rgba(0,0,0,.06)}.sbr.on{outline:1px solid var(--acc)}
 .sbn{display:flex;gap:7px;align-items:center;text-decoration:none;color:inherit;min-width:0;margin-left:-20px}.sbn img{width:14px;height:14px;flex:none}.sbn b{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sbic .sbn b{white-space:normal;overflow:visible}.sbic .sbr{padding-right:30px}
 .sbn:hover b{text-decoration:underline}.sbr small{font-size:12px;opacity:.7;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .sbr>.uc3{position:absolute;right:2px;top:2px}.sbyok{margin:10px 0}
 .sbust{display:flex;gap:8px;align-items:center;margin:14px auto 12px;max-width:760px}
@@ -4316,6 +4318,9 @@ header.top .hr1{height:30px!important}
 .ambi.yedek{background:hsl(var(--ah,30) 35% 42%);border-color:transparent}.ambi.yedek::after{content:attr(data-h);color:#fff;font-weight:700;font-size:16px;font-family:Literata,serif}
 .amb[hidden]{display:none!important}
 .sbust{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px!important;max-width:1100px!important}
+.sbg.sbsatir{display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);align-items:center;column-gap:14px;margin:0;border-bottom:1px solid var(--line,#ddd);padding:4px 0}
+.sbg.sbsatir>.sbh{border-bottom:0!important;cursor:pointer;min-height:44px}.sbg.sbsatir>.sbh:hover .sbad{text-decoration:underline}
+.sbg.sbsatir>.ambw{margin:0!important;min-width:0}.sbg.sbsatir>.sbl{grid-column:1/-1;display:none!important}
 .sbust:has(.sbet){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto!important}.sbet{max-width:220px;height:44px;border-radius:22px;padding:0 14px}
 @media(max-width:800px){.sbust{grid-template-columns:1fr}}
 .sbk1,.sbk2{display:flex;gap:8px;align-items:center;position:relative}.sbk1 #sbq,.sbk2 #sbq2{flex:1;min-width:0}
