@@ -483,7 +483,7 @@ a.lnk.sitel{display:inline-flex;align-items:center;gap:6px}a.lnk.sitel img{width
 
 <style>/* Kapak: masaüstü fonu düzeni (22 Aralık) */
 .kapak{display:flex;flex-direction:column;gap:clamp(8px,1.6vh,14px);min-height:calc(100vh - 86px)}
-main:has(.kapak){max-width:1600px;padding-bottom:12px;padding-top:14px}body:has(.kapak) header.top .in{max-width:1600px}
+main:has(.kapak){max-width:1600px;padding-bottom:12px;padding-top:14px}/* kullanıcı: en üst şerit klasör gezerken hareket etmesin, tamamen sabit */ header.top .in{max-width:1600px!important;width:100%;box-sizing:border-box} html{scrollbar-gutter:stable}
 .kapak .hc{margin-top:0;grid-template-columns:minmax(0,1fr) minmax(0,250px)!important;gap:12px}
 .kapak .hc h2{font-size:16px;margin:0}
 .kapak .hc .row{margin-bottom:6px!important}
@@ -688,7 +688,8 @@ document.addEventListener('click',e=>{if(e.target.closest?.('#hGeri')){e.prevent
 document.addEventListener('keydown',e=>{if(e.altKey&&e.key==='ArrowLeft'){e.preventDefault();geri()}},true);
 document.addEventListener('mouseup',e=>{if(e.button===3){e.preventDefault();geri()}},true);
 document.addEventListener('mousedown',e=>{if(e.button===3)e.preventDefault()},true);
-function hGeriShow(){const b=document.getElementById('hGeri');if(b)b.hidden=V.sec==='home'&&!OV.innerHTML}
+/* kullanıcı: üst şerit sabit kalsın; Geri düğmesi gizlenince yer kaplamaya devam eder, öğeler kaymaz */
+function hGeriShow(){const b=document.getElementById('hGeri');if(!b)return;b.hidden=false;const yok=V.sec==='home'&&!OV.innerHTML;b.style.visibility=yok?'hidden':'';b.tabIndex=yok?-1:0;b.setAttribute('aria-hidden',yok?'true':'false')}
 new MutationObserver(()=>hGeriShow()).observe(OV,{childList:true});
 const mdDuz=s=>String(s||'').replace(/\{#[0-9a-fA-F]{6}\|([^}]*)\}/g,'$1').replace(/(\*\*|\+\+|==|\^\^)(.+?)\1/g,'$2');
 function md(src){
