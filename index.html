@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-101">
+<meta name="ktp-surum" content="ktp-102">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -698,6 +698,27 @@ body.saatgiz header.top #hdate{display:none!important}
 .kykq{width:100%}.kykg{overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px}
 .kykg button{display:flex;flex-direction:column;gap:4px;align-items:center;background:transparent;border:1px solid transparent;border-radius:4px;padding:4px;cursor:pointer;color:inherit;font:12px/1.2 system-ui}
 .kykg button:hover{border-color:#c9b48a;background:#efe5d3}.kykg img{width:100%;aspect-ratio:2/3;object-fit:cover;box-shadow:0 2px 6px rgba(0,0,0,.25)}.kykg span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-align:center}
+/* TEMA: bütün uygulamada ortak belirteçler */
+html input[type=checkbox],html input[type=radio],html progress,html input[type=range]{accent-color:var(--acc,#7a5a33)!important}
+html.tm-tikb input[type=checkbox],html.tm-tikb input[type=radio]{width:var(--tm-tik,16px)!important;height:var(--tm-tik,16px)!important}
+html .prog i{background:var(--acc,#7a5a33)!important}
+html ::selection{background:var(--tm-sec,rgba(122,90,51,.28))}
+html.tm-odak :focus-visible{outline:2px solid var(--acc)!important;outline-offset:2px}
+html.sb-ince *,html.sb-ince{scrollbar-width:thin;scrollbar-color:var(--tm-sbr) var(--tm-sbz)}
+html.sb-normal *,html.sb-normal{scrollbar-width:auto;scrollbar-color:var(--tm-sbr) var(--tm-sbz)}
+html.sb-gizli *,html.sb-gizli{scrollbar-width:none}
+html.sb-uzerinde *,html.sb-uzerinde{scrollbar-width:thin;scrollbar-color:transparent transparent}html.sb-uzerinde *:hover,html.sb-uzerinde:hover{scrollbar-color:var(--tm-sbr) var(--tm-sbz)}
+.tmpan{position:fixed;top:70px;right:24px;z-index:3350;width:400px;max-height:calc(100vh - 100px);overflow:auto;background:#f8f2e7;color:#1d1d1b;border:1px solid #c9b48a;border-radius:6px;box-shadow:0 10px 34px rgba(0,0,0,.35);font:13px/1.4 system-ui;padding:0 0 10px}
+.tmh{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid #e0d3bb;cursor:move;position:sticky;top:0;background:#f8f2e7;z-index:1}.tmh b{font-size:14px}.tmh button{background:none;border:0;font-size:15px;cursor:pointer;color:inherit}
+.tmg{padding:8px 14px;border-bottom:1px solid #ece1cf}.tmg h4{margin:4px 0 8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#6b6458;font-weight:600}.tmg h4 small{text-transform:none;letter-spacing:0;font-weight:400}
+.tml{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tmt{display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;border:1px solid transparent;border-radius:5px;padding:6px 2px;cursor:pointer;color:inherit;font:12px system-ui}.tmt:hover{background:#efe5d3}.tmt.on{border-color:#7a6a4a;background:#efe5d3}
+.tmt i{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.15)}
+.tmr{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:4px 0}.tmr>span:first-child{flex:0 0 170px;color:#3d382f}
+.tmc{background:#fff;border:1px solid #d5c6ab;border-radius:3px;padding:2px 8px;cursor:pointer;font:12px system-ui;color:inherit}.tmc.on{background:#3d382f;color:#fff;border-color:#3d382f}
+.tmsw{background:#fff;border:1px solid #d5c6ab;border-radius:3px;padding:2px;cursor:pointer;line-height:0}.tmsw i{display:inline-block;width:40px;height:18px;border-radius:2px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.tmo mark{background:var(--tm-sec);color:inherit;padding:0 3px}
+.tmf{display:flex;gap:8px;padding:10px 14px 0}.tmb{background:#fff;border:1px solid #c9b48a;border-radius:3px;padding:5px 10px;cursor:pointer;font:12.5px system-ui;color:inherit}.tmb:hover{background:#efe5d3}
 /*BICIMCSS-SON*/</style>
 </head>
 <body>
@@ -4705,7 +4726,7 @@ function eyDizinKur(){if(V.sec!=='eylem'||eyDuz()!=='dizin')return;const M=docum
   const sira=[...(gec&&!L.find(l=>l.id===gec&&eySab(l))?[gec]:[]),...L.filter(eySab).map(l=>l.id)];
   const E=new Map([...C.querySelectorAll(':scope > .eyl[data-eyl]')].map(e=>[e.dataset.eyl,e]));E.forEach((e,id)=>{if(!acik.has(id))e.remove()});
   for(const id of sira){const e=E.get(id);if(!e)continue;C.appendChild(e);const l=L.find(x=>x.id===id);const hd=e.querySelector(':scope > .eyh');
-    if(hd&&!hd.querySelector('.eypin')){const sp=hd.querySelector(':scope > .sp');hd.insertAdjacentHTML(sp?'beforeend':'beforeend',`<button type="button" class="eyn eypin ${eySab(l)?'on':''}" data-eypin="${h(id)}" title="${eySab(l)?'Sabitlemeyi kaldır':'Sabitle'}" aria-label="Sabitle">${eyPin}</button>${!eySab(l)?`<button type="button" class="eyn" data-eykapa="${h(id)}" title="Kapat" aria-label="Kapat">×</button>`:''}`)}}
+    if(hd&&!hd.querySelector('.eypin')){const sp=hd.querySelector(':scope > .sp');hd.insertAdjacentHTML(sp?'beforeend':'beforeend',`<button type="button" class="eyn eypin ${eySab(l)?'on':''}" data-eypin="${h(id)}" title="${eySab(l)?'Sabitlemeyi kaldır':'Sabitle'}" aria-label="Sabitle">${eyPin}</button><button type="button" class="eyn" data-eykapa="${h(id)}" title="Ekrandan kaldır (listeden silinmez, soldaki dizinden yeniden açılır)" aria-label="Kapat">×</button>`)}}
   if(!acik.size)C.innerHTML='<p class="eyac-bos">Soldaki dizinden bir listeye tıklayın; sağda açılır. Hep açık kalmasını istediklerinizi iğne simgesiyle sabitleyin.</p>';
   const w=document.createElement('div');w.className='eydz';C.before(w);w.innerHTML=eyIdxHtml(L,acik);w.appendChild(C);
   const row=M.querySelector(':scope > .row');if(row&&!row.querySelector('.pm'))row.querySelector('#eyListe')?.insertAdjacentHTML('beforebegin','<span class="pm" title="Liste genişliği"><button type="button" data-pm="eykw:-" title="Daralt">−</button><button type="button" data-pm="eykw:+" title="Genişlet">+</button></span>')}
@@ -4714,7 +4735,7 @@ document.addEventListener('click',e=>{const t=e.target;if(!t.closest?.('#main'))
   if(b=t.closest('[data-pm^="eykw:"]')){e.preventDefault();e.stopImmediatePropagation();const v=Math.max(240,Math.min(700,kkLs('ktp.eykw',340)+(b.dataset.pm.endsWith('+')?40:-40)));kkYaz('ktp.eykw',v);document.querySelector('.eyc.dizin')?.style.setProperty('--eykw',v+'px');return}
   if(b=t.closest('[data-eyac]')){e.preventDefault();e.stopPropagation();const id=b.dataset.eyac,l=eyL().find(x=>x.id===id);if(l&&eySab(l)){document.querySelector(`.eyc.dizin .eyl[data-eyl="${CSS.escape(id)}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'});return}V.eyGec=V.eyGec===id?null:id;render();return}
   if(b=t.closest('[data-eypin]')){e.preventDefault();e.stopPropagation();const id=b.dataset.eypin,L=eyL();const l=L.find(x=>x.id===id);if(!l)return;const on=!eySab(l);if(!on&&V.eyGec===id)V.eyGec=null;if(on&&V.eyGec===id)V.eyGec=null;eySave(L.map(x=>x.id===id?{...x,sab:on}:x));toast(on?'Sabitlendi; sağda hep açık kalır':'Sabitleme kaldırıldı');return}
-  if(b=t.closest('[data-eykapa]')){e.preventDefault();e.stopPropagation();V.eyGec=null;render();return}
+  if(b=t.closest('[data-eykapa]')){e.preventDefault();e.stopPropagation();const id=b.dataset.eykapa,L=eyL(),l=L.find(x=>x.id===id);if(V.eyGec===id)V.eyGec=null;if(l&&eySab(l)){eySave(L.map(x=>x.id===id?{...x,sab:false}:x));toast('"'+l.ad+'" ekrandan kaldırıldı; soldaki dizinden yeniden açabilirsiniz')}else render();return}
   if(b=t.closest('[data-eygok]')){e.preventDefault();e.stopPropagation();const K=kkLs('ktp.eygk',{}),g=b.dataset.eygok;K[g]=K[g]===0?1:0;kkYaz('ktp.eygk',K);render();return}
   if(b=t.closest('[data-eygyeni]')){e.preventDefault();e.stopPropagation();ask('Yeni grubun adı','',ad=>{ad=(ad||'').trim();if(!ad)return;const G=eyGruplar(eyL());if(G.includes(ad))return toast('Bu adda bir grup var');eyMetaYaz({G:[...G,ad]})});return}
   if(b=t.closest('[data-eygm]')){e.preventDefault();e.stopPropagation();const g=b.dataset.eygm,R=b.getBoundingClientRect();eyGrupMenu(g,R.left,R.bottom+2);return}},true);
@@ -4779,6 +4800,55 @@ async function kyKapakSec(id){const cat=S.cats.get(id);if(!cat)return;const alt=
   W.addEventListener('click',async e=>{if(e.target===W||e.target.closest('[data-kykx]'))return W.remove();const b=e.target.closest('[data-kyk]');if(!b)return;const i=S.items.get(b.dataset.kyk);W.remove();
     try{let im=i.img?.[0];if(!im){const bl=await (await fetch(COV.get(i.id))).blob();const r=await assets.upload(new File([bl],'kapak.'+(bl.type.includes('png')?'png':'jpg'),{type:bl.type||'image/jpeg'}));im=r.id}await kimKaydet('ct:'+id,{...LOGOSUZ,im});render();toast('"'+i.t+'" kapağı amblem oldu')}catch(x){toast('Kapak kaydedilemedi')}});
   addEventListener('keydown',function k(e){if(e.key==='Escape'){W.remove();removeEventListener('keydown',k,true)}},true)}
+/* TEMA SİSTEMİ (kullanıcı 22:20: "tiklerin renkleri bile başka başka, sayfa kaydırma aracının bile bir iki renk versiyonu olmalı, tüm uygulamaya bir sistemle yerleşsin, başka programlardan örnek al"; 22:21: "özel tasarla da her şey seçilebilsin, düzenleri kaydedip sonra tekrar kullanabilelim"): Windows/macOS vurgu rengi ve VS Code temaları gibi tek belirteç takımı (CSS değişkenleri). Tik, radyo, ilerleme çubuğu, seçim, odak halkası, kaydırma çubuğu hep buradan. meta 'tema' {a: etkin, k: [kayıtlı], b: {bölüm: vurgu}}. ⚙ > "Tema…". */
+const TEMA0={acc:'#7a5a33',acc2:'#3f6f8f',sbr:'',sbz:'',sbk:'ince',sec:'',tik:'normal',odak:1};
+const TEMAH=[['Mürekkep',{acc:'#7a5a33',acc2:'#3f6f8f'}],['Zümrüt',{acc:'#2f7d5b',acc2:'#7a5a33'}],['Lacivert',{acc:'#2b4c7e',acc2:'#a0522d'}],['Bordo',{acc:'#8a2f3a',acc2:'#3f6f8f'}],['Hardal',{acc:'#a87a12',acc2:'#4a5d23'}],['Lavanta',{acc:'#6c5ca8',acc2:'#a85c7a'}],['Turkuaz',{acc:'#1f8a8a',acc2:'#b0602a'}],['Kömür',{acc:'#3a3a3a',acc2:'#7a7a7a',sbk:'uzerinde'}]];
+const temaM=()=>meta('tema')||{};const temaA=()=>({...TEMA0,...(temaM().a||{})});
+function temaUygula(){const t=temaA(),b=(temaM().b||{})[V.sec||''],acc=b||t.acc,R=document.documentElement.style;
+  R.setProperty('--acc',acc);R.setProperty('--acc2',t.acc2||acc);R.setProperty('--tm-sec',t.sec||hexA(acc,.28));R.setProperty('--tm-sbr',t.sbr||hexA(acc,.55));R.setProperty('--tm-sbz',t.sbz||'transparent');R.setProperty('--tm-tik',{kucuk:'13px',normal:'16px',buyuk:'20px'}[t.tik]||'16px');
+  const c=document.documentElement.classList;for(const k of ['ince','normal','gizli','uzerinde'])c.toggle('sb-'+k,t.sbk===k);c.toggle('tm-odak',!!t.odak);c.toggle('tm-tikb',t.tik&&t.tik!=='normal')}
+async function temaYaz(p,ad){const m={...temaM()},eski=JSON.parse(JSON.stringify(m));Object.assign(m,p);S.meta.set('tema',m);temaUygula();temaPanTazele();try{geriEkle(ad||'Tema',async()=>{S.meta.set('tema',eski);temaUygula();temaPanTazele();await saveMeta('tema',eski)})}catch{}clearTimeout(temaYaz.t);temaYaz.t=setTimeout(()=>saveMeta('tema',temaM()),300)}
+const temaA2=p=>temaYaz({a:{...temaA(),...p}},'Tema');
+CIZSONRA.push(temaUygula);try{temaUygula()}catch(e){}
+function temaPan(){document.getElementById('tmPan')?.remove();const W=document.createElement('div');W.id='tmPan';W.className='tmpan';document.body.appendChild(W);temaPanTazele();
+  W.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+    if(d.tmx)return W.remove();
+    if(d.tmh!=null){const [ad,p]=TEMAH[+d.tmh];return temaYaz({a:{...TEMA0,...p}},'Tema: '+ad)}
+    if(d.tmk!=null){const k=temaM().k||[];return temaYaz({a:{...TEMA0,...k[+d.tmk].t}},'Tema: '+k[+d.tmk].ad)}
+    if(d.tmr){const t=temaA(),f=d.tmr;let son=null;return renkSec(b,t[f]||(f==='sbr'?t.acc:f==='sec'?t.acc:'#ffffff'),x=>{son=x;document.documentElement.style.setProperty(f==='acc'?'--acc':f==='acc2'?'--acc2':'--tm-'+f,x)},()=>{if(son)temaA2({[f]:son})})}
+    if(d.tmv){const [f,v]=d.tmv.split('=');return temaA2({[f]:v==='1'?1:v==='0'?0:v})}
+    if(d.tmkay)return ask('Bu temanın adı','Temam',ad=>{ad=(ad||'').trim();if(!ad)return;const k=(temaM().k||[]).filter(x=>x.ad!==ad);temaYaz({k:[...k,{ad,t:temaA()}]},'Tema kaydı');toast('"'+ad+'" kaydedildi; listede hazırların yanında durur')});
+    if(d.tmsifir)return temaYaz({a:{...TEMA0},b:{}},'Tema varsayılan');
+    if(d.tmbol){const b2={...(temaM().b||{})};if(b2[V.sec])delete b2[V.sec];else b2[V.sec]=temaA().acc;return temaYaz({b:b2},'Bölüm vurgusu')}
+    if(d.tmbr){const b2={...(temaM().b||{})},cur=b2[V.sec]||temaA().acc;let son=null;return renkSec(b,cur,x=>{son=x;document.documentElement.style.setProperty('--acc',x)},()=>{if(son){b2[V.sec]=son;temaYaz({b:b2},'Bölüm vurgusu')}})}},true);
+  W.addEventListener('contextmenu',e=>{const b=e.target.closest('[data-tmk]');if(!b)return;e.preventDefault();e.stopPropagation();const i=+b.dataset.tmk,k=[...(temaM().k||[])];
+    sagMenu(e.clientX,e.clientY,[['Uygula',()=>b.click()],['Adını değiştir',()=>ask('Temanın adı',k[i].ad,ad=>{ad=(ad||'').trim();if(!ad)return;k[i]={...k[i],ad};temaYaz({k},'Tema adı')})],['Şu anki ayarlarla güncelle',()=>{k[i]={...k[i],t:temaA()};temaYaz({k},'Tema güncelleme')}],'-',['Sil',()=>{k.splice(i,1);temaYaz({k},'Tema silme')}]])},true);
+  {let x0,y0,l0,t0;W.addEventListener('pointerdown',e=>{if(!e.target.closest('.tmh')||e.target.closest('button'))return;const r=W.getBoundingClientRect();x0=e.clientX;y0=e.clientY;l0=r.left;t0=r.top;const mv=ev=>{W.style.left=(l0+ev.clientX-x0)+'px';W.style.top=(t0+ev.clientY-y0)+'px';W.style.right='auto'},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)})}}
+function temaPanTazele(){const W=document.getElementById('tmPan');if(!W)return;const t=temaA(),M=temaM(),bol=(M.b||{})[V.sec],ad=V.sec&&V.sec!=='home'?(SM[V.sec]?.n||V.sec):'';
+  const sw=(c,c2)=>`<i style="background:linear-gradient(135deg,${c} 0 60%,${c2||c} 60%)"></i>`,ayni=p=>p.acc===t.acc&&(p.acc2||TEMA0.acc2)===t.acc2;
+  const sec=(f,v,ad)=>`<button type="button" class="tmc ${t[f]===v?'on':''}" data-tmv="${f}=${v}">${ad}</button>`,renk=(f,ad,bos)=>`<div class="tmr"><span>${ad}</span><button type="button" class="tmsw" data-tmr="${f}" title="Renk seçin"><i style="background:${t[f]||bos}"></i></button>${t[f]&&f!=='acc'&&f!=='acc2'?`<button type="button" class="tmc" data-tmv="${f}=">Vurgudan</button>`:''}</div>`;
+  W.innerHTML=`<div class="tmh"><b>Tema</b><span class="sp"></span><button type="button" data-tmx="1" aria-label="Kapat">✕</button></div>
+  <div class="tmg"><h4>Hazır temalar</h4><div class="tml">${TEMAH.map(([a,p],i)=>`<button type="button" class="tmt ${ayni({...TEMA0,...p})?'on':''}" data-tmh="${i}">${sw(p.acc,p.acc2)}<span>${a}</span></button>`).join('')}</div>
+  ${(M.k||[]).length?`<h4>Kaydettiklerim <small>(sağ tık: ad, güncelle, sil)</small></h4><div class="tml">${M.k.map((k,i)=>`<button type="button" class="tmt ${ayni(k.t)?'on':''}" data-tmk="${i}">${sw(k.t.acc,k.t.acc2)}<span>${h(k.ad)}</span></button>`).join('')}</div>`:''}</div>
+  <div class="tmg"><h4>Özel tasarla</h4>${renk('acc','Vurgu rengi (tikler, ilerleme, seçim)')}${renk('acc2','İkincil renk')}${renk('sec','Seçili yazı zemini',hexA(t.acc,.28))}
+   <div class="tmr"><span>Tik kutuları</span>${sec('tik','kucuk','Küçük')}${sec('tik','normal','Orta')}${sec('tik','buyuk','Büyük')}</div>
+   <div class="tmr"><span>Kaydırma çubuğu</span>${sec('sbk','ince','İnce')}${sec('sbk','normal','Normal')}${sec('sbk','uzerinde','Üstüne gelince')}${sec('sbk','gizli','Gizli')}</div>
+   ${renk('sbr','Kaydırma çubuğu rengi',hexA(t.acc,.55))}${renk('sbz','Kaydırma çubuğu zemini','transparent')}
+   <div class="tmr"><span>Klavye odak halkası</span>${sec('odak',1,'Vurgu renginde')}${sec('odak',0,'Tarayıcının')}</div>
+   <div class="tmr tmo"><span>Örnek</span><input type="checkbox" checked><input type="checkbox"><input type="radio" checked name="tmo"><span class="prog" style="width:90px"><i style="width:60%"></i></span><mark>seçili yazı</mark></div></div>
+  ${ad?`<div class="tmg"><h4>${h(ad)} bölümü</h4><div class="tmr"><span>Bu bölüme ayrı vurgu</span><button type="button" class="tmc ${bol?'on':''}" data-tmbol="1">${bol?'Açık (kapat)':'Kapalı (aç)'}</button>${bol?`<button type="button" class="tmsw" data-tmbr="1"><i style="background:${bol}"></i></button>`:''}</div></div>`:''}
+  <div class="tmf"><button type="button" class="tmb" data-tmkay="1">Bu temayı kaydet…</button><button type="button" class="tmb" data-tmsifir="1">Varsayılana dön</button></div>`}
+window.temaPan=temaPan;
+/* ⚙ menüsüne Tema */
+document.addEventListener('click',e=>{if(!e.target.closest?.('#ktpSet'))return;setTimeout(()=>{const m=document.getElementById('ktpMenu');if(!m||m.querySelector('[data-tmac]'))return;const g=[...m.querySelectorAll('button')].find(b=>/Görünüm/.test(b.textContent));const b=document.createElement('button');b.dataset.tmac=1;b.textContent='Tema: vurgu rengi, tikler, kaydırma çubuğu…';b.style.cssText=(g||m.querySelector('button'))?.style.cssText||'';b.onmouseenter=()=>b.style.background='#ece1cf';b.onmouseleave=()=>b.style.background='none';b.onclick=()=>{m.remove();temaPan()};(g?g.after(b):m.appendChild(b))},0)});
+/* KAYITLI BİÇİMLER (kullanıcı: "bazı düzenleri kaydedip sonra tekrar kullanabiliriz"): biçim panelinde "Biçimi kaydet…" ve "Kayıtlı biçimler"; meta 'bicimler' [{ad,p}] */
+function bkKayitDugme(){const P=document.querySelector('.bpan');if(!P||P.querySelector('[data-bkkay]'))return;const ref=[...P.querySelectorAll('button')].find(b=>/Varsayılana dön/.test(b.textContent));if(!ref)return;
+  ref.insertAdjacentHTML('afterend','<button type="button" data-bkkay="1" title="Bu biçimi adıyla kaydedin">Biçimi kaydet…</button><button type="button" data-bkkl="1" title="Kaydettiğiniz biçimlerden birini uygulayın">Kayıtlı biçimler ▾</button>')}
+new MutationObserver(()=>bkKayitDugme()).observe(document.body,{childList:true});
+document.addEventListener('click',e=>{const b=e.target.closest?.('.bpan [data-bkkay], .bpan [data-bkkl]');if(!b)return;e.preventDefault();e.stopPropagation();const L=V.bHedef||[];if(!L.length)return toast('Önce bir kutu seçin');const B=meta('bicimler')||[];
+  if(b.dataset.bkkay){const src=JSON.parse(JSON.stringify((gorM().par||{})[L[0]]||{}));if(!Object.keys(src).length)return toast('Bu kutunun kaydedilecek bir biçimi yok');return ask('Biçimin adı','Biçimim',async ad=>{ad=(ad||'').trim();if(!ad)return;const n=[...B.filter(x=>x.ad!==ad),{ad,p:src}];S.meta.set('bicimler',n);await saveMeta('bicimler',n);toast('"'+ad+'" kaydedildi')})}
+  const R=b.getBoundingClientRect();if(!B.length)return toast('Henüz kayıtlı biçim yok; "Biçimi kaydet…" ile ekleyin');
+  sagMenu(R.left,R.bottom+2,[...B.map((x,i)=>[x.ad,()=>parYaz(L,JSON.parse(JSON.stringify(x.p)),'yerine','Kayıtlı biçim: '+x.ad).then(()=>{try{bicimTazele()}catch{}})]),'-',...B.map((x,i)=>['Sil: '+x.ad,async()=>{const n=B.filter((_,j)=>j!==i);S.meta.set('bicimler',n);await saveMeta('bicimler',n)}])])},true);
 function kpMenuEk(k){const L=[['Biçimlendir…',()=>parDlg('t:'+k)],['Biçimi kopyala',()=>{V.bKopya=JSON.parse(JSON.stringify((gorM().par||{})['t:'+k]||{}));toast('Biçim kopyalandı; başka klasörde ⋯ > Biçimi yapıştır')}]];if(V.bKopya)L.push(['Biçimi yapıştır',()=>{const ks=V.ksec.size&&V.ksec.has(k)?[...V.ksec]:[k];parYaz(ks.map(x=>'t:'+x),V.bKopya,'yerine','Biçimi yapıştırma').then(bicimTazele)}]);L.push(['Tümünü seç (Ctrl+A)',()=>{V.ksec=new Set(kpTileKeys());bSecBoya()}]);if(kpSerbest())L.push(['Klasörleri ızgaraya diz',kpIzgara]);L.push(['-']);return L}
 /*BICIM-SON*/
 const k0=location.hash.slice(1);if(SM[k0])V.sec=k0;
