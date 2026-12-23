@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-92">
+<meta name="ktp-surum" content="ktp-93">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -556,6 +556,36 @@ main .kapak .kpar[data-par=devam]>.box>:not(h3):not(.row),main .kapak .kpar[data
 .kalt ul.l li .lnk,.eyc .eyl .eyd,.evkart small{white-space:normal!important;text-overflow:clip!important}
 .ambt{white-space:normal!important;text-overflow:clip!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 main .kapak .tile:not(.tekle) button.g b,#main .akl .aklt>.tile button.g b{padding-right:16px}
+/* Siteler satır boyu */
+.sbg.sbsatir{position:relative;--sz:.72;box-sizing:border-box}
+.sbg.sbsatir[style*=height]{overflow:hidden}
+.sbg.sbsatir .ambi{width:calc(34px*var(--sz));height:calc(34px*var(--sz));border-radius:calc(8px*var(--sz))}
+.sbg.sbsatir .ambi img{width:calc(20px*var(--sz));height:calc(20px*var(--sz))}
+.sbg.sbsatir .ambi.yedek::after{font-size:calc(16px*var(--sz))}
+.sbg.sbsatir .ambk{grid-auto-columns:calc(56px + 30px*var(--sz));gap:calc(6px*var(--sz))}
+.sbg.sbsatir .ambt{font-size:clamp(9px,calc(11px*var(--sz)),19px)!important}
+.sbg.sbsatir .amb{gap:calc(3px*var(--sz))}
+.sbg.sbsatir .sbbk{position:absolute;left:0;right:0;bottom:-2px;height:7px;cursor:ns-resize;z-index:4}
+.sbg.sbsatir .sbbk:hover{background:rgba(179,38,30,.25)}
+.sbg.sbsatir .sbak{position:absolute;top:4px;bottom:4px;left:calc(var(--sbad,230px) + 4px);width:7px;cursor:ew-resize;z-index:4}
+.sbg.sbsatir .sbak:hover{background:rgba(179,38,30,.25)}
+.sbg.sbsatir>.sbh .sbad{white-space:normal}
+.sbic .sbr{padding-left:8px!important}.sbic .sbn{margin-left:0!important}
+/* kullanıcı istedi: "yazı ayarları da diğerleri gibi olacak": Siteler'in adları ve başlıkları bölüm yazı ayarlarını alır */
+body.bs-f main :is(.sbh .sbad,.sbh b,.sbic .sbalt,.sbic .sbn b){font-family:var(--bs-f)!important}
+body.bs-r main :is(.sbh .sbad,.sbh b,.sbic .sbalt,.sbic .sbn b){color:var(--bs-r)!important}
+body.bs-k main :is(.sbh .sbad,.sbh b,.sbic .sbalt,.sbic .sbn b){font-weight:800!important}
+body.bs-n main :is(.sbh .sbad,.sbh b,.sbic .sbalt,.sbic .sbn b){font-weight:400!important}
+body.bs-i main :is(.sbh .sbad,.sbh b,.sbic .sbalt,.sbic .sbn b){font-style:italic!important}
+body.yz-i:not(.bs-i) main :is(.sbh .sbad,.sbh b,.sbic .sbalt,.sbic .sbn b){font-style:normal!important}
+body.yz-r main :is(.ambt,.sbic small,.sbh small,.sbsay){color:var(--yz-r)!important}
+body.yz-k main :is(.ambt,.sbic small){font-weight:600!important}
+body.yz-i main :is(.ambt,.sbic small){font-style:italic!important}
+/* kullanıcı istedi: Analecta şeridi elle yahut otomatik boyutlanır, içindekiler orantılı (--hz) */
+header.top .in{zoom:var(--hz,1);max-width:calc(1600px / var(--hz,1))!important}
+header.top .srtbk{position:absolute;left:0;right:0;bottom:-3px;height:7px;cursor:ns-resize;z-index:5;display:block}
+header.top .srtbk:hover,body.srtsurukle header.top .srtbk{background:rgba(255,255,255,.35)}
+body.srtsurukle{cursor:ns-resize!important;user-select:none}
 /*BICIMCSS-SON*/</style>
 </head>
 <body>
@@ -1638,11 +1668,11 @@ function siteEtSel(){const o=distinct(SM.site,'etiket'),v=V.fv?.etiket||'';retur
 function siteBaslik(arr,ic){const ac=sbAcik(),G=new Map();const yol=i=>catPath(i.cat).map(c=>c.name);
   for(const i of arr){const y=yol(i),r=y[0]||'Klasörsüz';if(!G.has(r))G.set(r,[]);G.get(r).push({i,alt:y.slice(1).join(' › ')})}
   const sira=[...SITE_KAT.filter(k=>G.has(k)),...[...G.keys()].filter(k=>!SITE_KAT.includes(k)).sort(tr)];
-  if(ic)return `<div class="sbw sbic">${sira.map(r=>{const L=G.get(r).sort((a,b)=>tr(a.alt,b.alt)||tr(a.i.t,b.i.t));let son=null;return `<section class="sbg"><ul class="sbl">${L.map(({i,alt})=>{const bas=alt&&alt!==son?`<li class="sbalt">${h(alt)}</li>`:'';son=alt;const u=safeUrl(i.f?.adres);return `${bas}<li class="sbr" data-rid="${h(i.id)}"><a class="sbn" ${u?`href="${h(u)}" target="_blank" rel="noopener"`:''} title="${h(i.t)}${u?' · '+h(ksHost(u)):''}">${u?siteLogoImg(i,u):''}<b>${h(i.t)}</b></a>${i.f?.aciklama?`<small>${h(i.f.aciklama)}</small>`:''}</li>`}).join('')}</ul></section>`}).join('')||'<p class="mut">Bu klasörde site yok.</p>'}</div>`;
-  return `<div class="sbw"><div class="sbust"><div class="sbk1"><input id="sbq" type="search" value="${h(V.sbq||'')}" placeholder="Sitelerde ara" autocomplete="off" aria-label="Sitelerde ara (Google ve sitelerin kendi aramaları)" title="Kelimeyi Google'da ve sitelerin kendi arama sayfalarında arar"><button type="button" class="p" id="sbAra" title="İlk satırı (Google) açar">Ara</button></div><div class="sbk2"><input id="sbq2" type="search" value="${h(V.sbq2||'')}" placeholder="Tüm siteler (${arr.length})" autocomplete="off" aria-label="Tüm siteler arasında ara" title="Bütün siteler açılır liste olarak gelir; yazdıkça süzülür"><span class="sbsay">${arr.length} site</span><button type="button" class="sbdk" id="sbDk" aria-label="Bütün siteleri listele" title="Bütün siteleri listele">▾</button><div class="sbdd" id="sbDD" hidden></div></div>${siteEtSel()}</div>
+  if(ic)return `<div class="sbw sbic">${sira.map(r=>{const L=G.get(r).sort((a,b)=>tr(a.alt,b.alt)||tr(a.i.t,b.i.t));let son=null;return `<section class="sbg"><ul class="sbl">${L.map(({i,alt})=>{const bas=alt&&alt!==son?`<li class="sbalt">${h(alt)}</li>`:'';son=alt;const u=safeUrl(i.f?.adres);return `${bas}<li class="sbr" data-rid="${h(i.id)}"><a class="sbn" ${u?`href="${h(u)}" target="_blank" rel="noopener"`:''} title="${h(i.t)}${u?' · '+h(ksHost(u)):''}"><b>${h(i.t)}</b></a>${i.f?.aciklama?`<small>${h(i.f.aciklama)}</small>`:''}</li>`}).join('')}</ul></section>`}).join('')||'<p class="mut">Bu klasörde site yok.</p>'}</div>`;
+  return `<div class="sbw" style="--sbad:${sbAdW()}px"><div class="sbust"><div class="sbk1"><input id="sbq" type="search" value="${h(V.sbq||'')}" placeholder="Sitelerde ara" autocomplete="off" aria-label="Sitelerde ara (Google ve sitelerin kendi aramaları)" title="Kelimeyi Google'da ve sitelerin kendi arama sayfalarında arar"><button type="button" class="p" id="sbAra" title="İlk satırı (Google) açar">Ara</button></div><div class="sbk2"><input id="sbq2" type="search" value="${h(V.sbq2||'')}" placeholder="Tüm siteler (${arr.length})" autocomplete="off" aria-label="Tüm siteler arasında ara" title="Bütün siteler açılır liste olarak gelir; yazdıkça süzülür"><span class="sbsay">${arr.length} site</span><button type="button" class="sbdk" id="sbDk" aria-label="Bütün siteleri listele" title="Bütün siteleri listele">▾</button><div class="sbdd" id="sbDD" hidden></div></div>${siteEtSel()}</div>
    <div class="sbsonuc" id="sbL" hidden></div>
    <div class="sbbas ${sira.every(r=>ac.includes(r))?'':'kapali'}"><button type="button" class="sbh sbtum" id="sbHep" title="Bütün başlıkları birden açar yahut kapatır"><span class="sbok">▾</span><b>Tüm siteler</b><small>${arr.length}</small></button></div>
-   ${sira.map(r=>{const L=G.get(r).sort((a,b)=>tr(a.alt,b.alt)||tr(a.i.t,b.i.t));let son=null;return `<section class="sbg sbsatir kapali" data-sbg="${h(r)}">${(()=>{const c=cats('site').find(c=>!c.parent&&c.name===r);return `<button type="button" class="sbh" ${c?`data-cat="${h(c.id)}" title="${h(r)} klasörünü aç: adlı ve açıklamalı liste"`:''}><span class="sbgi">${skatIk(r)}</span><span class="sbad">${h(r)}</span><small>${L.length}</small></button>`})()}${siteAmblem(L.map(x=>x.i))}<ul class="sbl">${L.map(({i,alt})=>{const bas=alt&&alt!==son?`<li class="sbalt">${h(alt)}</li>`:'';son=alt;const u=safeUrl(i.f?.adres);return `${bas}<li class="sbr" data-rid="${h(i.id)}" data-sbk="${h(katla(i.t+' '+(i.f?.aciklama||'')+' '+(i.f?.etiket||'')+' '+(u?ksHost(u):'')+' '+r+' '+alt))}"><a class="sbn" ${u?`href="${h(u)}" target="_blank" rel="noopener"`:''} title="${h(i.t)}${u?' · '+h(ksHost(u)):''}">${u?siteLogoImg(i,u):''}<b>${h(i.t)}</b></a>${i.f?.aciklama?`<small>${h(i.f.aciklama)}</small>`:''}</li>`}).join('')}</ul></section>`}).join('')}</div>`}
+   ${sira.map(r=>{const L=G.get(r).sort((a,b)=>tr(a.alt,b.alt)||tr(a.i.t,b.i.t));let son=null;return `<section class="sbg sbsatir kapali" data-sbg="${h(r)}" ${sbSatirSt(r)}><i class="sbbk" data-sbbk="${h(r)}" title="Sürükleyerek satırların boyunu değiştirin; bütün satırlar birlikte ayarlanır (çift tık: ilk boy)"></i><i class="sbak" title="Sürükleyerek ad sütununun genişliğini değiştirin (çift tık: ilk genişlik)"></i>${(()=>{const c=cats('site').find(c=>!c.parent&&c.name===r);return `<button type="button" class="sbh" ${c?`data-cat="${h(c.id)}" title="${h(r)} klasörünü aç: adlı ve açıklamalı liste"`:''}><span class="sbgi">${skatIk(r)}</span><span class="sbad">${h(r)}</span><small>${L.length}</small></button>`})()}${siteAmblem(L.map(x=>x.i))}<ul class="sbl">${L.map(({i,alt})=>{const bas=alt&&alt!==son?`<li class="sbalt">${h(alt)}</li>`:'';son=alt;const u=safeUrl(i.f?.adres);return `${bas}<li class="sbr" data-rid="${h(i.id)}" data-sbk="${h(katla(i.t+' '+(i.f?.aciklama||'')+' '+(i.f?.etiket||'')+' '+(u?ksHost(u):'')+' '+r+' '+alt))}"><a class="sbn" ${u?`href="${h(u)}" target="_blank" rel="noopener"`:''} title="${h(i.t)}${u?' · '+h(ksHost(u)):''}">${u?siteLogoImg(i,u):''}<b>${h(i.t)}</b></a>${i.f?.aciklama?`<small>${h(i.f.aciklama)}</small>`:''}</li>`}).join('')}</ul></section>`}).join('')}</div>`}
 function sbAraCiz(){const inp=document.getElementById('sbq');if(!inp)return;const raw=inp.value.trim();V.sbq=inp.value;const L=document.getElementById('sbL');L.hidden=!raw;L.innerHTML=raw?saSatirlar(raw):''}
 function sbSuz(){const inp=document.getElementById('sbq2'),w=document.querySelector('.sbw');if(!w||!inp)return;const raw=inp.value.trim();V.sbq2=inp.value;const t=katla(raw).split(/\s+/).filter(Boolean);
   w.querySelectorAll('.sbr').forEach(r=>{r.hidden=!!t.length&&!t.every(x=>r.dataset.sbk.includes(x))});w.querySelectorAll('.amb').forEach(a=>{a.hidden=!!t.length&&!t.every(x=>a.dataset.ab.includes(x))});requestAnimationFrame(ksOkDurum);w.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));
@@ -2053,7 +2083,7 @@ function listView(s,arr){
   if(!arr.length)return `<div class="empty">${V.q||V.fc||Object.values(V.fv).some(Boolean)||V.st!=='all'?'Bu süzgece uyan kayıt yok.':'Bu bölümde henüz kayıt yok. "Yeni kayıt" ile başlayın.'}</div>`;
   if(s.k==='ashane'&&V.group){const g={};arr.forEach(i=>(g[i.f?.ulke||'Belirtilmemiş']=g[i.f?.ulke||'Belirtilmemiş']||[]).push(i));return Object.keys(g).sort(tr).map(k=>`<h3 style="margin:18px 0 8px">${h(k)}</h3>${cardGrid(s,g[k])}`).join('')}
   if(s.k==='gitgel'){const ht=[V.cat?(S.cats.get(V.cat)?.name||''):'',{done:'gidilenler',open:'gidilmeyenler',fav:'sevilenler'}[V.st]||''].filter(Boolean).join(' · ');return `<div class="glist">${ht?`<h3 style="margin:14px 0 6px;font-size:16px">${h(ht)} <span class="mut sm-t">${arr.length}</span></h3>`:'<div style="height:8px"></div>'}${rowList(s,arr)}</div>`}
-  const v=lvP(s.k).v||(s.k==='site'?'baslik':s.grid?'izgara':'liste');if(s.k==='site'&&v==='baslik')return siteBaslik(V.cat?arr:items('site'),!!V.cat);arr=lvSirala(s,arr);
+  const v=lvP(s.k).v||(s.k==='site'?'baslik':s.grid?'izgara':'liste');/* kullanıcı: "klasörlere girince artık amblem olmasın, tik de olmasın": Siteler klasör içi her zaman adlı ve açıklamalı liste */if(s.k==='site')return siteBaslik(V.cat?arr:items('site'),!!V.cat);arr=lvSirala(s,arr);
   if(v==='izgara')return s.k==='kutuphane'?kitapGrid(s,arr):cardGrid(s,arr);
   return rowList(s,arr,v==='yazi');
 }
@@ -2067,7 +2097,7 @@ function lvSecenek(s){const o=[['ad','Ada göre'],['tarih','Eklenme tarihine gö
 function lvSirala(s,arr){const p=lvP(s.k);if(!p.s)return arr;const y=p.y||1;if(p.s==='boyut')szDoldur(arr);
   const K={ad:i=>i.t||'',yazar:i=>i.f?.yazar||'',yil:i=>+((String(i.f?.yil||'').match(/\d{3,4}/)||[0])[0]),tarih:i=>i.c||0,boyut:i=>SZ.get(i.id)??-1},f=K[p.s]||K.ad;
   return [...arr].sort((a,b)=>{const x=f(a),z=f(b),bos=v=>v===''||v===0||v===-1;if(bos(x)!==bos(z))return bos(x)?1:-1;return (typeof x==='string'?tr(x,z):x-z)*y||tr(a.t||'',b.t||'')})}
-function lvBar(s,arr){if(arr.length<2||s.k==='gitgel'||(s.k==='ashane'&&V.group))return '';const p=lvP(s.k),v=p.v||(s.k==='site'?'baslik':s.grid?'izgara':'liste'),y=p.y||1;
+function lvBar(s,arr){if(arr.length<2||s.k==='gitgel'||s.k==='site'||(s.k==='ashane'&&V.group))return '';const p=lvP(s.k),v=p.v||(s.k==='site'?'baslik':s.grid?'izgara':'liste'),y=p.y||1;
   return `<div class="lvbar"><span class="seg">${[...(s.k==='site'?[['baslik','Başlıklar']]:[]),['liste','Liste'],['izgara','Izgara'],['yazi','Yalnız yazı']].map(([k,l])=>`<button type="button" class="${v===k?'on':''}" data-lvv="${k}" aria-pressed="${v===k}">${l}</button>`).join('')}</span><span class="sp"></span><select data-lvs aria-label="Sırala">${lvSecenek(s).map(([k,l])=>`<option value="${k}" ${(p.s||'ad')===k?'selected':''}>${l}</option>`).join('')}</select><button type="button" class="sm" data-lvy title="${y===1?'Artan (tıklayınca azalan)':'Azalan (tıklayınca artan)'}">${y===1?'↑':'↓'}</button><span class="mut sm-t">${arr.length} kayıt</span></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-lvv],[data-lvy]');if(!b||!b.closest('#main'))return;const k=V.sec;if(b.dataset.lvv)return lvSet(k,{v:b.dataset.lvv});const p=lvP(k);lvSet(k,{y:-(p.y||1),s:p.s||'ad'})});
 document.addEventListener('change',e=>{const x=e.target.closest?.('[data-lvs]');if(!x)return;lvSet(V.sec,{s:x.value,y:x.value==='tarih'||x.value==='boyut'?-1:1})});
@@ -4200,7 +4230,7 @@ function aklMenu(id,x,y){kimMenu('ct:'+id,x,y,aklMenuEk(id))}
 /* ⋯ düğmesi alt klasör kutularına da konur */
 const ucEkle0=ucEkle;ucEkle=function(){ucEkle0();document.querySelectorAll('#main .akl .tile[data-ctk]').forEach(t=>{if(t.querySelector(':scope > .uc3'))return;const b=document.createElement('button');b.type='button';b.className='uc3 uc3-kart';b.dataset.uc3='kart';b.title='Biçimlendir, adını değiştir, logo…';b.setAttribute('aria-label','Menü');b.textContent='⋯';t.appendChild(b)});try{aklBoya()}catch(e){}};
 /* bölüm başlığının ⋯ menüsünde görünüm seçimi */
-const kimMenu0=kimMenu;kimMenu=function(k,x,y,ek){if(V.sec&&V.sec!=='home'&&V.sec!=='gitgel'&&k==='go:'+V.sec&&kids(V.sec,V.cat).length&&V.sec!=='site'){const d=aklD();ek=[...(ek||[]),d.lst?['Alt klasörleri kutu olarak göster',()=>aklYaz({...d,lst:0},'Kutu görünümü')]:['Alt klasörleri liste olarak göster',()=>aklYaz({...d,lst:1},'Liste görünümü')]]}if(k==='go:site'&&V.cat){const v=lvP('site').v||'baslik';ek=[...(ek||[]),...[['baslik','Başlıklar'],['liste','Liste'],['izgara','Izgara'],['yazi','Yalnız yazı']].filter(([x])=>x!==v).map(([x,l])=>['Görünüm: '+l,()=>lvSet('site',{v:x})])]}return kimMenu0(k,x,y,ek)};
+const kimMenu0=kimMenu;kimMenu=function(k,x,y,ek){if(V.sec&&V.sec!=='home'&&V.sec!=='gitgel'&&k==='go:'+V.sec&&kids(V.sec,V.cat).length&&V.sec!=='site'){const d=aklD();ek=[...(ek||[]),d.lst?['Alt klasörleri kutu olarak göster',()=>aklYaz({...d,lst:0},'Kutu görünümü')]:['Alt klasörleri liste olarak göster',()=>aklYaz({...d,lst:1},'Liste görünümü')]]}return kimMenu0(k,x,y,ek)};
 document.addEventListener('click',e=>{const u=e.target.closest?.('#main .akl .tile[data-ctk] > button.uc3');if(u){e.preventDefault();e.stopPropagation();const R=u.getBoundingClientRect();aklMenu(u.parentElement.dataset.ctk,R.left,R.bottom+2);return}
   if(V.aklSur){e.preventDefault();e.stopPropagation();V.aklSur=false;return}
   const t=e.target.closest?.('#main .akl .aklt');
@@ -4273,6 +4303,22 @@ function dizMenu(cur,yaz){setTimeout(()=>sagMenu(dizXY[0],dizXY[1],DIZ.map(([k,l
 {const a0=aklMenuEk;aklMenuEk=function(id){const L=a0(id);const i=L.indexOf('-');L.splice(i<0?L.length:i,0,['Diz: '+DIZ.find(x=>x[0]===aklDiz())[1].replace(/ \(.*\)$/,'')+'…',()=>dizMenu(aklDiz(),aklDizYaz)]);return L}}
 {const km=kimMenu;kimMenu=function(k,x,y,ek){if(V.sec&&V.sec!=='home'&&V.sec!=='gitgel'&&V.sec!=='site'&&k==='go:'+V.sec&&kids(V.sec,V.cat).length&&!aklD().lst)ek=[...(ek||[]),['Alt klasörleri diz…',()=>dizMenu(aklDiz(),aklDizYaz)]];return km(k,x,y,ek)}}
 window.addEventListener('click',e=>{if(e.button)return;const t=e.target.closest?.('.kapak .tile[data-tk] > button.g');if(t){kulSay(t.parentElement.dataset.tk);return}const c=e.target.closest?.('#main [data-cat]');if(c&&!e.target.closest('.uc3'))kulSay('c:'+c.dataset.cat)},true);
+/* SITELER SATIR BOYU: klasör satırı alt kenarından serbestçe boyutlanır, amblemler satırın boyuna göre büyüyüp küçülür; ad sütunu genişliği ayarlanır. meta sbboy {_h: ortak satır boyu px, _ad: ad sütunu px} */
+const sbBoyM=()=>meta('sbboy')||{};
+const sbZ=h=>Math.max(.55,Math.min(3,(h-12)/62));
+/* kullanıcı: "bir satırı ayarlayınca hepsi ayarlansın", "amblemler daha küçük": tek ortak satır boyu (_h), varsayılan küçük amblem */
+function sbSatirSt(r){const v=sbBoyM()._h;return v?`style="height:${v}px;--sz:${sbZ(v).toFixed(3)}"`:''}
+function sbAdW(){return sbBoyM()._ad||230}
+async function sbBoyYaz(n,ad){const eski=sbBoyM();S.meta.set('sbboy',n);await saveMeta('sbboy',n);if(!GSUS&&ad)geriEkle(ad,async()=>{S.meta.set('sbboy',eski);render();await saveMeta('sbboy',eski)})}
+document.addEventListener('dblclick',e=>{const k=e.target.closest?.('.sbbk,.sbak');if(!k)return;e.preventDefault();const n={...sbBoyM()};if(k.classList.contains('sbak'))delete n._ad;else delete n._h;sbBoyYaz(n,'Satır boyunu sıfırlama').then(render)},true);
+document.addEventListener('pointerdown',e=>{const k=e.target.closest?.('.sbbk,.sbak');if(!k||e.button)return;e.preventDefault();e.stopPropagation();
+  const sat=k.closest('.sbg'),w=k.closest('.sbw'),ad=k.classList.contains('sbak');
+  const y0=e.clientY,x0=e.clientX,h0=sat.getBoundingClientRect().height,w0=sat.querySelector('.sbh').getBoundingClientRect().width;
+  const hedef=[...w.querySelectorAll('.sbg.sbsatir')];document.body.style.cursor=ad?'ew-resize':'ns-resize';let son=null;
+  const mv=ev=>{if(ad){son=Math.round(Math.max(120,Math.min(520,w0+ev.clientX-x0)));w.style.setProperty('--sbad',son+'px')}else{son=Math.round(Math.max(36,Math.min(400,h0+ev.clientY-y0)));for(const t of hedef){t.style.height=son+'px';t.style.setProperty('--sz',sbZ(son).toFixed(3))}}};
+  const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);document.body.style.cursor='';if(son==null)return;const n={...sbBoyM()};
+    if(ad)n._ad=son;else n._h=son;sbBoyYaz(n,ad?'Ad sütunu genişliği':'Satır boyu');try{ksOkDurum()}catch{}};
+  addEventListener('pointermove',mv);addEventListener('pointerup',up)},true);
 /* OLCEK: kutular buyuyup kuculunce basliklar sabit, icerik orantili, yazi kesilmez */
 const OLC_TILE='main .kapak .tile:not(.tekle),#main .akl .aklt>.tile',OLC_LIS='main .kapak .kpar[data-par=devam],main .kapak .kpar[data-par=etk],main .kapak .kpar[data-par=takvim],.eyc .eyl',OLC_PEN='.ov .pane';
 const olcK=(a,x,b)=>Math.max(a,Math.min(b,x));let olcRO=null;const olcSet=new Set();
@@ -4289,6 +4335,27 @@ function olcTara(){if(!olcRO){if(!window.ResizeObserver)return;olcRO=new ResizeO
 new MutationObserver(()=>{clearTimeout(olcTara.t);olcTara.t=setTimeout(olcTara,40)}).observe(document.body,{childList:true,subtree:true});
 document.fonts?.ready?.then(()=>document.querySelectorAll(OLC_TILE).forEach(olcTile));
 {const _bt=boyTak;boyTak=function(el,eks){if(el&&!el.__boy&&el.dataset&&!el.dataset.mw)el.dataset.mw=parseFloat(el.style.maxWidth)||'';return _bt(el,eks)}}
+/* kullanıcı istedi: "yazı ayarları da diğerleri gibi olacak": Siteler'deki klasör satırının ⋯ menüsünde de bölümün görünüşü (yazı tipi, renk, boyut) */
+{const _km=kimMenu;kimMenu=function(k,x,y,ek){if(k.startsWith('ct:')&&V.sec==='site'&&!(ek||[]).some(e=>e&&e[0]==='Görünüşü düzenle'))ek=[...(ek||[]),['Görünüşü düzenle',()=>gorDlg('sec')]];return _km(k,x,y,ek)}}
+/* SERIT: kullanıcı istedi: "Analecta şeridi de ayarlanabilsin, oranda onunla beraber, otomatik ve manuel". Üst şeridin boyu alt kenardan sürüklenir; ad, arama, amblemler, tarih ve düğmeler şeritle birlikte orantılı büyür. Otomatik: pencere boyuna göre. Seçim bu cihazda saklanır (localStorage ktp.serit). */
+const SRT_ANA='ktp.serit';
+function srtAyar(){try{return JSON.parse(localStorage.getItem(SRT_ANA)||'{}')||{}}catch{return {}}}
+function srtOto(){return Math.max(.9,Math.min(1.5,Math.min(innerWidth/1600,innerHeight/900)))}
+function srtZ(){const a=srtAyar();return a.m==='elle'&&a.z?Math.max(.7,Math.min(2.5,a.z)):srtOto()}
+function srtUygula(){const z=Math.round(srtZ()*1000)/1000;document.documentElement.style.setProperty('--hz',String(z));
+  const hd=document.querySelector('header.top');if(hd&&!hd.querySelector('.srtbk')){const i=document.createElement('i');i.className='srtbk';i.title='Sürükleyerek üst şeridin boyunu değiştirin; içindekiler birlikte büyür (çift tık: otomatik). Sağ tık: seçenekler';hd.appendChild(i);srtBagla(i)}}
+function srtYaz(a){localStorage.setItem(SRT_ANA,JSON.stringify(a));srtUygula()}
+function srtBagla(i){i.addEventListener('dblclick',e=>{e.preventDefault();srtYaz({m:'oto'})});
+  i.addEventListener('pointerdown',e=>{if(e.button!==0)return;e.preventDefault();const hd=i.parentElement,h0=hd.getBoundingClientRect().height,z0=srtZ(),y0=e.clientY;i.setPointerCapture(e.pointerId);document.body.classList.add('srtsurukle');
+    const mv=ev=>{const z=Math.max(.7,Math.min(2.5,z0*(h0+ev.clientY-y0)/h0));document.documentElement.style.setProperty('--hz',String(Math.round(z*1000)/1000))};
+    const up=ev=>{i.removeEventListener('pointermove',mv);i.removeEventListener('pointerup',up);i.removeEventListener('pointercancel',up);document.body.classList.remove('srtsurukle');if(Math.abs(ev.clientY-y0)<2)return;const z=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hz'))||z0;srtYaz({m:'elle',z})};
+    i.addEventListener('pointermove',mv);i.addEventListener('pointerup',up);i.addEventListener('pointercancel',up)})}
+function seritMenu(x,y){const a=srtAyar(),oto=a.m!=='elle',z=srtZ();if(x==null){const b=document.getElementById('ktpSet')?.getBoundingClientRect();x=b?b.right-230:innerWidth-260;y=b?b.bottom+4:60}
+  sagMenu(x,y,[[(oto?'✓ ':'')+'Şerit boyu otomatik (pencereye göre)',()=>srtYaz({m:'oto'})],[(!oto?'✓ ':'')+'Şerit boyu elle (alt kenardan sürükleyin)',()=>srtYaz({m:'elle',z})],'-',['Büyüt',()=>srtYaz({m:'elle',z:Math.min(2.5,z*1.1)})],['Küçült',()=>srtYaz({m:'elle',z:Math.max(.7,z/1.1)})],['İlk boy (otomatik)',()=>srtYaz({m:'oto'})]])}
+window.seritMenu=seritMenu;
+addEventListener('resize',()=>{if(srtAyar().m!=='elle')srtUygula()});
+document.addEventListener('contextmenu',e=>{const t=e.target;if(!t.closest?.('header.top')||t.closest('input,textarea,select,a[href],button,[data-ks],.ksi,#gqdd'))return;e.preventDefault();seritMenu(e.clientX,e.clientY)});
+srtUygula();
 function kpMenuEk(k){const L=[['Biçimlendir…',()=>parDlg('t:'+k)],['Biçimi kopyala',()=>{V.bKopya=JSON.parse(JSON.stringify((gorM().par||{})['t:'+k]||{}));toast('Biçim kopyalandı; başka klasörde ⋯ > Biçimi yapıştır')}]];if(V.bKopya)L.push(['Biçimi yapıştır',()=>{const ks=V.ksec.size&&V.ksec.has(k)?[...V.ksec]:[k];parYaz(ks.map(x=>'t:'+x),V.bKopya,'yerine','Biçimi yapıştırma').then(bicimTazele)}]);L.push(['Tümünü seç (Ctrl+A)',()=>{V.ksec=new Set(kpTileKeys());bSecBoya()}]);if(kpSerbest())L.push(['Klasörleri ızgaraya diz',kpIzgara]);L.push(['-']);return L}
 /*BICIM-SON*/
 const k0=location.hash.slice(1);if(SM[k0])V.sec=k0;
@@ -4364,7 +4431,7 @@ header.top .hr1{height:30px!important}
 .ambi.yedek{background:hsl(var(--ah,30) 35% 42%);border-color:transparent}.ambi.yedek::after{content:attr(data-h);color:#fff;font-weight:700;font-size:16px;font-family:Literata,serif}
 .amb[hidden]{display:none!important}
 .sbust{display:grid!important;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px!important;max-width:1100px!important}
-.sbg.sbsatir{display:grid;grid-template-columns:minmax(190px,250px) minmax(0,1fr);align-items:center;column-gap:14px;margin:0;border-bottom:1px solid var(--line,#ddd);padding:4px 0}
+.sbg.sbsatir{display:grid;grid-template-columns:var(--sbad,230px) minmax(0,1fr);align-items:center;column-gap:14px;margin:0;border-bottom:1px solid var(--line,#ddd);padding:4px 0}
 .sbg.sbsatir>.sbh{border-bottom:0!important;cursor:pointer;min-height:44px}.sbg.sbsatir>.sbh:hover .sbad{text-decoration:underline}
 .sbg.sbsatir>.ambw{margin:0!important;min-width:0}.sbg.sbsatir>.sbl{grid-column:1/-1;display:none!important}
 .sbust:has(.sbet){grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto!important}.sbet{max-width:220px;height:44px;border-radius:22px;padding:0 14px}
