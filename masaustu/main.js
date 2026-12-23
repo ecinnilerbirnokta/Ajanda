@@ -263,6 +263,8 @@ function trayMenu() {
     { type: 'separator' },
     { label: 'Sürüm ' + app.getVersion() + (hazirGuncelleme ? ' (yenisi indi, kuruluyor)' : ''), enabled: false },
     ...(acilisSatiri() ? [{ label: acilisSatiri(), enabled: false }] : []),
+    ...(gDurum ? [{ label: gDurum, enabled: false }] : []),
+    { label: 'Güncellemeyi denetle', click: () => gBak() },
     { label: 'Ajanda\'dan çık', click: () => { app.isQuitting = true; app.quit() } },
   ]));
 }
@@ -326,15 +328,23 @@ function kurVeYenidenAc() {
   try { fs.writeFileSync(BAYRAK(), '1') } catch { }
   app.isQuitting = true; guncelleyici.quitAndInstall(true, true);
 }
+let gDurum = '', gBak = () => { };
+const saat = () => new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+function gYaz(t) { gDurum = t; trayMenu() }
 function guncelle() {
   if (!app.isPackaged) return;
   try {
     const { autoUpdater } = require('electron-updater');
     guncelleyici = autoUpdater; autoUpdater.autoDownload = true; autoUpdater.autoInstallOnAppQuit = true;
-    autoUpdater.on('error', e => console.error('güncelleme:', e && e.message));
-    autoUpdater.on('update-downloaded', () => { hazirGuncelleme = true; trayMenu(); kurVeYenidenAc() });
-    const bak = () => autoUpdater.checkForUpdates().catch(() => { });
-    setTimeout(bak, 15 * 1000); setInterval(bak, 2 * 3600 * 1000);
+    autoUpdater.on('checking-for-update', () => gYaz('Güncelleme denetleniyor…'));
+    autoUpdater.on('update-not-available', () => gYaz('Güncel (' + saat() + ' denetlendi)'));
+    autoUpdater.on('update-available', i => gYaz('Yeni sürüm ' + (i && i.version || '') + ' iniyor…'));
+    autoUpdater.on('download-progress', p => { const y = Math.floor(p.percent || 0); if (y % 10 === 0) gYaz('Yeni sürüm iniyor: %' + y) });
+    autoUpdater.on('error', e => { console.error('güncelleme:', e && e.message); gYaz('Güncelleme hatası (' + saat() + '): ' + String(e && e.message || e).split('\n')[0].slice(0, 70)) });
+    autoUpdater.on('update-downloaded', i => { hazirGuncelleme = true; gYaz('Yeni sürüm ' + (i && i.version || '') + ' indi, kuruluyor'); kurVeYenidenAc() });
+    // Yeni sürüm en geç 10 dakika içinde fark edilsin (önceden 2 saatte bir bakılıyordu)
+    gBak = () => { if (!hazirGuncelleme) autoUpdater.checkForUpdates().catch(() => { }) };
+    setTimeout(gBak, 15 * 1000); setInterval(gBak, 10 * 60 * 1000);
   } catch (e) { console.error(e) }
 }
 
