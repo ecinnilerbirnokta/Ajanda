@@ -190,14 +190,22 @@ const SURE = {};
 function sure(ad) {
   if (SURE[ad]) return; SURE[ad] = Date.now();
   if (ad === 'hazir') {
-    cfg.acilis = { tarih: new Date().toISOString(), baslangic: BASLANGIC, gorev: process.argv.includes('--gorev'), uptime: Math.round(ACILIS_UPTIME), ekran: SURE.ekran ? (SURE.ekran - T0) / 1000 : null, hazir: (SURE.hazir - T0) / 1000 };
+    cfg.acilis = { tarih: new Date().toISOString(), surum: app.getVersion(), baslangic: BASLANGIC, gorev: process.argv.includes('--gorev'), uptime: Math.round(ACILIS_UPTIME), electron: SURE.electron ? (SURE.electron - T0) / 1000 : null, ekran: SURE.ekran ? (SURE.ekran - T0) / 1000 : null, hazir: (SURE.hazir - T0) / 1000 };
     kaydet(); trayMenu();
+    // Masaüstünün (explorer) ne zaman başladığı sonradan, açılışı yavaşlatmadan sorulur: program masaüstünden kaç saniye sonra başladı
+    if (BASLANGIC && process.platform === 'win32') setTimeout(() => {
+      require('child_process').execFile('powershell', ['-NoProfile', '-NonInteractive', '-Command', "(Get-Process explorer -ErrorAction SilentlyContinue | Sort-Object StartTime | Select-Object -First 1).StartTime.ToUniversalTime().ToString('o')"], { windowsHide: true, timeout: 30000 }, (e, out) => {
+        const t = Date.parse(String(out || '').trim());
+        if (!e && t && cfg.acilis) { cfg.acilis.masaustu = (T0 - t) / 1000; kaydet(); trayMenu() }
+      });
+    }, 20000);
   }
 }
 const sn = x => x == null ? '?' : (Math.round(x * 10) / 10).toString().replace('.', ',');
 function acilisSatiri() {
   const a = cfg.acilis; if (!a) return null;
-  return 'Son açılış: ' + sn(a.ekran) + ' sn\'de ekranda, ' + sn(a.hazir) + ' sn\'de hazır' + (a.baslangic ? ' (bilgisayar açıldıktan ' + a.uptime + ' sn sonra başladı, ' + (a.gorev ? 'görevle' : 'Başlangıç listesinden') + ')' : '');
+  const on = a.baslangic && a.masaustu != null ? 'masaüstü gelince program ' + sn(a.masaustu) + ' sn sonra başladı, ' : '';
+  return 'Son açılış: ' + on + (a.electron != null ? sn(a.electron) + ' sn hazırlandı, ' : '') + sn(a.ekran) + ' sn\'de ekranda, ' + sn(a.hazir) + ' sn\'de hazır' + (a.baslangic ? (a.gorev ? ' (görevle)' : ' (Başlangıç listesinden)') : '');
 }
 
 function pasif() {
@@ -352,13 +360,14 @@ app.on('second-instance', (e, argv) => {
   if ((argv || []).includes('--baslangic')) return; // açılışta iki yoldan başlatıldıysa ikincisi sessizce kapanır
   if (mod === 'aktif') { win?.show(); win?.focus() } else kilitAc() });
 app.whenReady().then(() => {
+  SURE.electron = Date.now();
   if (process.platform === 'win32') app.setAppUserModelId('io.github.ecinnilerbirnokta.ajanda');
   if (process.platform === 'win32' || process.env.AJANDA_PERDE) perdeAc();
   anaPencere();
   setTimeout(() => { baslangic(); duvarGeriKoy() }, 3000);
   let sessiz = false; try { sessiz = fs.existsSync(BAYRAK()); if (sessiz) fs.unlinkSync(BAYRAK()) } catch { }
   if (!sessiz && !BASLANGIC) kilitAc();
-  guncelle();
+  setTimeout(guncelle, 8000); // güncelleyicinin yüklenmesi ilk görüntüyü geciktirmesin
   try { tray = new Tray(nativeImage.createFromPath(IKON).resize({ width: 16, height: 16 })); tray.on('click', () => mod === 'aktif' ? (win.show(), win.focus()) : kilitAc()); trayMenu() } catch (e) { console.error(e) }
   try { globalShortcut.register(KISAYOL, () => mod === 'aktif' ? pasif() : kilitAc()) } catch { }
 });
