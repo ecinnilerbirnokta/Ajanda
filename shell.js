@@ -331,6 +331,7 @@ function settings() {
     it('Silinenler (hepsi)…', () => window.copDlg?.());
     it('Kapak yerleşimini ilk haline döndür', () => window.kdzIlk?.());
     it('Yenile (Ctrl+R)', ktpYenile);
+    it('Önbelleği temizle ve yenile', onbellekTemizle);
     it(kurulu() ? 'Uygulama olarak ekli ✓' : 'Uygulama olarak ekle…', uygEkle);
     it('Ana sayfa yap…', anaYap);
     it('Eski uygulamadan aktar…', () => { const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.zip' }); i.onchange = async () => { const f = i.files[0]; if (!f) return; try { const n = await importZip(f); alert(n + ' dosya aktarıldı. Notlarınızın Markdown kopyaları da _Kutuphane/Notlar klasörüne yazılıyor.'); location.reload() } catch (e) { alert('Aktarılamadı: ' + e.message) } }; i.click() });
@@ -375,6 +376,12 @@ async function ktpYenile() { try { await window.KTP?.flushAll?.() } catch { } tr
   const ag = await surumOku(); if (ag) { KTP_SURUM.ag = ag; try { const k = 'ktp.yd.' + ag; sessionStorage.setItem(k, String((+sessionStorage.getItem(k) || 0) + 1)) } catch { }
     try { for (const ad of await caches.keys()) { const c = await caches.open(ad); for (const f of ['./', 'index.html', 'shell.js', 'lib/anthropic.js', 'lib/logolar.js']) await c.delete(new URL(f, location.href).href, { ignoreSearch: true }) } } catch { } }
   try { await Promise.all(['./', 'index.html', 'shell.js', 'sw.js'].map(f => fetch(f, { cache: 'reload' }))) } catch { } try { const r = await navigator.serviceWorker?.getRegistration(); await r?.update() } catch { } location.reload() }
+/* Kesin çözüm: kayıtlı kopyayı (hizmet işçisi ve önbellek) tamamen silip sayfayı ağdan yeniden yükler. Kayıtlar klasörde olduğu için hiçbiri silinmez. */
+async function onbellekTemizle() { try { await window.KTP?.flushAll?.() } catch { } try { sessionStorage.setItem('ktp.guncellendi', '1') } catch { }
+  try { for (const r of await navigator.serviceWorker.getRegistrations()) await r.unregister() } catch { } try { for (const k of await caches.keys()) await caches.delete(k) } catch { }
+  const u = new URL(location.href); u.hash = ''; u.searchParams.set('t', Date.now()); location.replace(u.href) }
+window.onbellekTemizle = onbellekTemizle;
+try { const u = new URL(location.href); if (u.searchParams.has('t') || u.searchParams.has('y')) { u.searchParams.delete('t'); u.searchParams.delete('y'); history.replaceState(null, '', u.pathname + u.search + u.hash) } } catch { }
 async function surumBak() {
   const y = await surumOku(); if (!y) return; KTP_SURUM.ag = y;
   if (!KTP_SURUM.y) { KTP_SURUM.y = y; return }
