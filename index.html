@@ -2370,10 +2370,10 @@ async function toggleTask(id,d,on){const t=JSON.parse(JSON.stringify(S.items.get
    her liste taşınır, her kenarından büyür, eklenir, kaldırılır. Enter ile yeni satır (tik kutulu), tiklenince üstü çizilir. Gövde fon renginde, üst şerit rengi listeye göre. */
 /* Kullanıcı istedi: Tekrarlayan işler, Çalışma takibi, Çöp Kutusu ve Ekle de listeler gibi serbest yerleşimde; taşınır, her kenardan büyür */
 const EYV=[{id:'gun',ad:'Günlük',tur:'gun',x:0,y:0,w:24.5,h:61},{id:'hafta',ad:'Haftalık',tur:'hafta',x:25.2,y:0,w:24.5,h:61},{id:'ay',ad:'Aylık',tur:'ay',x:50.4,y:0,w:24.5,h:61},{id:'yil',ad:'Yıllık',tur:'yil',x:75.5,y:0,w:24.5,h:61},
-  {id:'tekrar',ad:'Tekrarlayan işler',tur:'tekrar',x:0,y:63,w:37,h:37},{id:'takip',ad:'Çalışma takibi (son 7 gün)',tur:'takip',x:37.7,y:63,w:37,h:37},{id:'cop',ad:'Çöp Kutusu',tur:'cop',x:75.5,y:63,w:11.9,h:37},{id:'ekle',ad:'Ekle',tur:'ekle',x:88.1,y:63,w:11.9,h:37}];
+  {id:'tekrar',ad:'Tekrarlayan işler',tur:'tekrar',x:0,y:63,w:37,h:37},{id:'takip',ad:'Çalışma takibi (son 7 gün)',tur:'takip',x:37.7,y:63,w:37,h:37},{id:'cop',ad:'Çöp Kutusu',tur:'cop',x:75.5,y:63,w:24.5,h:37}];/* kullanıcı: ayrı Ekle kutusu gereksiz, "+ Liste" var */
 const EYOZ=['tekrar','takip','cop','ekle'];
-const eyL=()=>{const m=meta('eylem');if(!m.L)return JSON.parse(JSON.stringify(EYV));if(m.v2)return m.L;
-  const L=m.L.map(l=>l.y<63&&l.y+l.h>62&&!EYOZ.includes(l.tur)?{...l,h:Math.max(20,61-l.y)}:l);for(const v of EYV)if(EYOZ.includes(v.tur)&&!L.some(l=>l.id===v.id))L.push(JSON.parse(JSON.stringify(v)));return L};
+const eyL=()=>{const m=meta('eylem');if(!m.L)return JSON.parse(JSON.stringify(EYV));if(m.v2)return m.L.filter(l=>l.tur!=='ekle');
+  const L=m.L.map(l=>l.y<63&&l.y+l.h>62&&!EYOZ.includes(l.tur)?{...l,h:Math.max(20,61-l.y)}:l);for(const v of EYV)if(EYOZ.includes(v.tur)&&!L.some(l=>l.id===v.id))L.push(JSON.parse(JSON.stringify(v)));return L.filter(l=>l.tur!=='ekle')};
 async function eySave(L){const v={...meta('eylem'),L,v2:1};S.meta.set('eylem',v);render();await saveMeta('eylem',v)}
 const EYO={};let EYFOC=null;
 function eyDonem(l){const o=EYO[l.id]||0,t=today();
