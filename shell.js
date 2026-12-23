@@ -326,16 +326,16 @@ function settings() {
     { const sv = document.createElement('div'); sv.style.cssText = 'padding:0 10px 8px;color:#555;font-size:12.5px;border-bottom:1px solid #e0d3bb;margin-bottom:4px'; sv.textContent = 'Sürüm: ' + (KTP_SURUM.y || '?') + (KTP_SURUM.bekliyor ? ' · yeni sürüm hazır, "Yenile"ye basın' : ''); m.append(sv); info.style.borderBottom = '0'; info.style.marginBottom = '0'; info.style.paddingBottom = '2px' }
     it('Kütüphane klasörünü değiştir', async () => { try { await rootPick(); location.reload() } catch (e) { } });
     it('YZ anahtarları (Claude, Gemini, GPT)', () => window.aiKeys ? window.aiKeys() : alert('Bir kitap açıp tekrar deneyin'));
-    it('Görünüm: renkler ve arka plan resmi…', () => window.gorDlg?.());
-    it('Uygulamanın adı…', () => window.adDlg?.());
-    it('Üst şerit: Analecta yazısı, saat ve tarih…', () => window.seritMenu?.());
-    it('Silinenler (hepsi)…', () => window.copDlg?.());
+    it('Görünüm: renkler ve arka plan resmi', () => window.gorDlg?.());
+    it('Uygulamanın adı', () => window.adDlg?.());
+    it('Üst şerit: Analecta yazısı, saat ve tarih', () => window.seritMenu?.());
+    it('Silinenler (hepsi)', () => window.copDlg?.());
     it('Kapak yerleşimini ilk haline döndür', () => window.kdzIlk?.());
     it('Yenile (Ctrl+R)', ktpYenile);
     it('Önbelleği temizle ve yenile', onbellekTemizle);
-    it(kurulu() ? 'Uygulama olarak ekli ✓' : 'Uygulama olarak ekle…', uygEkle);
-    it('Ana sayfa yap…', anaYap);
-    it('Eski uygulamadan aktar…', () => { const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.zip' }); i.onchange = async () => { const f = i.files[0]; if (!f) return; try { const n = await importZip(f); alert(n + ' dosya aktarıldı. Notlarınızın Markdown kopyaları da _Kutuphane/Notlar klasörüne yazılıyor.'); location.reload() } catch (e) { alert('Aktarılamadı: ' + e.message) } }; i.click() });
+    it(kurulu() ? 'Uygulama olarak ekli ✓' : 'Uygulama olarak ekle', uygEkle);
+    it('Ana sayfa yap', anaYap);
+    it('Eski uygulamadan aktar', () => { const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.zip' }); i.onchange = async () => { const f = i.files[0]; if (!f) return; try { const n = await importZip(f); alert(n + ' dosya aktarıldı. Notlarınızın Markdown kopyaları da _Kutuphane/Notlar klasörüne yazılıyor.'); location.reload() } catch (e) { alert('Aktarılamadı: ' + e.message) } }; i.click() });
     it('Kapat', () => { });
     document.body.append(m); { const hb = document.querySelector('header.top')?.getBoundingClientRect(); if (hb) m.style.top = Math.round(hb.bottom + 4) + 'px' }
     setTimeout(() => document.addEventListener('click', function f(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', f) } }), 0);
