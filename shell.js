@@ -327,7 +327,7 @@ function settings() {
     it('Kütüphane klasörünü değiştir', async () => { try { await rootPick(); location.reload() } catch (e) { } });
     it('YZ anahtarları (Claude, Gemini, GPT)', () => window.aiKeys ? window.aiKeys() : alert('Bir kitap açıp tekrar deneyin'));
     it('Görünüm: renkler ve arka plan resmi…', () => window.gorDlg?.());
-    it('Çöp Kutusu…', () => window.copDlg?.());
+    it('Silinenler (hepsi)…', () => window.copDlg?.());
     it('Kapak yerleşimini ilk haline döndür', () => window.kdzIlk?.());
     it('Yenile (Ctrl+R)', ktpYenile);
     it(kurulu() ? 'Uygulama olarak ekli ✓' : 'Uygulama olarak ekle…', uygEkle);
