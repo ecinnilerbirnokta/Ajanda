@@ -11,6 +11,8 @@ const BASLANGIC = process.argv.includes('--baslangic');
 
 if (process.env.AJANDA_VERI) app.setPath('userData', process.env.AJANDA_VERI);
 if (!app.requestSingleInstanceLock()) { app.quit(); return }
+// Fon gibi öteki pencerelerin altında durduğu için Windows "görünmüyor" sayıp çizimi durdurmasın (duvar kâğıdı görüntüsü de buna bağlı)
+app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 
 /* ---------- Ayar dosyası (klasör yolu, şifre özeti) ---------- */
 const AYAR = () => path.join(app.getPath('userData'), 'ayar.json');
@@ -97,10 +99,12 @@ async function klasorSec() {
 
 /* ---------- Pencere: aktif / pasif ---------- */
 let win = null, kilit = null, tray = null, mod = 'pasif';
-let altaAl = () => { };
+let altaAl = () => { }, duvarYap = null;
 try {
   if (process.platform === 'win32') {
     const koffi = require('koffi'), user32 = koffi.load('user32.dll');
+    const SPI = user32.func('bool __stdcall SystemParametersInfoW(uint32_t a, uint32_t b, str16 p, uint32_t c)');
+    duvarYap = p => SPI(0x0014, 0, p, 0x01 | 0x02); // SPI_SETDESKWALLPAPER, ini'ye yaz ve haber ver
     const SetWindowPos = user32.func('bool __stdcall SetWindowPos(intptr_t hWnd, intptr_t hAfter, int X, int Y, int cx, int cy, uint32_t uFlags)');
     altaAl = () => { try { const b = win.getNativeWindowHandle(); const h = b.length >= 8 ? b.readBigInt64LE(0) : BigInt(b.readInt32LE(0)); SetWindowPos(h, 1n, 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010 | 0x0200) } catch (e) { console.error(e) } };
   }
@@ -118,7 +122,7 @@ function anaPencere() {
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:|^mailto:/i.test(url)) shell.openExternal(url); return { action: 'deny' } });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith(ADRES)) { e.preventDefault(); if (/^https?:/i.test(url)) shell.openExternal(url) } });
   win.webContents.on('did-fail-load', (e, code, desc, url, main) => { if (main && code !== -3) setTimeout(() => win && !win.isDestroyed() && win.loadURL(ADRES), 2000) });
-  win.webContents.on('did-finish-load', () => win.webContents.send('mod', mod));
+  win.webContents.on('did-finish-load', () => { win.webContents.send('mod', mod); duvarPlanla(10000) });
   win.loadURL(ADRES);
   // Sayfanın yüklenmesi beklenmez: pencere hemen fon rengiyle gelir, sayfa (önbellekten) hemen ardından çizilir.
   if (mod === 'pasif') pasif();
@@ -126,12 +130,53 @@ function anaPencere() {
   win.on('closed', () => { win = null });
   screen.on('display-metrics-changed', () => { if (win) win.setBounds(alan()) });
 }
+/* ---------- Duvar kâğıdı (kullanıcı istedi): bilgisayar açılırken masaüstü ilk andan Ajanda gibi görünsün ---------- */
+// Pasif görüntü ara ara duvar kâğıdı yapılır; eski duvar kâğıdı bir kez saklanır, tepsi menüsünden geri konur.
+const { execFile } = require('child_process');
+const regOku = (ad) => new Promise(r => execFile('reg', ['query', 'HKCU\\Control Panel\\Desktop', '/v', ad], { windowsHide: true, timeout: 10000 }, (e, out) => { const m = !e && String(out).match(new RegExp(ad + '\\s+REG_\\w+\\s+(.*)')); r(m ? m[1].trim() : '') }));
+const regYaz = (ad, v) => new Promise(r => execFile('reg', ['add', 'HKCU\\Control Panel\\Desktop', '/v', ad, '/t', 'REG_SZ', '/d', String(v), '/f'], { windowsHide: true, timeout: 10000 }, () => r()));
+const duvarAcik = () => cfg.duvar !== false;
+async function eskiDuvariSakla() {
+  if (cfg.eskiDuvar || process.platform !== 'win32') return;
+  const yolu = await regOku('Wallpaper'), stil = await regOku('WallpaperStyle'), doseme = await regOku('TileWallpaper');
+  const e = { yol: yolu, stil: stil || '10', doseme: doseme || '0' };
+  try { if (yolu && fs.existsSync(yolu) && !yolu.startsWith(app.getPath('userData'))) { const k = path.join(app.getPath('userData'), 'eski-duvar' + (path.extname(yolu) || '.jpg')); fs.copyFileSync(yolu, k); e.kopya = k } } catch { }
+  cfg.eskiDuvar = e; kaydet();
+}
+let duvarSira = 0;
+async function duvarTazele() {
+  if (!duvarAcik() || !duvarYap || !win || win.isDestroyed() || mod !== 'pasif' || (kilit && !kilit.isDestroyed())) return;
+  try {
+    let img = await win.webContents.capturePage(undefined, { stayHidden: true, stayAwake: true });
+    if (!img || img.isEmpty()) return;
+    const sf = screen.getPrimaryDisplay().scaleFactor || 1, a = alan(), W = Math.round(a.width * sf), H = Math.round(a.height * sf);
+    if (img.getSize().width !== W) img = img.resize({ width: W, height: H, quality: 'best' });
+    await eskiDuvariSakla();
+    const p = path.join(app.getPath('userData'), 'duvar-' + (duvarSira++ % 2 ? 'b' : 'a') + '.png');
+    await fsp.writeFile(p, img.toPNG());
+    // Döşe: resim sol üst köşeden başlar, görev çubuğunun altına düşen şerit görünmez; böylece pencereyle tam üst üste oturur
+    await regYaz('WallpaperStyle', '0'); await regYaz('TileWallpaper', '1');
+    duvarYap(p); cfg.duvarSon = p; kaydet();
+  } catch (e) { console.error('duvar:', e && e.message) }
+}
+async function duvarEski() {
+  cfg.duvar = false; kaydet(); trayMenu();
+  const e = cfg.eskiDuvar; if (!e || !duvarYap) return;
+  await regYaz('WallpaperStyle', e.stil); await regYaz('TileWallpaper', e.doseme);
+  duvarYap(e.kopya && fs.existsSync(e.kopya) ? e.kopya : (e.yol || ''));
+}
+function duvarAc() { cfg.duvar = true; kaydet(); trayMenu(); setTimeout(duvarTazele, 1000) }
+let duvarZaman = null;
+function duvarPlanla(ms) { clearTimeout(duvarZaman); duvarZaman = setTimeout(duvarTazele, ms) }
+setInterval(() => duvarTazele(), 20 * 60 * 1000);
+
 function pasif() {
   if (!win) return; mod = 'pasif';
   win.setIgnoreMouseEvents(true, { forward: true }); win.setFocusable(false); win.setSkipTaskbar(true);
   if (!win.isVisible() || win.isMinimized()) win.showInactive();
   win.blur(); altaAl(); trayMenu();
   win.webContents.send('mod', 'pasif');
+  duvarPlanla(4000);
   if (hazirGuncelleme) kurVeYenidenAc();
 }
 function aktif() {
@@ -184,6 +229,7 @@ function trayMenu() {
     mod === 'aktif' ? { label: 'Pasif yap', click: pasif } : { label: 'Aktif et (şifre)', click: kilitAc },
     { label: 'Kütüphane klasörünü değiştir…', click: async () => { if (mod !== 'aktif') return kilitAc(); const n = await klasorSec(); if (n && win) win.webContents.reload() } },
     { label: 'Sayfayı yenile', click: () => win?.webContents.reload() },
+    duvarAcik() ? { label: 'Duvar kâğıdını eski hâline getir', click: duvarEski } : { label: 'Ajanda görünümünü duvar kâğıdı yap', click: duvarAc },
     { type: 'separator' },
     { label: 'Ajanda\'dan çık', click: () => { app.isQuitting = true; app.quit() } },
   ]));
