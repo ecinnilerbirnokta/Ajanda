@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
-<title>Ajanda</title>
+<title>Sefine</title>
 <style>
 html,body{margin:0;height:100%;background:#f8f2e7;color:#1d1d1b;font:14px/1.5 system-ui,'Segoe UI',sans-serif;-webkit-user-select:none;user-select:none}
 .bar{background:#4b5a2a;color:#fff;padding:10px 14px;font:600 17px Georgia,serif;-webkit-app-region:drag;display:flex;align-items:center}
@@ -11,7 +11,7 @@ input{font:15px system-ui;padding:7px 9px;border:1px solid #c9b48a;border-radius
 .ok{background:#4b5a2a;color:#fff;border:0;border-radius:3px;padding:7px 16px;font:14px system-ui;cursor:pointer}
 .msg{color:#a3261e;min-height:20px;font-size:13px}.mut{color:#6b6253;font-size:12.5px}
 </style></head><body>
-<div class="bar"><span>Ajanda</span><button id="x" title="Kapat (pasif kalır)">×</button></div>
+<div class="bar"><span>Sefine</span><button id="x" title="Kapat (pasif kalır)">×</button></div>
 <form id="f">
   <div id="t">Şifrenizi girin</div>
   <input id="p1" type="password" autocomplete="off" autofocus>
@@ -21,7 +21,7 @@ input{font:15px system-ui;padding:7px 9px;border:1px solid #c9b48a;border-radius
 </form>
 <script>
 let yeni=false;const $=i=>document.getElementById(i);
-kilit.durum().then(d=>{if(!d)return;yeni=d.yeni;if(yeni){$('t').textContent='Ajanda için bir şifre belirleyin (en az 4 karakter)';$('p2').hidden=false;$('b').textContent='Kaydet ve aç';$('h').textContent='Şifre bu bilgisayarda saklanır; unutursanız programı yeniden kurmak gerekir.'}$('p1').focus()});
+kilit.durum().then(d=>{if(!d)return;yeni=d.yeni;if(yeni){$('t').textContent='Sefine için bir şifre belirleyin (en az 4 karakter)';$('p2').hidden=false;$('b').textContent='Kaydet ve aç';$('h').textContent='Şifre bu bilgisayarda saklanır; unutursanız programı yeniden kurmak gerekir.'}$('p1').focus()});
 $('x').onclick=()=>kilit.kapat();
 addEventListener('keydown',e=>{if(e.key==='Escape')kilit.kapat()});
 $('f').onsubmit=async e=>{e.preventDefault();const a=$('p1').value;$('m').textContent='';

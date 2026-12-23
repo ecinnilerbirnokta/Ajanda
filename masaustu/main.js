@@ -118,7 +118,7 @@ function anaPencere() {
   const a = alan();
   win = new BrowserWindow({
     x: a.x, y: a.y, width: a.width, height: a.height, frame: false, show: false, resizable: false, movable: false, minimizable: true, maximizable: false,
-    skipTaskbar: true, focusable: false, backgroundColor: '#ece1cf', icon: IKON, title: 'Ajanda',
+    skipTaskbar: true, focusable: false, backgroundColor: '#ece1cf', icon: IKON, title: 'Sefine',
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false },
   });
   win.setMenu(null);
@@ -144,7 +144,7 @@ function perdeAc() {
     if (!fs.existsSync(SON())) return;
     const a = alan(), h = path.join(app.getPath('userData'), 'perde.html');
     fs.writeFileSync(h, '<!doctype html><meta charset="utf-8"><body style="margin:0;overflow:hidden;background:#ece1cf"><img src="son.png?' + Date.now() + '" style="display:block;width:100vw;height:100vh" draggable="false">');
-    perde = new BrowserWindow({ x: a.x, y: a.y, width: a.width, height: a.height, frame: false, show: false, resizable: false, movable: false, skipTaskbar: true, focusable: false, backgroundColor: '#ece1cf', icon: IKON, title: 'Ajanda', webPreferences: { sandbox: true, contextIsolation: true, javascript: false } });
+    perde = new BrowserWindow({ x: a.x, y: a.y, width: a.width, height: a.height, frame: false, show: false, resizable: false, movable: false, skipTaskbar: true, focusable: false, backgroundColor: '#ece1cf', icon: IKON, title: 'Sefine', webPreferences: { sandbox: true, contextIsolation: true, javascript: false } });
     perde.setMenu(null); perde.setIgnoreMouseEvents(true);
     perde.once('ready-to-show', () => { if (!perde) return; perde.showInactive(); altaAl(perde); sure('ekran') });
     perde.on('closed', () => { perde = null });
@@ -231,7 +231,7 @@ function aktif() {
 function kilitAc() {
   if (kilit && !kilit.isDestroyed()) { kilit.show(); kilit.focus(); return }
   kilit = new BrowserWindow({
-    width: 380, height: 270, frame: false, resizable: false, alwaysOnTop: true, skipTaskbar: false, show: false, center: true, backgroundColor: '#f8f2e7', icon: IKON, title: 'Ajanda',
+    width: 380, height: 270, frame: false, resizable: false, alwaysOnTop: true, skipTaskbar: false, show: false, center: true, backgroundColor: '#f8f2e7', icon: IKON, title: 'Sefine',
     webPreferences: { preload: path.join(__dirname, 'kilit-preload.js'), contextIsolation: true, sandbox: true },
   });
   kilit.setMenu(null);
@@ -264,7 +264,7 @@ async function acildi() {
 /* ---------- Sağ alttaki simge ve kısayol tuşu ---------- */
 function trayMenu() {
   if (!tray) return;
-  tray.setToolTip((mod === 'aktif' ? 'Ajanda (aktif)' : 'Ajanda (pasif) · açmak için tıklayın yahut Ctrl+Alt+A') + ' · sürüm ' + app.getVersion());
+  tray.setToolTip((mod === 'aktif' ? 'Sefine (aktif)' : 'Sefine (pasif) · açmak için tıklayın yahut Ctrl+Alt+A') + ' · sürüm ' + app.getVersion());
   tray.setContextMenu(Menu.buildFromTemplate([
     mod === 'aktif' ? { label: 'Pasif yap', click: pasif } : { label: 'Aktif et (şifre)', click: kilitAc },
     { label: 'Kütüphane klasörünü değiştir…', click: async () => { if (mod !== 'aktif') return kilitAc(); const n = await klasorSec(); if (n && win) win.webContents.reload() } },
@@ -274,7 +274,7 @@ function trayMenu() {
     ...(acilisSatiri() ? [{ label: acilisSatiri(), enabled: false }] : []),
     ...(gDurum ? [{ label: gDurum, enabled: false }] : []),
     { label: 'Güncellemeyi denetle', click: () => gBak() },
-    { label: 'Ajanda\'dan çık', click: () => { app.isQuitting = true; app.quit() } },
+    { label: 'Sefine\'den çık', click: () => { app.isQuitting = true; app.quit() } },
   ]));
 }
 
