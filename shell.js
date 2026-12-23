@@ -328,7 +328,7 @@ function settings() {
     it('YZ anahtarları (Claude, Gemini, GPT)', () => window.aiKeys ? window.aiKeys() : alert('Bir kitap açıp tekrar deneyin'));
     it('Görünüm: renkler ve arka plan resmi…', () => window.gorDlg?.());
     it('Uygulamanın adı…', () => window.adDlg?.());
-    it('Üst şerit boyu…', () => window.seritMenu?.());
+    it('Üst şerit: Analecta yazısı, saat ve tarih…', () => window.seritMenu?.());
     it('Silinenler (hepsi)…', () => window.copDlg?.());
     it('Kapak yerleşimini ilk haline döndür', () => window.kdzIlk?.());
     it('Yenile (Ctrl+R)', ktpYenile);
