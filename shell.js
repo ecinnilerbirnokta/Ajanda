@@ -387,7 +387,7 @@ async function surumBak() {
   const y = await surumOku(); if (!y) return; KTP_SURUM.ag = y;
   if (!KTP_SURUM.y) { KTP_SURUM.y = y; return }
   /* sayfanın kendi sürümü (meta ktp-surum) ağdakinden farklıysa yenilenir; sunucu eski dosya verirse aynı oturumda en çok 3 deneme */
-  if (y !== KTP_SURUM.y) { let n = 0; try { n = +sessionStorage.getItem('ktp.yd.' + y) || 0 } catch { } if (n >= 3) return; KTP_SURUM.bekliyor = true }
+  if (y !== KTP_SURUM.y && (+(y.match(/\d+/) || [0])[0]) > (+(String(KTP_SURUM.y).match(/\d+/) || [0])[0])) { let n = 0; try { n = +sessionStorage.getItem('ktp.yd.' + y) || 0 } catch { } if (n >= 3) return; KTP_SURUM.bekliyor = true }
   if (KTP_SURUM.bekliyor && yenilemeUygun()) ktpYenile();
 }
 if (!window.KTP_TEST_OPFS || window.KTP_TEST_SURUM) {
