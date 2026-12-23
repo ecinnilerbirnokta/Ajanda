@@ -327,7 +327,7 @@ function settings() {
     it('YZ anahtarları (Claude, Gemini, GPT)', () => window.aiKeys ? window.aiKeys() : alert('Bir kitap açıp tekrar deneyin'));
     it('Görünüm: renkler ve arka plan resmi…', () => window.gorDlg?.());
     it('Çöp Kutusu…', () => window.copDlg?.());
-    it('Kapak yerleşimini ilk hâline döndür', () => window.kdzIlk?.());
+    it('Kapak yerleşimini ilk haline döndür', () => window.kdzIlk?.());
     it('Yenile (F5)', ktpYenile);
     it(kurulu() ? 'Uygulama olarak ekli ✓' : 'Uygulama olarak ekle…', uygEkle);
     it('Ana sayfa yap…', anaYap);
