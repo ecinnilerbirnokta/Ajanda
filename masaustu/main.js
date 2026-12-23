@@ -210,19 +210,20 @@ function acilisSatiri() {
 
 function pasif() {
   if (!win) return; mod = 'pasif';
-  win.setIgnoreMouseEvents(true, { forward: true }); win.setFocusable(false); win.setSkipTaskbar(true);
-  if (!perde && (!win.isVisible() || win.isMinimized())) win.showInactive();
-  win.blur(); altaAl(); trayMenu();
+  // Kullanıcı istedi: Pasif yalnız kilitler; pencere yerinde ve görünür kalır (gizlenmez, en alta itilmez, görev çubuğu durumu değişmez)
+  win.setIgnoreMouseEvents(true, { forward: true }); win.setFocusable(false);
+  if (!perde && (!win.isVisible() || win.isMinimized())) { win.showInactive(); altaAl() } // yalnız ilk açılışta fon olarak en alta
+  win.blur(); trayMenu();
   win.webContents.send('mod', 'pasif');
   if (!perde) goruntuPlanla(5000);
-  if (hazirGuncelleme) kurVeYenidenAc();
 }
 function aktif() {
   if (!win) return; mod = 'aktif';
   if (perde) { const p = perde; perde = null; setTimeout(() => { try { p.destroy() } catch { } }, 400) }
-  win.setIgnoreMouseEvents(false); win.setFocusable(true); win.setSkipTaskbar(false);
+  win.setIgnoreMouseEvents(false); win.setFocusable(true);
   if (win.isMinimized()) win.restore();
-  win.show(); win.focus(); trayMenu();
+  if (!win.isVisible()) win.show();
+  win.focus(); trayMenu();
   win.webContents.send('mod', 'aktif');
 }
 
@@ -269,7 +270,7 @@ function trayMenu() {
     { label: 'Kütüphane klasörünü değiştir…', click: async () => { if (mod !== 'aktif') return kilitAc(); const n = await klasorSec(); if (n && win) win.webContents.reload() } },
     { label: 'Sayfayı yenile', click: () => win?.webContents.reload() },
     { type: 'separator' },
-    { label: 'Sürüm ' + app.getVersion() + (hazirGuncelleme ? ' (yenisi indi, kuruluyor)' : ''), enabled: false },
+    { label: 'Sürüm ' + app.getVersion() + (hazirGuncelleme ? ' (yenisi indi)' : ''), enabled: false },
     ...(acilisSatiri() ? [{ label: acilisSatiri(), enabled: false }] : []),
     ...(gDurum ? [{ label: gDurum, enabled: false }] : []),
     { label: 'Güncellemeyi denetle', click: () => gBak() },
@@ -333,6 +334,7 @@ let hazirGuncelleme = false, guncelleyici = null;
 const BAYRAK = () => path.join(app.getPath('userData'), 'guncellendi');
 function kurVeYenidenAc() {
   if (!guncelleyici || mod !== 'pasif' || (kilit && !kilit.isDestroyed())) return;
+  try { if (require('electron').powerMonitor.getSystemIdleTime() < 600) return } catch { }
   try { fs.writeFileSync(BAYRAK(), '1') } catch { }
   app.isQuitting = true; guncelleyici.quitAndInstall(true, true);
 }
@@ -349,9 +351,11 @@ function guncelle() {
     autoUpdater.on('update-available', i => gYaz('Yeni sürüm ' + (i && i.version || '') + ' iniyor…'));
     autoUpdater.on('download-progress', p => { const y = Math.floor(p.percent || 0); if (y % 10 === 0) gYaz('Yeni sürüm iniyor: %' + y) });
     autoUpdater.on('error', e => { console.error('güncelleme:', e && e.message); gYaz('Güncelleme hatası (' + saat() + '): ' + String(e && e.message || e).split('\n')[0].slice(0, 70)) });
-    autoUpdater.on('update-downloaded', i => { hazirGuncelleme = true; gYaz('Yeni sürüm ' + (i && i.version || '') + ' indi, kuruluyor'); kurVeYenidenAc() });
+    autoUpdater.on('update-downloaded', i => { hazirGuncelleme = true; gYaz('Yeni sürüm ' + (i && i.version || '') + ' indi; bilgisayar boşta kalınca kurulacak'); kurVeYenidenAc() });
     // Yeni sürüm en geç 10 dakika içinde fark edilsin (önceden 2 saatte bir bakılıyordu)
     gBak = () => { if (!hazirGuncelleme) autoUpdater.checkForUpdates().catch(() => { }) };
+    // İnen sürüm, bilgisayar 10 dakikadır kullanılmıyorken kurulur (yahut bilgisayar kapanırken)
+    setInterval(() => { if (hazirGuncelleme) kurVeYenidenAc() }, 60 * 1000);
     setTimeout(gBak, 15 * 1000); setInterval(gBak, 10 * 60 * 1000);
   } catch (e) { console.error(e) }
 }
