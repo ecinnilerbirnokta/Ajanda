@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sefine</title>
+<title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
 <meta name="claude:search" content="Kişisel kütüphane ve defter uygulaması: kitaplar, filmler, videolar, müzik, gezi güncesi, tarifler, notlar, ajanda, alıntılar, kelime kartları, kişi dizini, istek listesi, hafızlık cetveli ve kendi yazıları tek yerde. Her bölümde kendi kategori ağacı, tamamlandı işareti, arama ve çıktı alma vardır. Obsidian benzeri bağlantılı notlar, günlük planlayıcı ve bilgisayardaki kitap klasöründen aktarılan PDF kitapları okuyan bir okuyucu içerir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -399,10 +399,10 @@ main .kapak .kpar.ps-lc ul.l li{border-bottom-width:var(--p-lcw)!important}main 
 </head>
 <body>
 <header class="top"><div class="in">
-<div class="hr1"><button class="hgeri" id="hGeri" title="Geri (Alt+Sol ok, farenin geri tuşu)" hidden aria-label="Geri">‹</button><a class="home" href="#home" title="Kapak">Sefine</a><input id="gq" type="search" placeholder="Bütün bölümlerde ara…" aria-label="Genel arama"><div id="ksh" class="ksh"></div><span class="sp"></span><span class="hdate" id="hdate"></span><span class="st" id="st">Yükleniyor…</span></div>
+<div class="hr1"><button class="hgeri" id="hGeri" title="Geri (Alt+Sol ok, farenin geri tuşu)" hidden aria-label="Geri">‹</button><a class="home" href="#home" title="Kapak">Analecta</a><input id="gq" type="search" placeholder="Bütün bölümlerde ara…" aria-label="Genel arama"><div id="ksh" class="ksh"></div><span class="sp"></span><span class="hdate" id="hdate"></span><span class="st" id="st">Yükleniyor…</span></div>
 <div class="hr2" hidden></div>
 </div></header>
-<main id="main"><p class="mut">Sefine açılıyor…</p></main>
+<main id="main"><p class="mut">Açılıyor…</p></main>
 <div id="ovr"></div>
 <style>/* İki sekmeli Yaklaşan etkinlikler / Takvim kutusu (ktp-72) */
 .kapak .etk2{display:flex!important;flex-direction:column;min-height:0;overflow:hidden!important}
@@ -718,7 +718,7 @@ function ustCop(){document.getElementById('hCop')?.remove();return;/* kullanıc�
   if(!b){b=document.createElement('button');b.id='hCop';b.type='button';b.dataset.copdrop='1';b.onclick=()=>copDlg(b.dataset.sec||null)}
   if(top.lastElementChild!==b)top.append(b);const g=document.getElementById('ktpSet');b.style.cssText=(g?.style.cssText||'background:transparent;color:inherit;border:1px solid rgba(255,255,255,.4);border-radius:3px;min-height:30px;padding:2px 10px;cursor:pointer')+';font-size:13px';
   const sec=V.sec&&SM[V.sec]?V.sec:'';b.dataset.sec=sec;const n=[...S.cop.values()].filter(c=>!sec||copSec(c,sec)).length;b.textContent='🗑'+(n?' '+n:'');b.title=(sec?SM[sec].n+': ':'')+'Çöp Kutusu'+(n?' ('+n+' öğe)':' (boş)')+'. Kayıt yahut klasör sürükleyip buraya bırakarak silebilirsiniz.'}
-function render(){okunurSonra();try{ucGozle()}catch(e){}try{ustCop()}catch(e){}try{kimUygula()}catch(e){}try{if(!V.sel.size)document.getElementById('selbar')?.remove()}catch(e){}try{gorApply()}catch(e){}try{hGeriShow()}catch(e){}try{ssCiz();siteKur()}catch(e){}try{hTarih()}catch(e){}try{requestAnimationFrame(tkOlc);requestAnimationFrame(ksOkDurum);tkPenCiz()}catch(e){}try{requestAnimationFrame(()=>{if(document.getElementById('sbq')?.value)sbAraCiz();if(document.getElementById('sbq2')?.value){document.querySelector('.sbw')?.classList.add('hepac');sbSuz()}})}catch(e){}try{ksHead();hTarih()}catch(e){}
+function render(){okunurSonra();try{ucGozle()}catch(e){}try{ustCop()}catch(e){}try{kimUygula()}catch(e){}try{if(!V.sel.size)document.getElementById('selbar')?.remove()}catch(e){}try{gorApply()}catch(e){}try{hGeriShow()}catch(e){}try{adUygula()}catch(e){}try{ssCiz();siteKur()}catch(e){}try{hTarih()}catch(e){}try{requestAnimationFrame(tkOlc);requestAnimationFrame(ksOkDurum);tkPenCiz()}catch(e){}try{requestAnimationFrame(()=>{if(document.getElementById('sbq')?.value)sbAraCiz();if(document.getElementById('sbq2')?.value){document.querySelector('.sbw')?.classList.add('hepac');sbSuz()}})}catch(e){}try{ksHead();hTarih()}catch(e){}
   const sec=V.sec;
   if(sec==='home')return renderHome();
   if(sec==='ara')return renderSearch();
@@ -1306,6 +1306,40 @@ function gorDlg(sc){const sec=V.sec||'home',nm=sec==='home'?'Kapak':(SM[sec]?.n|
     const rg=P.querySelector('#gap');if(rg)rg.oninput=()=>{P.querySelector('#gapv').textContent=rg.value+'%';gorSave(scope,{ap:+rg.value})};
     P.querySelector('[data-gr]').onclick=async()=>{await gorSave(scope,{},true);if(scope!=='all')scope='all';draw()}};
   draw()}
+/* Uygulamanın adı (kullanıcı istedi 23 Aralık 18:03: "ajanda adının seçenekleri olsun, ayarlardan değiştir, istersem yeni ekleyeyim, renk boyut stil; şimdi Analecta") */
+const AD0=['Analecta','Chaos','Notitia','Bostan','Sefine','Ajanda'];
+const adM=()=>S.meta?.get?.('uygad')||{};
+const adAd=()=>String(adM().ad||'Analecta');
+function adDa(a){a=a||adAd();const k=a.toLocaleLowerCase('tr').replace(/[^a-zçğıöşü]/g,''),v=(k.match(/[aeıioöuü]/g)||['a']).pop(),son=k.slice(-1);return a+"'"+('fstkçşhp'.includes(son)?'t':'d')+('aıou'.includes(v)?'a':'e')}
+function adUygula(){const m=adM(),a=adAd(),st=m.st||{};window.KTP_AD=a;if(document.title!==a)document.title=a;try{localStorage.setItem('ktp.ad',a)}catch(e){}
+  const e=document.querySelector('header.top a.home');if(!e)return;if(e.textContent!==a)e.textContent=a;const S2=(k,v)=>v==null||v===''?e.style.removeProperty(k):e.style.setProperty(k,v,'important');
+  S2('color',st.r||'');S2('font-size',st.z?st.z+'px':'');S2('font-family',st.f||'');S2('font-weight',st.k===0?'400':st.k?'750':'');S2('font-style',st.i?'italic':'');S2('letter-spacing',st.a!=null&&st.a!==''?(st.a/100)+'em':'');S2('text-transform',st.b?'uppercase':'');S2('font-variant',st.b==='k'?'small-caps':'')}
+async function adKaydet(p){const m={...adM(),...p};S.meta.set('uygad',m);await saveMeta('uygad',m);adUygula()}
+function adDlg(){const draw=()=>{const m=adM(),a=adAd(),st=m.st||{},L=[...AD0,...(m.ek||[]).filter(x=>!AD0.includes(x))];
+  OV.innerHTML=`<div class="ov" data-close="1"><div class="pane addlg" style="max-width:540px"><div class="row"><h3 style="margin:0">Uygulamanın adı</h3><span class="sp"></span><button data-close="1" aria-label="Kapat">×</button></div>
+   <div class="adon"><span id="adOn">${h(a)}</span></div>
+   <div class="adler">${L.map(x=>`<span class="adc ${x===a?'on':''}"><button type="button" data-adsec="${h(x)}">${h(x)}</button>${AD0.includes(x)?'':`<button type="button" class="adx" data-adsil="${h(x)}" title="Listeden çıkar" aria-label="Listeden çıkar">×</button>`}</span>`).join('')}</div>
+   <div class="row" style="gap:6px;margin:8px 0 12px"><input id="adYeni" placeholder="Yeni ad" maxlength="40" style="flex:1"><button type="button" id="adEkle">Ekle</button></div>
+   <h4 style="margin:6px 0">Yazısı</h4>
+   <div class="adst"><span>Yazı tipi</span><select id="adF">${YTIP.map(([v,n])=>`<option value="${h(v)}" ${(st.f||'')===v?'selected':''} style="font-family:${h(v||'inherit')}">${h(n)}</option>`).join('')}</select>
+    <span>Renk</span><span class="row" style="gap:6px"><button type="button" class="gcb" id="adR" data-v="${h(st.r||'#f1e6d2')}" style="background:${h(st.r||'#f1e6d2')}" title="Renk seç"></button>${st.r?'<button type="button" class="sm" id="adRx">Varsayılan renk</button>':''}</span>
+    <span>Boyut</span><label class="row" style="gap:6px"><input type="range" id="adZ" min="12" max="34" step="1" value="${st.z||21}"><b id="adZv">${st.z||21} px</b></label>
+    <span>Harf aralığı</span><label class="row" style="gap:6px"><input type="range" id="adA" min="-6" max="40" step="1" value="${st.a??2}"><b id="adAv">${st.a??2}</b></label>
+    <span>Stil</span><span class="row" style="gap:6px;flex-wrap:wrap"><button type="button" class="gkw ${st.k!==0?'on':''}" data-adt="k" title="Kalın"><b>Kalın</b></button><button type="button" class="gkw ${st.i?'on':''}" data-adt="i" title="Eğik"><i>Eğik</i></button><button type="button" class="gkw ${st.b===1?'on':''}" data-adt="b" title="BÜYÜK HARF">BÜYÜK</button><button type="button" class="gkw ${st.b==='k'?'on':''}" data-adt="kk" title="Küçük büyük harf" style="font-variant:small-caps">Küçük büyük</button></span></div>
+   <div class="row" style="margin-top:12px"><button type="button" id="adIlk">Yazıyı ilk haline döndür</button><span class="sp"></span><button class="p" data-close="1">Tamam</button></div></div></div>`;
+  const P=OV.querySelector('.addlg'),on=P.querySelector('#adOn');const onBoya=()=>{const s2=adM().st||{};Object.assign(on.style,{color:s2.r||'#f1e6d2',fontSize:(s2.z||21)+'px',fontFamily:s2.f||'',fontWeight:s2.k===0?'400':'750',fontStyle:s2.i?'italic':'',letterSpacing:((s2.a??2)/100)+'em',textTransform:s2.b===1?'uppercase':'',fontVariant:s2.b==='k'?'small-caps':''})};onBoya();
+  const st2=p=>adKaydet({st:{...(adM().st||{}),...p}}).then(onBoya);
+  P.querySelectorAll('[data-adsec]').forEach(b=>b.onclick=async()=>{await adKaydet({ad:b.dataset.adsec});draw()});
+  P.querySelectorAll('[data-adsil]').forEach(b=>b.onclick=async()=>{const x=b.dataset.adsil;await adKaydet({ek:(adM().ek||[]).filter(y=>y!==x),...(adAd()===x?{ad:'Analecta'}:{})});draw()});
+  const ekle=async()=>{const v=P.querySelector('#adYeni').value.trim().slice(0,40);if(!v)return;const ek=[...new Set([...(adM().ek||[]),v])].filter(x=>!AD0.includes(x));await adKaydet({ek,ad:v});draw()};
+  P.querySelector('#adEkle').onclick=ekle;P.querySelector('#adYeni').onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();ekle()}};
+  P.querySelector('#adF').onchange=e=>st2({f:e.target.value});
+  const r=P.querySelector('#adR');r.onclick=()=>renkSec(r,r.dataset.v,x=>{r.style.background=x;r.dataset.v=x;st2({r:x})},()=>draw());P.querySelector('#adRx')?.addEventListener('click',async()=>{await st2({r:''});draw()});
+  const z=P.querySelector('#adZ');z.oninput=()=>{P.querySelector('#adZv').textContent=z.value+' px';st2({z:+z.value})};
+  const aa=P.querySelector('#adA');aa.oninput=()=>{P.querySelector('#adAv').textContent=aa.value;st2({a:+aa.value})};
+  P.querySelectorAll('[data-adt]').forEach(b=>b.onclick=async()=>{const s2=adM().st||{},t=b.dataset.adt;await st2(t==='k'?{k:s2.k===0?'':0}:t==='i'?{i:s2.i?'':1}:t==='b'?{b:s2.b===1?'':1}:{b:s2.b==='k'?'':'k'});draw()});
+  P.querySelector('#adIlk').onclick=async()=>{await adKaydet({st:{}});draw()}};draw()}
+window.adDlg=adDlg;
 window.gorDlg=gorDlg;window.gorSave=gorSave;
 function renderHome(){
   const t=today();
@@ -1377,7 +1411,7 @@ function saSatirlar(q){const sites=saSiteler(),kok=saKoklar(sites),sec=saSecili(
    ${S2.length>A.length?`<p class="mut sm-t">Arama adresi bilinmeyen ${S2.length-A.length} site "Google, seçili sitelerde" satırlarında aranır. Bir sitenin arama adresini ⋯ > Düzenle'den ekleyebilirsiniz.</p>`:''}</div></div>`}
 /* üst şeritteki arama: yazınca altında "Ajanda'da ara / Sitelerde ara" */
 {const dd=()=>{let d=document.getElementById('gqdd');if(!d){d=document.createElement('div');d.id='gqdd';document.body.append(d)}return d},kapa=()=>document.getElementById('gqdd')?.remove();
- const goster=()=>{const g=document.getElementById('gq');const q=g?.value.trim();if(!q){kapa();return}const d=dd(),r=g.getBoundingClientRect();Object.assign(d.style,{left:r.left+'px',top:r.bottom+2+'px',minWidth:Math.max(r.width,220)+'px'});d.innerHTML=`<button type="button" data-gqa="aj"><span>Havuz'da ara</span><small>Enter</small></button><button type="button" data-gqa="site"><span>Sitelerde ara</span><small>Alt+Enter</small></button>`};
+ const goster=()=>{const g=document.getElementById('gq');const q=g?.value.trim();if(!q){kapa();return}const d=dd(),r=g.getBoundingClientRect();Object.assign(d.style,{left:r.left+'px',top:r.bottom+2+'px',minWidth:Math.max(r.width,220)+'px'});d.innerHTML=`<button type="button" data-gqa="aj"><span>${h(adDa())} ara</span><small>Enter</small></button><button type="button" data-gqa="site"><span>Sitelerde ara</span><small>Alt+Enter</small></button>`};
  document.addEventListener('input',e=>{if(e.target.id==='gq')goster()});document.addEventListener('focusin',e=>{if(e.target.id==='gq')goster()});
  document.addEventListener('focusout',e=>{if(e.target.id==='gq')setTimeout(()=>{if(!document.activeElement?.closest?.('#gqdd'))kapa()},150)});
  document.addEventListener('keydown',e=>{if(e.target.id!=='gq')return;if(e.key==='Enter'&&e.altKey){e.preventDefault();kapa();siteAra(e.target.value.trim())}else if(e.key==='Escape')kapa()});
@@ -3320,7 +3354,7 @@ addEventListener('claude:export',e=>{const s=SM[V.sec];if(!s||s.special)return;e
    Kayıt: {tr:'iktibas'|'not'|'yorum'|'soru', t:metin, oku:okunuş, ter:tercüme, bas:başlık,
      ky:kaynak kaydın id'si, f:{kitap,mekan,sayfa}, loc:yer (dk. 3:20, bölüm…), yt,ys, web:{u,ad,tar}, kz:elle künye, kzs:künyenin kayıt anındaki kopyası,
      kn:[konu], mk:[mekan], ks:[kişi], dn:[dönem], nus:nüsha no, ust:bağlı olduğu Sefine kaydı, bag:[{id,n:sebep}], cvp:soru cevaplandı, yz:null|{m:model,i:istek}}
-   Ayna (ay): okuyucuda yahut bir kaydın sayfasında yazılan alıntı/not Havuz'da de durur, iki tarafta aynı metindir.
+   Ayna (ay): okuyucuda yahut bir kaydın sayfasında yazılan alıntı/not Havuz'da da durur, iki tarafta aynı metindir.
      ay {t:'ann',k:kitap,a:işaret id,r:'t'|'q'} · {t:'not',k:kayıt,a:not id} · {t:'note',k:kayıt}. Eşleme sfEsle ile, geri yazma sfGeri ile. */
 const SFT={iktibas:'İktibas',not:'Not',yorum:'Yorum',soru:'Soru'};
 const SFSB=['destekliyor','karşı çıkıyor','şerh ediyor','aynı mazmun','kaynağı bu'];
@@ -3472,7 +3506,7 @@ async function sfTasi(say){if(SFT_IS)return;if(!window.KTP?.ROOT?.ok){toast('Ön
   finally{SFT_IS=false}}
 const sfTablo=n=>`<table class="sftb"><tr><td>İktibas defteri</td><td>${n.defter}</td></tr><tr><td>Kitaplardaki alıntılar</td><td>${n.alinti}</td></tr><tr><td>Seçilen metne yazılan yorumlar</td><td>${n.yorum}</td></tr><tr><td>Kitap sayfalarındaki notlar</td><td>${n.kitapnot}</td></tr><tr><td>Kitap, film, mekan ve öteki kayıtların notları</td><td>${n.kayitnot}</td></tr><tr><th>Toplam</th><th>${n.top}</th></tr></table>`;
 async function sfTasiPen(){OV.innerHTML='<div class="ov"><div class="pane" style="max-width:560px"><h3>Kayıtlarınız Havuz\'a taşınsın mı?</h3><p class="mut">Sayılıyor…</p></div></div>';
-  try{const n=sfSay(await sfAnnler());OV.innerHTML=`<div class="ov"><div class="pane" style="max-width:560px"><form onsubmit="return false"></form><h3>Kayıtlarınız Havuz'a taşınsın mı?</h3><p>Önce yedek alınır, sonra her kayıt etiketiyle ve künyesiyle Havuz'da de görünür. Yazdığınız yerdeki kayıtların hiçbiri silinmez.</p>${sfTablo(n)}<p class="mut sm-t">Not bölümü, takvim notları ve mekan tanımları yerinde kalır.</p><p id="sfDur" class="sm-t" role="status"></p><div class="row"><span class="sp"></span><button data-close="1">Sonra</button><button class="p" data-sf="tasi">Yedek al ve taşı</button></div></div></div>`}
+  try{const n=sfSay(await sfAnnler());OV.innerHTML=`<div class="ov"><div class="pane" style="max-width:560px"><form onsubmit="return false"></form><h3>Kayıtlarınız Havuz'a taşınsın mı?</h3><p>Önce yedek alınır, sonra her kayıt etiketiyle ve künyesiyle Havuz'da da görünür. Yazdığınız yerdeki kayıtların hiçbiri silinmez.</p>${sfTablo(n)}<p class="mut sm-t">Not bölümü, takvim notları ve mekan tanımları yerinde kalır.</p><p id="sfDur" class="sm-t" role="status"></p><div class="row"><span class="sp"></span><button data-close="1">Sonra</button><button class="p" data-sf="tasi">Yedek al ve taşı</button></div></div></div>`}
   catch(e){OV.innerHTML=`<div class="ov"><div class="pane" style="max-width:560px"><h3>Kayıtlar sayılamadı</h3><p>${h(e.message||String(e))}</p><p class="mut">Hiçbir şey değiştirilmedi.</p><div class="row"><span class="sp"></span><button data-close="1">Kapat</button></div></div></div>`}}
 function sfSonuc(){const m=meta('sefine');OV.innerHTML=`<div class="ov"><div class="pane" style="max-width:560px"><h3>Taşıma tamamlandı</h3><div class="sfiki"><div><b>Önce</b>${sfTablo(m.once)}</div><div><b>Havuz'da şimdi</b><table class="sftb">${Object.entries(SFT).map(([k,l])=>`<tr><td>${l}</td><td>${m.son[k]}</td></tr>`).join('')}<tr><th>Toplam</th><th>${Object.values(m.son).reduce((a,b)=>a+b,0)}</th></tr></table></div></div>
   <p class="sm-t">Yorum yazdığınız metinler ayrıca iktibas olur, bu yüzden toplam artabilir. Hem kitapta hem defterde duran aynı alıntı tek kayıt sayılır, bu yüzden azalabilir. Her eski kaydın karşılığı denetlendi.</p><p class="mut sm-t">Yedek: ${h(m.yedek)}</p><div class="row"><span class="sp"></span><button class="p" data-close="1">Tamam</button></div></div></div>`;render()}
@@ -3688,6 +3722,12 @@ header.top a.home{font-size:21px!important;letter-spacing:.02em;font-weight:600}
 .gorp .gdsb>span{width:46px;height:46px;border-radius:6px;border:1px solid #c9b896;display:block}
 .gorp .gdsb.on>span{outline:2px solid #3e3626;outline-offset:1px}.gorp .gdsb:hover>span{border-color:#3e3626}
 .gorp .gkos input[type=range]{width:90px;vertical-align:middle}
+.addlg .adon{background:var(--band,#3e3626);color:#f1e6d2;border-radius:6px;padding:14px 16px;margin:10px 0;min-height:44px;display:flex;align-items:center}
+.addlg .adst label{display:flex!important;flex-wrap:nowrap!important;align-items:center}.addlg .adst input[type=range]{flex:1;min-width:0}.addlg .adst b{white-space:nowrap;min-width:44px}.addlg .adon span{font-family:Literata,serif;font-weight:750;letter-spacing:.02em;font-size:21px}
+.addlg .adler{display:flex;flex-wrap:wrap;gap:6px}.addlg .adc{display:inline-flex;border:1px solid #c9b896;border-radius:16px;overflow:hidden}
+.addlg .adc button{all:unset;cursor:pointer;padding:4px 11px;font-size:13px}.addlg .adc.on{background:#3e3626;border-color:#3e3626}.addlg .adc.on button{color:#f8f2e7}
+.addlg .adc .adx{padding:4px 8px 4px 2px;opacity:.6}.addlg .adst{display:grid;grid-template-columns:110px 1fr;gap:8px 10px;align-items:center}
+header.top a.home{font-weight:750}
 </style>
 </body>
 </html>

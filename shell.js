@@ -293,15 +293,15 @@ function bilgi(baslik, html) {
   o.querySelector('h3').textContent = baslik; o.querySelector('.ib').innerHTML = html; o.onclick = e => { if (e.target === o || e.target.tagName === 'BUTTON') o.remove() }; document.body.append(o) }
 const ADRES = location.origin + location.pathname.replace(/index\.html$/, '');
 async function uygEkle() {
-  if (kurulu()) { bilgi('Uygulama olarak ekli', 'Sefine bu cihazda zaten uygulama olarak açık. Başlat menüsünde ve görev çubuğunda "Sefine" adıyla bulunur; görev çubuğundaki simgesine sağ tıklayıp <b>Görev çubuğuna sabitle</b> diyebilirsiniz.'); return }
+  if (kurulu()) { bilgi('Uygulama olarak ekli', (window.KTP_AD || 'Analecta') + ' bu cihazda zaten uygulama olarak açık. Başlat menüsünde ve görev çubuğunda "Analecta" adıyla bulunur; görev çubuğundaki simgesine sağ tıklayıp <b>Görev çubuğuna sabitle</b> diyebilirsiniz.'); return }
   if (KURP) { KURP.prompt(); try { await KURP.userChoice } catch { } KURP = null; return }
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), and = /android/i.test(navigator.userAgent);
-  bilgi('Uygulama olarak ekle', ios ? 'Safari\'de alttaki <b>Paylaş</b> düğmesine basın, sonra <b>Ana Ekrana Ekle</b> deyin.' : and ? 'Chrome\'da sağ üstteki <b>⋮</b> menüsünden <b>Ana ekrana ekle</b> yahut <b>Uygulamayı yükle</b> deyin.' : 'Edge\'de sağ üstteki <b>…</b> menüsünden <b>Uygulamalar › Bu siteyi uygulama olarak yükle</b> deyin. Chrome\'da adres çubuğunun sağındaki yükleme simgesine yahut <b>⋮ › Yayınla, kaydet ve paylaş › Sayfayı uygulama olarak yükle</b> yoluna basın. Sefine kendi penceresinde açılır, Başlat menüsüne ve görev çubuğuna eklenir.') }
+  bilgi('Uygulama olarak ekle', ios ? 'Safari\'de alttaki <b>Paylaş</b> düğmesine basın, sonra <b>Ana Ekrana Ekle</b> deyin.' : and ? 'Chrome\'da sağ üstteki <b>⋮</b> menüsünden <b>Ana ekrana ekle</b> yahut <b>Uygulamayı yükle</b> deyin.' : 'Edge\'de sağ üstteki <b>…</b> menüsünden <b>Uygulamalar › Bu siteyi uygulama olarak yükle</b> deyin. Chrome\'da adres çubuğunun sağındaki yükleme simgesine yahut <b>⋮ › Yayınla, kaydet ve paylaş › Sayfayı uygulama olarak yükle</b> yoluna basın. Uygulama kendi penceresinde açılır, Başlat menüsüne ve görev çubuğuna eklenir.') }
 function anaYap() {
   try { navigator.clipboard?.writeText(ADRES)?.catch?.(() => { }) } catch { }
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), and = /android/i.test(navigator.userAgent);
-  bilgi('Ana sayfa yap', 'Adres panoya kopyalandı: <code style="user-select:all">' + ADRES + '</code><br><br>' + (ios || and ? 'Telefonda en kolayı uygulama olarak eklemektir; Sefine ana ekranda simge olarak durur.' :
-    '<b>Edge:</b> Ayarlar › Başlangıç, ana sayfa ve yeni sekmeler › "Bu sayfaları aç" › Yeni sayfa ekle › adresi yapıştırın. Aynı yerde "Ana sayfa düğmesini göster" de bu adres olabilir.<br><b>Chrome:</b> Ayarlar › Başlangıçta › Belirli bir sayfayı yahut sayfaları aç › Yeni sayfa ekle › adresi yapıştırın.<br><br><b>Bilgisayar açılınca kendiliğinden açılsın:</b> Önce uygulama olarak ekleyin; sonra Edge\'de <b>edge://apps</b> sayfasında Sefine\'nin ayrıntılarına girip "Cihaz oturum açınca başlat"ı açın.')) }
+  bilgi('Ana sayfa yap', 'Adres panoya kopyalandı: <code style="user-select:all">' + ADRES + '</code><br><br>' + (ios || and ? 'Telefonda en kolayı uygulama olarak eklemektir; uygulama ana ekranda simge olarak durur.' :
+    '<b>Edge:</b> Ayarlar › Başlangıç, ana sayfa ve yeni sekmeler › "Bu sayfaları aç" › Yeni sayfa ekle › adresi yapıştırın. Aynı yerde "Ana sayfa düğmesini göster" de bu adres olabilir.<br><b>Chrome:</b> Ayarlar › Başlangıçta › Belirli bir sayfayı yahut sayfaları aç › Yeni sayfa ekle › adresi yapıştırın.<br><br><b>Bilgisayar açılınca kendiliğinden açılsın:</b> Önce uygulama olarak ekleyin; sonra Edge\'de <b>edge://apps</b> sayfasında Analecta\'nın ayrıntılarına girip "Cihaz oturum açınca başlat"ı açın.')) }
 /* ---------- Ayarlar menüsü (üst çubukta ⚙) ---------- */
 function settings() {
   const top = document.querySelector('header.top .hr1') || document.querySelector('header.top .in'); if (!top || document.getElementById('ktpSet')) return;
@@ -310,8 +310,8 @@ function settings() {
   top.append(bt);
   if (AM && !document.getElementById('ktpPasif')) {
     const dg = (id, t, ti) => { const b = document.createElement('button'); b.id = id; b.textContent = t; b.title = ti; b.style.cssText = bt.style.cssText + ';font-size:13px'; top.insertBefore(b, bt); return b };
-    const ab = AM.aktif ? dg('ktpAktif', 'Aktif', 'Şifreyi girip Sefine\'yi açar') : null;
-    const pb = dg('ktpPasif', 'Pasif', 'Sefine fon olur, tıklanmaz; yanındaki "Aktif" ile yeniden açılır');
+    const ab = AM.aktif ? dg('ktpAktif', 'Aktif', 'Şifreyi girip uygulamayı açar') : null;
+    const pb = dg('ktpPasif', 'Pasif', 'Fon olur, tıklanmaz; yanındaki "Aktif" ile yeniden açılır');
     pb.onclick = () => AM.pasif();
     if (ab) { ab.onclick = () => AM.aktif(); ab.onmouseenter = () => AM.fare(true); ab.onmouseleave = () => AM.fare(false) }
     const boya = () => { const m = document.documentElement.dataset.masaustu || 'aktif'; for (const [b, on] of [[ab, m === 'aktif'], [pb, m === 'pasif']]) if (b) { b.style.background = on ? '#f8f2e7' : 'transparent'; b.style.color = on ? '#3b4720' : 'inherit'; b.style.fontWeight = on ? '600' : '400' } };
@@ -327,6 +327,7 @@ function settings() {
     it('Kütüphane klasörünü değiştir', async () => { try { await rootPick(); location.reload() } catch (e) { } });
     it('YZ anahtarları (Claude, Gemini, GPT)', () => window.aiKeys ? window.aiKeys() : alert('Bir kitap açıp tekrar deneyin'));
     it('Görünüm: renkler ve arka plan resmi…', () => window.gorDlg?.());
+    it('Uygulamanın adı…', () => window.adDlg?.());
     it('Silinenler (hepsi)…', () => window.copDlg?.());
     it('Kapak yerleşimini ilk haline döndür', () => window.kdzIlk?.());
     it('Yenile (Ctrl+R)', ktpYenile);
@@ -384,7 +385,7 @@ if (!window.KTP_TEST_OPFS || window.KTP_TEST_SURUM) {
 window.ktpSurumBak = surumBak;
 // F5 / Ctrl+R masaüstü programında da çalışsın (önce bekleyen kayıtlar yazılır)
 document.addEventListener('keydown', e => { if (e.key === 'F5' || ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'r' || e.key === 'R'))) { e.preventDefault(); ktpYenile() } });
-try { if (sessionStorage.getItem('ktp.guncellendi')) { sessionStorage.removeItem('ktp.guncellendi'); window.addEventListener('load', () => setTimeout(() => { const t = document.createElement('div'); t.textContent = 'Sefine yenilendi'; t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d1d1b;color:#fff;padding:8px 14px;border-radius:3px;font:14px system-ui;z-index:5000'; document.body.append(t); setTimeout(() => t.remove(), 2500) }, 800)) } } catch { }
+try { if (sessionStorage.getItem('ktp.guncellendi')) { sessionStorage.removeItem('ktp.guncellendi'); window.addEventListener('load', () => setTimeout(() => { const t = document.createElement('div'); t.textContent = (window.KTP_AD || 'Analecta') + ' yenilendi'; t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d1d1b;color:#fff;padding:8px 14px;border-radius:3px;font:14px system-ui;z-index:5000'; document.body.append(t); setTimeout(() => t.remove(), 2500) }, 800)) } } catch { }
 if ('serviceWorker' in navigator && !window.KTP_NO_SW) navigator.serviceWorker.register('sw.js').catch(e => console.warn('sw', e));
 window.KTP_BOOT = rootInit();
 })();
