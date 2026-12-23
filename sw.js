@@ -1,8 +1,17 @@
 /* Kütüphane hizmet işçisi: uygulama dosyalarını çevrimdışı saklar, _blob/<id> resimlerini sayfadan ister. */
-const SURUM = 'ktp-90';
+const SURUM = 'ktp-91';
 const KABUK = ['./', 'index.html', 'shell.js', 'lib/anthropic.js', 'lib/logolar.js', 'manifest.webmanifest?v=2', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(SURUM).then(c => c.addAll(KABUK.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting())) });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== SURUM).map(k => caches.delete(k)))).then(() => self.clients.claim()).then(() => self.clients.matchAll({ type: 'window' })).then(cs => cs.forEach(c => c.postMessage({ t: 'surum', v: SURUM })))) });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== SURUM).map(k => caches.delete(k)))).then(() => self.clients.claim()).then(() => { setTimeout(eskiyiYenile, 300) })) });
+// Not: eskiyiYenile etkinleşme beklenirken çağrılmaz; yeni sayfa isteği etkinleşmenin bitmesini beklediği için kilitlenirdi.
+/* Yeni sürüm etkinleşince açık pencerelere haber verilir. Cevap vermeyen pencere eski koddadır (sürüm denetimi bozuk olan eski kopya): kendiliğinden yeniden yüklenir. */
+async function eskiyiYenile() {
+  const cs = await self.clients.matchAll({ type: 'window' });
+  await Promise.all(cs.map(async c => {
+    const ok = await new Promise(res => { const ch = new MessageChannel(); const t = setTimeout(() => res(false), 4000); ch.port1.onmessage = () => { clearTimeout(t); res(true) }; try { c.postMessage({ t: 'surum', v: SURUM }, [ch.port2]) } catch { res(false) } });
+    if (!ok) { try { const u = new URL(c.url); u.hash = ''; u.searchParams.set('y', SURUM); await c.navigate(u.href) } catch { } }
+  }));
+}
 async function blobFrom(clientId, id) {
   const list = [];
   const c = clientId && await self.clients.get(clientId); if (c) list.push(c);

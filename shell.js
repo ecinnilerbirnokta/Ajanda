@@ -388,7 +388,7 @@ if (!window.KTP_TEST_OPFS || window.KTP_TEST_SURUM) {
   document.addEventListener('visibilitychange', () => { if (!document.hidden) surumBak() });
 }
 window.ktpSurumBak = surumBak;
-navigator.serviceWorker?.addEventListener('message', e => { if (e.data && e.data.t === 'surum') surumBak() });
+navigator.serviceWorker?.addEventListener('message', e => { if (e.data && e.data.t === 'surum') { try { e.ports[0]?.postMessage(1) } catch { } surumBak() } });
 // F5 / Ctrl+R masaüstü programında da çalışsın (önce bekleyen kayıtlar yazılır)
 document.addEventListener('keydown', e => { if (e.key === 'F5' || ((e.ctrlKey || e.metaKey) && !e.shiftKey && !e.altKey && (e.key === 'r' || e.key === 'R'))) { e.preventDefault(); ktpYenile() } });
 try { if (sessionStorage.getItem('ktp.guncellendi')) { sessionStorage.removeItem('ktp.guncellendi'); window.addEventListener('load', () => setTimeout(() => { const t = document.createElement('div'); t.textContent = (window.KTP_AD || 'Analecta') + ' yenilendi'; t.style.cssText = 'position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d1d1b;color:#fff;padding:8px 14px;border-radius:3px;font:14px system-ui;z-index:5000'; document.body.append(t); setTimeout(() => t.remove(), 2500) }, 800)) } } catch { }
