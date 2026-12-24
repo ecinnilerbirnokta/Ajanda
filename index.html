@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-178">
+<meta name="ktp-surum" content="ktp-180">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -341,7 +341,7 @@ body.yz-f main,body.yz-f .ov,body.yz-f main :is(button,input,select,textarea,a),
 body.yz-r main,body.yz-r main :is(p,li,span,a,.lnk,td,label,small,div.d,.tile span){color:var(--yz-r)!important}
 body.yz-r main :is(.tile,.box,.d,.evs,.kapak .kpar,.hc,.kpw){--yz-r:var(--kutu-yz)}body.bs-r main :is(.tile,.box,.d,.evs,.kapak .kpar,.hc,.kpw){--bs-r:var(--kutu-bs)}
 /* Pencere, menü ve açılır listeler her temada okunur kalır: açık zemin, koyu yazı (kullanıcı: "seçenekler beyaz yazı ile okunmuyor") */
-.ov .pane,.sagm,.pmenu,.pgor{--ink:#1d1d1b;--mut:#6b6253;--line:#d8cab0;--card:#fbf6ec;--bg:#f4ecdf;color:#1d1d1b!important}.ov .pane{background:#f4ecdf}.pmenu{background:#fbf6ec}.sagm button,.pmenu button{color:#1d1d1b!important}
+.ov .pane,.sagm,.pmenu,.pgor{color-scheme:light;--soft:#e4d7c2;--ink:#1d1d1b;--mut:#6b6253;--line:#d8cab0;--card:#fbf6ec;--bg:#f4ecdf;color:#1d1d1b!important}.ov .pane{background:#f4ecdf}.pmenu{background:#fbf6ec}.sagm button,.pmenu button{color:#1d1d1b!important}
 .ov .pane :is(h1,h2,h3,h4,p,span,small,label,b,li,td,th,div,a:not(.gl)){color:inherit}.ov .pane .mut{color:#6b6253!important}
 select option,select optgroup{color:#1d1d1b;background:#fff}
 body.yz-k main,body.yz-k main :is(p,li,span,a,.lnk,td,label,button,div){font-weight:600}body.yz-i main :is(p,li,span,a,.lnk,td,label,small){font-style:italic}
@@ -1693,7 +1693,7 @@ const sahteTik=(a,v)=>{const b=document.createElement('button');b.dataset[a]=v;b
 const LOGOSUZ={sm:'',im:'',sv:'',iu:'',lp:null,ld:''};
 /* kullanıcı: logonun rengi de seçilebilsin (çizgi rengi ve içinin dolgusu) */
 function logoRenk(k,b,x,y,alan){const an={getBoundingClientRect:()=>({left:x,right:x,top:y,bottom:y,width:0,height:0})},els=()=>document.querySelectorAll(`.kplogo[data-lgk="${CSS.escape(k)}"]`);let son=null;
-  renkSec(an,b[alan]||(alan==='ld'?'#e0a070':'#3e3626'),c=>{son=c;els().forEach(e=>{if(alan==='lr')e.style.color=c;else{e.classList.add('dolu');e.style.setProperty('--lgd',c)}})},()=>{if(son)kimKaydet(k,{[alan]:son})},gorCfg('home').ki)}
+  renkSec(an,b[alan]||(alan==='ld'?'#e0a070':'#3e3626'),c=>{son=c;els().forEach(e=>{if(alan==='lr')e.style.color=c;else{e.classList.add('dolu');e.style.setProperty('--lgd',c)}})},async()=>{if(!son)return;if(alan==='lr'){const id=k.slice(3),K=['c:'+id,'t:'+k,'t:kp:'+id,'ki:'+id].filter(x=>(gorM().par||{})[x]?.lgr);if(K.length)await parYaz(K,{lgr:''},'','Logo rengi')}kimKaydet(k,{[alan]:son})},gorCfg('home').ki)}
 function logoKaldir(k){const b=kimBilgi(k);if(!b||!logoVar(b))return;const once={};for(const a in LOGOSUZ)once[a]=b[a]??LOGOSUZ[a];kimKaydet(k,{...LOGOSUZ});geriEkle('logo kaldırma',()=>kimKaydet(k,once));toast('Logo kaldırıldı; Ctrl+Z ile geri gelir')}
 function logoOge(k,b,x,y){const v=logoVar(b),L=['-',[v?'Logoyu değiştir':'Logo ekle',()=>kimSimge(k)],['Resmi logo yap',()=>logoResim(k)]];
   if(svTemiz(b.sv)){L.push(['Logo rengi',()=>logoRenk(k,b,x,y,'lr')],[b.ld?'Dolgu rengini değiştir':'Logonun içini doldur',()=>logoRenk(k,b,x,y,'ld')]);if(b.ld)L.push(['Dolguyu kaldır',()=>kimKaydet(k,{ld:''})]);if(b.lr)L.push(['Logo rengini yazı rengine döndür',()=>kimKaydet(k,{lr:''})])}
@@ -1713,7 +1713,9 @@ function klEkle(){const s=V.sec;if(!s||s==='home')return ()=>kpDlg();if(['eylem'
 function klYeni(){const b=document.createElement('button');b.id='newcat';b.hidden=true;document.getElementById('main').append(b);b.click();b.remove()}
 const bagKop=async u=>{const t=/^https?:/.test(u)?u:(/^https:/.test(location.protocol)?location.href.split('#')[0]:'https://ecinnilerbirnokta.github.io/Ajanda/')+u;try{await navigator.clipboard.writeText(t);toast('Bağlantı kopyalandı')}catch{ask('Bağlantı',t,()=>{},'Tamam')}};
 /* pano: kesilen yahut kopyalanan kayıt ve klasörler; aynı bölümde yapıştırılır */
-let PANO=null;const panoMetin=(tur,ids)=>ids.map(id=>{if(tur==='kl')return S.cats.get(id)?.name;const i=S.items.get(id);if(!i)return '';return i.s==='kutuphane'?kunyeQ(i):i.s==='iktibas'?[mdDuz(i.t),i.f?.kunye].filter(Boolean).join('\n'):i.s==='site'&&i.f?.adres?i.t+'\n'+i.f.adres:i.t}).filter(Boolean).join('\n');
+let PANO=null;const panoMetin=(tur,ids)=>ids.map(id=>{if(tur==='kl')return S.cats.get(id)?.name;const i=S.items.get(id);if(!i)return '';return i.s==='kutuphane'?kunyeQ(i):i.s==='iktibas'?[mdDuz(i.t),i.f?.kunye].filter(Boolean).join('\n'):i.s==='site'&&i.f?.adres?i.t+'\n'+i.f.adres:panoGovde(i)}).filter(Boolean).join(ids.some(x=>tur!=='kl'&&S.items.get(x)?.body)?'\n\n':'\n');
+/* kullanıcı: "notlarda not listesi tamamen kopyalanmıyor": yalnız başlık değil, yazının tamamı da kopyalanır */
+const panoGovde=i=>{const b=i.body?mdDuz(i.body).trim():'',t=(i.t||'').trim();return !b?t:!t||t==='Yeni not'||b.split('\n')[0].trim()===t?b:t+'\n'+b};
 const panoAl=(tur,ids,kes,yazili)=>{const o=tur==='kl'?S.cats.get(ids[0]):S.items.get(ids[0]);if(!o)return;PANO={tur,ids:[...ids],kes,s:o.s,txt:panoMetin(tur,ids)};if(!yazili)navigator.clipboard?.writeText(PANO.txt).catch(()=>{if(PANO)PANO.txt=null});panoBoya();toast((ids.length>1?ids.length+' öğe':'"'+short(tur==='kl'?o.name:o.t)+'"')+(kes?' kesildi':' kopyalandı')+'; yerine gidip Ctrl+V yahut sağ tık > Yapıştır')};
 /* kesilen kayıt ve klasörler yapıştırılana kadar soluk durur */
 function panoBoya(){const K=new Set(PANO?.kes?PANO.ids:[]);document.querySelectorAll('#main [data-rid],#main [data-akl]').forEach(e=>e.classList.toggle('kesik',K.has(e.dataset.akl||e.dataset.rid)))}
@@ -1767,7 +1769,7 @@ function klasorMenu(id,x,y,ek){const c=S.cats.get(id);if(!c)return;const sec1=!!
   if(ek?.length)L.push(['Diğer işler',()=>digerAc(x,y,ek)]);sagMenu(x,y,ktYaz([...(n?L.filter(o=>o==='-'||/^(Kes|Kopyala|Yapıştır|Çoğalt|Düzenle)/.test(o[0])):L),'-',['Sil'+n,()=>klSil(ids)]],sec1))}
 /* boş alan */
 function bosMenu(x,y){const L=[['Düzenle',secDuz],...(yapEk(null).length?yapEk(null):daBolum()?[['Yapıştır',daPano]]:[])],ke=klEkle(),b=[...document.querySelectorAll('#main #add,#main #siteEkleB,#main #kadd,#main #addNote,#main #addY,#main [data-sf^="yeni|iktibas"]')].find(e=>e.offsetWidth);
-  if(V.sec==='eylem')L.push(['Yeni iş',()=>editTask(null)],['Liste ekle',()=>eyListeAc(x,y)]);if(ke)L.push(['Klasör ekle',ke]);if(IZK[V.sec])L.push(['Öncelikli sitelerim',()=>izsDlg(V.sec)]);if(ktDuzVar(V.sec))L.push(['Kategorileri düzenle',()=>ktDuzDlg(V.sec)]);if(SUBK.includes(V.sec))L.push(['Adın altında yazacaklar',()=>tbSutDlg()]);if(b)L.push([b.textContent.trim()==='Ekle'?'Site ekle':b.textContent.trim(),()=>b.click()]);sagMenu(x,y,bolumEk(L,x,y))}
+  if(V.sec==='eylem')L.push(['Yeni iş',()=>editTask(null)],['Liste ekle',()=>eyListeAc(x,y)]);if(ke)L.push(['Klasör ekle',ke]);if(IZK[V.sec])L.push(['Öncelikli sitelerim',()=>izsDlg(V.sec)]);if(document.querySelector('#main h2[data-kimh]')&&document.querySelector('#main .kyuv,#main .grid'))L.push(['Boyutlar',()=>boyPan(['bs:'+V.sec])]);if(ktDuzVar(V.sec))L.push(['Kategorileri düzenle',()=>ktDuzDlg(V.sec)]);if(SUBK.includes(V.sec))L.push(['Adın altında yazacaklar',()=>tbSutDlg()]);if(b)L.push([b.textContent.trim()==='Ekle'?'Site ekle':b.textContent.trim(),()=>b.click()]);sagMenu(x,y,bolumEk(L,x,y))}
 /* #ac=<kayıt> ve #kat=<klasör> bağlantıları: "Bağlantıyı kopyala" bunları verir */
 function bagGit(){const m=/^#(ac|kat)=(.+)$/.exec(location.hash);if(!m)return false;const id=decodeURIComponent(m[2]),o=(m[1]==='ac'?S.items:S.cats).get(id);if(!o)return false;sekSakla();const yz=m[1]==='kat'&&o.s==='yazi'?yzKimin(id):'',sec=yz||(SM[o.s]?o.s:'home');if(yz==='klasor'){V.kp=yzUst(id).id;try{localStorage.setItem('kutuphane.kp',V.kp)}catch(e){}}history.replaceState(null,'','#'+sec);closeOv();V={...V,sec,cat:m[1]==='kat'?id:null,q:'',st:'all',sel:new Set(),tab:null};render();if(m[1]==='ac')openItem(id);return true}
 addEventListener('hashchange',e=>{if(/^#(ac|kat)=/.test(location.hash)&&bagGit())e.stopImmediatePropagation()},true);
@@ -4733,7 +4735,7 @@ function yuzen(W,key,vars){const k=yzKay(key);if(k&&k.x!=null){W.style.left=k.x+
 /* ---- Panel dışındaki − + düğmelerinin arasında da sürgü durur (Okuma köşesi, yuvarlaklar, kartlar, Eylem dizini ve listeleri) ---- */
 const kgIzg=()=>document.querySelector('#main .grid'),PMS={
   okk:{b:()=>[110,Math.round(innerHeight*.6)],al:r=>kkLs(okhK(),0)||ezR(r.closest('.okk'))?.height||110,yaz(v,r){kkYaz(okhK(),v);r.closest('.okk')?.style.setProperty('--okkh',v+'px')}},
-  kyb:{b:()=>[48,200],al:()=>kkLs('ktp.kyb2',80),yaz(v,r){kkYaz('ktp.kyb2',v);r.closest('.kyuv')?.style.setProperty('--kyb',v+'px')}},
+  kyb:{b:()=>[48,200],al:()=>kkLs('ktp.kyb2',80),yaz(v,r){kkYaz('ktp.kyb2',v);(r.closest('.kyuv')||document.querySelector('#main .kyuv'))?.style.setProperty('--kyb',v+'px')}},
   kgw:{b:()=>krDaire()?[40,260]:[90,420],al:()=>{if(krDaire())return krBic('kr:'+V.sec).is||kkLs('ktp.kyb2',80);const g=kgIzg();return !g?.dataset.gn&&kkLs(kgwK(),0)||ezR(g?.firstElementChild)?.width||160},
     yaz(v,r,son){if(krDaire()){if(son){parYaz(['kr:'+V.sec],{is:v},'','Yuvarlak boyu').then(bicimTazele)}else document.querySelectorAll('#main .grid').forEach(g=>g.style.setProperty('--kyb',v+'px'));return}
       kkYaz(kgwK(),v);const n=kgIzg()?.dataset.gn;if(!n)kgwUygula();else if(son)gaKaydet(ekK(),{n:{...(gaM(ekK()).n||{}),[gaV(ekK())]:0}});else document.querySelectorAll('#main .grid').forEach(g=>g.style.setProperty('grid-template-columns',`repeat(auto-fill,minmax(${v}px,1fr))`,'important'))}},
@@ -4741,6 +4743,12 @@ const kgIzg=()=>document.querySelector('#main .grid'),PMS={
   eykw:{b:()=>[240,700],al:()=>kkLs('ktp.eykw',340),yaz(v,r,son){if(r.__v0==null)r.__v0=kkLs('ktp.eykw',340);const C=document.querySelector('.eyc.dizin'),od=okM().eylem,f=v-r.__v0,w=x=>Math.max(180,x+f);C?.style.setProperty('--eykw',v+'px');
       for(const [k,[a]] of Object.entries(od?.b||{})){const e=bEl('ey:'+k);if(e)son?e.style.removeProperty('width'):e.style.setProperty('width',w(a)+'px','important')}if(!son)return;
       r.__v0=null;kkYaz('ktp.eykw',v);if(od?.b&&f)okYaz('eylem',{...od,en:w(od.en),b:Object.fromEntries(Object.entries(od.b).map(([k,[a,c]])=>[k,[w(a),c]]))},'Boyutlama')}}};
+/* kullanıcı: "boyutlandırma sistemi paletin içinde kalmalı": sayfadaki − sürgü + takımları kalktı, hepsi Düzenle > Boyut'ta */
+function pmPan(L){const k=L[0],M=q=>document.querySelector('#main '+q),A=[],bs=k==='bs:'+V.sec;
+  if(M('.kyuv')&&(bs||L.every(kyMi)))A.push(['kyb',bs?'Yuvarlaklar':'Tümü']);if(M('.grid')&&(bs||k.startsWith('ki:')))A.push(['kgw',bs?'Kartlar':'Tümü']);
+  if(V.sec==='eylem'&&!eySade()&&eyDuz()==='dizin'){if(bs)A.push(['eyiw','Dizin eni']);if(bs||k.startsWith('ey:'))A.push(['eykw','Liste eni'])}
+  return A.map(([n,ad])=>`<span class="bs tam"><span class="bl" title="${ad}">${ad}</span><span class="bv"><span class="pm" title="${ad}"><button type="button" data-pm="${n}:-" title="Küçült">−</button><button type="button" data-pm="${n}:+" title="Büyüt">+</button></span></span></span>`).join('')}
+function boyPan(L){yzYaz('bicimsek','geo');bicimAc(L)}
 function pmEsle(r){if(r.matches(':active'))return;const o=PMS[r.dataset.pms],[mn,mx]=o.b();r.min=mn;r.max=mx;r.value=Math.round(o.al(r))}
 function pmKur(){document.querySelectorAll('.pm [data-pm$=":-"]').forEach(b=>{const n=b.dataset.pm.split(':')[0],o=PMS[n];if(!o||b.nextElementSibling?.type==='range')return;const r=document.createElement('input');r.type='range';r.className='sur';r.dataset.pms=n;r.step=1;const t=b.closest('.pm').title||'Boyut';r.title=t+': sürükleyin';r.setAttribute('aria-label',t);b.after(r);pmEsle(r);
   let v0;r.addEventListener('pointerdown',()=>{v0=+r.value});r.addEventListener('click',e=>e.stopPropagation());surBagla(r,v=>o.yaz(v,r,false),v=>o.yaz(v,r,true),()=>{if(n==='kgw'&&(krDaire()||kgIzg()?.dataset.gn))render();else if(v0!=null)o.yaz(v0,r,n!=='kgw')})})}
@@ -4907,6 +4915,8 @@ const BIK=(()=>{const g=(d,x='')=>`<svg viewBox="0 0 16 16" width="16" height="1
   es:g(`<path d="M1.5 4.5h5v7h-5zM9.5 4.5h5v7h-5z" fill="#cfe0f3"/>`),one:g(`<path d="M6.5 6.5h8v8h-8z" fill="#fff"/><path d="M1.5 1.5h8v8h-8z" fill="${s}"/>`),arka:g(`<path d="M1.5 1.5h8v8h-8z" fill="${s}"/><path d="M6.5 6.5h8v8h-8z" fill="#fff"/>`),
   oran:g(`<path d="M6.8 9.2 9.2 6.8M7.2 5.2l1.6-1.6a2.55 2.55 0 0 1 3.6 3.6l-1.6 1.6M8.8 10.8l-1.6 1.6a2.55 2.55 0 0 1-3.6-3.6l1.6-1.6"/>`)}})();
 const BSEK=()=>yzKay('bicimsek')||'dolgu';
+/* kullanıcı: "gitgeldeki yuvarlakların içindeki cami vs logoları da rengi değişebilmeli": yalnız çizim (svg) logolar */
+const LGSVG=':is(.kyi,.gtr,.kplogo,.kssv) svg',rgbHx=v=>{const m=String(v).match(/\d+/g);return m?rgb2hex(+m[0],+m[1],+m[2]):'#3e3626'};
 function bicimCiz(){const W=document.querySelector('.bpan');if(!W)return;const L=V.bHedef.filter(k=>k.startsWith('ki:')?S.items.has(k.slice(3)):k.startsWith('kr:')?k===('kr:'+V.sec):k.startsWith('c:')?S.cats.has(k.slice(2)):(!k.startsWith('t:')||bEl(k)||kimBilgi(k.slice(2))));if(!L.length){bicimKapa();return}
   const P=gorM().par||{},C=L.map(k=>krMi(k)?krBic(k):P[k]||{}),tur=bTur(L[0]),hepsi=L.every(k=>bTur(k)===tur)?tur:'karma';
   const ort=key=>{const v=C.map(c=>key==='am'?kyAd(c):key==='ys'&&KYS[c.ys]?undefined:c[key]);return v.every(x=>JSON.stringify(x)===JSON.stringify(v[0]))?{v:v[0]}:{v:undefined,kar:true}};
@@ -4925,7 +4935,7 @@ function bicimCiz(){const W=document.querySelector('.bpan');if(!W)return;const L
   const ay='<i class="bay"></i>',alt=ad=>`<span class="bhl tam">${ad}</span>`,cub=ic=>`<span class="bcub tam">${ic}</span>`;
   const kl=hepsi==='kl',tk=hepsi==='takvim',et=hepsi==='etk',gt=bkTur(L[0]),yuv=L.every(kyMi),sat=['devam','etk','ey'].includes(hepsi)||['kk','ei','eg'].includes(gt)||L[0]==='ei:dizin',basVar=!/^(ar|al|us|bs|kr|ki):/.test(L[0]);
   const {v:kd}=ort('kd'),{v:kg}=ort('kg');
-  const dolgu=rb('kk',tk?'Günler':'Renk',{ek:'ko'})+dk('ko','Saydamlık',{min:0,max:100,u:'%',def:100})
+  const lgE=L.map(k=>bEl(k)?.querySelector?.(LGSVG)).find(Boolean),dolgu=rb('kk',tk?'Günler':'Renk',{ek:'ko'})+dk('ko','Saydamlık',{min:0,max:100,u:'%',def:100})+(lgE?rb('lgr','Logo rengi',{def:rgbHx(getComputedStyle(lgE).color),t:'Çizim logonun rengi'}):'')
     +sat2('Gradyan',`<button type="button" class="bsw bgsw" data-bgr="1" title="Gradyan seç: iki yahut daha çok renk, açı"><i style="background:${h(kg||'repeating-linear-gradient(45deg,#ddd 0 4px,#fff 4px 8px)')}"></i></button>${kg?geri('kg'):''}`)
     +sel('kd','Desen',[['','Desen yok'],...DESEN.map(([i,a])=>[i,a])])+(kd?rb('kdr','Desen rengi',{def:kdrVars(L[0],C[0])})+dk('kdo','Yoğunluk',{min:5,max:100,step:5,u:'%',def:35})+dk('kds','Ölçek',{min:40,max:300,step:10,u:'%',def:100}):'')
     +(Q=>Q.length<2?cub(`<button type="button" class="btg ${L.every(k=>feAcik(k))?'on':''}" data-ba="fone" title="Zemini saydam olur, arka fon görünür; neye uygulanacağını sorar (yalnız bu, seçilenler, hepsi)">Arka fonla eşitle</button>`):alt('Arka fonla eşitle')+cub([['tam','Tamamı'],...Q].map(([p,n])=>`<button type="button" class="btg ${L.every(k=>feAcik(k,p))?'on':''}" data-ba="fone" data-fp="${p}" title="Arka fonla eşitle: ${h(n)}. Neye uygulanacağını sorar (yalnız bu, seçilenler, hepsi)">${h(n)}</button>`).join('')))(fePar(L[0]));
@@ -4950,7 +4960,7 @@ function bicimCiz(){const W=document.querySelector('.bpan');if(!W)return;const L
   const bas=!basVar?'':basY+(tk?cub(yt('uf')+tg('uB','<b>K</b>','Kalın')+tg('uI','<i>E</i>','Eğik'))+rb('uk','Zemin',{ek:'uko'})+dk('uko','Saydamlık',{min:0,max:100,u:'%',def:100})+rb('ur','Yazı')+rb('bl','Alt çizgi',{ek:'blw'})+dk('blw','Kalınlık',{min:0,max:6,u:'px',def:1})
     :cub(yt('bf')+tg('bk','<b>K</b>','Kalın')+tg('bi','<i>E</i>','Eğik'))+rb('uk','Zemin',{ek:'uko'})+dk('uko','Saydamlık',{min:0,max:100,u:'%',def:100})+rb('br','Yazı')+rb('bl','Alt çizgi',{ek:'blw'})+dk('blw','Kalınlık',{min:0,max:6,u:'px',def:1})+(et?rb('so','Sekme',{t:'Seçili sekmenin çizgisi'}):''));
   const kart=et?rb('ck','Zemin',{ek:'cko'})+dk('cko','Saydamlık',{min:0,max:100,u:'%',def:100})+rb('cb','Çerçeve',{ek:'cbw'})+dk('cbw','Kalınlık',{min:0,max:6,u:'px',def:1})+rb('cr','Ad')+rb('ct','Tarih')+dk('cw','Genişlik',{min:100,max:360,step:10,u:'px',def:150})+dk('cg','Görsel',{min:30,max:120,step:5,u:'%',def:62})+dk('crd','Köşe',{min:0,max:24,u:'px',def:4})+dk('cgp','Ara boşluk',{min:0,max:30,u:'px',def:8}):'';
-  const geo=(/^us:/.test(L[0])&&L[0]!=='us:ara'?'':bGeo(L))+(/^us:/.test(L[0])?'':araSat());
+  const geo=(/^us:/.test(L[0])&&L[0]!=='us:ara'?'':bGeo(L))+pmPan(L)+(/^us:/.test(L[0])?'':araSat());
   const skI=(k,ad)=>[k,`<i class="bks" style="${(KYS[{yuv:'yuvkare',oval:'daire'}[ad]||ad]||KYS.kare)[1]}${ad==='oval'?';width:17px;height:11px':!ad||ad==='_'?';width:17px;height:12px':''}"></i>`];
   const sekil=sat2('Şekil',`<span class="bgrp bskl">${yuv?dug('am',Object.entries(KYS).map(([k,[ad]])=>[...skI(k,k),ad])):dug('sk',[...SKL.map(([x,n])=>[...skI(x||'_',x),n])],1)}</span>`,1)+dk('rd','Köşe',{min:0,max:60,u:'px',def:4})+(L.every(krMi)?'':simge)
     +alt('Efekt')+btns('gl','Gölge',[['','Yok'],[1,'Hafif'],[2,'Orta'],[3,'Belirgin']])+dk('op','Görünürlük',{min:10,max:100,step:5,u:'%',def:100});
@@ -4964,7 +4974,7 @@ function bicimCiz(){const W=document.querySelector('.bpan');if(!W)return;const L
    <div class="bsek ${SK.map(x=>x[1]).join('').length>35?'dar':''}" role="tablist">${SK.map(([id,ad,,t])=>`<button type="button" role="tab" data-bsek="${id}" class="${id===ac?'on':''}" aria-selected="${id===ac}" tabindex="${id===ac?0:-1}" title="${h(t||ad)}">${ad}</button>`).join('')}</div>
    <div class="bsay">${SK.map(([id,ad,ic,t])=>`<div class="bgb ${id===ac?'on':''}" role="tabpanel" data-bsay="${id}" aria-label="${h(t||ad)}">${ic}</div>`).join('')}</div>
    <div class="bayak"><button type="button" class="lnk" data-ba="genel" title="Bütün uygulamanın görünümü">Genel görünüm</button></div>`;
-  bicimBagla(W,L,C)}
+  bicimBagla(W,L,C);pmKur()}
 
 /* şerit, sütun, satır, arama kutusu, Eylem listesi: ölçü nerede saklanıyorsa oradan okunur, oraya yazılır */
 function genGeo(k){const t=bkTur(k)||(k.startsWith('ey:')?'ey':k==='us:ara'?'ar':''),c=(gorM().par||{})[k]||{},r=ezR(bEl(k)),W=Math.round(r?.width||0),H=Math.round(r?.height||0);
@@ -5006,7 +5016,7 @@ function panYer(k){const A=[],ayir=()=>{if(A.length&&A[A.length-1][0]!=='-')A.pu
   const kap=V.sec==='home'||!V.sec;if(kap&&(k==='klasor'||k.startsWith('t:'))){diz(kpDiz(),kpDizYaz);A.push(...ARADIM(),['Boşlukları kapat',kpSik]);if(kpSerbest())A.push(['Klasörleri ızgaraya diz',kpIzgara]);else if(Object.keys(kpTp()).length)A.push(['Izgaradan çık, kendi yerlerine döndür',()=>kpTpYaz(kpTp(),1,'Kendi yerlerine döndürme').then(bicimTazele)])}
   if(kap&&k==='etk'&&tkGom())A.push(['Takvimi ayrı kutu yap',()=>tkAyriYap(1)]);if(kap&&k==='takvim')A.push(['Takvimi Yaklaşan etkinliklerin içine al',()=>tkAyriYap(0)]);if(kap&&(k==='takvim'||k==='etk'&&tkGom()))A.push(...hcMenu());
   if(!kap&&(k.startsWith('c:')||k==='bs:'+V.sec)&&(V.sec!=='site'||V.cat)&&kids(ekK(),aklUst()).length){const d=aklD(),yv=YUVK.includes(V.sec)&&d.yuv!==0;if(!d.lst)diz(aklDiz(),aklDizYaz);
-    if(!d.lst&&yv){A.push(['Yuvarlakları sürgüyle boyutlandır',()=>{const x=document.querySelector('#main .kyuv [data-pms=kyb]');x?.scrollIntoView({block:'nearest'});x?.focus()}],['Kategorileri kutu olarak göster',()=>aklYaz({...aklD(),yuv:0},'Kutu görünümü')])}
+    if(!d.lst&&yv){A.push(['Yuvarlakları sürgüyle boyutlandır',()=>boyPan([k])],['Kategorileri kutu olarak göster',()=>aklYaz({...aklD(),yuv:0},'Kutu görünümü')])}
     else if(!d.lst){if(!aklCip(V.sec,d)){A.push(...ARADIM(),['Boşlukları kapat',aklSik]);if(aklSerbest())A.push(['Klasörleri ızgaraya diz',aklIzgara]);else if(Object.keys(aklTp()).length)A.push(['Izgaradan çık, kendi yerlerine döndür',()=>aklYaz({...aklD(),ks:1},'Kendi yerlerine döndürme').then(bicimTazele)])}if(YUVK.includes(V.sec))A.push(['Kategorileri yuvarlak göster',()=>aklYaz({...aklD(),yuv:1,ks:0},'Yuvarlak görünüm')])}
     if(!YUVK.includes(V.sec))A.push(aklCip(V.sec,d)?['Alt klasörleri kutu olarak göster',()=>aklYaz({...aklD(),lst:0,kut:1},'Kutu görünümü')]:['Alt klasörleri küçük düğme olarak göster',()=>aklYaz({...aklD(),lst:0,kut:0,ks:0},'Küçük düğme görünümü')]);
     A.push(d.lst?['Alt klasörleri kutu olarak göster',()=>aklYaz({...aklD(),lst:0,kut:1},'Kutu görünümü')]:['Alt klasörleri liste olarak göster',()=>aklYaz({...aklD(),lst:1},'Liste görünümü')])}
@@ -5638,7 +5648,7 @@ function okSuz(L,k){const oku=i=>i.wip||okSec()==='kutuphane'&&kalP(i)>1;return 
 function okKayitlar(){const k=okSecim(),L=okSuz(okKapsam(),k).sort((a,b)=>(k==='wip'?(b.wip?1:0)-(a.wip?1:0):0)||(b.u||b.c||0)-(a.u||a.c||0));return k==='wip'&&okKok()?L:L.slice(0,60)}
 function okkHtml(){if(['home','eylem','site'].includes(V.sec)||!V.sec)return '';if(kkLs(okGK(),1)===0)return '';const kok=okKok(),W=okKayitlar(),bas=kok?'Okuma köşesi':'Kapaklar',bk='ok:'+(kok?'kut':okSec());
   if(!W.length&&!kok&&(okSecim()==='hepsi'||!okSuz(okKapsam(),'hepsi').length))return '';const kat=kkLs(okKK(),0)===1;
-  const ust=(n)=>`<div class="okkh"><button type="button" class="okkat" data-okkat="1" aria-label="${kat?'Aç':'Kapat'}" title="${kat?'Aç':'Daralt'}">${kat?'▸':'▾'}</button><b>${bas}</b><button type="button" class="okksec" data-okksec="1" title="Şeritte ne dönsün" aria-haspopup="menu">${h(okSecAd())} ▾</button>${n}<span class="sp"></span>${W.length&&!kat?'<span class="pm"><button type="button" data-pm="okk:-" title="Küçült">−</button><button type="button" data-pm="okk:+" title="Büyüt">+</button></span>':''}<button type="button" class="uc3 okkm" data-okkm="1" title="Şerit ayarları" aria-label="Ayarlar">⋯</button></div>`;
+  const ust=(n)=>`<div class="okkh"><button type="button" class="okkat" data-okkat="1" aria-label="${kat?'Aç':'Kapat'}" title="${kat?'Aç':'Daralt'}">${kat?'▸':'▾'}</button><b>${bas}</b><button type="button" class="okksec" data-okksec="1" title="Şeritte ne dönsün" aria-haspopup="menu">${h(okSecAd())} ▾</button>${n}<span class="sp"></span><button type="button" class="uc3 okkm" data-okkm="1" title="Şerit ayarları" aria-label="Ayarlar">⋯</button></div>`;
   if(!W.length)return `<section class="okk bos" data-bk="${bk}">${ust(okSecim()!=='wip'||!kok?'<small>Bu seçimde kayıt yok.</small>':'<small>Okumaya başladığınız kitaplar burada kapaklarıyla görünür: kitabı açıp okuyunca yahut kitaba sağ tıklayıp "Okunuyor olarak işaretle" deyince.</small>')}</section>`;
   if(kat)return `<section class="okk katli" data-bk="${bk}">${ust(`<small>${W.length} kayıt</small>`)}</section>`;
   const kart=i=>{const p=kok?kalP(i):0,n=kok?+(localStorage.getItem('kutuphane.npg.'+i.id)||0):0,y=n?Math.min(100,Math.round(100*p/n)):0;
@@ -5667,7 +5677,7 @@ document.addEventListener('dblclick',e=>{const g=e.target.closest?.('.kkat .kkge
 /* bir kerelik: Kütüphane'de kayıtlı Liste/Izgara seçimi kapaklı görünüme geçer (kullanıcı istedi) */
 if(!localStorage.getItem('ktp.lvKapak1')){try{const a=JSON.parse(localStorage.getItem('ktp.lv')||'{}');if(a.kutuphane&&a.kutuphane.v!=='yazi'){a.kutuphane.v='kapak';localStorage.setItem('ktp.lv',JSON.stringify(a))}localStorage.setItem('ktp.lvKapak1','1')}catch(e){}}
 /* KÜTÜPHANE KATEGORİLERİ YUVARLAK (kullanıcı: "üstte şerit, altta böyle dizilebilir ama logoları ben seçmeliyim"): kategoriler yuvarlak görsel + altında ad; görseli kullanıcı seçer (⋯ > Görsel seç), seçilmemişse ilk harf. ⋯ > "Kutu olarak göster" eski kutulara döner. */
-function kyuvHtml(s,ch){const b=kkLs('ktp.kyb2',80);return `<div class="akl kyuv" style="--kyb:${b}px"><span class="pm kyuvpm"><button type="button" data-pm="kyb:-" title="Yuvarlakları küçült">−</button><button type="button" data-pm="kyb:+" title="Yuvarlakları büyüt">+</button></span>${ch.map(c=>{const P=parStil('c:'+c.id),alt=kids(s.k,c.id).length;
+function kyuvHtml(s,ch){const b=kkLs('ktp.kyb2',80);return `<div class="akl kyuv" style="--kyb:${b}px">${ch.map(c=>{const P=parStil('c:'+c.id),alt=kids(s.k,c.id).length;
   return `<div class="aklt kyt ${P.cl}" style="${kyDis(c.id)}" data-akl="${h(c.id)}" data-drop="${h(c.id)}"><button type="button" class="kyb" data-cat="${h(c.id)}" title="${h(c.name)}"><span class="kyr ${logoVar(c)?'resim':''}" style="${kySekil(c.id)}"><span class="kyi" style="${kyIc(c.id)}">${logoVar(c)?logoIc(c):s.k==='gitgel'?gtSim(c.name):`<i>${h((c.name||'?').slice(0,1).toLocaleUpperCase('tr'))}</i>`}</span></span><b>${h(c.name)}${alt?' ›':''}</b><small>${h(aklSay(s,c))}</small></button><button type="button" class="uc3 kyu" data-kyu="${h(c.id)}" title="Düzenle, adını değiştir, sil" aria-label="Menü">⋯</button></div>`}).join('')}</div>`}
 document.addEventListener('click',e=>{const u=e.target.closest?.('#main .kyuv [data-kyu]');if(!u)return;e.preventDefault();e.stopPropagation();const id=u.dataset.kyu,R=u.getBoundingClientRect();
   kimMenu('ct:'+id,R.left,R.bottom+2)},true);
@@ -5679,12 +5689,11 @@ function araOlc(g){const c=[...g.children].map(x=>x.classList.contains('kpg')?x.
 function araUygula(){const M=document.getElementById('main');if(!M)return;aklArtiKoy();if(!araRO&&window.ResizeObserver)araRO=new ResizeObserver(L=>{for(const x of L)if(x.target.isConnected)araOlc(x.target)});
   for(const g of araGor)if(!g.isConnected){araRO?.unobserve(g);araGor.delete(g)}
   M.querySelectorAll(ARA_IZ).forEach(g=>{araOlc(g);if(araRO&&!araGor.has(g)){araGor.add(g);araRO.observe(g)}})}
-function kgwUygula(){const M=document.getElementById('main');if(!M)return;if(krDaire())return krBoyDug(M);const w=kkLs(kgwK(),0);M.querySelectorAll('.grid').forEach(g=>{if(g.dataset.gn)g.style.setProperty('grid-template-columns',`repeat(${g.dataset.gn},minmax(0,1fr))`,'important');else if(w)g.style.setProperty('grid-template-columns',`repeat(auto-fill,minmax(${w}px,1fr))`,'important');else g.style.removeProperty('grid-template-columns')});
-  const bar=M.querySelector('.lvbar');if(bar&&M.querySelector('.grid')&&!bar.querySelector('.pm')){bar.insertAdjacentHTML('beforeend','<span class="pm lvpm" title="Kartların boyu"><small>Boyut</small><button type="button" data-pm="kgw:-" title="Küçült">−</button><button type="button" data-pm="kgw:+" title="Büyüt">+</button></span>')}}
+function kgwUygula(){const M=document.getElementById('main');if(!M)return;if(krDaire())return krBoyDug(M);const w=kkLs(kgwK(),0);M.querySelectorAll('.grid').forEach(g=>{if(g.dataset.gn)g.style.setProperty('grid-template-columns',`repeat(${g.dataset.gn},minmax(0,1fr))`,'important');else if(w)g.style.setProperty('grid-template-columns',`repeat(auto-fill,minmax(${w}px,1fr))`,'important');else g.style.removeProperty('grid-template-columns')});}
 CIZSONRA.push(kgwUygula,araAl,araUygula);
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-pm]');if(!b)return;e.preventDefault();e.stopPropagation();const [n,y]=b.dataset.pm.split(':'),art=y==='+'?1:-1;
   if(n==='okk'){const el=b.closest('.okk'),h0=kkLs(okhK(),0)||ezR(el).height;const v=Math.round(Math.max(110,Math.min(innerHeight*.6,h0+art*24)));kkYaz(okhK(),v);el.style.setProperty('--okkh',v+'px')}
-  else if(n==='kyb'){const v=Math.max(48,Math.min(200,kkLs('ktp.kyb2',80)+art*16));kkYaz('ktp.kyb2',v);b.closest('.kyuv')?.style.setProperty('--kyb',v+'px')}
+  else if(n==='kyb'){const v=Math.max(48,Math.min(200,kkLs('ktp.kyb2',80)+art*16));kkYaz('ktp.kyb2',v);(b.closest('.kyuv')||document.querySelector('#main .kyuv'))?.style.setProperty('--kyb',v+'px')}
   else if(n==='kgw'&&krDaire()){const v=Math.max(40,Math.min(260,(krBic('kr:'+V.sec).is||kkLs('ktp.kyb2',80))+art*8));parYaz(['kr:'+V.sec],{is:v},'','Yuvarlak boyu').then(bicimTazele)}else if(n==='kgw'){const g=document.querySelector('#main .grid');const gn=g?.dataset.gn,w0=!gn&&kkLs(kgwK(),0)||ezR(g?.firstElementChild)?.width||160;kkYaz(kgwK(),Math.round(Math.max(90,Math.min(420,w0+art*24))));if(gn)gaKaydet(ekK(),{n:{...(gaM(ekK()).n||{}),[gaV(ekK())]:0}});else kgwUygula()}},true);
 /* EYLEM DİZİN DÜZENİ (kullanıcı 21:08 "tamam": listeler gruplar altında, solda dizin, gruplar okla açılır; 21:09: "sabitle gibi bir şık olur, istediklerim sabit kalır sağda"; 22:03: "eylem cetveli aynen kalmış"): solda gruplu liste dizini, sağda sabitlenen listeler hep açık, dizinde tıklanan liste de sağda en üstte açılır. "+ Liste" menüsünden "Serbest yerleşim"e dönülür. Veri: liste l.g (grup), l.sab (sabit); meta eylem.G (grup sırası), eylem.duz ('dizin'|'serbest'). */
 const EYG0={gun:'Dönemler',hafta:'Dönemler',ay:'Dönemler',yil:'Dönemler',tekrar:'Takip',takip:'Takip',liste:'Listelerim'};
@@ -5698,7 +5707,7 @@ async function eyMetaYaz(p){const v={...meta('eylem'),...p};S.meta.set('eylem',v
 const eyPin='<svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M6 2h4l-.6 4 2.6 2.4V10H4V8.4L6.6 6z"/><path d="M8 10v4.5"/></svg>';
 function eyIdxHtml(L,acik){const G=eyGruplar(L),K=kkLs('ktp.eygk',{});const say=l=>{try{const dn=eyDonem(l);if(l.tur==='takip')return '';const A=eyIsler(l,dn||{});const n=A.filter(x=>!x.dn).length;return n?String(n):''}catch{return ''}};
   const li=l=>`<li class="eyi ${acik.has(l.id)?'on':''} ${eySab(l)?'sab':''}" data-eyi="${h(l.id)}" draggable="true"><button type="button" class="eyia" data-eyac="${h(l.id)}" title="${h(l.ad)}">${h(l.ad)}</button><small>${say(l)}</small><button type="button" class="eypin" data-eypin="${h(l.id)}" title="${eySab(l)?'Sabitlemeyi kaldır':'Sabitle: sağda hep açık kalsın'}" aria-label="Sabitle">${eyPin}</button></li>`,Gs=L.filter(l=>eyGrp(l)===EYGS);
-  return `<aside class="eyidx" style="width:${kkLs('ktp.eyiw',230)}px"><div class="eyih"><b>Listeler</b><span class="pm"><button type="button" data-pm="eyiw:-" title="Dizini daralt">−</button><button type="button" data-pm="eyiw:+" title="Dizini genişlet">+</button></span></div>${G.map(g=>{const Lg=L.filter(l=>eyGrp(l)===g),kapali=K[g]===0;
+  return `<aside class="eyidx" style="width:${kkLs('ktp.eyiw',230)}px"><div class="eyih"><b>Listeler</b></div>${G.map(g=>{const Lg=L.filter(l=>eyGrp(l)===g),kapali=K[g]===0;
     return `<div class="eyg" data-eyg="${h(g)}"><div class="eygh" data-eygdrop="${h(g)}"><button type="button" class="eygok" data-eygok="${h(g)}" aria-label="${kapali?'Aç':'Kapat'}">${kapali?'▸':'▾'}</button><span class="eygad">${h(g)}</span><small>${Lg.length||''}</small><span class="sp"></span><button type="button" class="uc3 eygm" data-eygm="${h(g)}" title="Grup: adını değiştir, sil" aria-label="Grup menüsü">⋯</button></div>${kapali?'':`<ul>${Lg.map(li).join('')||`<li class="eybos"><button type="button" data-eygliste="${h(g)}" title="Bu gruba yeni liste ekle; başka bir listeyi buraya sürükleyebilirsiniz">Liste ekle</button></li>`}</ul>`}</div>`}).join('')}<div class="eyg eygsuz" data-eyg="-"><ul>${Gs.map(li).join('')}</ul><span class="eygsb">Gruptan çıkar</span></div><button type="button" class="artk kucuk" data-eygyeni="1" title="Yeni liste yahut grup" aria-label="Yeni liste yahut grup"><span>+</span></button><i class="eyiw" title="Sürükleyerek genişletin"></i></aside>`}
 function eyDizinKur(){if(V.sec!=='eylem'||eyDuz()!=='dizin')return;const M=document.getElementById('main'),C=M?.querySelector('.eyc.serbest');if(!C||M.querySelector('.eydz'))return;const od=C.contains(document.activeElement)?document.activeElement:null;/* kutular dizine taşınırken imleç düşer; sonda geri verilir ki Enter'dan sonra yazmaya devam edilsin */
   const L=eyL(),gec=V.eyGec&&L.some(l=>l.id===V.eyGec)?V.eyGec:null,sade=eySade(),acik=new Set(sade?[sdSec(L)]:L.filter(eySab).map(l=>l.id));if(gec&&!sade)acik.add(gec);
@@ -5709,8 +5718,7 @@ function eyDizinKur(){if(V.sec!=='eylem'||eyDuz()!=='dizin')return;const M=docum
     if(!sade&&hd&&!hd.querySelector('.eypin')){const sp=hd.querySelector(':scope > .sp');hd.insertAdjacentHTML(sp?'beforeend':'beforeend',`<button type="button" class="eyn eypin ${eySab(l)?'on':''}" data-eypin="${h(id)}" title="${eySab(l)?'Sabitlemeyi kaldır':'Sabitle'}" aria-label="Sabitle">${eyPin}</button><button type="button" class="eyn" data-eykapa="${h(id)}" title="Ekrandan kaldır (listeden silinmez, soldaki dizinden yeniden açılır)" aria-label="Kapat">×</button>`)}}
   if(!acik.size)C.innerHTML='<p class="eyac-bos">Soldaki dizinden bir listeye tıklayın; sağda açılır. Hep açık kalmasını istediklerinizi iğne simgesiyle sabitleyin.</p>';
   const w=document.createElement('div');w.className='eydz'+(sade?' sade':'');C.before(w);w.innerHTML=eyIdxHtml(L,acik);w.appendChild(C);
-  const row=M.querySelector(':scope > .row');if(row&&!sade&&!row.querySelector('.pm'))row.querySelector('#eyListe')?.insertAdjacentHTML('beforebegin','<span class="pm" title="Listelerin eni"><small>En</small><button type="button" data-pm="eykw:-" title="Daralt">−</button><button type="button" data-pm="eykw:+" title="Genişlet">+</button></span>');
-  if(row&&!row.querySelector('.sdg'))row.insertAdjacentHTML('beforeend',`<span class="sdg" role="group" aria-label="Görünüm">${[['sade','Tek liste'],['yan','Yan yana']].map(([k,a])=>`<button type="button" data-eygor="${k}" class="${(k==='sade')===sade?'on':''}" aria-pressed="${(k==='sade')===sade}">${a}</button>`).join('')}</span>`);
+  const row=M.querySelector(':scope > .row');if(row&&!row.querySelector('.sdg'))row.insertAdjacentHTML('beforeend',`<span class="sdg" role="group" aria-label="Görünüm">${[['sade','Tek liste'],['yan','Yan yana']].map(([k,a])=>`<button type="button" data-eygor="${k}" class="${(k==='sade')===sade?'on':''}" aria-pressed="${(k==='sade')===sade}">${a}</button>`).join('')}</span>`);
   const ar=row?.querySelector('#eyListe');
   if(od?.isConnected&&document.activeElement!==od)od.focus({preventScroll:true})}
 /* Yeniden çizimde (tik, eşitleme, gün değişmesi) listelerin kaydırma yeri, yarım kalan yeni satır ve yazılmakta olan satır yerinde kalır */
@@ -5723,7 +5731,7 @@ function eyDurumGeri(){const D=EYDUR;EYDUR=null;if(!D||V.sec!=='eylem')return;co
   if(V.eyOdak)return;if(D.ek){const e=eyBulSatir(D.ek.id,D.ek.l);if(e){if(e.textContent!==D.ek.t)e.textContent=D.ek.t;eyOdakla(e,D.ek.p)}}
   else if(D.inp){const i=el(D.inp.id)?.querySelector('.eyadd input');if(i){i.focus({preventScroll:!(EYFOC&&Date.now()-EYFOC.t<2500)});i.setSelectionRange(D.inp.p,D.inp.p)}}}
 CIZSONRA.unshift(eyDurumGeri);CIZSONRA.unshift(eyDizinKur);
-document.addEventListener('click',e=>{const t=e.target;if(!t.closest?.('#main'))return;let b;
+document.addEventListener('click',e=>{const t=e.target;if(!t.closest?.('#main,.bpan [data-pm]'))return;let b;
   if(b=t.closest('[data-pm^="eyiw:"]')){e.preventDefault();e.stopImmediatePropagation();const v=Math.max(160,Math.min(420,kkLs('ktp.eyiw',230)+(b.dataset.pm.endsWith('+')?30:-30)));kkYaz('ktp.eyiw',v);const x=document.querySelector('.eyidx');if(x)x.style.width=v+'px';return}
   if(b=t.closest('[data-pm^="eykw:"]')){e.preventDefault();e.stopImmediatePropagation();const v=Math.max(240,Math.min(700,kkLs('ktp.eykw',340)+(b.dataset.pm.endsWith('+')?40:-40)));kkYaz('ktp.eykw',v);const od=okM().eylem;if(od?.b){const f=b.dataset.pm.endsWith('+')?40:-40,w=x=>Math.max(180,x+f);okYaz('eylem',{...od,en:w(od.en),b:Object.fromEntries(Object.entries(od.b).map(([k,[a,c]])=>[k,[w(a),c]]))},'Boyutlama')}document.querySelector('.eyc.dizin')?.style.setProperty('--eykw',v+'px');return}
   if(b=t.closest('[data-eyac]')){e.preventDefault();e.stopPropagation();const id=b.dataset.eyac,l=eyL().find(x=>x.id===id);if(eySade()){sdGec(id);if(matchMedia('(hover:hover)').matches)EYFOC={id,t:Date.now()};render();return}if(l&&eySab(l)){document.querySelector(`.eyc.dizin .eyl[data-eyl="${CSS.escape(id)}"]`)?.scrollIntoView({block:'nearest',behavior:'smooth'});return}V.eyGecYer=null;V.eyGec=V.eyGec===id?null:id;render();return}
@@ -5945,7 +5953,7 @@ function yaziEk(c){const o=[],p=(a,b)=>o.push([a,b]);if(!c)return o;
   if(gs)p('padding-inline-start',gs+'px');if(c.ygr)p('padding-inline-end',c.ygr+'px');
   if(c.ydir){p('direction',c.ydir);p('unicode-bidi','isolate')}
   if(c.ya==='justify')p('text-align','justify');
-  if(c.is){p('--kyb',c.is+'px');p('--sim',c.is+'px')}
+  if(c.is){p('--kyb',c.is+'px');p('--sim',c.is+'px')}if(c.lgr)p('--g-lg',c.lgr);
   return o}
 /* CANLI ÖNİZLEME: kullanıcı istedi: "seçimin üstüne gelip 2 3 saniye durunca uygulamasını göreyim, tıklayınca sabitlemiş olayım". Biçim paneli, tema penceresi, renk seçici ve açılır listelerin hepsinde tek yoldan: seçenek önizleme kipinde tıklanmış gibi çalışır, hiçbir şey kaydedilmez, fare çekilince eski haline döner. Gecikme localStorage ktp.onzms (Kapalı = -1). */
 const ONZ_SEC='.anpal [data-anv],.zpal [data-zv],.bpan [data-bb],.bpan [data-bt],.bpan [data-b9],.olist .oi[data-ov],#tmPan [data-tmh],#tmPan [data-tmv],.rsecW [data-rk]';
@@ -9181,7 +9189,7 @@ function krUygula(){const kartlar=document.querySelectorAll('#main .grid .card[d
     const {sk,en,is,...yal}=c;if(afMi())delete yal.boy;const st=(e.dataset.krst0+';'+(d?kyDis('',{...yal,sk:'daire',is:is||kkLs('ktp.kyb2',80)}):genelStil(k,{...yal,...(sk?{sk}:{})}))).replace(/^;|;$/g,'');if((e.getAttribute('style')||'')!==st)e.setAttribute('style',st);
     if(R){const rs=(R.dataset.krst0+';'+(d&&Object.keys(yal).length?(c.gl?`box-shadow:${GOLGE[c.gl]};`:'')+kyIc('',yal).split(/;(?=[a-z-]+:)/).filter(Boolean).map(x=>x+'!important').join(';')+(c.kb||c.kw!=null?`;border:${c.kw??1}px ${c.kt||'solid'} ${c.kb||'var(--line)'}!important;padding:0`:';padding:0'):'')).replace(/^;|;$/g,'');if((R.getAttribute('style')||'')!==rs)R.setAttribute('style',rs)}})}
 CIZSONRA.unshift(krUygula);
-function krBoyDug(M){M.querySelectorAll('.grid').forEach(g=>g.style.removeProperty('grid-template-columns'));const bar=M.querySelector('.lvbar');if(bar&&M.querySelector('.grid')&&!bar.querySelector('.pm'))bar.insertAdjacentHTML('beforeend','<span class="pm lvpm" title="Yuvarlakların boyu"><small>Boyut</small><button type="button" data-pm="kgw:-" title="Küçült">−</button><button type="button" data-pm="kgw:+" title="Büyüt">+</button></span>')}
+function krBoyDug(M){M.querySelectorAll('.grid').forEach(g=>g.style.removeProperty('grid-template-columns'));}
 const krSat=(k,ad,v,mn,mx,st=1)=>`<span class="bs"><span class="bl">${ad}</span><span class="bv">${dkHtml(k,v,{min:mn,max:mx,step:st,u:'px',ad})}</span></span>`;
 function krGeo(L){const c=krBic(L[0]);if(afMi()&&c.sk!=='daire')return bGeo(['ka:'+V.sec]);if(c.sk==='daire')return krSat('is','Yuvarlak',c.is||kkLs('ktp.kyb2',80),32,260,2);const e=bEl(L[0]);return krSat('gw','En',Math.round(e?.offsetWidth||160),90,420)+krSat('gh','Boy',Math.round(e?.offsetHeight||200),40,900)}
 function krGeoYaz(L,k,v,son){if(afMi()&&krBic(L[0]).sk!=='daire')return bGeoYaz(['ka:'+V.sec],k,v,son);const hep=L[0].startsWith('kr:');if(hep&&k==='gw'){kkYaz(kgwK(),Math.round(v));kgwUygula();return}if(hep){parYaz(L,{boy:Math.round(v)},'','Ölçü');return}
@@ -10476,6 +10484,7 @@ html body #ayrP .ayrs{display:flex;width:100%;box-sizing:border-box;align-items:
 <style>/* Özellikler penceresi, Siteler ana sayfasında seçim (ktp-172) */
 .ozl{display:grid;grid-template-columns:max-content 1fr;gap:7px 18px;margin:14px 0 4px;font-size:14.5px}.ozl dt{opacity:.72}.ozl dd{margin:0;overflow-wrap:anywhere}
 #main .ambw .amb.imlec:not(.secili){box-shadow:none;outline:1px solid color-mix(in srgb,var(--acc,#8a5a2b) 55%,transparent);outline-offset:-1px}
+[style*="--g-lg:"] :is(.kyi,.gtr,.kplogo,.kssv) svg{color:var(--g-lg)!important}.bpan .pm{width:100%}.bpan .pm .sur{flex:1;width:auto}
 </style>
 </body>
 </html>
