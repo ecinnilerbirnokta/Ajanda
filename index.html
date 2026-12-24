@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-116">
+<meta name="ktp-surum" content="ktp-117">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -567,10 +567,10 @@ main :is(.kapak .kptlar,.kapak .kpt,.kapak .kpg,.aklt).ps-yb .tile button.g>*{zo
 #main .akl .tile button.g b.uz{font-size:14px!important}
 .aklk{position:absolute;z-index:6;opacity:0;touch-action:none}
 .aklt:hover>.aklk,.aklt.ksecili>.aklk{opacity:1}
-.aklk-n,.aklk-s{left:10px;right:10px;height:8px;cursor:ns-resize}.aklk-n{top:-4px}.aklk-s{bottom:-4px}
-.aklk-e,.aklk-w{top:10px;bottom:10px;width:8px;cursor:ew-resize}.aklk-e{right:-4px}.aklk-w{left:-4px}
+.aklk-n,.aklk-s{left:10px;right:10px;height:8px;cursor:ns-resize}.aklk-n{top:0}.aklk-s{bottom:0}
+.aklk-e,.aklk-w{top:10px;bottom:10px;width:8px;cursor:ew-resize}.aklk-e{right:0}.aklk-w{left:0}
 .aklk-ne,.aklk-nw,.aklk-se,.aklk-sw{width:10px;height:10px;background:#fff;border:1.5px solid #3e3626;border-radius:2px}
-.aklk-ne{right:-5px;top:-5px;cursor:nesw-resize}.aklk-sw{left:-5px;bottom:-5px;cursor:nesw-resize}.aklk-nw{left:-5px;top:-5px;cursor:nwse-resize}.aklk-se{right:-5px;bottom:-5px;cursor:nwse-resize}
+.aklk-ne{right:-2px;top:-2px;cursor:nesw-resize}.aklk-sw{left:-2px;bottom:-2px;cursor:nesw-resize}.aklk-nw{left:-2px;top:-2px;cursor:nwse-resize}.aklk-se{right:-2px;bottom:-2px;cursor:nwse-resize}
 .aklt.ksecili>.tile{outline:2px solid #2f6fd6!important;outline-offset:2px}
 .aklt.bhedef:not(.ksecili)>.tile{outline:1px dashed #2f6fd6;outline-offset:2px}
 /* OLCEK */
@@ -5146,7 +5146,10 @@ document.addEventListener('pointerover',e=>{if(okIs||e.pointerType==='touch'||V.
 addEventListener('scroll',okTutGiz,true);document.addEventListener('dragstart',okTutGiz,true);
 /* sürükleme sırasında ortak dinleyiciler; Esc eski haline döndürür */
 function okIzle(mv,bit){const son=kay=>{for(const [a,f] of D)removeEventListener(a,f,true);bit(kay)},D=[['pointermove',mv],['pointerup',()=>son(1)],['pointercancel',()=>son(0)],['keydown',q=>{if(q.key==='Escape'){q.preventDefault();q.stopImmediatePropagation();son(0)}}]];for(const [a,f] of D)addEventListener(a,f,true)}
-function okTikYut(){const dur=c=>{c.preventDefault();c.stopImmediatePropagation()};addEventListener('click',dur,{capture:true,once:true});setTimeout(()=>removeEventListener('click',dur,true),50)}
+/* Tutamağa düz tık yahut sağ tık, alttaki kutuya geçer */
+function okGecir(tur,e){const x=document.elementsFromPoint(e.clientX,e.clientY).find(q=>!q.closest('#okTut'));x?.dispatchEvent(new MouseEvent(tur,{bubbles:true,cancelable:true,view:window,clientX:e.clientX,clientY:e.clientY,button:tur==='click'?0:2,ctrlKey:e.ctrlKey,shiftKey:e.shiftKey,metaKey:e.metaKey}))}
+window.addEventListener('contextmenu',e=>{if(!e.target.closest?.('#okTut'))return;e.preventDefault();e.stopImmediatePropagation();okTutGiz();okGecir('contextmenu',e)},true);
+function okTikYut(){const dur=c=>{if(!c.isTrusted)return;removeEventListener('click',dur,true);c.preventDefault();c.stopImmediatePropagation()};addEventListener('click',dur,true);setTimeout(()=>removeEventListener('click',dur,true),50)}
 /* boyutlama: seçiliyse seçililerin hepsi aynı oranda */
 document.addEventListener('pointerdown',e=>{const tn=e.target.closest?.('#okTut [data-okx]');if(!tn||e.button||!okSon)return;e.preventDefault();e.stopImmediatePropagation();const b=okSon,{t,K,k}=b,ax=tn.dataset.okx,x0=e.clientX,y0=e.clientY,S0=t.sec(),kim=S0.has(k)?[...S0]:[k];okIs=true;
   const E=kim.map(q=>[q,okEl(t,K,q)]).filter(x=>x[1]),R0=okKutu(b).getBoundingClientRect(),ilk=new Map(E.map(([q,x])=>[q,t.simge?parseFloat(getComputedStyle(x).getPropertyValue('--kyb'))||80:[x.offsetWidth,x.offsetHeight]])),en=okD(t).b?okD(t).en:Math.floor(parseFloat(getComputedStyle(okOge(t,K)[0]).width)*10)/10,oks0=K.classList.contains('oks'),yat=/[ew]/.test(ax),dus=/[ns]/.test(ax);let son=null;
@@ -5154,7 +5157,7 @@ document.addEventListener('pointerdown',e=>{const tn=e.target.closest?.('#okTut 
     if(t.simge){const f=!yat?fy:!dus?fx:Math.max(fx,fy);son=E.map(([q,x])=>{const v=Math.round(Math.max(32,Math.min(260,ilk.get(q)*f)));x.style.setProperty('--kyb',v+'px');return [q,v]});return okTutYer()}
     if(yat&&dus&&yzKay('oran'))fx=fy=Math.abs(fx-1)>Math.abs(fy-1)?fx:fy;K.style.setProperty('--okw',en+'px');K.classList.add('oks');
     son=E.map(([q,x])=>{const [w,y]=ilk.get(q),n=[Math.round(Math.max(70,Math.min(K.clientWidth,w*fx))),dus?Math.round(Math.max(36,y*fy)):0];x.style.setProperty('width',n[0]+'px','important');if(n[1])for(const [a,v] of [['height',n[1]+'px'],['max-height','none'],['min-height','0']])x.style.setProperty(a,v,'important');return [q,n]});okTutYer()};
-  okIzle(mv,kay=>{okIs=false;okTutGiz();okTikYut();if(!t.simge)for(const [,x] of E)for(const c of ['width','height','max-height','min-height'])x.style.removeProperty(c);if(!son)return;
+  okIzle(mv,kay=>{okIs=false;okTutGiz();okTikYut();if(!t.simge)for(const [,x] of E)for(const c of ['width','height','max-height','min-height'])x.style.removeProperty(c);if(!son){if(kay!==false)setTimeout(()=>okGecir('click',e),60);return}
     if(!kay){if(!oks0)K.classList.remove('oks');if(t.simge)for(const [q,x] of E)x.style.setProperty('--kyb',ilk.get(q)+'px');return}
     if(t.simge)return okSimge(son);const d=okD(t),y={...(d.b||{})};for(const [q,[w,h2]] of son)y[q]=[w,h2||y[q]?.[1]||0];okYaz(t.yer(),{...d,en,b:y},'Boyutlama')})},true);
 async function okSimge(L){const G=new Map();for(const [k,v] of L)G.set(v,[...(G.get(v)||[]),'c:'+k]);const eski=JSON.parse(JSON.stringify(gorM()));GSUS++;try{for(const [v,K] of G)await parYaz(K,{is:v},'','Boyutlama')}finally{GSUS--}geriEkle('Boyutlama',async()=>{S.meta.set('gorunum',eski);render();const {id,...v}=eski;await saveMeta('gorunum',v)});bicimTazele()}
