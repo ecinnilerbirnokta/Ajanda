@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-177">
+<meta name="ktp-surum" content="ktp-178">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -1534,7 +1534,7 @@ function md(src){
   });
   if(inList||inCk)out+='</ul>';return out;
 }
-function textOf(i){if(i.s==='iktibas')return sfMetin(i);return [i.t,i.note,...(i.notes||[]).map(n=>n.t),i.body,...Object.values(i.f||{}).filter(v=>typeof v==='string'),i.poem&&Object.values(i.poem).join(' ')].join(' ')}
+function textOf(i){if(i.s==='iktibas')return sfMetin(i);return [i.t,i.note,...(i.notes||[]).map(n=>n.t),i.body,...Object.values(i.f||{}).filter(v=>typeof v==='string'),i.poem&&Object.values(i.poem).join(' '),...Object.values(i.soz||{}),...Object.values(i.bol||{})].filter(Boolean).join(' ')}
 function backlinks(i){return items().filter(x=>x.id!==i.id&&!(x.ay&&x.ay.t!=='ann')&&bagVar(x,t=>bagCoz(t).some(y=>y.id===i.id)))}
 async function openWiki(t,kay){const L=bagCoz(t);if(L.length>1)return bagSec(t,L,kay);if(L[0])return openItem(L[0].id);const n={id:uid(),s:'not',t,note:'',c:Date.now()};await saveItem(n);closeOv();go('not',{note:n.id})}
 
@@ -6209,7 +6209,7 @@ function zMini(ic,r){{const W=ic.closest('.ze'),z=W&&W.classList.contains('zsabi
   const b=r.getBoundingClientRect();if(!b.width&&!b.height)return;M.hidden=false;M.style.left=Math.max(6,Math.min(innerWidth-M.offsetWidth-6,b.left+b.width/2-M.offsetWidth/2))+'px';M.style.top=(b.top>50?b.top-M.offsetHeight-8:b.bottom+8)+'px'}
 function zMiniKapa(){const M=document.querySelector('.zmini');if(M)M.hidden=true}
 document.addEventListener('pointerdown',e=>{if(!e.target.closest?.('.ze,.olist,.zpal,.zmini,#sagMenu,.rks,.rsecW'))document.querySelectorAll('.ze.aktif').forEach(x=>x.classList.remove('aktif'))},true);
-const ZYOK='#askQ,#bk_t,#f_t,#siN,[data-zyok]';
+const ZYOK='.ypT,#askQ,#bk_t,#f_t,#siN,[data-zyok]';
 function zTara(){document.querySelectorAll('textarea:not(.zgizli)').forEach(t=>{if(t.__ze||t.matches(ZYOK)||t.closest('#rdr .rq,.rsecW,.bpan,#tmPan'))return;zEdit(t)})}
 let zTq=0;new MutationObserver(()=>{if(zTq)return;zTq=1;queueMicrotask(()=>{zTq=0;try{zTara()}catch(e){console.warn(e)}})}).observe(document.body,{childList:true,subtree:true});
 
@@ -9812,7 +9812,7 @@ function clTekDeg(){const v=(clTek()+1)%3;try{localStorage.setItem('ktp.tekrar',
 const HIZ=[.5,.75,1,1.25,1.5,1.75,2],hizO=()=>{const v=+localStorage.getItem('ktp.hiz');return HIZ.includes(v)?v:1};
 function hizUygula(d=clA()){if(!d)return;const v=hizO();if(d.med)d.med.playbackRate=v;try{d.yt?.setPlaybackRate?.(v)}catch(e){}}
 const CLIK={cal:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5l11 7-11 7z"/></svg>',dur:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7 5h3v14H7zM14 5h3v14h-3z"/></svg>',kar:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h3.5c5 0 6 10 11 10H21M3 17h3.5c2 0 3.400-1.600 4.500-3.500M14 9.500C15 8 16 7 17.500 7H21M18.500 4.500 21 7l-2.500 2.500M18.500 14.500 21 17l-2.500 2.500"/></svg>',tek:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12V9.500A2.500 2.500 0 0 1 6.500 7H20M17 4l3 3-3 3M20 12v2.500a2.500 2.500 0 0 1-2.500 2.500H4M7 20l-3-3 3-3"/></svg>',kuc:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM12 12h9v7h-9z"/></svg>',buy:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg>'};
-const clDug=()=>{const t=clTek(),k=clKar(),son=!CAL||CAL.n>=CAL.L.length-1&&!(t===1&&CAL.L.length>1),tn=['Tekrarla','Tekrarla: bütün liste','Tekrarla: tek parça'][t];return [`<button type="button" class="sm ${k?'clac':''}" data-clk="kar" aria-pressed="${k}" title="Karıştır" aria-label="Karıştır">${CLIK.kar}</button><button type="button" class="sm" data-cln="-1" title="Önceki" aria-label="Önceki">⏮</button>`,`<button type="button" class="sm" data-cln="1" ${son?'disabled':''} title="Sonraki" aria-label="Sonraki">⏭</button><button type="button" class="sm ${t?'clac':''}" data-clk="tek" title="${tn}" aria-label="${tn}">${CLIK.tek}${t===2?'<small>1</small>':''}</button>${CAL&&CAL.L.length>1?`<button type="button" class="sm" data-cll="1" title="Sıradakiler">${CAL.n+1} / ${CAL.L.length}</button>`:''}`]};
+let clDug=()=>{const t=clTek(),k=clKar(),son=!CAL||CAL.n>=CAL.L.length-1&&!(t===1&&CAL.L.length>1),tn=['Tekrarla','Tekrarla: bütün liste','Tekrarla: tek parça'][t];return [`<button type="button" class="sm ${k?'clac':''}" data-clk="kar" aria-pressed="${k}" title="Karıştır" aria-label="Karıştır">${CLIK.kar}</button><button type="button" class="sm" data-cln="-1" title="Önceki" aria-label="Önceki">⏮</button>`,`<button type="button" class="sm" data-cln="1" ${son?'disabled':''} title="Sonraki" aria-label="Sonraki">⏭</button><button type="button" class="sm ${t?'clac':''}" data-clk="tek" title="${tn}" aria-label="${tn}">${CLIK.tek}${t===2?'<small>1</small>':''}</button>${CAL&&CAL.L.length>1?`<button type="button" class="sm" data-cll="1" title="Sıradakiler">${CAL.n+1} / ${CAL.L.length}</button>`:''}`]};
 /* düğmeleri çalan pencereye göre yeniden çizer; açık sıra listesi de tazelenir */
 function clCiz(){const d=clA();if(!d)return;const [a,b]=clDug();if(d===MC){const q=d.el.querySelector('.mcd');if(q)q.innerHTML=a+`<button type="button" data-clk="dur"></button>`+b;d.ikon=null;mcAk()}else{d.el.querySelector('.drcl')?.remove();d.el.querySelector('.rb .sp')?.insertAdjacentHTML('afterend',`<span class="drcl">${a}${b}<button type="button" class="sm" data-clk="kuc" title="Küçült, çalmaya devam etsin (Esc)" aria-label="Küçült">${CLIK.kuc}</button></span>`)}if(d.el.querySelector('.clq'))clListe(d)}
 function hizTak(d){if(!d||d!==DR&&d!==MC||d.hz)return;d.hz=1;const sp=d.el.querySelector('.rb .sp');
@@ -9874,6 +9874,92 @@ function sonraCiz(){const W=document.querySelector('#snr .snr');if(!W)return;con
   W.innerHTML=L.length?B.map(k=>{const Q=L.filter(i=>i.s===k);return `<h3>${h(SM[k]?.n||'')} <span class="mut sm-t">${Q.length}</span></h3>${Q.map(i=>{const u=i.img?.[0]?imgUrl(i.img[0]):COV.get(i.id)||ytKap(i),ad=short(mdDuz(i.t||''))||'Başlıksız';return `<div class="snrs"><span class="snk">${u?`<img src="${h(u)}" alt="">`:h(ad.slice(0,1))}</span><div><button type="button" class="lnk" data-sna="${h(i.id)}"><b>${h(ad)}</b></button><div class="mut sm-t">${h(SM[k]?sub(SM[k],i):'')}</div></div>${clKay(i)?`<button type="button" class="sm" data-sno="${h(i.id)}" title="Oynat" aria-label="Oynat">▶</button>`:''}<button type="button" class="sm g" data-sonra="${h(i.id)}" title="Listeden çıkar" aria-label="Listeden çıkar">×</button></div>`}).join('')}`}).join(''):'<p class="mut">Liste boş. Bir kayda sağ tıklayıp "Sonra bak" deyince burada görünür.</p>'}
 addEventListener('click',e=>{const b=e.target.closest?.('[data-sonra],[data-snac],[data-sna],[data-sno]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const d=b.dataset;if(d.sonra)return void sonDeg([d.sonra]);if(d.snac)return sonraAc();if(d.sna){tamsKapa();return openItem(d.sna)}const L=d.sno==='1'?sonL().map(i=>i.id):[d.sno];tamsKapa();clBasla(L,d.sno==='1'?undefined:0,d.sno==='1'?'Sonra bak':'')},true);
 /*EK15-SON*/
+/*EK16-BAS*/
+/* EK16 (aynı istek, ikinci parça): uyku zamanlayıcısı, kendiliğinden dolan listeler, video bölümleri, sözler yahut metin, benzer kayıtlar.
+   Kayıtta bol ve soz: {<video kimliği | dosya özeti | ''>: düz yazı}; satır "12:30 Ad" biçimindedir. Müzikte sözler parçanındır, anahtarı hep ''. */
+
+/* ---------- Uyku zamanlayıcısı: süre dolunca yahut parça bitince durdurur; kapatılınca sıfırlanır ---------- */
+let UYK=null;/* {t: biteceği an} yahut {son:1} */
+const uykYaz=()=>!UYK?'Uyku zamanlayıcısı':UYK.son?'Bu parça bitince duracak':Math.max(1,Math.ceil((UYK.t-Date.now())/60000))+' dakika sonra duracak',UYKIK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/></svg>';
+function uykKoy(v){UYK=v;clCiz();toast(v?uykYaz():'Uyku zamanlayıcısı kapandı')}
+setInterval(()=>{if(!UYK)return;const d=clA();if(!d&&!CALG){UYK=null;return}if(!UYK.t)return;if(Date.now()<UYK.t){for(const b of document.querySelectorAll('[data-uyk]'))b.title=uykYaz();return}UYK=null;if(d&&clOyn(d))clDur(d);clCiz();toast('Süre doldu, çalma durdu')},1000);
+function uykMenu(b){const r=b.getBoundingClientRect();sagMenu(r.left,r.bottom+4,[...[15,30,45,60,90].map(n=>[n+' dakika sonra dursun',()=>uykKoy({t:Date.now()+n*60000})]),['Bu parça bitince dursun',()=>uykKoy({son:1})],...(UYK?['-',['Kapat ('+uykYaz().toLocaleLowerCase('tr')+')',()=>uykKoy(null)]]:[])])}
+{const _d=clDug;clDug=()=>{const [a,b]=_d();return [a,b+`<button type="button" class="sm ${UYK?'clac':''}" data-uyk="1" title="${uykYaz()}" aria-label="${uykYaz()}">${UYKIK}</button>`]};
+ const _b=clBit;clBit=function(d){if(UYK?.son&&(d===DR||d===MC)){UYK=null;const s=clS(d);if(s)ilrKoy(clId(d),s,s);try{localStorage.removeItem(d.key)}catch(e){}clCiz();return toast('Parça bitti, çalma durdu')}return _b(d)}}
+
+/* ---------- Dakikalı satırlar: "12:30 Ad", "[00:12.3]söz", YouTube dökümü (dakika bir satırda, yazı altında) ---------- */
+const ZRE=/^\s*(?:[-*•]\s*)?[[(]?((?:\d{1,2}:)?\d{1,3}:\d{2})(?:[.,]\d+)?[\])]?\s*[-–—:|]?\s*(.*)$/,zSn=t=>t.split(':').reduce((a,x)=>a*60+ +x,0);
+function zSat(t){const R=[];let b=null;for(const x of String(t||'').split(/\r?\n/)){const m=ZRE.exec(x);if(m){if(b!==null)R.push({s:b,t:''});b=null;if(m[2].trim())R.push({s:zSn(m[1]),t:m[2].trim()});else b=zSn(m[1]);continue}if(b!==null){if(x.trim()){R.push({s:b,t:x.trim()});b=null}continue}R.push({s:null,t:x.replace(/^\[(ar|al|ti|by|offset|length|au|re|ve):.*\]$/i,'').trimEnd()})}return R}
+const ypK=d=>d.vid||String(d.i?.id||'').split('~')[1]||'',sozK=(i,k)=>i?.s==='muzik'?'':k,sozAd=i=>i?.s==='muzik'||isPoem(i||{})?'Sözler':'Metin';
+const ilkK=i=>{const q=clKay(i);return !q?'':q.u?ytId(q.u).id:hsh(i.ek[q.k].n)};
+/* bölümler elle yazılmadıysa kaydın açıklamasına yapıştırılmış dakikalı satırlardan okunur */
+const bolYazi=(i,k)=>{const y=i?.bol?.[k];if(y!==undefined)return y;if(!i||k!==ilkK(i))return '';const L=zSat(i.note).filter(x=>x.s!==null);return L.length>1&&!L.some((x,n)=>n&&x.s<=L[n-1].s)?L.map(x=>fmtT(x.s)+' '+x.t).join('\n'):''};
+const bolL=(i,k)=>zSat(bolYazi(i,k)).filter(x=>x.s!==null&&x.t).sort((a,b)=>a.s-b.s),sozYazi=(i,k)=>i?.soz?.[sozK(i,k)]??(isPoem(i||{})?i.poem?.metin||'':'');
+async function ypKaydet(id,al,k,v){const i=S.items.get(id);if(!i)return;const c=ekKl(i),o={...(c[al]||{})};if(v.trim()||al==='bol')o[k]=v.trim();else delete o[k];if(Object.keys(o).length)c[al]=o;else delete c[al];await kayitli(al==='bol'?'Bölümler':sozAd(i),()=>saveItem(c))}
+
+/* ---------- Yan panel: Notlar, Bölümler, Sözler ---------- */
+const ypI=d=>d&&S.items.get(clId(d));
+function ypSek(d){const i=ypI(d);return `<div class="yps" role="tablist">${[...(d.kind==='yt'?[['not','Notlar']]:[]),['bol','Bölümler'],['soz',sozAd(i)]].map(([k,l])=>`<button type="button" role="tab" class="sm ${d.tab===k?'on':''}" data-yps="${k}" aria-selected="${d.tab===k}">${l}</button>`).join('')}<span class="sp"></span><button type="button" class="sm" data-dr="list" aria-label="Kapat" title="Kapat">×</button></div>`}
+function ypCiz(duz){const d=DR,i=ypI(d);if(!i)return;const sd=d.el.querySelector('.drs'),k=ypK(d),bol=d.tab==='bol',L=bol?bolL(i,k):zSat(sozYazi(i,k)),var_=L.some(x=>x.t);d.ypn=null;
+  if(duz===undefined&&!var_)duz=true;
+  sd.innerHTML=ypSek(d)+(duz?`<p class="sm-t mut" style="margin:0 0 6px">${bol?'Her satıra dakikası ve adı. YouTube açıklamasındaki bölüm listesini olduğu gibi yapıştırabilirsiniz.':'Olduğu gibi yapıştırın. Satır başında dakika varsa çalarken izler, tıklayınca oraya gider.'}</p><textarea class="ypT" rows="${bol?10:18}" dir="auto" aria-label="${bol?'Bölümler':sozAd(i)}" placeholder="${bol?'0:00 Giriş&#10;12:30 İkinci bölüm':''}">${h(bol?bolYazi(i,k):sozYazi(i,k))}</textarea><div class="row" style="margin-top:6px">${bol?'<button type="button" class="sm" data-ypan="1" title="Çaldığı dakikayı yeni satıra yazar">Şu anki dakikayı ekle</button>':''}<span class="sp"></span>${var_?'<button type="button" class="sm" data-ypv="1">Vazgeç</button>':''}<button type="button" class="sm p" data-ypk="1">Kaydet</button></div>`
+   :`<div class="ypl ${bol?'bol':''}" dir="auto">${L.map(x=>x.s===null?`<p>${h(x.t)||'&nbsp;'}</p>`:`<button type="button" data-ypg="${x.s}">${bol||i.s!=='muzik'?`<small>${fmtT(x.s)}</small>`:''}<span>${h(x.t)}</span></button>`).join('')}</div><div class="row" style="margin-top:8px"><span class="sp"></span><button type="button" class="sm" data-ypd="1">Düzenle</button></div>`);
+  ypIzle()}
+/* çalınan satır işaretlenir; kullanıcı paneli kaydırdıysa birkaç saniye peşinden gitmez */
+function ypIzle(){const d=DR;if(!clMed(d)||!d.tab||d.tab==='not')return;const sd=d.el.querySelector('.drs'),L=[...sd.querySelectorAll('.ypl [data-ypg]')];if(sd.hidden||!L.length)return;const t=clT(d)+.3;let n=-1;L.forEach((b,k)=>{if(+b.dataset.ypg<=t)n=k});if(d.ypn===n)return;d.ypn=n;L.forEach((b,k)=>b.classList.toggle('on',k===n));const b=L[n];if(b&&Date.now()-(d.ypy||0)>4000){const a=b.getBoundingClientRect(),q=sd.getBoundingClientRect();sd.scrollTop+=a.top-q.top-q.height*.4}}
+setInterval(()=>{ypIzle();const d=MC,b=d?.el.querySelector('.mct');if(!b)return;const i=ypI(d),ad=i?.t||d.i.t||'',t=clT(d)+.3,x=i&&bolL(i,ypK(d)).filter(q=>q.s<=t).at(-1),y=x?x.t+' · '+ad:ad;if(b.textContent!==y)b.textContent=y},500);
+const ypKirli=()=>{const T=DR?.el.querySelector('.ypT');return !!T&&T.value!==T.defaultValue};
+function ypAc(tab,ac=1){const d=DR,sd=d.el.querySelector('.drs');d.tab=tab;if(ac)sd.hidden=false;if(tab==='not')ytSide();else ypCiz()}
+{const _s=ytSide;ytSide=function(){const d=DR;if(d.tab&&d.tab!=='not'){if(!ypKirli())ypCiz();return}d.tab='not';_s();const sd=d.el.querySelector('.drs');if(!d.item)return;sd.firstElementChild.outerHTML=ypSek(d)};
+ const _d=drSide;drSide=function(){if(clMed(DR)){if(!ypKirli())ypCiz();return}return _d()};
+ /* ses ve video dosyasında da yan panel düğmesi; yazılmış söz yahut bölüm varsa panel açık gelir */
+ const _h=hizTak;hizTak=function(d){const ilk=d&&!d.hz;_h(d);if(!ilk||!d||d!==DR&&d!==MC)return;const i=ypI(d);if(!i)return;const k=ypK(d),b=bolL(i,k).length,s=!!sozYazi(i,k).trim();
+  if(d.kind!=='yt')d.el.querySelector('.rb .drhz')?.insertAdjacentHTML('beforebegin',`<button type="button" class="sm" data-dr="list" title="Bölümler ve ${sozAd(i).toLocaleLowerCase('tr')}">Yan panel</button>`);
+  else{const g=d.el.querySelector('.rb [data-dr=list]');if(g){g.firstChild.data='Yan panel ';g.title='Dakikalı notlar, bölümler ve '+sozAd(i).toLocaleLowerCase('tr')}}
+  d.tab=i.s==='muzik'&&s?'soz':b?'bol':s?'soz':d.kind==='yt'?'not':i.s==='muzik'?'soz':'bol';if(d===DR&&innerWidth>900){if(d.kind==='yt')ypAc(d.tab);else if(b||s)ypAc(d.tab)}}}
+{const _b=mcBuyut;mcBuyut=function(){_b();const d=DR;if(clMed(d)&&d.kind!=='yt'&&d.tab&&!d.el.querySelector('.drs').hidden)ypCiz()}}
+addEventListener('wheel',e=>{if(DR&&e.target.closest?.('#drd .drs'))DR.ypy=Date.now()},{passive:true,capture:true});
+addEventListener('click',async e=>{const b=e.target.closest?.('[data-uyk],[data-yps],[data-ypg],[data-ypd],[data-ypv],[data-ypk],[data-ypan]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const q=b.dataset,d=DR;if(q.uyk)return uykMenu(b);if(!d)return;
+  if(q.ypg!==undefined){d.ypy=0;clGit(d,+q.ypg);clBas(d);d.ypn=null;b.blur();return ypIzle()}if(q.ypd)return ypCiz(true);if(q.ypv)return ypCiz(false);const T=d.el.querySelector('.ypT');
+  if(q.ypan){const p=fmtT(clT(d))+' ';T.value=(T.value.trimEnd()?T.value.trimEnd()+'\n':'')+p;T.focus();T.setSelectionRange(T.value.length,T.value.length);return}
+  const yaz=async()=>{const i=ypI(d),k=ypK(d),bol=d.tab==='bol';if(bol&&T.value.trim()&&!zSat(T.value).some(x=>x.s!==null&&x.t)){toast('Satır başına dakika yazın, 12:30 gibi');T.focus();return false}await ypKaydet(i.id,bol?'bol':'soz',bol?k:sozK(i,k),T.value);return true};
+  if(q.ypk){if(await yaz()&&DR===d){ypCiz();toast('Kaydedildi')}return}
+  if(q.yps){if(ypKirli()&&!await yaz())return;if(DR===d)ypAc(q.yps)}},true);
+/* panel kapanırken, küçültürken yahut parça değişirken yazılmakta olan kaybolmaz */
+{const son=()=>{const d=DR;if(!clMed(d)||!ypKirli())return;const T=d.el.querySelector('.ypT'),i=ypI(d),bol=d.tab==='bol',k=ypK(d);T.defaultValue=T.value;if(i)ypKaydet(i.id,bol?'bol':'soz',bol?k:sozK(i,k),T.value).catch(()=>toast('Kaydedilemedi'))};
+ const _c=drClose;drClose=function(){son();_c()};const _k=mcKucult;mcKucult=function(){son();_k()};const _n=clCal;clCal=function(...a){son();return _n(...a)}}
+
+/* ---------- Kayıt sayfası: bölümler, sözler, benzerleri ---------- */
+async function bolAc(id,k,s){const i=S.items.get(id);if(!i)return;const A=clA();if(A&&clId(A)===id&&ypK(A)===k){if(A===MC)mcBuyut();clGit(A,s);return clBas(A)}
+  const n=(i.ek||[]).findIndex(e=>hsh(e.n)===k);if(n>=0)await ekOpen(id,n);else if(!k)await readItem(id);else return ytOpen('https://youtu.be/'+k+'?t='+s,id);const d=DR;if(!d?.med)return;const g=()=>{clGit(d,s);clBas(d)};d.med.readyState?g():d.med.addEventListener('loadedmetadata',g,{once:true})}
+const kisiAl=(i,s)=>[...(s?.f||[]).filter(x=>x.ty==='person').flatMap(x=>String(i.f?.[x.k]||'').split(/\s*[,;]\s*/).map(v=>[v,x.l])),...(i.s==='film'?String(i.f?.oyuncu||'').split(/\s*,\s*/).map(v=>[v,'Oyuncu']):[]),...(i.s==='muzik'?[[i.f?.icraci,'İcracı']]:[]),[i.poem?.sair,'Şair'],...(i.bestes||[]).map(b=>[b.besteci,'Besteci'])].filter(x=>x[0]).map(([v,l])=>[low(v).trim(),l,v.trim()]);
+/* Benzerlik yalnız kayıttaki bilgilere bakar: kişi 3, etiket 2, bağlı kayıt 3, süzülen alan 1, klasör 1; en az 2 puan */
+function benzer(id,en=8){const i=S.items.get(id),s=SM[i?.s];if(!s||s.special||s.hidden)return [];const K=new Map(kisiAl(i,s).map(x=>[x[0],x])),E=new Set((i.tags||[]).map(low)),C=new Set([i.cat,...(i.ck||[])].filter(Boolean)),AL=(s.flt||[]).filter(k=>!(s.f||[]).some(x=>x.k===k&&x.ty==='person')),R=[];
+  for(const o of S.items.values()){if(o.id===id)continue;const t=SM[o.s];if(!t||t.special||t.hidden)continue;let p=0;const nd=[];for(const [v,,ad] of kisiAl(o,t))if(K.has(v)&&!nd.includes(ad)){p+=3;nd.push(ad)}for(const e of o.tags||[])if(E.has(low(e))){p+=2;nd.push('#'+e)}if(o.f?.film===id||i.f?.film===o.id){p+=3;nd.push('Filmin müziği')}
+    if(o.s===i.s){for(const k of AL){const v=i.f?.[k];if(v&&low(v)===low(o.f?.[k])){p++;nd.push(v)}}const c=[o.cat,...(o.ck||[])].find(x=>C.has(x)&&S.cats.has(x));if(c){p++;nd.push(S.cats.get(c).name)}}
+    if(p>1)R.push({i:o,p,nd:nd.slice(0,2)})}
+  return R.sort((a,b)=>b.p-a.p||(b.i.s===i.s)-(a.i.s===i.s)||(b.i.fav?1:0)-(a.i.fav?1:0)||tr(a.i.t,b.i.t)).slice(0,en)}
+function sayfaEk(id){const P=document.querySelector('.ov .pane[data-item]'),i=S.items.get(id);if(!i||P?.dataset.item!==id||P.querySelector('.bnz,.ypa'))return;const D=P.querySelector('.det');let o='';
+  const ks=[...new Set([...Object.keys(i.bol||{}),...(clKay(i)?[ilkK(i)]:[])])],ad=k=>{const e=(i.ek||[]).find(x=>hsh(x.n)===k);return e?e.n:''};
+  for(const k of ks){const L=bolL(i,k);if(L.length)o+=`<details class="ypa" ${L.length<16?'open':''}><summary>Bölümler${ks.length>1&&ad(k)?' · '+h(ad(k)):''}</summary><div class="ypl bol">${L.map(x=>`<button type="button" data-bola="${h(k)}" data-s="${x.s}"><small>${fmtT(x.s)}</small><span>${h(x.t)}</span></button>`).join('')}</div></details>`}
+  for(const [k,v] of Object.entries(i.soz||{}))if(v)o+=`<details class="ypa" ${i.s==='muzik'?'open':''}><summary>${sozAd(i)}${ad(k)&&Object.keys(i.soz).length>1?' · '+h(ad(k)):''}</summary><div class="ypm" dir="auto">${zSat(v).map(x=>h(x.t)).join('\n')}</div></details>`;
+  if(o)D?.insertAdjacentHTML('afterend',o);const B=benzer(id);if(!B.length)return;const H=[...P.querySelectorAll(':scope>h3')].find(x=>x.textContent==='Bu kayda bağlananlar');
+  const y=`<div class="bnz"><h3 style="margin-top:18px">Benzerleri</h3><ul class="l">${B.map(({i:x,nd})=>`<li>${x.s!==i.s?`<span class="badge gr">${h(SM[x.s].n)}</span>`:''}<button type="button" class="lnk" data-open="${h(x.id)}">${h(short(x.t))}</button><span class="sp"></span><span class="mut sm-t">${h(nd.join(' · '))}</span></li>`).join('')}</ul>${B.some(x=>clKay(x.i))?`<button type="button" class="sm" data-bnzo="${h(id)}">▶ Benzerlerini oynat</button>`:''}</div>`;H?H.insertAdjacentHTML('beforebegin',y):P.insertAdjacentHTML('beforeend',y)}
+{const _o=openItem;openItem=function(id){const r=_o(id);try{sayfaEk(id)}catch(e){console.warn('benzer',e)}return r}}
+EKIS.push((ids,cok)=>{if(cok||!clKay(S.items.get(ids[0])))return [];const B=benzer(ids[0],40).filter(x=>clKay(x.i));return B.length?[['Benzerlerini oynat',()=>bnzOyn(ids[0])]]:[]});
+/* önce kaydın kendisi, ardından en benzeyenler */
+const bnzOyn=id=>clBasla([...(clKay(S.items.get(id))?[id]:[]),...benzer(id,40).filter(x=>clKay(x.i)).map(x=>x.i.id)],0,'Benzerleri: '+short(S.items.get(id).t));
+addEventListener('click',e=>{const b=e.target.closest?.('[data-bola],[data-bnzo],[data-otl],[data-oto]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();const d=b.dataset;if(d.bnzo)return void bnzOyn(d.bnzo);if(d.bola!==undefined)return void bolAc(b.closest('[data-item]').dataset.item,d.bola,+d.s);
+  const x=otL().find(q=>q.id===(d.otl||d.oto));if(!x)return;if(d.otl)return otDlg(x);clBasla(x.L.map(i=>i.id),d.n===undefined?undefined:+d.n,x.ad)},true);
+
+/* ---------- Kendiliğinden dolan listeler: saklanmaz, her açılışta kayıtlardan yeniden kurulur ---------- */
+function szgKay(z){const eski=V;V={...V,q:'',fv:{},st:'all',from:'',to:'',fc:'',cat:null,...ekKl(z.v),sec:z.s};if(V.cat&&!S.cats.has(V.cat))V.cat=null;try{return filtered(SM[z.s],1)}finally{V=eski}}
+function otL(){const k=['video','muzik'].includes(V.sec)?V.sec:null,m=k==='muzik',o=ilrAl(),H=(k?items(k):[...items('video'),...items('muzik')]).filter(i=>clKay(i)),y=i=>ilrO(i,o),gun=new Date(Date.now()-90*864e5),es=ds(gun),fi=m?'dinle':'izle',c=(a,b)=>(b.c||0)-(a.c||0);
+  const R=[['fav','Sevdiklerim',H.filter(i=>i.fav).sort((a,b)=>tr(a.t,b.t))],['son','Son eklenenler',[...H].sort(c).slice(0,30)],['yarim','Yarım kalanlar',H.filter(i=>!i.done&&(i.wip||y(i)>.02&&y(i)<.97)).sort((a,b)=>y(b)-y(a))],['yeni',m?'Hiç dinlenmemiş':'Hiç '+fi+'nmemiş',H.filter(i=>!i.done&&!i.wip&&!(y(i)>.02)).sort(c)],['uzak','Üç aydır '+fi+'nmeyen',H.filter(i=>i.done&&i.doneAt&&i.doneAt<es).sort((a,b)=>tr(a.doneAt,b.doneAt))]].map(([id,ad,L])=>({id,ad,L}));
+  for(const z of szgL())if(k?z.s===k:['video','muzik'].includes(z.s))R.push({id:'z-'+z.id,ad:z.ad,L:szgKay(z).filter(i=>clKay(i)),z:1});return R.filter(x=>x.L.length)}
+function otDlg(x){ekPen('clP',h(x.ad),`<div class="row" style="margin:6px 0"><button type="button" class="sm" data-clp="1">‹ Listeler</button><button type="button" class="sm p" data-oto="${h(x.id)}">▶ Oynat</button><span class="sp"></span><small class="mut">Kendiliğinden dolar</small></div><div class="clk">${x.L.slice(0,200).map((i,n)=>`<div class="clr"><button type="button" class="lnk" data-oto="${h(x.id)}" data-n="${n}">${h(short(i.t))}</button></div>`).join('')}</div>${x.L.length>200?`<p class="mut sm-t">İlk 200 kayıt gösteriliyor, oynatınca hepsi çalar.</p>`:''}`,520)}
+{const _c=clDlg;clDlg=function(ac){_c(ac);const P=document.getElementById('clP');if(!P||clL().some(l=>l.id===ac))return;const L=otL();if(!L.length)return;const bos=P.querySelector('p.mut');P.insertAdjacentHTML('beforeend',`<h4 class="otb">Kendiliğinden dolanlar</h4>${L.map(x=>`<div class="clr"><button type="button" class="sm g" data-oto="${h(x.id)}" aria-label="Oynat">▶</button><button type="button" class="lnk" data-otl="${h(x.id)}">${h(x.ad)}</button><span class="sp"></span><small class="mut">${x.z?'süzgeç · ':''}${x.L.length} kayıt</small></div>`).join('')}`);if(!bos)P.querySelector('.row').insertAdjacentHTML('afterend','<h4 class="otb">Kendi listelerim</h4>')}}
+/*EK16-SON*/
 /* ===== ktp-167 (kullanıcı, 24 Aralık, önerilen 1, 2, 3 ve 6): çerçeveyle seçme, dışarıdan yapıştırma ve bırakma, PDF'te sayfa seçme ===== */
 /* ÇERÇEVEYLE SEÇME: boş yerden basıp sürükleyince içine giren kayıt, klasör, kutu ve işler seçilir; Ctrl yahut Shift ile öncekilere eklenir */
 {let B=null,K=null,ot=0;
@@ -10403,6 +10489,13 @@ html.sekust header.top{z-index:51}html.sekust #ovr>.ov{top:var(--hdh,48px)}
 #main .card .kis .sonb,#main ul.l .sonb{padding:0 4px!important;min-height:0!important;border:0!important;background:transparent!important}
 .snl{display:block;margin-top:6px;text-decoration:underline}
 .snr{max-width:860px;margin:0 auto}.snr h3{margin:20px 0 4px;font-size:15px}.snrs{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid #e6dabd}.snrs .snk{width:44px;height:58px;flex:none;display:flex;align-items:center;justify-content:center;background:rgba(120,95,50,.14);border-radius:3px;overflow:hidden}.snrs .snk img{width:100%;height:100%;object-fit:cover}.snrs>div{flex:1;min-width:0}
+</style>
+<style>/* EK16: yan panel sekmeleri, bölümler, sözler, benzerleri */
+.yps{display:flex;align-items:center;gap:2px;margin-bottom:8px;border-bottom:1px solid var(--line,#d8cab0)}#drd .yps button{border:0;background:transparent;border-radius:0;padding:4px 9px;margin-bottom:-1px}#drd .yps button.on{font-weight:650;box-shadow:inset 0 -2px 0 currentColor}
+#drd .ypT{width:100%;box-sizing:border-box;resize:vertical;font:inherit;font-size:14px;line-height:1.5}
+.ypl button{all:unset;box-sizing:border-box;display:flex;gap:10px;align-items:baseline;width:100%;padding:4px 8px;cursor:pointer;border-radius:3px;font-size:15px;line-height:1.45}.ypl button:hover{background:rgba(138,90,43,.12)}.ypl button:focus-visible{outline:2px solid var(--acc,#8a5a2b);outline-offset:-2px}.ypl button.on{background:rgba(138,90,43,.2);font-weight:650}.ypl small{min-width:44px;font-variant-numeric:tabular-nums;font-size:12.5px;opacity:.75;font-weight:400}.ypl span{overflow-wrap:anywhere}.ypl p{margin:0;padding:4px 8px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}.ypl.bol button{font-size:14px}
+.ypa{margin-top:14px}.ypa>summary{cursor:pointer;font-weight:650;font-size:16px;margin-bottom:4px}.ypm{white-space:pre-wrap;font-family:Literata,Georgia,serif;font-size:16px;line-height:1.6;max-height:420px;overflow:auto;padding:4px 8px}
+.otb{margin:16px 0 2px;font-size:13px;opacity:.8}
 </style>
 <style>/* Sade satırlar (ktp-164): sağ tık kısayolları, kesilen kayıt, üstüne gelince çıkan not ve yıldız düğmeleri */
 .sagm button{display:flex!important;align-items:center;gap:18px}.sagm button>kbd{margin-left:auto;font:inherit;font-size:11px;color:#7a6f5c;background:none;border:0;padding:0;white-space:nowrap}
