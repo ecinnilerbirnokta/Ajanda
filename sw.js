@@ -1,5 +1,5 @@
 /* Kütüphane hizmet işçisi: uygulama dosyalarını çevrimdışı saklar, _blob/<id> resimlerini sayfadan ister. */
-const SURUM = 'ktp-148';
+const SURUM = 'ktp-149';
 const KABUK = ['./', 'index.html', 'shell.js', 'lib/anthropic.js', 'lib/logolar.js', 'manifest.webmanifest?v=2', 'icon-192.png', 'icon-512.png'];
 /* Sürüm asla geriye gitmez (kullanıcı: "bir anda eski haline döndü"): sunucunun ara belleği bir süre eski sw.js verirse daha eski sürüm kurulmaz; dosyalar sürüme özel adresle alınır ve index.html'in sürümü denetlenir. */
 const surNo = k => +((/^ktp-(\d+)$/.exec(k) || [])[1] || 0);
