@@ -234,7 +234,12 @@ function dictation() {
 /* ---------- Masaüstü yerine: klasör erişimi ---------- */
 const desktop = {
   fs: FS,
-  shell: { async openPath(p) { try { const f = await FS.file(p); downloads.save({ filename: f.name, data: f }) } catch (e) { throw e } } },
+  // Masaüstü programında dosya bilgisayardaki kendi programında açılır; tarayıcıda indirilir
+  shell: {
+    async openPath(p) { if (AM?.ac) return AM.ac(parts(p)); const f = await FS.file(p); downloads.save({ filename: f.name, data: f }) },
+    async birlikte(p) { if (AM?.birlikte) return AM.birlikte(parts(p)); return this.openPath(p) },
+    async goster(p) { if (AM?.goster) return AM.goster(parts(p)) },
+  },
   os: { platform: async () => 'web', tmpdir: async () => '@/_Kutuphane/gecici' },
   permissions: { state: async () => ROOT.ok ? 'granted' : 'prompt', request: async () => { await rootAsk(); return ROOT.ok ? 'granted' : 'denied' } },
   app: { dock: { setIcon: async () => { } } },
