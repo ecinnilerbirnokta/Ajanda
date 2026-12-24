@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-141">
+<meta name="ktp-surum" content="ktp-142">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -4797,7 +4797,14 @@ function bicimBagla(W,L0,C){const L=L0,LA=()=>altAcik()?[...L0,...altKlas(L0)]:L
 /* Biçim boyacısı: sonraki tıklama hedefe uygular */
 document.addEventListener('click',e=>{if(!V.boyaci)return;if(e.target.closest?.('.bpan'))return;const us=e.target.closest?.('header.top[data-bk],header.top [data-bk]'),k=us?us.dataset.bk:e.target.closest?.('#main')?fonAnahtar(e.target):null;e.preventDefault();e.stopPropagation();if(!k)return;
   const B=V.boyaci;V.boyaci=null;document.body.classList.remove('boyaci');parYaz([k],B,'yerine','Biçim boyacısı').then(()=>{toast('Biçim uygulandı');bicimTazele()})},true);
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(V.boyaci){V.boyaci=null;document.body.classList.remove('boyaci');bicimTazele();e.stopImmediatePropagation();return}if(document.querySelector('.bpan')&&!document.querySelector('.rks2,#sagMenu')&&!e.target.closest?.('input,select,textarea')){bicimKapa();e.stopImmediatePropagation()}},true);
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(V.boyaci){V.boyaci=null;document.body.classList.remove('boyaci');bicimTazele();e.stopImmediatePropagation();return}if(document.querySelector('.bpan')&&!document.querySelector('.rks2,#sagMenu')&&e.target.closest?.('input,select,textarea,[contenteditable]')&&!e.target.closest('.bpan'))bicimKapa();else if(document.querySelector('.bpan')&&!document.querySelector('.rks2,#sagMenu')&&!e.target.closest?.('input,select,textarea')){bicimKapa();secBirak();e.stopImmediatePropagation()}},true);
+/* Boş yere tıklama: her bölümde seçim kalkar, düzenleme paneli kapanır (kullanıcı, 24 Aralık). Sürükleme, açık menü yahut pencere kapatan tık sayılmaz. */
+function secBirak(){if(V.sel?.size){V.sel=new Set();selBoya()}kpSecTemizle();aklSecTemizle();xsecTemizle();eyBos();getSelection()?.removeAllRanges()}
+const BOS_DOLU='button,a,input,select,textarea,label,summary,option,iframe,video,audio,canvas,[contenteditable],[role=button],[data-rid],[data-eyid],.tile,.kpt,.aklt,.kyt,.bpan,.selbar,#okTut,#ezg',BOS_ACIK='#sagMenu,.rks2,.olist,.zpal,.dnp,.ksm,.fonp,#lb,#ckPal,#tdTar';
+let bosBas=null;
+const bosMu=t=>{if(!t?.closest||t.closest(BOS_DOLU)||RD||DR||OV.innerHTML||V.boyaci)return false;return t===document.documentElement||t===document.body||(!!t.closest('#main,header.top')&&getComputedStyle(t).cursor!=='pointer')};
+addEventListener('pointerdown',e=>{bosBas=e.button||e.ctrlKey||e.metaKey||e.shiftKey||document.querySelector(BOS_ACIK)||!bosMu(e.target)?null:[e.clientX,e.clientY]},true);
+addEventListener('click',e=>{const b=bosBas;bosBas=null;if(!b||!e.isTrusted||Math.hypot(e.clientX-b[0],e.clientY-b[1])>4||!bosMu(e.target))return;if(document.querySelector('.bpan'))bicimKapa();secBirak()},true);
 
 /* eski Düzenle pencereleri artık Biçim panelini açar */
 parDlg=function(k){if(k.startsWith('c:'))return bicimAc(V.asec?.size&&V.asec.has(k.slice(2))?[...V.asec].map(x=>'c:'+x):[k]);bicimAc(k.startsWith('t:')?[...(V.ksec?.size&&V.ksec.has(k.slice(2))?[...V.ksec].map(x=>'t:'+x):[k])]:[k])};
