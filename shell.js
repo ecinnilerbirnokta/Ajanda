@@ -434,36 +434,10 @@ function settings() {
     const boya = () => { const m = document.documentElement.dataset.masaustu || 'aktif'; for (const [b, on] of [[ab, m === 'aktif'], [pb, m === 'pasif']]) if (b) { b.style.background = on ? '#f8f2e7' : 'transparent'; b.style.color = on ? '#3b4720' : 'inherit'; b.style.fontWeight = on ? '600' : '400' } };
     boya(); new MutationObserver(boya).observe(document.documentElement, { attributes: true, attributeFilter: ['data-masaustu'] });
   }
-  bt.onclick = () => {
-    document.getElementById('ktpMenu')?.remove();
-    const m = document.createElement('div'); m.id = 'ktpMenu';
-    m.style.cssText = 'position:fixed;top:52px;right:12px;z-index:3300;background:#f8f2e7;color:#1d1d1b;border:1px solid #c9b48a;border-radius:3px;box-shadow:0 8px 30px rgba(0,0,0,.35);padding:6px;display:flex;flex-direction:column;min-width:240px;max-height:calc(100vh - 64px);overflow-y:auto;font:14px system-ui';
-    const it = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'text-align:left;background:none;border:0;padding:8px 10px;cursor:pointer;border-radius:3px;font:inherit;color:inherit'; b.onmouseenter = () => b.style.background = '#ece1cf'; b.onmouseleave = () => b.style.background = 'none'; b.onclick = () => { m.remove(); f() }; m.append(b) };
-    const info = document.createElement('div'); info.style.cssText = 'padding:6px 10px 8px;color:#555;font-size:12.5px;border-bottom:1px solid #e0d3bb;margin-bottom:4px'; info.textContent = ROOT.h ? 'Klasör: ' + ROOT.name + (ROOT.ok ? '' : ' (onay bekliyor)') : 'Klasör seçilmedi'; m.append(info);
-    { const sv = document.createElement('div'); sv.style.cssText = 'padding:0 10px 8px;color:#555;font-size:12.5px;border-bottom:1px solid #e0d3bb;margin-bottom:4px'; sv.textContent = 'Sürüm: ' + (KTP_SURUM.y || '?') + (KTP_SURUM.bekliyor ? ' · yeni sürüm hazır, "Yenile"ye basın' : ''); m.append(sv); info.style.borderBottom = '0'; info.style.marginBottom = '0'; info.style.paddingBottom = '2px' }
-    it('Kütüphane klasörünü değiştir', async () => { try { await rootPick(); location.reload() } catch (e) { } });
-    it('YZ anahtarları (Claude, Gemini, GPT)', () => window.aiKeys ? window.aiKeys() : alert('Bir kitap açıp tekrar deneyin'));
-    it('Görünüm: renkler ve arka plan resmi', () => window.gorDlg?.());
-    it('Uygulamanın adı', () => window.adDlg?.());
-    it('Kutu araları', () => window.araMenu?.());
-    it('Üst şerit: Analecta yazısı, saat ve tarih', () => window.seritMenu?.());
-    it('Hızlı geçiş (Ctrl+K)', () => window.hizliAc?.());
-    it('Klavye kısayolları (?)', () => window.kisaDlg?.());
-    it('Etiketler', () => window.etkDlg?.());
-    it('Şablonlar', () => window.sabDlg?.());
-    it('Mükerrer kayıtlar', () => window.mukDlg?.());
-    it('Silinenler (hepsi)', () => window.copDlg?.());
-    it('Yedekten geri dön', () => window.yedekDlg?.());
-    it('Kapak yerleşimini ilk haline döndür', () => window.kdzIlk?.());
-    it('Yenile (Ctrl+R)', ktpYenile);
-    it('Önbelleği temizle ve yenile', onbellekTemizle);
-    it(kurulu() ? 'Uygulama olarak ekli ✓' : 'Uygulama olarak ekle', uygEkle);
-    it('Ana sayfa yap', anaYap);
-    it('Eski uygulamadan aktar', () => { const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.zip' }); i.onchange = async () => { const f = i.files[0]; if (!f) return; try { const n = await importZip(f); alert(n + ' dosya aktarıldı. Notlarınızın Markdown kopyaları da _Kutuphane/Notlar klasörüne yazılıyor.'); location.reload() } catch (e) { alert('Aktarılamadı: ' + e.message) } }; i.click() });
-    it('Kapat', () => { });
-    document.body.append(m); { const hb = document.querySelector('header.top')?.getBoundingClientRect(); if (hb) m.style.top = Math.round(hb.bottom + 4) + 'px' }
-    setTimeout(() => document.addEventListener('click', function f(e) { if (!m.contains(e.target)) { m.remove(); document.removeEventListener('click', f) } }), 0);
-  };
+  /* ayarlar sayfası index.html'de (ayarlarAc); burada yalnız kabuğun işleri durur */
+  const aktar = () => { const i = Object.assign(document.createElement('input'), { type: 'file', accept: '.zip' }); i.onchange = async () => { const f = i.files[0]; if (!f) return; try { const n = await importZip(f); alert(n + ' dosya aktarıldı. Notlarınızın Markdown kopyaları da _Kutuphane/Notlar klasörüne yazılıyor.'); location.reload() } catch (e) { alert('Aktarılamadı: ' + e.message) } }; i.click() };
+  window.KTPA = { klasor: async () => { try { await rootPick(); location.reload() } catch (e) { } }, yenile: ktpYenile, onbellek: onbellekTemizle, ekle: uygEkle, anaYap, aktar, bilgi: () => ({ klasor: ROOT.h ? ROOT.name + (ROOT.ok ? '' : ' (onay bekliyor)') : 'seçilmedi', surum: KTP_SURUM.y || '', bekliyor: KTP_SURUM.bekliyor, kurulu: kurulu() }) };
+  bt.onclick = () => window.ayarlarAc ? window.ayarlarAc() : confirm('Uygulama tam açılmadı. Önbellek temizlenip yenilensin mi? Kayıtlar silinmez.') && onbellekTemizle();
 }
 
 /* ---------- Durum ve klasör bağlama şeridi ---------- */
@@ -490,7 +464,7 @@ addEventListener('beforeunload', hemenYaz);
 const KTP_SURUM = { y: document.querySelector('meta[name=ktp-surum]')?.content || null, bekliyor: false, ag: null };
 async function surumOku() { try { const t = await (await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' })).text(); return (t.match(/SURUM\s*=\s*'([^']+)'/) || [])[1] || null } catch { return null } }
 function yenilemeUygun() {
-  if (document.querySelector('#rdr, #drd, #mcal, #lb, #sonMenu, #ktpMenu')) return false;
+  if (document.querySelector('#rdr, #drd, #mcal, #lb, #sonMenu, #hbKat')) return false;
   const ov = document.getElementById('ovr'); if (ov && ov.innerHTML.trim()) return false;
   const a = document.activeElement; if (a && (a.isContentEditable || /^(TEXTAREA|SELECT)$/.test(a.tagName) || (a.tagName === 'INPUT' && a.value))) return false;
   for (const x of document.querySelectorAll('textarea,input:not([type=checkbox]):not([type=radio]):not([type=file])')) if (x.value !== x.defaultValue) return false;
