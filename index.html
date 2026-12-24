@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-166">
+<meta name="ktp-surum" content="ktp-167">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -8864,7 +8864,7 @@ addEventListener('click',e=>{if(!(e.ctrlKey||e.metaKey||e.shiftKey))return;const
 addEventListener('keydown',e=>{if(!V.sec||V.sec==='home'||!cipler().length||!panoBos(e))return;if(e.key==='Escape'&&V.asec.size&&!document.querySelector('.bpan,.rks2')){e.stopImmediatePropagation();aklSecTemizle()}
   else if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='a'&&(V.asec.size||document.querySelector('#main .aklc:hover')||!document.querySelector('#main [data-rid]'))){e.preventDefault();e.stopImmediatePropagation();V.asec=new Set(aklKeys());aklBoya();toast(V.asec.size+' klasör seçildi')}},true);
 document.addEventListener('pointerdown',e=>{if(V.asec.size&&e.target.closest?.('#main [data-rid]'))aklSecTemizle()},true);
-/* ===== ktp-166 (kullanıcı, 24 Aralık, önerilen 1, 2, 3 ve 6): çerçeveyle seçme, dışarıdan yapıştırma ve bırakma, PDF'te sayfa seçme ===== */
+/* ===== ktp-167 (kullanıcı, 24 Aralık, önerilen 1, 2, 3 ve 6): çerçeveyle seçme, dışarıdan yapıştırma ve bırakma, PDF'te sayfa seçme ===== */
 /* ÇERÇEVEYLE SEÇME: boş yerden basıp sürükleyince içine giren kayıt, klasör, kutu ve işler seçilir; Ctrl yahut Shift ile öncekilere eklenir */
 {let B=null,K=null,ot=0;
 const yazida=(x,y)=>{const r=document.caretRangeFromPoint?.(x,y),n=r?.startContainer;if(n?.nodeType!==3||!n.data.trim())return false;const q=document.createRange();q.selectNodeContents(n);return [...q.getClientRects()].some(a=>x>=a.left-1&&x<=a.right+1&&y>=a.top-1&&y<=a.bottom+1)};
@@ -9153,7 +9153,7 @@ html.sekust header.top{z-index:51}html.sekust #ovr>.ov{top:var(--hdh,48px)}
 #main .row>.chips{margin:0!important}
 #main ul.l>li[data-rid]>.lnk:first-child{padding-left:8px!important}
 </style>
-<style>/* Çerçeveyle seçme ve PDF'te sayfa seçme (ktp-166) */
+<style>/* Çerçeveyle seçme ve PDF'te sayfa seçme (ktp-167) */
 #cerc{position:fixed;z-index:3000;pointer-events:none;border:1px solid #8a5a2b;background:rgba(138,90,43,.14);border-radius:2px;box-sizing:border-box}body.cerceve,body.cerceve *{user-select:none!important;cursor:default!important}
 #rdr .pdsbx{padding:8px 8px 6px;position:sticky;top:33px;background:#2b2b28;z-index:3;border-bottom:1px solid #444}#rdr .pdsbx input{width:100%;box-sizing:border-box;min-height:28px;padding:2px 7px;font-size:12.5px;background:#fff!important;color:#222!important}#rdr .pdsix{display:flex;flex-direction:column;gap:4px;margin-top:6px}#rdr .pdsix[hidden],#rdr .pdsix button[hidden]{display:none}#rdr .pdsnx{font-size:12px;color:#ddd}#rdr .pdsix button{min-height:26px;padding:2px 8px;font-size:12.5px;text-align:start;background:#3f3f3a;color:#f2efe6;border:1px solid #57574f;border-radius:3px}#rdr .pdsix button:hover{background:#4d4d46}
 #rdr .rth{position:relative}#rdr .pdskx{position:absolute;top:10px;right:26px;width:18px;height:18px;box-sizing:border-box;border:2px solid #6b6b64;background:rgba(255,255,255,.92);border-radius:3px;z-index:1;opacity:.55}#rdr .rth:hover .pdskx{opacity:1}#rdr .rth.pdssx .pdskx{opacity:1;background:#8a5a2b;border-color:#8a5a2b}#rdr .rth.pdssx .pdskx::after{content:'';position:absolute;left:4px;top:0;width:4px;height:9px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}#rdr .rth.pdssx .rti{outline-color:#c98b4a}
