@@ -180,6 +180,7 @@ async function blobGet(id) {
 }
 const guessType = n => /\.png$/i.test(n) ? 'image/png' : /\.webp$/i.test(n) ? 'image/webp' : /\.pdf$/i.test(n) ? 'application/pdf' : 'image/jpeg';
 const assets = {
+  oku: id => blobGet(id),
   async upload(file) {
     const ext = (file.name && /\.[a-z0-9]{2,5}$/i.exec(file.name)?.[0]) || (file.type === 'image/png' ? '.png' : file.type === 'application/pdf' ? '.pdf' : '.jpg');
     const id = rid() + ext.toLowerCase();
