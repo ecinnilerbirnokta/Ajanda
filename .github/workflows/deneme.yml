@@ -1,0 +1,26 @@
+name: Denemeler
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  deneme:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: deneme
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Sürüm numaraları aynı mı
+        run: |
+          s=$(grep -o "SURUM = 'ktp-[0-9]*'" ../sw.js | grep -o 'ktp-[0-9]*')
+          grep -q "content=\"$s\"" ../index.html || { echo "sw.js ($s) ile index.html sürümü farklı"; exit 1; }
+      - run: node calistir.js

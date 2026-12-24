@@ -1,0 +1,7 @@
+{
+  "name": "analecta-deneme",
+  "private": true,
+  "description": "Yayından önce koşan denemeler",
+  "scripts": { "deneme": "node calistir.js" },
+  "devDependencies": { "playwright": "1.56.1" }
+}

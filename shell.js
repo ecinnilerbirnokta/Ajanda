@@ -86,7 +86,41 @@ const live = c => [...col(c).entries()].filter(([, d]) => !d._d);
 function emit(c) { const docs = live(c).map(([id, d]) => ({ id, exists: true, data: () => strip(d) })); const snap = { docs, metadata: { fromCache: !LOADED[c] } }; (SUBS[c] || []).forEach(f => { try { f(snap) } catch (e) { console.error(e) } }) }
 const strip = d => { const { _u, _d, ...r } = d; return JSON.parse(JSON.stringify(r)) };
 const stamp = d => d._u || d.u || 0;
-function merge(c, obj) { let ch = false; const m = col(c); for (const [id, d] of Object.entries(obj || {})) { const o = m.get(id); if (!o || stamp(d) > stamp(o)) { m.set(id, d); ch = true } } return ch }
+/* KIRLI: bu oturumda yazılıp henüz dosyaya geçmeyen kayıtlar. TABAN: kaydın dosyada en son görülen damgası.
+   Dosyadaki damga tabandan farklıysa ve kayıt burada da değişmişse aynı kayıt iki yerde değişmiştir: yenisi kalır, ezilen hal kaybolmasın diye saklanır (cakisma). */
+const KIRLI = {}, TABAN = {};
+const kirli = c => KIRLI[c] || (KIRLI[c] = new Set()), taban = c => TABAN[c] || (TABAN[c] = new Map());
+const ayniMi = (a, b) => { const q = d => { const { _u, u, ...r } = d || {}; return JSON.stringify(r) }; return q(a) === q(b) };
+function merge(c, obj, dosya) {
+  let ch = false; const m = col(c), K = kirli(c), T = taban(c);
+  for (const [id, d] of Object.entries(obj || {})) {
+    const o = m.get(id), yeni = !o || stamp(d) > stamp(o);
+    if (dosya) { if (o && K.has(id) && T.get(id) !== stamp(d) && stamp(o) !== stamp(d) && !ayniMi(o, d)) cakisma(c, id, yeni ? o : d, yeni ? d : o); T.set(id, stamp(d)) }
+    if (yeni) { m.set(id, d); K.delete(id); ch = true }
+  }
+  return ch;
+}
+function cakisma(c, id, ezilen, kalan) {
+  if (ezilen._d) return;
+  if (c === 'items' && !kalan._d && window.ktpSurumEkle) { try { window.ktpSurumEkle(id, ezilen); return } catch (e) { console.warn('çakışma', e) } }
+  if (ROOT.ok) FS.writeFile(YEDEK + '/cakisma/' + c + '-' + encodeURIComponent(id) + '-' + (stamp(ezilen) || Date.now()) + '.json', JSON.stringify(ezilen)).catch(() => { });
+}
+/* ---------- Koruma: okunamayan, bozuk yahut kaybolmuş kayıt dosyasının üzerine asla yazılmaz (24 Aralık: yeni bilgisayarda bozuk dosya ilk kayıtta eziliyordu) ---------- */
+const KORU = {};                                                   // koleksiyon → {neden, t, n: art arda deneme}
+class Bozuk extends Error { }
+const dosyaYok = e => e?.name === 'NotFoundError' || /ENOENT/.test(e?.message || '');   // masaüstü programı ENOENT, Chrome NotFoundError verir
+function coz(txt) { if (!txt.trim()) throw new Bozuk('dosya boş'); let o; try { o = JSON.parse(txt) } catch { throw new Bozuk('dosyanın içi bozuk yahut yarım') } if (!o || typeof o !== 'object' || Array.isArray(o)) throw new Bozuk('dosya tanınmadı'); return o }
+async function yedekler(c) { try { return (await FS.readdir(YEDEK)).filter(e => e.isFile && new RegExp('^' + c + '-\\d{4}-\\d\\d-\\d\\d\\.json$').test(e.name)).map(e => e.name).sort() } catch { return [] } }
+function koru(c, neden) { const k = KORU[c]; KORU[c] = { neden, t: k?.t || Date.now(), n: (k?.n || 0) + 1 }; LOADED[c] = false; window.dispatchEvent(new CustomEvent('ktp-koru', { detail: { c } })) }
+function koruBitti(c) { if (!KORU[c]) return; delete KORU[c]; window.dispatchEvent(new CustomEvent('ktp-koru', { detail: { c } })) }
+setInterval(() => { if (ROOT.ok) for (const c of Object.keys(KORU)) pullBig(c, true) }, 4000);
+/* Kullanıcının seçtiği kaynakla sürdür: obj verilirse (yedek) önce o alınır; bozuk dosya silinmez, yedek klasörüne konur */
+async function koruCoz(c, obj) {
+  try { const f = await FS.file(bigPath(c)); if (f.size) await FS.writeFile(YEDEK + '/bozuk-' + c + '-' + Date.now() + '.json', f) } catch (e) { if (!dosyaYok(e)) throw new Error('Eski dosya okunamadığı için saklanamadı; OneDrive eşitlemesini bekleyip yeniden deneyin.') }
+  if (obj) merge(c, obj);
+  const v = JSON.stringify(Object.fromEntries(col(c))); await FS.writeFile(bigPath(c), v);
+  coz(await FS.readFile(bigPath(c), 'utf8')); MT[c] = null; koruBitti(c); await pullBig(c, true);
+}
 const bigPath = c => VERI + '/' + c + '.json', docPath = (c, id) => VERI + '/' + c + '/' + encodeURIComponent(id) + '.json';
 async function loadBig(c) {
   try { const cached = await idb.get('kv', 'col:' + c); if (cached) merge(c, cached) } catch { }
@@ -95,61 +129,135 @@ async function loadBig(c) {
   await pullBig(c, true);
 }
 async function pullBig(c, first) {
+  if (writing[c]) return;
   try {
     const f = await FS.file(bigPath(c));
     if (!first && f.lastModified === MT[c]) return;
-    const txt = await f.text(); MT[c] = f.lastModified;
-    const ch = merge(c, JSON.parse(txt || '{}'));
-    LOADED[c] = true; if (ch || first) { emit(c); cacheBig(c) }
+    const txt = await f.text(); let obj;
+    if (!txt && !(await yedekler(c)).length) obj = {}; else obj = coz(txt);   // ilk kurulumda yarıda kalmış boş dosya kayıp sayılmaz
+    MT[c] = f.lastModified;
+    const ch = merge(c, obj, true), ilk = !LOADED[c];
+    LOADED[c] = true; koruBitti(c); if (ch || ilk) { emit(c); cacheBig(c) }
     // bellekte dosyada olmayan yeni kayıt varsa yaz
-    if (first) { const obj = JSON.parse(txt || '{}'); if ([...col(c).entries()].some(([id, d]) => !obj[id] || stamp(obj[id]) < stamp(d))) schedule(c) }
+    if (first && [...col(c).entries()].some(([id, d]) => !obj[id] || stamp(obj[id]) < stamp(d))) schedule(c);
   } catch (e) {
-    if (e.name === 'NotFoundError') { LOADED[c] = true; emit(c); if (col(c).size) schedule(c) }
-    else console.warn('okuma', c, e);
+    if (dosyaYok(e)) {
+      if ((await yedekler(c)).length && !(LOADED[c] && !KORU[c])) return koru(c, 'dosya klasörde yok');
+      const ilk = !LOADED[c]; LOADED[c] = true; if (ilk) emit(c); if (col(c).size) schedule(c);
+    } else { console.warn('okuma', c, e); if (e instanceof Bozuk || !LOADED[c]) koru(c, e instanceof Bozuk ? e.message : 'dosya okunamıyor') }
   }
 }
 const cacheBig = c => idb.set('kv', 'col:' + c, Object.fromEntries(col(c))).catch(() => { });
 function schedule(c) { clearTimeout(TIMERS[c]); TIMERS[c] = setTimeout(() => flushBig(c), 1200) }
-const writing = {};
+const writing = {}, TEKRAR = {};                                   // TEKRAR: yazma sürerken bir daha istendi, biter bitmez yazılır
 async function flushBig(c) {
-  if (!ROOT.ok) return; if (writing[c]) { schedule(c); return } writing[c] = true;
+  if (!ROOT.ok || KORU[c]) return; if (writing[c]) { TEKRAR[c] = 1; schedule(c); return }
+  if (!LOADED[c]) { if (!loadStarted[c]) return; await pullBig(c, true); if (!LOADED[c] || writing[c]) return }
+  clearTimeout(TIMERS[c]); TIMERS[c] = null; writing[c] = true;
   try {
-    try { const f = await FS.file(bigPath(c)); await dailyBackup(c, f); if (f.lastModified !== MT[c]) { if (merge(c, JSON.parse((await f.text()) || '{}'))) emit(c) } } catch { }
-    await FS.writeFile(bigPath(c), JSON.stringify(Object.fromEntries(col(c))));
+    // Önce dosyadaki son hal okunur ve birleştirilir. Okunamıyorsa yazılmaz.
+    try {
+      const f = await FS.file(bigPath(c));
+      if (f.lastModified !== MT[c] || !f.size || LS('kutuphane.yedek.' + c) !== gunAd()) { // değişmemiş ve bugün yedeklenmişse yeniden okunmaz
+        const txt = await f.text(); if (txt || (await yedekler(c)).length) { const obj = coz(txt); await dailyBackup(c, txt); if (f.lastModified !== MT[c] && merge(c, obj, true)) emit(c) }
+      }
+    } catch (e) { if (e instanceof Bozuk) { koru(c, e.message); return } if (!dosyaYok(e)) throw e }
+    const yaz = [...col(c).entries()], once = new Map(yaz.map(([id, d]) => [id, stamp(d)]));
+    await FS.writeFile(bigPath(c), JSON.stringify(Object.fromEntries(yaz)));
+    TABAN[c] = once; for (const id of [...kirli(c)]) if (once.get(id) === stamp(col(c).get(id) || {})) KIRLI[c].delete(id);
     try { MT[c] = (await FS.file(bigPath(c))).lastModified } catch { }
     setState('');
   } catch (e) { console.warn('yazma', c, e); setState('Kaydedilemedi: ' + (e.message || e.name)); schedule(c) }
-  finally { writing[c] = false }
+  finally { writing[c] = false; if (TEKRAR[c]) { TEKRAR[c] = 0; flushBig(c) } }
 }
-// Günlük yedek: her koleksiyonun o günkü ilk hali _Kutuphane/yedek/<koleksiyon>-YYYY-AA-GG.json; son 30 gün tutulur
+// Günlük yedek: her koleksiyonun o günkü ilk hali _Kutuphane/yedek/<koleksiyon>-YYYY-AA-GG.json; son 30 gün tutulur. Yalnızca sağlam (çözülebilen) hal yedeklenir ve yazıldıktan sonra geri okunur.
 const YEDEK = '_Kutuphane/yedek';
-async function dailyBackup(c, f) {
-  const d = new Date(), day = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
-  if (LS('kutuphane.yedek.' + c) === day) return;
-  const name = YEDEK + '/' + c + '-' + day + '.json';
-  if (!(await FS.exists(name))) await FS.writeFile(name, f);
-  LS('kutuphane.yedek.' + c, day);
-  try { const old = (await FS.readdir(YEDEK)).filter(e => e.isFile && e.name.startsWith(c + '-')).map(e => e.name).sort(); for (const n of old.slice(0, Math.max(0, old.length - 30))) await FS.rm(YEDEK + '/' + n, { force: true }) } catch { }
+const gunAd = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+async function yedekYaz(c, txt, tut = 30) {
+  const name = YEDEK + '/' + c + '-' + gunAd() + '.json';
+  await FS.writeFile(name, txt); if ((await FS.readFile(name, 'utf8')) !== txt) throw new Error('Yedek doğrulanamadı: ' + name);
+  const old = await yedekler(c); for (const n of old.slice(0, Math.max(0, old.length - tut))) await FS.rm(YEDEK + '/' + n, { force: true });
+}
+async function dailyBackup(c, txt) {
+  const day = gunAd(); if (LS('kutuphane.yedek.' + c) === day) return;
+  try { if (!(await yedekler(c)).includes(c + '-' + day + '.json')) await yedekYaz(c, txt); LS('kutuphane.yedek.' + c, day) } catch (e) { console.warn('yedek', c, e) }
+}
+/* Tek tek dosyada duran koleksiyonlar (kitap işaretleri, çıkarılan metin, eski sürümler) günde bir kez tek yedek dosyasında toplanır; değişmeyen dosya yeniden okunmaz */
+const TEKLER = { ann: 30, ocr: 2, surum: 7 };
+async function tekYedek(c) {
+  const day = gunAd(); if (!ROOT.ok || LS('kutuphane.yedek.' + c) === day) return 0;
+  let L; try { L = (await FS.readdir(VERI + '/' + c)).filter(e => e.isFile && /\.json$/i.test(e.name)) } catch { return 0 }
+  const son = (await yedekler(c)).pop(); let eski = {}; if (son) try { eski = coz(await FS.readFile(YEDEK + '/' + son, 'utf8')) } catch { }
+  const Z = (await idb.get('kv', 'yedekm:' + c).catch(() => null)) || {}, Y = {}, out = {}; let fark = !son;
+  for (const e of L) {
+    const id = decodeURIComponent(e.name.slice(0, -5)), p = VERI + '/' + c + '/' + e.name;
+    try { const m = (await FS.stat(p)).mtimeMs; if (eski[id] && Z[id] === m) out[id] = eski[id]; else { out[id] = coz(await FS.readFile(p, 'utf8')); if (!ayniMi(out[id], eski[id])) fark = true } Y[id] = m }
+    catch (x) { if (eski[id]) out[id] = eski[id]; console.warn('yedek', c, id, x) }
+  }
+  if (fark || Object.keys(eski).length !== Object.keys(out).length) await yedekYaz(c, JSON.stringify(out), TEKLER[c]);
+  await idb.set('kv', 'yedekm:' + c, Y).catch(() => { }); LS('kutuphane.yedek.' + c, day); return L.length;
+}
+async function tekHepsi(c) { // bir koleksiyonun bütün dosyaları {id: kayıt}
+  const out = {}; let L; try { L = await FS.readdir(VERI + '/' + c) } catch { return out }
+  for (const e of L) if (e.isFile && /\.json$/i.test(e.name)) try { out[decodeURIComponent(e.name.slice(0, -5))] = coz(await FS.readFile(VERI + '/' + c + '/' + e.name, 'utf8')) } catch { }
+  return out;
+}
+/* OneDrive'ın çakışmada bıraktığı ikinci kopyalar: "items-BILGISAYAR.json", "items (1).json". Bulunur, sorulmadan birleştirilmez */
+async function kopyaBul() {
+  const out = []; let L; try { L = await FS.readdir(VERI) } catch { return out }
+  for (const e of L) { const m = e.isFile && /^(items|cats|meta|cop)([ (_-].*)\.json$/i.exec(e.name); if (!m) continue; const c = m[1].toLowerCase(); if (!LOADED[c]) continue;
+    try { const o = coz(await FS.readFile(VERI + '/' + e.name, 'utf8')); out.push({ ad: e.name, c, o, fark: Object.entries(o).filter(([id, d]) => { const x = col(c).get(id); return !x || !ayniMi(x, d) }).length }) } catch (x) { out.push({ ad: e.name, c, bozuk: 1, fark: 0 }) } }
+  return out;
+}
+async function kopyaBirlestir(k) {
+  if (k.o) { for (const [id, d] of Object.entries(k.o)) { const x = col(k.c).get(id); if (x && !ayniMi(x, d)) stamp(d) > stamp(x) ? cakisma(k.c, id, x, d) : cakisma(k.c, id, d, x) } if (merge(k.c, k.o)) { emit(k.c); cacheBig(k.c); schedule(k.c); await flushBig(k.c) } }
+  await FS.rename(VERI + '/' + k.ad, YEDEK + '/cakisma/' + Date.now() + '-' + k.ad);
+}
+/* Toplu yazma (yedekten dönüş): {id: kayıt | null}; null siler */
+async function topluYaz(c, O) {
+  const z = Date.now();
+  if (!BIG.has(c)) { for (const [id, d] of Object.entries(O)) await setDoc(c, id, d, !d); return }
+  for (const [id, d] of Object.entries(O)) { const { _d, ...r } = d || {}; col(c).set(id, d ? { ...JSON.parse(JSON.stringify(r)), _u: z } : { _d: 1, _u: z }); kirli(c).add(id) }
+  cacheBig(c); emit(c); await flushBig(c);
+}
+const TEKZ = new Map();                                            // tek dosyalı kayıtların dosyada son görülen damgası
+async function tekOku(c, id) { // {d} sağlam, {yok} dosya yok, {hata} okunamadı, {bozuk} içi bozuk
+  let t; try { t = await FS.readFile(docPath(c, id), 'utf8') } catch (e) { return dosyaYok(e) ? { yok: 1 } : { hata: e } }
+  try { return { d: coz(t) } } catch { return { bozuk: t || ' ' } }
 }
 async function getDoc(c, id) {
   if (BIG.has(c)) return col(c).get(id);
   let d = col(c).get(id);
-  if (ROOT.ok) { try { const r = JSON.parse(await FS.readFile(docPath(c, id), 'utf8')); if (!d || stamp(r) >= stamp(d)) d = r; col(c).set(id, d) } catch { } }
+  if (ROOT.ok) {
+    const r = await tekOku(c, id);
+    if (r.d) { TEKZ.set(c + '/' + id, stamp(r.d)); if (!d || stamp(r.d) >= stamp(d)) { d = r.d; col(c).set(id, d) } }
+    else if (r.bozuk && !d) { try { d = await idb.get('kv', 'doc:' + c + '/' + id) } catch { } // içi bozuk: önce bu bilgisayardaki kopya, yoksa son yedek
+      if (!d) for (const n of (await yedekler(c)).reverse()) { try { d = coz(await FS.readFile(YEDEK + '/' + n, 'utf8'))[id]; if (d) break } catch { } } if (d) col(c).set(id, d) }
+  }
   if (!d) { try { d = await idb.get('kv', 'doc:' + c + '/' + id); if (d) col(c).set(id, d) } catch { } }
   return d;
 }
 async function setDoc(c, id, data, del) {
   const d = del ? { _d: 1, _u: Date.now() } : { ...JSON.parse(JSON.stringify(data)), _u: Date.now() };
-  col(c).set(id, d);
+  col(c).set(id, d); if (BIG.has(c)) kirli(c).add(id);
   if (c === 'ann') mdQueue(id); else if (c === 'items' && data) { if (data.s === 'kutuphane') mdQueue(id); else if (data.s === 'iktibas' && data.f?.kitap) mdQueue(data.f.kitap) }
   if (BIG.has(c)) { cacheBig(c); schedule(c); emit(c); return }
   idb.set('kv', 'doc:' + c + '/' + id, d).catch(() => { });
   if (!ROOT.ok) { pending.add(c + '\n' + id); return }
-  await FS.writeFile(docPath(c, id), JSON.stringify(d));
+  try { await tekYaz(c, id, d) } catch (e) { pending.add(c + '\n' + id); throw e }
+}
+const tekSira = {};                                                // aynı dosyaya iki yazma üst üste binmesin
+const tekYaz = (c, id, d) => { const k = c + '/' + id, p = (tekSira[k] || Promise.resolve()).catch(() => { }).then(() => tekYazSirali(c, id, d)); tekSira[k] = p; p.finally(() => { if (tekSira[k] === p) delete tekSira[k] }).catch(() => { }); return p };
+async function tekYazSirali(c, id, d) {
+  const k = c + '/' + id, r = await tekOku(c, id), sakla = (ad, v) => FS.writeFile(YEDEK + '/' + ad + '-' + c + '-' + encodeURIComponent(id) + '-' + Date.now() + '.json', v);
+  if (r.hata) throw new Error('dosya şu an okunamıyor, üzerine yazılmadı');
+  if (r.bozuk && r.bozuk.trim()) await sakla('bozuk', r.bozuk);
+  else if (r.d && !r.d._d && TEKZ.get(k) !== stamp(r.d) && !ayniMi(r.d, d)) await sakla('cakisma/' + 'ezilen', JSON.stringify(r.d));
+  await FS.writeFile(docPath(c, id), JSON.stringify(d)); TEKZ.set(k, stamp(d));
 }
 const pending = new Set(), mdQ = new Set(); let mdT = null;
 function mdQueue(id) { mdQ.add(id); clearTimeout(mdT); mdT = setTimeout(async () => { if (!ROOT.ok) return; for (const x of [...mdQ]) { mdQ.delete(x); try { await window.ktpNotesMd?.(x) } catch (e) { console.warn('md', e) } } }, 2500) }
-async function flushPending() { for (const k of [...pending]) { const [c, id] = k.split('\n'); const d = col(c).get(id); if (d) { try { await FS.writeFile(docPath(c, id), JSON.stringify(d)); pending.delete(k) } catch { } } } }
+async function flushPending() { for (const k of [...pending]) { const [c, id] = k.split('\n'); const d = col(c).get(id); if (d) { try { await tekYaz(c, id, d); pending.delete(k) } catch { } } } }
 const db = {
   collection(c) {
     return {
@@ -166,8 +274,11 @@ const db = {
 };
 const loadStarted = {};
 // Başka cihazdan (OneDrive) gelen değişiklikler
-setInterval(() => { if (ROOT.ok && document.visibilityState === 'visible') for (const c of BIG) if (LOADED[c]) pullBig(c) }, 20000);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && ROOT.ok) for (const c of BIG) if (LOADED[c]) pullBig(c); else if (document.visibilityState === 'hidden') for (const c of BIG) if (TIMERS[c]) { clearTimeout(TIMERS[c]); flushBig(c) } });
+setInterval(() => { if (ROOT.ok && pending.size) flushPending(); if (ROOT.ok && document.visibilityState === 'visible') for (const c of BIG) if (LOADED[c]) pullBig(c) }, 20000);
+const bekleyen = () => [...BIG].filter(c => TIMERS[c]);
+const hemenYaz = () => { if (ROOT.ok) for (const c of bekleyen()) flushBig(c) };
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') hemenYaz(); else if (ROOT.ok) for (const c of BIG) if (LOADED[c]) pullBig(c) });
+window.addEventListener('pagehide', hemenYaz);
 window.addEventListener('ktp-root', () => flushPending());
 
 /* ---------- Dosyalar (resimler): _Kutuphane/dosya/<id> ---------- */
@@ -261,7 +372,7 @@ window.claude = {
     }
   },
 };
-window.KTP = { importZip, FS, ROOT, rootPick, rootAsk, rootReady, idb, blobGet, flushAll: () => Promise.all([...BIG].map(flushBig)) };
+window.KTP = { VERI, YEDEK, BIG, TEKLER, KORU, LOADED, coz, col, stamp, ayniMi, yedekler, koruCoz, koruYokla: () => Promise.all(Object.keys(KORU).map(c => pullBig(c, true))), topluYaz, tekYedek, tekHepsi, kopyaBul, kopyaBirlestir, hemenYaz, importZip, FS, ROOT, rootPick, rootAsk, rootReady, idb, blobGet, flushAll: () => Promise.all([...BIG].map(flushBig)) };
 
 /* ---------- Eski uygulamadan aktarma (kutuphane-aktarim.zip, sıkıştırmasız) ---------- */
 function unzipStore(buf) {
@@ -342,6 +453,7 @@ function settings() {
     it('Şablonlar', () => window.sabDlg?.());
     it('Mükerrer kayıtlar', () => window.mukDlg?.());
     it('Silinenler (hepsi)', () => window.copDlg?.());
+    it('Yedekten geri dön', () => window.yedekDlg?.());
     it('Kapak yerleşimini ilk haline döndür', () => window.kdzIlk?.());
     it('Yenile (Ctrl+R)', ktpYenile);
     it('Önbelleği temizle ve yenile', onbellekTemizle);
@@ -372,7 +484,7 @@ addEventListener('DOMContentLoaded', () => {
   stEl = document.createElement('div'); stEl.style.cssText = 'position:fixed;right:10px;bottom:10px;z-index:5001;background:#7b1e2b;color:#fff;padding:6px 10px;border-radius:3px;font:13px system-ui'; stEl.hidden = true; document.body.append(stEl);
   setTimeout(banner, 300); settings();
 });
-addEventListener('beforeunload', e => { if (Object.values(TIMERS).some(Boolean) && ROOT.ok) for (const c of BIG) flushBig(c) });
+addEventListener('beforeunload', hemenYaz);
 
 /* Yeni sürüm yayınlanınca kendiliğinden yenilenme (kullanıcı nasıl yenileyeceğini bilemedi): yazı yazılırken, okuyucu yahut pencere açıkken beklenir */
 const KTP_SURUM = { y: document.querySelector('meta[name=ktp-surum]')?.content || null, bekliyor: false, ag: null };
