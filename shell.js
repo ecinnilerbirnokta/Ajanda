@@ -320,7 +320,7 @@ function settings() {
   bt.onclick = () => {
     document.getElementById('ktpMenu')?.remove();
     const m = document.createElement('div'); m.id = 'ktpMenu';
-    m.style.cssText = 'position:fixed;top:52px;right:12px;z-index:3300;background:#f8f2e7;color:#1d1d1b;border:1px solid #c9b48a;border-radius:3px;box-shadow:0 8px 30px rgba(0,0,0,.35);padding:6px;display:flex;flex-direction:column;min-width:240px;font:14px system-ui';
+    m.style.cssText = 'position:fixed;top:52px;right:12px;z-index:3300;background:#f8f2e7;color:#1d1d1b;border:1px solid #c9b48a;border-radius:3px;box-shadow:0 8px 30px rgba(0,0,0,.35);padding:6px;display:flex;flex-direction:column;min-width:240px;max-height:calc(100vh - 64px);overflow-y:auto;font:14px system-ui';
     const it = (t, f) => { const b = document.createElement('button'); b.textContent = t; b.style.cssText = 'text-align:left;background:none;border:0;padding:8px 10px;cursor:pointer;border-radius:3px;font:inherit;color:inherit'; b.onmouseenter = () => b.style.background = '#ece1cf'; b.onmouseleave = () => b.style.background = 'none'; b.onclick = () => { m.remove(); f() }; m.append(b) };
     const info = document.createElement('div'); info.style.cssText = 'padding:6px 10px 8px;color:#555;font-size:12.5px;border-bottom:1px solid #e0d3bb;margin-bottom:4px'; info.textContent = ROOT.h ? 'Klasör: ' + ROOT.name + (ROOT.ok ? '' : ' (onay bekliyor)') : 'Klasör seçilmedi'; m.append(info);
     { const sv = document.createElement('div'); sv.style.cssText = 'padding:0 10px 8px;color:#555;font-size:12.5px;border-bottom:1px solid #e0d3bb;margin-bottom:4px'; sv.textContent = 'Sürüm: ' + (KTP_SURUM.y || '?') + (KTP_SURUM.bekliyor ? ' · yeni sürüm hazır, "Yenile"ye basın' : ''); m.append(sv); info.style.borderBottom = '0'; info.style.marginBottom = '0'; info.style.paddingBottom = '2px' }
@@ -330,6 +330,11 @@ function settings() {
     it('Uygulamanın adı', () => window.adDlg?.());
     it('Kutu araları', () => window.araMenu?.());
     it('Üst şerit: Analecta yazısı, saat ve tarih', () => window.seritMenu?.());
+    it('Hızlı geçiş (Ctrl+K)', () => window.hizliAc?.());
+    it('Klavye kısayolları (?)', () => window.kisaDlg?.());
+    it('Etiketler', () => window.etkDlg?.());
+    it('Şablonlar', () => window.sabDlg?.());
+    it('Mükerrer kayıtlar', () => window.mukDlg?.());
     it('Silinenler (hepsi)', () => window.copDlg?.());
     it('Kapak yerleşimini ilk haline döndür', () => window.kdzIlk?.());
     it('Yenile (Ctrl+R)', ktpYenile);
