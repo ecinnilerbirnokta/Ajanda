@@ -353,7 +353,7 @@ addEventListener('beforeunload', e => { if (Object.values(TIMERS).some(Boolean) 
 const KTP_SURUM = { y: document.querySelector('meta[name=ktp-surum]')?.content || null, bekliyor: false, ag: null };
 async function surumOku() { try { const t = await (await fetch('sw.js?t=' + Date.now(), { cache: 'no-store' })).text(); return (t.match(/SURUM\s*=\s*'([^']+)'/) || [])[1] || null } catch { return null } }
 function yenilemeUygun() {
-  if (document.querySelector('#rdr, #lb, #sonMenu, #hbKat')) return false;
+  if (document.querySelector('#rdr, #drd, #mcal, #lb, #sonMenu, #hbKat')) return false;
   const ov = document.getElementById('ovr'); if (ov && ov.innerHTML.trim()) return false;
   const a = document.activeElement; if (a && (a.isContentEditable || /^(TEXTAREA|SELECT)$/.test(a.tagName) || (a.tagName === 'INPUT' && a.value))) return false;
   for (const x of document.querySelectorAll('textarea,input:not([type=checkbox]):not([type=radio]):not([type=file])')) if (x.value !== x.defaultValue) return false;
