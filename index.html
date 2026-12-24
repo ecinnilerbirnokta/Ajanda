@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-173">
+<meta name="ktp-surum" content="ktp-174">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -2132,8 +2132,10 @@ function gorApply(){{const m=gorM();if(m.tablo&&m.all?.kk==='#f6ecd4'&&!m.tv2){c
   if(kpy)fonBoya(b,c.ki,kpy,ds);
   else if(ds&&c.ki){b.backgroundImage=ds.url+`,url("${imgUrl(c.ki)}")`;b.backgroundSize=ds.size+',cover';b.backgroundRepeat='repeat,no-repeat';b.backgroundAttachment='fixed,fixed';b.backgroundPosition='0 0,center 22%'}
   else if(ds){b.backgroundImage=ds.url;b.backgroundSize=ds.size;b.backgroundRepeat='repeat';b.backgroundAttachment='fixed';b.backgroundPosition='0 0'}
-  else{b.backgroundRepeat='';b.backgroundImage=c.ki?`url("${imgUrl(c.ki)}")`:'';b.backgroundSize=c.ki?'cover':'';b.backgroundAttachment=c.ki?'fixed':'';b.backgroundPosition=c.ki?'center 22%':''}
-  let alt=c.ki?(kpy?.o||imgOrt(c.ki)||c.kc||'#ece1cf'):(c.kc||'#ece1cf');if(ds)alt=karis(/^#[0-9a-f]{6}$/i.test(c.kdr||'')?c.kdr:'#3e3626',alt,Math.min(.6,ds.cov));let fonE=alt;if(c.ai)fonE=karis(c.ac||c.kc||'#f8f2e7',apy?.o||imgOrt(c.ai)||alt,(c.ap??70)/100);else if(c.ac&&c.ao!==0)fonE=karis(c.ac,alt,(c.ao??100)/100);
+  else{b.backgroundRepeat='';b.backgroundImage=c.ki?`url("${imgUrl(c.ki)}")`:'';b.backgroundSize=c.ki?'cover':'';b.backgroundAttachment=c.ki?'fixed':'';b.backgroundPosition=c.ki?(c.tam?'center':'center 22%'):'';if(c.tam)b.backgroundRepeat='no-repeat'}
+  fonPerde(b,c);
+  const zemR=c.ki&&(!kpy||kpy.kap);/* kaydırma çubuğunun yeri de koyu tema renginde kalmasın */
+  let alt=c.ki?(kpy?.o||imgOrt(c.ki)||c.kc||'#ece1cf'):(c.kc||'#ece1cf');if(c.tam)alt=karis(c.tamR,alt,(c.ap??70)/100);b.backgroundColor=zemR?alt:'';if(ds)alt=karis(/^#[0-9a-f]{6}$/i.test(c.kdr||'')?c.kdr:'#3e3626',alt,Math.min(.6,ds.cov));let fonE=alt;if(c.ai)fonE=karis(c.ac||c.kc||'#f8f2e7',apy?.o||imgOrt(c.ai)||alt,(c.ap??70)/100);else if(c.ac&&c.ao!==0)fonE=karis(c.ac,alt,(c.ao??100)/100);
   const kutuE=c.kk?karis(c.kk,fonE,(c.ko??85)/100):(lum(fonE)<.35?fonE:'#f8f2e7');
   const dark=lum(fonE)<.35;document.body.classList.toggle('gor-dark',!!dark);for(const [k,v] of [['--ink','#ecebe6'],['--mut','#b9b6ad'],['--line','#4a4d52'],['--card',hexA(c.ac||c.kc,1)],['--soft','#3a3d42']])dark?r.setProperty(k,v):r.removeProperty(k);
   /* Yazı (kullanıcı istedi): metin ve başlık için yazı tipi, renk, kalın, eğik; boyut */
@@ -6163,7 +6165,10 @@ const drPop0=drPop;drPop=function(aid){drPop0(aid);try{const a=drFind(aid);if(!a
    Ölçüler ekrana oranlıdır, pencere boyu değişince yeniden hesaplanır. Asıl fotoğrafa dokunulmaz. id tutmuyorsa (resim değişmişse) ayar geçmez. */
 const FON_ENB=3840;
 /* tek duvar kağıdı (kullanıcı 24 Aralık: "üst üste iki duvar kağıdı var"): fon ve ana alan resmi birlikte kayıtlıysa yalnız önceki görünür (kullanıcı: "önceki duvar kağıdını istemiştim"); yeni resim eklenince öteki alandaki zaten silinir; ekranda yerleştirilen resim her zaman */
-const fonCfg=c0=>{const E=V.fonEd,c=E?{...c0,[E.alan]:E.st.id,[E.alan+'p']:E.st}:c0;if(!c.ki||!c.ai)return c;const o=((gorM().s||{})[V.sec])||{},z=x=>parseInt(String(x).slice(0,8),36)||0,ana=E?E.alan==='ai':!!o.ai!==!!o.ki?!!o.ai:z(c.ai)<z(c.ki);return ana?{...c,ki:'',kip:null}:{...c,ai:'',aip:null}};
+const fonCfg=c0=>{const c=fonCfg1(c0);/* kullanıcı 24 Aralık: "duvar kağıdının etrafı neden siyah": ana alan resmi tek duvar kağıdıysa kenarda koyu tema rengi kalmaz, resim bütün ekranı kaplar; yalnız fon rengi seçilmişse çerçeveli kalır */if(!c.ai||(c.kc&&!c0.ki))return c;return {...c,ki:c.ai,kip:c.aip,ai:'',aip:null,ac:null,tam:hexA(c.ac||c.kc||'#f8f2e7',(c.ap??70)/100),tamR:c.ac||c.kc||'#f8f2e7'}};
+/* bütün ekranı kaplayan ana alan resminin üstündeki açıklık perdesi (Ana alan > saydamlık ayarı) */
+const fonPerde=(st,c)=>{if(!c.tam)return;st.backgroundImage=`linear-gradient(${c.tam},${c.tam}),`+st.backgroundImage;for(const [k,v] of [['backgroundSize','auto'],['backgroundPosition','0 0'],['backgroundRepeat','repeat'],['backgroundAttachment','fixed']])st[k]=v+','+(st[k]||'initial')};
+const fonCfg1=c0=>{const E=V.fonEd,c=E?{...c0,[E.alan]:E.st.id,[E.alan+'p']:E.st}:c0;if(!c.ki||!c.ai)return c;const o=((gorM().s||{})[V.sec])||{},z=x=>parseInt(String(x).slice(0,8),36)||0,ana=E?E.alan==='ai':!!o.ai!==!!o.ki?!!o.ai:z(c.ai)<z(c.ki);return ana?{...c,ki:'',kip:null}:{...c,ai:'',aip:null}};
 const fonYer=(c,alan)=>{const p=c[alan+'p'];return c[alan]&&p&&p.id===c[alan]&&p.nw>0&&p.nh>0?p:null};
 /* kırpılmış fotoğrafın ekrandaki yeri (x,y,w,h) ve fotoğrafın bütününün yeri (X,Y,W,H) */
 function fonGeo(p,vw=innerWidth,vh=innerHeight){const [kx,ky,kw,kh]=p.kr||[0,0,1,1],cw=p.nw*kw,ch=p.nh*kh,s=Math.max(vw/cw,vh/ch)*(p.kap?Math.max(1,p.z):p.z),w=cw*s,h=ch*s;let x=vw/2-p.u*w,y=vh/2-p.v*h;
@@ -6206,7 +6211,7 @@ async function fonDuzen(scope,alan,sonra){if(V.fonEd)return;const pk=alan+'p',m=
     if(!KR)dkBagla(Y,(k,x,bit)=>{if(x==='')x=100;buyut(x/100);if(bit)isle()})};
   const tazele=()=>{const r=Y.querySelector('[data-fz]'),i=Y.querySelector('.dk input');if(r)r.value=cub(E.st.z);if(i&&document.activeElement!==i)i.value=Math.round(E.st.z*100)};
   /* sürüklerken yalnız fotoğraf çizilir; bırakınca yazı renkleri yeniden hesaplanır */
-  const goster=()=>{const c=fonCfg(gorCfg(V.sec));alan==='ki'?fonBoya(document.body.style,id,E.st,c.kd?desenUrl(c.kd,c.kdr,c.kdo,c.kds):null):fonBoya(document.getElementById('main').style,id,E.st);tazele()};
+  const goster=()=>{const c=fonCfg(gorCfg(V.sec));alan==='ki'||c.tam?(fonBoya(document.body.style,id,E.st,c.kd?desenUrl(c.kd,c.kdr,c.kdo,c.kds):null),fonPerde(document.body.style,c)):fonBoya(document.getElementById('main').style,id,E.st);tazele()};
   const isle=()=>{const j=JSON.stringify({...E.st,o:0});if(j!==JSON.stringify({...JSON.parse(son),o:0})){G.push(son);if(G.length>60)G.shift()}E.st.o=fonOrt(im,E.st,c0.kc);son=JSON.stringify(E.st);gorApply();tazele()};
   /* ekranda durduğu yeri u,v olarak geri yazar (kenara dayanınca birikme olmasın) */
   const otur=g=>{E.st.u=(innerWidth/2-g.x)/g.w;E.st.v=(innerHeight/2-g.y)/g.h};
