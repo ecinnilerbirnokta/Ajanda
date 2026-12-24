@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-125">
+<meta name="ktp-surum" content="ktp-126">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -6895,7 +6895,7 @@ addEventListener('click',e=>{const b=e.target.closest?.('[data-iz],[data-izd],[d
 document.addEventListener('change',e=>{if(e.target.dataset?.izy!==undefined&&IZG){IZG.y=e.target.value;izgCiz()}});
 /* ---------- Film bilgisi: Wikidata ve Vikipedi; yalnızca filmin adı gönderilir ---------- */
 const FLT=['Q11424','Q24862','Q202866','Q29168811','Q93204','Q226730','Q506240','Q5398426','Q1259759'];
-const wdAl=async(ev,o)=>{const r=await fetch(`https://${ev}/w/api.php?`+new URLSearchParams({format:'json',origin:'*',...o}),{credentials:'omit',referrerPolicy:'no-referrer'});if(!r.ok)throw new Error(r.status===429?'Çok sık soruldu, biraz sonra deneyin':'Ulaşılamadı ('+r.status+')');const j=await r.json();if(j.error)throw new Error('Kaynak cevap vermedi');return j};
+const wdAl=async(ev,o)=>{const al=()=>fetch(`https://${ev}/w/api.php?`+new URLSearchParams({format:'json',origin:'*',...o}),{credentials:'omit',referrerPolicy:'no-referrer'});let r=await al();if(r.status===429){await new Promise(z=>setTimeout(z,Math.min(10,+r.headers.get('retry-after')||3)*1000));r=await al()}if(!r.ok)throw new Error(r.status===429?'Çok sık soruldu, biraz sonra deneyin':'Ulaşılamadı ('+r.status+')');const j=await r.json();if(j.error)throw new Error('Kaynak cevap vermedi');return j};
 const wdV=(e,p)=>{const L=(e.claims?.[p]||[]).filter(c=>c.rank!=='deprecated'&&c.mainsnak?.datavalue),o=L.filter(c=>c.rank==='preferred');return (o.length?o:L).map(c=>c.mainsnak.datavalue.value)},wdAd=e=>e?.labels?.tr?.value||e?.labels?.en?.value||e?.labels?.mul?.value||'';
 async function filmSor(ad,yil){const s=await wdAl('www.wikidata.org',{action:'query',list:'search',srlimit:12,srsearch:ad.replace(/["|:]/g,' ')+' haswbstatement:'+FLT.map(q=>'P31='+q).join('|')}),ids=(s.query?.search||[]).map(x=>x.title).filter(x=>/^Q\d+$/.test(x));if(!ids.length)return [];
   const E=(await wdAl('www.wikidata.org',{action:'wbgetentities',ids:ids.join('|'),props:'labels|claims|sitelinks',languages:'tr|en|mul',sitefilter:'trwiki|enwiki'})).entities||{},alt=[...new Set(ids.flatMap(q=>[...wdV(E[q]||{},'P57'),...wdV(E[q]||{},'P495')].map(v=>v.id)).filter(Boolean))].slice(0,50),A=alt.length?(await wdAl('www.wikidata.org',{action:'wbgetentities',ids:alt.join('|'),props:'labels',languages:'tr|en|mul'})).entities||{}:{};
