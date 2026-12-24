@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-158">
+<meta name="ktp-surum" content="ktp-159">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -663,7 +663,7 @@ main:has(> .kkw){max-width:1600px}
 .kks small{flex:none;font-size:11px;opacity:.55;font-variant-numeric:tabular-nums}
 .kkgen{position:absolute;top:0;right:-3px;width:6px;height:100%;cursor:ew-resize}.kkat{position:sticky}.kkat .kkgen{position:absolute}
 .okk{position:relative;height:var(--okkh,20vh);min-height:110px;margin:6px 0 14px;border:1px solid var(--line);border-radius:6px;background:rgba(255,255,255,.35);display:flex;flex-direction:column;overflow:hidden}
-.okkh{display:flex;align-items:center;gap:8px;padding:6px 12px 2px;font-size:13px;flex:none}.okkh b{font-family:Literata,serif;font-weight:600}.okkh small{opacity:.6}
+.okkh{display:flex;align-items:center;gap:8px;padding:6px 12px 2px;font-size:13px;flex:none}.okkh b{font-family:Literata,serif;font-weight:600}.okkh small{opacity:.6}.okkh .okksec{min-height:24px;padding:1px 8px;font-size:12.5px;border-radius:3px;border:1px solid var(--line);background:transparent;color:inherit;white-space:nowrap}
 .okkiz{flex:1 1 auto;min-height:0;overflow:hidden;padding:6px 0 10px;mask-image:linear-gradient(90deg,transparent,#000 3%,#000 97%,transparent)}
 .okkray{display:flex;gap:22px;height:100%;width:max-content;padding:0 14px}.okkcift{display:contents}
 .okkray.akar{animation:okkak var(--sure,30s) linear infinite}.okk:hover .okkray.akar{animation-play-state:paused}
@@ -4864,7 +4864,7 @@ function panYer(k){const A=[],ayir=()=>{if(A.length&&A[A.length-1][0]!=='-')A.pu
     else if(!d.lst){if(!aklCip(V.sec,d)){A.push(...ARADIM(),['Boşlukları kapat',aklSik]);if(aklSerbest())A.push(['Klasörleri ızgaraya diz',aklIzgara]);else if(Object.keys(aklTp()).length)A.push(['Izgaradan çık, kendi yerlerine döndür',()=>aklYaz({...aklD(),ks:1},'Kendi yerlerine döndürme').then(bicimTazele)])}if(YUVK.includes(V.sec))A.push(['Kategorileri yuvarlak göster',()=>aklYaz({...aklD(),yuv:1,ks:0},'Yuvarlak görünüm')])}
     if(!YUVK.includes(V.sec))A.push(aklCip(V.sec,d)?['Alt klasörleri kutu olarak göster',()=>aklYaz({...aklD(),lst:0,kut:1},'Kutu görünümü')]:['Alt klasörleri küçük düğme olarak göster',()=>aklYaz({...aklD(),lst:0,kut:0,ks:0},'Küçük düğme görünümü')]);
     A.push(d.lst?['Alt klasörleri kutu olarak göster',()=>aklYaz({...aklD(),lst:0,kut:1},'Kutu görünümü')]:['Alt klasörleri liste olarak göster',()=>aklYaz({...aklD(),lst:1},'Liste görünümü')])}
-  if(k.startsWith('ok:'))A.push(['Boyunu ilk haline döndür',()=>{kkYaz(okhK(),0);render()}]);
+  if(k.startsWith('ok:'))A.push(['Şeritte ne dönsün: '+okSecAd(),()=>okSecMenu(...dizXY)],['Boyunu ilk haline döndür',()=>{kkYaz(okhK(),0);render()}]);
   if(k==='bs:'+V.sec&&document.querySelector('#main .grid .card[data-rid]')){ayir();A.push(['Kartların şekli, boyu ve rengi',()=>{V.krSec=[];bicimAc(['kr:'+V.sec])}])}
   const el=bEl(k),b=el&&okBul(el);if(b){const O=okMenu(b);if(O.length){ayir();A.push(...O)}}
   const ts=k.startsWith('ey:')?`[data-eyl="${CSS.escape(k.slice(3))}"]`:kap&&KPAR.includes(k)?`.kapak .kpar[data-par="${k}"]`:'';if(ts&&el){ayir();A.push(tamOge(ts))}
@@ -5483,16 +5483,21 @@ function kkSutun(){const dar=kkLs('ktp.kkdar',0),w=kkLs('ktp.kkw',230),A=kkAgac(
 /* KAPAK ŞERİDİ (kullanıcı 22:07: "okuma köşesinde kitap adı kapağın altında olsun; her bölümde bu şerit olsun, ilgili bölümde kapağı olan kitapların kapağı otomatik aksın"; 22:08: "sayfada elle fareyle açılıp büyüyüp küçülmeli, tüm sayfalar"): Kütüphane kökünde Okuma köşesi, öteki her bölüm ve kategoride o yerin kapaklı kayıtları. Başlıktaki okla açılır/kapanır, alt kenardan boyutlanır, − + ile büyür, ⋯ ile kapatılır (bölüm başına). */
 const okSec=()=>V.sec||'';const okKok=()=>V.sec==='kutuphane'&&!V.cat;
 const okhK=()=>okKok()?'ktp.okkh':'ktp.okkh.'+okSec(),okGK=()=>okKok()?'ktp.okk':'ktp.okk.'+okSec(),okKK=()=>'ktp.okkat.'+(okKok()?'kok':okSec());
-function okKayitlar(){if(okKok())return items('kutuphane').filter(i=>(i.wip||kalP(i)>1)&&!i.done).sort((a,b)=>(b.wip?1:0)-(a.wip?1:0)||(b.u||b.c||0)-(a.u||a.c||0));
-  const s=okSec();let alt=null;if(V.cat){alt=new Set();const yig=[V.cat];while(yig.length){const c=yig.pop();if(alt.has(c))continue;alt.add(c);for(const k of kids(s,c))yig.push(k.id)}}
-  return items(s).filter(i=>(!alt||kd(i,alt))&&(i.img?.[0]||COV.get(i.id)||ytKap(i))).sort((a,b)=>(b.u||b.c||0)-(a.u||a.c||0)).slice(0,60)}
+/* ŞERİTTE NE DÖNSÜN (kullanıcı 24 Aralık: "neyin şeridinin döndüğüne ben seçeyim okuyorum sevdiklerim vs", "şerit akan her yerde"): seçim meta `serit`te, Kütüphane kökü 'kut', öteki yerler bölüm adıyla. Seçilmemişse Okuma köşesi okunanları, öteki şeritler bütün kapakları gösterir. */
+const okYer=()=>okKok()?'kut':okSec(),okSecenek=()=>{const s=SM[okSec()]||{},kt=s.k==='kutuphane';return [['hepsi','Hepsi'],...(s.wip?[['wip',s.wip]]:[]),['fav','Sevdiklerim'],...(s.d&&EKVAR[s.k]?[['open',EKVAR[s.k]]]:[]),...(s.d?[['done',kt?'Tamamlandı':dnAd(s)]]:[]),['pri','Öncelikli']]},
+  okSecim=()=>{const v=meta('serit')[okYer()];return okSecenek().some(x=>x[0]===v)?v:okKok()?'wip':'hepsi'},okSecAd=()=>okSecenek().find(x=>x[0]===okSecim())[1],
+  okSecYaz=(yer,v)=>{const an=meta('serit')[yer],yz=x=>{const m={...meta('serit')};if(x)m[yer]=x;else delete m[yer];return saveMeta('serit',m)};return yz(v).then(()=>{if(!GSUS)geriEkle('Şerit seçimi',()=>yz(an).then(()=>render()));render()})},
+  okSecMenu=(x,y)=>{const yer=okYer(),c=okSecim(),B=okKapsam();setTimeout(()=>sagMenu(x,y,okSecenek().map(([k,l])=>[(k===c?'✓ ':'   ')+l+' ('+okSuz(B,k).length+')',()=>okSecYaz(yer,k)])),0)};
+function okKapsam(){const s=okSec();if(!V.cat)return items(s);const alt=new Set(),yig=[V.cat];while(yig.length){const c=yig.pop();if(alt.has(c))continue;alt.add(c);for(const k of kids(s,c))yig.push(k.id)}return items(s).filter(i=>kd(i,alt))}
+function okSuz(L,k){const oku=i=>i.wip||okSec()==='kutuphane'&&kalP(i)>1;return L.filter(k==='wip'?i=>oku(i)&&!i.done:k==='open'?i=>!i.done&&!oku(i):k==='done'?i=>i.done:k==='fav'?i=>i.fav:k==='pri'?i=>i.pri:i=>i.img?.[0]||COV.get(i.id)||ytKap(i))}
+function okKayitlar(){const k=okSecim(),L=okSuz(okKapsam(),k).sort((a,b)=>(k==='wip'?(b.wip?1:0)-(a.wip?1:0):0)||(b.u||b.c||0)-(a.u||a.c||0));return k==='wip'&&okKok()?L:L.slice(0,60)}
 function okkHtml(){if(['home','eylem','site'].includes(V.sec)||!V.sec)return '';if(kkLs(okGK(),1)===0)return '';const kok=okKok(),W=okKayitlar(),bas=kok?'Okuma köşesi':'Kapaklar',bk='ok:'+(kok?'kut':okSec());
-  if(!W.length&&!kok)return '';const kat=kkLs(okKK(),0)===1;
-  const ust=(n)=>`<div class="okkh"><button type="button" class="okkat" data-okkat="1" aria-label="${kat?'Aç':'Kapat'}" title="${kat?'Aç':'Daralt'}">${kat?'▸':'▾'}</button><b>${bas}</b>${n}<span class="sp"></span>${W.length&&!kat?'<span class="pm"><button type="button" data-pm="okk:-" title="Küçült">−</button><button type="button" data-pm="okk:+" title="Büyüt">+</button></span>':''}<button type="button" class="uc3 okkm" data-okkm="1" title="Şerit ayarları" aria-label="Ayarlar">⋯</button></div>`;
-  if(!W.length)return `<section class="okk bos" data-bk="${bk}">${ust('<small>Okumaya başladığınız kitaplar burada kapaklarıyla görünür: kitabı açıp okuyunca yahut kitaba sağ tıklayıp "Okunuyor olarak işaretle" deyince.</small>')}</section>`;
+  if(!W.length&&!kok&&(okSecim()==='hepsi'||!okSuz(okKapsam(),'hepsi').length))return '';const kat=kkLs(okKK(),0)===1;
+  const ust=(n)=>`<div class="okkh"><button type="button" class="okkat" data-okkat="1" aria-label="${kat?'Aç':'Kapat'}" title="${kat?'Aç':'Daralt'}">${kat?'▸':'▾'}</button><b>${bas}</b><button type="button" class="okksec" data-okksec="1" title="Şeritte ne dönsün" aria-haspopup="menu">${h(okSecAd())} ▾</button>${n}<span class="sp"></span>${W.length&&!kat?'<span class="pm"><button type="button" data-pm="okk:-" title="Küçült">−</button><button type="button" data-pm="okk:+" title="Büyüt">+</button></span>':''}<button type="button" class="uc3 okkm" data-okkm="1" title="Şerit ayarları" aria-label="Ayarlar">⋯</button></div>`;
+  if(!W.length)return `<section class="okk bos" data-bk="${bk}">${ust(okSecim()!=='wip'||!kok?'<small>Bu seçimde kayıt yok.</small>':'<small>Okumaya başladığınız kitaplar burada kapaklarıyla görünür: kitabı açıp okuyunca yahut kitaba sağ tıklayıp "Okunuyor olarak işaretle" deyince.</small>')}</section>`;
   if(kat)return `<section class="okk katli" data-bk="${bk}">${ust(`<small>${W.length} kayıt</small>`)}</section>`;
   const kart=i=>{const p=kok?kalP(i):0,n=kok?+(localStorage.getItem('kutuphane.npg.'+i.id)||0):0,y=n?Math.min(100,Math.round(100*p/n)):0;
-    return `<div class="okkk" data-open="${h(i.id)}" title="${h(i.t||'')}${p?' · s. '+p:''}">${covCell(i).replace('class="g kcov"','class="g kcov okkcov"')}<span class="okkb"><b>${h(i.t||'')}</b>${kok?`<small class="okks">${p?'s. '+p+(n?' / '+n:''):'Henüz açılmadı'}</small>${n?`<span class="prog"><i style="width:${y}%"></i></span>`:''}`:''}</span></div>`};
+    return `<div class="okkk" data-open="${h(i.id)}" title="${h(i.t||'')}${p?' · s. '+p:''}">${covCell(i).replace('class="g kcov"','class="g kcov okkcov"')}<span class="okkb"><b>${h(i.t||'')}</b>${kok&&(p>1||okSecim()==='wip')?`<small class="okks">${p?'s. '+p+(n?' / '+n:''):'Henüz açılmadı'}</small>${n?`<span class="prog"><i style="width:${y}%"></i></span>`:''}`:''}</span></div>`};
   const K=W.map(kart).join(''),hh=kkLs(okhK(),0);
   return `<section class="okk" data-bk="${bk}" style="--okkh:${hh?hh+'px':kok?'22vh':'17vh'}">${ust(`<small>${W.length} ${kok?'kitap':'kayıt'}</small>`)}<div class="okkiz"><div class="okkray">${K}<span class="okkcift" aria-hidden="true">${K}</span></div></div><i class="okkbk" title="Sürükleyerek boyunu değiştirin (çift tık: ilk boy)"></i></section>`}
 function okAkit(root){const ray=root.querySelector('.okkray'),iz=root.querySelector('.okkiz');if(!ray||!iz)return;const tek=ray.scrollWidth/2;if(tek>iz.clientWidth+4){ray.classList.add('akar');ray.style.setProperty('--sure',Math.max(18,tek/40)+'s')}else ray.querySelector('.okkcift')?.remove()}
@@ -5504,7 +5509,8 @@ CIZSONRA.push(kutKur);
 document.addEventListener('input',e=>{if(e.target.matches?.('.kkat .kkara'))kkSuz(e.target)});
 document.addEventListener('click',e=>{const t=e.target;const ok=t.closest?.('[data-kkok]');if(ok){e.preventDefault();e.stopPropagation();const id=ok.dataset.kkok,A=new Set(kkLs('ktp.kkacik',[]));let yol=false;{let c=V.cat;while(c){if(c===id)yol=true;c=S.cats.get(c)?.parent}}if(A.has(id))A.delete(id);else A.add(id);if(yol&&!A.has(id)){V.cat=S.cats.get(id)?.parent||null}kkYaz('ktp.kkacik',[...A]);render();return}
   const d=t.closest?.('[data-kkdar]');if(d){e.preventDefault();e.stopPropagation();kkYaz('ktp.kkdar',+d.dataset.kkdar);render();return}
-  const m=t.closest?.('[data-okkm]');if(m){e.preventDefault();e.stopPropagation();const R=m.getBoundingClientRect(),bk=m.closest('.okk')?.dataset.bk||'ok:kut',ad=okKok()?'Okuma köşesi':'Kapak şeridi';sagMenu(R.left,R.bottom+4,[['Düzenle',()=>bicimAc([bk])],[ad+'ni bu bölümde kapat',()=>{kkYaz(okGK(),0);render();toast(ad+' kapandı; sağ tık > Diğer işler ile yeniden açılır')}]]);return}
+  const m=t.closest?.('[data-okkm]');if(m){e.preventDefault();e.stopPropagation();const R=m.getBoundingClientRect(),bk=m.closest('.okk')?.dataset.bk||'ok:kut',ad=okKok()?'Okuma köşesi':'Kapak şeridi';sagMenu(R.left,R.bottom+4,[['Şeritte ne dönsün',()=>okSecMenu(R.left,R.bottom+4)],['Düzenle',()=>bicimAc([bk])],[ad+'ni bu bölümde kapat',()=>{kkYaz(okGK(),0);render();toast(ad+' kapandı; sağ tık > Diğer işler ile yeniden açılır')}]]);return}
+  const os=t.closest?.('[data-okksec]');if(os){e.preventDefault();e.stopPropagation();const R=os.getBoundingClientRect();okSecMenu(R.left,R.bottom+3);return}
   const ka=t.closest?.('[data-okkat]');if(ka){e.preventDefault();e.stopPropagation();kkYaz(okKK(),kkLs(okKK(),0)===1?0:1);render();return}},true);
 /* sütun genişliği ve köşe boyu kenardan */
 document.addEventListener('pointerdown',e=>{const g=e.target.closest?.('.kkat .kkgen, .okk .okkbk');if(!g||e.button)return;e.preventDefault();const yan=g.classList.contains('kkgen'),el=g.parentElement,R=ezR(el),x0=e.clientX,y0=e.clientY;let son=null;g.setPointerCapture(e.pointerId);
@@ -8252,7 +8258,7 @@ document.addEventListener('pointerdown',e=>{if(e.button||e.pointerType==='touch'
    kay=>{setTimeout(()=>{kaIs=0},60);if(son==null)return;okTikYut();const an=okk?okhK():kpwK(),on=kkLs(an,0);if(!kay){const q=okk||ul,p=okk?'--okkh':'--kpw';esk?q.style.setProperty(p,esk):q.style.removeProperty(p);return}kkYaz(an,son);if(!GSUS)geriEkle('Boyutlama',()=>{kkYaz(an,on);render()});bicimTazele()})},true);
 document.addEventListener('dragstart',e=>{if(kaIs){e.preventDefault();e.stopImmediatePropagation()}},true);
 /* sağ tık: şeritte kendi menüsü, kart ve satırda kayıt menüsünün içinde */
-addEventListener('contextmenu',e=>{const o=e.target.closest?.('#main .okk .okkk[data-open]');if(!o||String(getSelection()).trim())return;const id=o.dataset.open;if(!S.items.has(id))return;e.preventDefault();e.stopImmediatePropagation();const bk=o.closest('.okk').dataset.bk;sagMenu(e.clientX,e.clientY,[['Aç',()=>openItem(id)],[kaAd()+(DHA[V.sec]?'lerin':'ların')+' şekli ve boyu',kaAc],['Şeridi düzenle',()=>bicimAc([bk])],'-',['Bilgilerini düzenle',()=>editItem(S.items.get(id))]])},true);
+addEventListener('contextmenu',e=>{const o=e.target.closest?.('#main .okk .okkk[data-open]');if(!o||String(getSelection()).trim())return;const id=o.dataset.open;if(!S.items.has(id))return;e.preventDefault();e.stopImmediatePropagation();const bk=o.closest('.okk').dataset.bk;sagMenu(e.clientX,e.clientY,[['Aç',()=>openItem(id)],[kaAd()+(DHA[V.sec]?'lerin':'ların')+' şekli ve boyu',kaAc],['Şeritte ne dönsün',()=>okSecMenu(e.clientX,e.clientY)],['Şeridi düzenle',()=>bicimAc([bk])],'-',['Bilgilerini düzenle',()=>editItem(S.items.get(id))]])},true);
 
 /* DIŞARIDAN FİLM ARAMA (kullanıcı, 24 Aralık: "buraya arama motoru konabilir mi dışardan film aramak için"): yalnız yazılan ad Wikidata'ya, seçilen filmin adı Vikipedi'ye sorulur */
 const FDIS=[['MUBI','https://www.google.com/search?q=site%3Amubi.com+{q}'],['IMDb','https://www.imdb.com/find/?q={q}'],['Letterboxd','https://letterboxd.com/search/{q}/'],['JustWatch','https://www.justwatch.com/tr/arama?q={q}'],['YouTube','https://www.youtube.com/results?search_query={q}+film'],['Google','https://www.google.com/search?q={q}+film']];
