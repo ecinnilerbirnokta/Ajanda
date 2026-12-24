@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-164">
+<meta name="ktp-surum" content="ktp-165">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -6118,8 +6118,8 @@ const drPop0=drPop;drPop=function(aid){drPop0(aid);try{const a=drFind(aid);if(!a
    z: ekranı tam kaplayan boya göre büyüklük; u, v: ekranın ortasına gelen nokta (kırpılmış fotoğrafta 0-1); kap: boşluk kalmasın; kr: kırpma [x, y, en, boy] 0-1; o: görünen kısmın ortalama rengi (okunur yazı için).
    Ölçüler ekrana oranlıdır, pencere boyu değişince yeniden hesaplanır. Asıl fotoğrafa dokunulmaz. id tutmuyorsa (resim değişmişse) ayar geçmez. */
 const FON_ENB=3840;
-/* tek duvar kağıdı (kullanıcı 24 Aralık: "üst üste iki duvar kağıdı var"): fon ve ana alan resmi birlikte kayıtlıysa yalnız son eklenen görünür; ekranda yerleştirilen resim her zaman */
-const fonCfg=c0=>{const E=V.fonEd,c=E?{...c0,[E.alan]:E.st.id,[E.alan+'p']:E.st}:c0;if(!c.ki||!c.ai)return c;const o=((gorM().s||{})[V.sec])||{},z=x=>parseInt(String(x).slice(0,8),36)||0,ana=E?E.alan==='ai':!!o.ai!==!!o.ki?!!o.ai:z(c.ai)>z(c.ki);return ana?{...c,ki:'',kip:null}:{...c,ai:'',aip:null}};
+/* tek duvar kağıdı (kullanıcı 24 Aralık: "üst üste iki duvar kağıdı var"): fon ve ana alan resmi birlikte kayıtlıysa yalnız önceki görünür (kullanıcı: "önceki duvar kağıdını istemiştim"); yeni resim eklenince öteki alandaki zaten silinir; ekranda yerleştirilen resim her zaman */
+const fonCfg=c0=>{const E=V.fonEd,c=E?{...c0,[E.alan]:E.st.id,[E.alan+'p']:E.st}:c0;if(!c.ki||!c.ai)return c;const o=((gorM().s||{})[V.sec])||{},z=x=>parseInt(String(x).slice(0,8),36)||0,ana=E?E.alan==='ai':!!o.ai!==!!o.ki?!!o.ai:z(c.ai)<z(c.ki);return ana?{...c,ki:'',kip:null}:{...c,ai:'',aip:null}};
 const fonYer=(c,alan)=>{const p=c[alan+'p'];return c[alan]&&p&&p.id===c[alan]&&p.nw>0&&p.nh>0?p:null};
 /* kırpılmış fotoğrafın ekrandaki yeri (x,y,w,h) ve fotoğrafın bütününün yeri (X,Y,W,H) */
 function fonGeo(p,vw=innerWidth,vh=innerHeight){const [kx,ky,kw,kh]=p.kr||[0,0,1,1],cw=p.nw*kw,ch=p.nh*kh,s=Math.max(vw/cw,vh/ch)*(p.kap?Math.max(1,p.z):p.z),w=cw*s,h=ch*s;let x=vw/2-p.u*w,y=vh/2-p.v*h;
