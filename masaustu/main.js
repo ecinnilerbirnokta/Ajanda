@@ -85,6 +85,26 @@ function metaBul(html, ad) {
   for (const m of html.matchAll(/<meta\b[^>]*>/gi)) { const tag = m[0]; const k = (tag.match(/\b(?:property|name|itemprop)\s*=\s*["']([^"']+)["']/i) || [])[1]; if (k && k.toLowerCase() === ad) { const v = (tag.match(/\bcontent\s*=\s*"([^"]*)"/i) || tag.match(/\bcontent\s*=\s*'([^']*)'/i) || [])[1]; if (v) return coz(v) } }
   return '';
 }
+// Bağlantı denetimi: yalnız cevabın durumu ve vardığı adres okunur
+ipcMain.handle('denetle', async (e, u) => {
+  if (e.sender !== win?.webContents) return null;
+  try { if (!/^https?:$/.test(new URL(String(u)).protocol)) return null } catch { return null }
+  const { net } = require('electron'); const ac = new AbortController(); const zt = setTimeout(() => ac.abort(), 15000);
+  try { const r = await net.fetch(String(u), { headers: { 'user-agent': UA, 'accept-language': 'tr,en;q=0.8' }, signal: ac.signal, redirect: 'follow', credentials: 'omit' }); const o = { st: r.status, u: r.url || String(u) }; try { await r.body?.cancel() } catch { } return o } catch { return { st: 0 } } finally { clearTimeout(zt) }
+});
+// Sayfanın PDF kopyası: ayrı, kaydı tutulmayan bir oturumda görünmeyen pencerede açılır
+ipcMain.handle('sayfaPdf', async (e, u) => {
+  if (e.sender !== win?.webContents) return null;
+  try { if (!/^https?:$/.test(new URL(String(u)).protocol)) return null } catch { return null }
+  const w = new BrowserWindow({ show: false, width: 1200, height: 1600, webPreferences: { sandbox: true, contextIsolation: true, nodeIntegration: false, partition: 'kopya' } });
+  w.webContents.setAudioMuted(true); w.webContents.setWindowOpenHandler(() => ({ action: 'deny' })); w.webContents.session.setPermissionRequestHandler((a, b, izin) => izin(false));
+  const indirme = ev => ev.preventDefault(); w.webContents.session.on('will-download', indirme);
+  try {
+    await Promise.race([w.loadURL(String(u), { userAgent: UA }), new Promise((r, j) => setTimeout(() => j(new Error('zaman')), 40000))]);
+    await new Promise(r => setTimeout(r, 1500));
+    return new Uint8Array(await w.webContents.printToPDF({ printBackground: true, pageSize: 'A4' }));
+  } catch { return null } finally { w.webContents.session.off('will-download', indirme); w.destroy() }
+});
 ipcMain.handle('onizle', async (e, u) => {
   if (e.sender !== win?.webContents) return null;
   let url; try { url = new URL(String(u)); if (!/^https?:$/.test(url.protocol)) return null } catch { return null }
