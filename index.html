@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-111">
+<meta name="ktp-surum" content="ktp-112">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -762,6 +762,7 @@ html.sb-uzerinde *,html.sb-uzerinde{scrollbar-width:thin;scrollbar-color:transpa
 .anpal .anut,.anpal .ankl{min-height:0;height:26px;padding:0 7px;font-size:12px;border:1px solid #d8cab0;background:#fffdf8;color:#1d1d1b;border-radius:4px;cursor:pointer}.anpal .anut.on,.anpal .ankl.on{border-color:#3a2f20;background:#efe6d4}
 /* serbest Kapak'ta ızgara tutamakları kenar tutamağını örtüyor, boyutlamak yerine kutuyu taşıyordu */
 .kpt .bkk,.kpt[data-kpt="+"]>.kptk{display:none!important}
+.arap{width:350px;max-width:calc(100vw - 16px)}.arap .yzi{display:grid;gap:10px}.arsat{display:flex;align-items:center;gap:6px}.arsat input{flex:1;min-width:0;padding:0;margin:0}.arsat .sp{flex:1}.arsat output{width:26px;text-align:right;font-size:12.5px}
 /* Ekle kutusu: hep sonda, çerçevesiz, küçük artı; kutunun boyuna göre ölçeklenir */
 #main .kapak .tile.tekle{border:0!important;background:none!important;box-shadow:none!important;outline:0!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;opacity:.75!important;container-type:size;min-height:30px}
 #main .kapak .tile.tekle::before,#main .kapak .tile.tekle::after{content:none!important}
@@ -769,7 +770,7 @@ html.sb-uzerinde *,html.sb-uzerinde{scrollbar-width:thin;scrollbar-color:transpa
 #main .kapak .tile.tekle button.g{font-size:clamp(12px,26cqmin,32px)!important;line-height:1!important;min-height:0!important;border:0!important;background:none!important;box-shadow:none!important}
 /* ARALIK KURALI: kutular arası boşluk kutunun boyuna oranlı (--ara, araUygula ölçer) */
 #main .kapak .tiles,#main .akl:not(.kyuv):not(.serbest),#main .grid,#main .hifz,#main .eyc.dizin,#main .evk,#main .etpano,#main .pages{gap:var(--ara,8px)!important}
-.okkray{--okg:max(16px,calc((max(110px,var(--okkh,22vh)) - 92px)*.1));gap:var(--okg)!important}.okkb{width:calc(100% + var(--okg) - 4px)}
+.okkray{--okg:calc(8px + (max(110px,var(--okkh,22vh)) - 92px)*.05*var(--arf,1.5));gap:var(--okg)!important}.okkb{width:calc(100% + var(--okg) - 4px)}
 /* Arka plan fotoğrafını ekranda yerleştirme ve kırpma */
 .gtab button.gyer{grid-column:2/-1;justify-self:start}
 .fonsah{position:fixed;inset:0;z-index:4400;cursor:grab;touch-action:none}.fonsah.cek{cursor:grabbing}
@@ -4388,11 +4389,25 @@ document.addEventListener('keydown',e=>{if(V.sec!=='home'||e.target.closest?.('i
   else if(e.key==='Escape'&&V.ksec.size&&!document.querySelector('.bpan,.rks2,#sagMenu')){kpSecTemizle()}
   else if(V.ksec.size&&kpSerbest()&&['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();const {W,H}=kapakBoyut(),st=e.shiftKey?10:1,T=JSON.parse(JSON.stringify(kpTp()));for(const k of V.ksec){const r=T[k];if(!r)continue;if(e.key==='ArrowLeft')r.x=Math.max(0,r.x-st/W*100);if(e.key==='ArrowRight')r.x=Math.min(100-r.w,r.x+st/W*100);if(e.key==='ArrowUp')r.y=Math.max(0,r.y-st/H*100);if(e.key==='ArrowDown')r.y=Math.min(100-r.h,r.y+st/H*100);r.x=+r.x.toFixed(2);r.y=+r.y.toFixed(2)}kpTpYaz(T,1,'Oklarla taşıma');bicimTazele()}},true);
 /* ARALIK KURALI (kullanıcı: "aradaki mesafe daha küçük olabilir, boyutlandırırken iç içe girmesin, mesafe oranı boyuta göre uygulansın, bu her sayfada kural"):
-   araPx kutunun kısa kenarıyla orantılıdır (sık %3,5, orta %7, geniş %14). ittir: kenarı çekilen kutu (yahut grup) büyüyünce o yöndeki komşular aralık korunarak kayar; yer biterse sığacak kadar daralır; en küçük boya inince büyüme durur (false). */
-/* ⚙ > "Kutu araları": bütün programda tek ayar (localStorage ktp.arf): 1 sık, 2 orta, 4 geniş; oran her zaman kutunun boyuna göre */
-const ARAS=[[1,'Sık'],[2,'Orta'],[4,'Geniş']];let ARF=+localStorage.getItem('ktp.arf')||1;document.documentElement.style.setProperty('--arf',ARF);
+   araPx kutunun kısa kenarıyla orantılıdır (Kutu araları ayarı ARF ile). ittir: kenarı çekilen kutu (yahut grup) büyüyünce o yöndeki komşular aralık korunarak kayar; yer biterse sığacak kadar daralır; en küçük boya inince büyüme durur (false). */
+/* ⚙ > "Kutu araları" (kullanıcı: "çok az daha ferah olabilir", "bunları ben ayarlasam sonra sabitlesek"): bütün programda tek kaydırıcı, 0-8, ilk hal 1.5. Kayıt meta 'aralik' {f} (Chrome ve masaüstü aynı değeri görür); localStorage ktp.arf açılışta hemen uygulansın diye. */
+const ARF0=1.5;let ARF=(x=>Number.isFinite(x)?x:ARF0)(parseFloat(localStorage.getItem('ktp.arf2')));document.documentElement.style.setProperty('--arf',ARF);
 const araPx=(w,h)=>Math.max(2+ARF,Math.min(8*ARF,Math.min(w,h)*.035*ARF));
-function araMenu(x,y){sagMenu(x,y,ARAS.map(([v,ad])=>[(v===ARF?'✓ ':'')+ad,()=>{ARF=v;localStorage.setItem('ktp.arf',v);document.documentElement.style.setProperty('--arf',v);araUygula();toast('Kutu araları: '+ad.toLocaleLowerCase('tr'))}]))}window.araMenu=araMenu;
+function araKoy(v){ARF=v;document.documentElement.style.setProperty('--arf',v);araUygula()}
+function araYaz(){localStorage.setItem('ktp.arf2',ARF);sessizMeta('aralik',{f:ARF})}
+function araAl(){const f=meta('aralik').f;if(typeof f==='number'&&f!==ARF&&!document.getElementById('araPen')){localStorage.setItem('ktp.arf2',f);araKoy(f)}}
+function araMenu(){document.getElementById('araPen')?.remove();const ilk=ARF,W=document.createElement('div');W.id='araPen';W.className='yzp arap';
+  W.innerHTML=`<div class="yzh"><b>Kutu araları</b><span class="sp"></span><button type="button" class="yzb" data-ar="vaz" title="Vazgeç (Esc)" aria-label="Vazgeç">✕</button></div><div class="yzi">
+    <div class="arsat"><button type="button" class="btg" data-ar="-" title="Sıklaştır" aria-label="Sıklaştır">−</button><input type="range" min="0" max="8" step="0.1" aria-label="Kutu araları"><button type="button" class="btg" data-ar="+" title="Aç" aria-label="Aç">+</button><output></output></div>
+    <div class="arsat"><button type="button" class="btg" data-ar="ilk">İlk hali</button><button type="button" class="btg" data-ar="elle" title="Bu sayfada elle taşıdığınız kutuları da bu aralıkla dizer">Elle dizilenlere uygula</button><span class="sp"></span><button type="button" class="btg on" data-ar="sab">Sabitle</button></div></div>`;
+  document.body.appendChild(W);const r=W.querySelector('input'),o=W.querySelector('output'),elle=W.querySelector('[data-ar=elle]');
+  const yaz=()=>{r.value=ARF;o.textContent=Math.round(ARF/8*100);elle.hidden=!(V.sec==='home'?kpSerbest():document.querySelector('#main .akl.serbest'))};
+  const koy=v=>{araKoy(+Math.max(0,Math.min(8,v)).toFixed(1));yaz()};yaz();
+  const kapa=()=>{W.remove();removeEventListener('keydown',tus,true);removeEventListener('hashchange',gec)},gec=()=>setTimeout(yaz,300);
+  const tus=e=>{if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();koy(ilk);kapa()}};addEventListener('keydown',tus,true);addEventListener('hashchange',gec);
+  r.addEventListener('input',()=>koy(+r.value));
+  W.addEventListener('click',e=>{const k=e.target.closest('[data-ar]')?.dataset.ar;if(!k)return;if(k==='-'||k==='+')koy(ARF+(k==='+'?.2:-.2));else if(k==='ilk')koy(ARF0);else if(k==='elle')V.sec==='home'?kpSik():aklSik();else if(k==='vaz'){koy(ilk);kapa()}else{araYaz();kapa();toast('Kutu araları sabitlendi')}});
+  yuzen(W,'ara',{left:Math.max(8,innerWidth-380)+'px',top:'60px'})}window.araMenu=araMenu;
 /* T0: ilk yerler, T: kim taşınmış hali (komşular burada değişir). o: {ks: ekrandaki anahtarlar, kx,ky: birim başına px, W,H: sınır px, mw,mh: en küçük px, engel: [sabit kutular], hs: basamak} */
 function ittir(T0,T,kim,o){const X={p:'x',s:'w',k:o.kx,U:o.W,m:o.mw},Y={p:'y',s:'h',k:o.ky,U:o.H,m:o.mh};
   const px=r=>({x:r.x*o.kx,y:r.y*o.ky,w:r.w*o.kx,h:r.h*o.ky}),bir=L=>{const x=Math.min(...L.map(r=>r.x)),y=Math.min(...L.map(r=>r.y));return {x,y,w:Math.max(...L.map(r=>r.x+r.w))-x,h:Math.max(...L.map(r=>r.y+r.h))-y}};
@@ -4852,7 +4867,7 @@ function araUygula(){const M=document.getElementById('main');if(!M)return;if(!ar
   M.querySelectorAll(ARA_IZ).forEach(g=>{araOlc(g);if(araRO&&!araGor.has(g)){araGor.add(g);araRO.observe(g)}})}
 function kgwUygula(){const M=document.getElementById('main');if(!M)return;const w=kkLs(kgwK(),0);M.querySelectorAll('.grid').forEach(g=>{if(w)g.style.setProperty('grid-template-columns',`repeat(auto-fill,minmax(${w}px,1fr))`,'important');else g.style.removeProperty('grid-template-columns')});
   const bar=M.querySelector('.lvbar');if(bar&&M.querySelector('.grid')&&!bar.querySelector('.pm')){bar.insertAdjacentHTML('beforeend','<span class="pm lvpm" title="Kartların boyu"><small>Boyut</small><button type="button" data-pm="kgw:-" title="Küçült">−</button><button type="button" data-pm="kgw:+" title="Büyüt">+</button></span>')}}
-CIZSONRA.push(kgwUygula,araUygula);
+CIZSONRA.push(kgwUygula,araAl,araUygula);
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-pm]');if(!b)return;e.preventDefault();e.stopPropagation();const [n,y]=b.dataset.pm.split(':'),art=y==='+'?1:-1;
   if(n==='okk'){const el=b.closest('.okk'),h0=kkLs(okhK(),0)||el.getBoundingClientRect().height;const v=Math.round(Math.max(110,Math.min(innerHeight*.6,h0+art*24)));kkYaz(okhK(),v);el.style.setProperty('--okkh',v+'px')}
   else if(n==='kyb'){const v=Math.max(48,Math.min(200,kkLs('ktp.kyb2',80)+art*16));kkYaz('ktp.kyb2',v);b.closest('.kyuv')?.style.setProperty('--kyb',v+'px')}
