@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-131">
+<meta name="ktp-surum" content="ktp-132">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -1084,7 +1084,7 @@ header.top .hgeri{background:transparent;color:inherit;border:1px solid rgba(255
 .eyc.sade{flex:1 1 auto;min-width:0;height:auto!important;min-height:0!important;margin:0!important;max-width:820px;cursor:text}
 .eyc.sade>.eyl{position:static!important;width:auto!important;height:100%!important;max-height:none!important;border:0!important;overflow:visible!important;background:transparent!important;box-shadow:none!important;border-radius:0!important}
 #main .eyc.sade>.eyl>.eyh{background:transparent!important;color:inherit!important;cursor:default;padding:0 0 10px;touch-action:auto;border:0!important;flex-wrap:nowrap}#main .eyc.sade .eyh b{font-size:24px;line-height:1.25;color:inherit!important}.eyc.sade .eyh .eyd{font-size:13.5px;order:0}.eyc.sade .katok,.eyc.sade .kpk,.eyc.sade .eyay,.eyc.sade .eyt>.eyx:not([data-tdgc]),.eyc.sade .eyek[data-sycbas]{display:none!important}
-.eyc.sade .eyb{overflow:visible!important;padding:0 0 40px!important;zoom:1!important}.eyc.sade .eyt{padding:9px 8px 9px 4px;font-size:15.5px;align-items:flex-start;border-radius:3px}.eyc.sade .eyt:hover{background:rgba(0,0,0,.035)}.eyc.sade .eyt.sdsec{background:rgba(0,0,0,.07)}.eyc.sade .eyt .tt:focus{background:transparent}.eyc.sade .eyt>input[type=checkbox]{width:18px;height:18px;margin-top:0}
+.eyc.sade .eyb{overflow:visible!important;padding:0 0 40px!important;zoom:1!important}.eyc.sade .eyt{padding:9px 8px 9px 4px;font-size:15.5px;align-items:flex-start;border-radius:3px}.eyc.sade .eyt:hover{background:rgba(0,0,0,.035)}.eyc.sade .eyt.sdsec{background:rgba(0,0,0,.07)}.eyc .eyt.eysecili{background:color-mix(in srgb,var(--acc,#b3261e) 13%,transparent)!important;outline:1px solid color-mix(in srgb,var(--acc,#b3261e) 45%,transparent);outline-offset:-1px}.eyc.sade .eyt .tt:focus{background:transparent}.eyc.sade .eyt>input[type=checkbox]{width:18px;height:18px;margin-top:0}
 .eyc.sade .eyadd{margin-top:10px;padding:8px 10px;border:1px solid var(--line);border-radius:3px;background:rgba(255,255,255,.28)}.eyc.sade .eyadd:focus-within{border-color:currentColor}.eyc.sade .eyadd .eyck{border:0!important;background:none!important;width:18px;height:auto}.eyc.sade .eyadd .eyck::before{content:'+';font-size:19px;line-height:1;opacity:.7}.eyc.sade .eyadd input{font-size:15.5px}.eyc.sade .tdon{margin-top:14px}
 .sdp{flex:none;width:310px;align-self:flex-start;position:sticky;top:calc(var(--hdh,48px) + 8px);max-height:calc(100vh - var(--hdh,48px) - 24px);overflow:auto;box-sizing:border-box;padding:12px 14px;background:#fffdf8;color:#1d1d1b;border:1px solid #d5c6a5;border-radius:3px;font-size:14px;color-scheme:light;--mut:#5d5545;--ink:#1d1d1b;--line:#e2d6bb}
 .sdu{display:flex;align-items:flex-start;gap:8px}.sdu>input{width:18px;height:18px;margin:4px 0 0;flex:none}#main .sdp textarea{resize:none;border:0;background:transparent;color:inherit;box-shadow:none;font:inherit;padding:2px;width:100%;min-height:0;box-sizing:border-box}#main .sdp .sdu textarea{font-size:16.5px;font-weight:600;flex:1;min-width:0}
@@ -5036,7 +5036,7 @@ function secHepsi(){return [...[...(V.ksec||[])].map(x=>'t:'+x),...V.xsec]}
 function xsecHedef(t){return t.closest?.('.kapak .kpar[data-par]')||t.closest?.('.eyc .eyl[data-eyl]')}
 document.addEventListener('click',e=>{if(!(e.ctrlKey||e.metaKey||e.shiftKey))return;const t=e.target;if(t.closest?.('input,textarea,select,[contenteditable],[data-rid],.kapak .tile[data-tk],.kpt,.uc3,#main .aklt'))return;const b=xsecHedef(t);if(!b)return;
   e.preventDefault();e.stopPropagation();const k=xsecKey(b);V.xsec.has(k)?V.xsec.delete(k):V.xsec.add(k);xsecBoya();if(document.querySelector('.bpan')&&V.xsec.size)bicimAc(secHepsi());toast(secHepsi().length+' öğe seçili; ⋯ > Düzenle hepsini birden biçimlendirir (Esc bırakır)')},true);
-addEventListener('keydown',e=>{if(e.target.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('#ovr .pane,#ovr form'))return;
+addEventListener('keydown',e=>{if(eyTus(e))return;if(e.target.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('#ovr .pane,#ovr form'))return;
   if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='a'){
     if(V.sec==='eylem'&&document.querySelector('.eyc .eyl[data-eyl]')){e.preventDefault();e.stopImmediatePropagation();V.xsec=new Set([...document.querySelectorAll('.eyc .eyl[data-eyl]')].map(xsecKey));xsecBoya();toast(V.xsec.size+' liste seçildi; ⋯ > Düzenle hepsini birden biçimlendirir')}
     else if(V.sec==='home'){setTimeout(()=>{V.xsec=new Set([...document.querySelectorAll('.kapak .kpar[data-par]')].map(xsecKey));xsecBoya();toast(secHepsi().length+' öğe seçildi (klasörler ve kutular); ⋯ > Düzenle hepsini birden biçimlendirir')},0)}}
@@ -6611,7 +6611,7 @@ document.addEventListener('keydown',async e=>{const x=e.target,L=x.closest?.('.a
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-altac],[data-alts],[data-eyis],[data-sycbas],[data-rap],[data-sycsec]');if(!b)return;e.preventDefault();e.stopPropagation();const D=b.dataset,R=b.getBoundingClientRect();
   if(D.altac){V.altA.has(D.altac)?V.altA.delete(D.altac):V.altA.add(D.altac);render()}else if(D.alts)altIs(b.closest('.altl').dataset.altl,'Alt iş silme',t=>{t.alt=t.alt.filter(a=>a.i!==D.alts)});
   else if(D.eyis)isMenu(D.eyis,R.left,R.bottom+3);else if(D.sycbas)sycBas(D.sycbas);else if(D.rap!==undefined)rapAc(D.rap);else sycSec(R.left,R.bottom+4)},true);
-addEventListener('contextmenu',e=>{const r=e.target.closest?.('.eyc .eyt[data-eyid]');if(!r||String(getSelection()).trim())return;e.preventDefault();e.stopImmediatePropagation();isMenu(r.dataset.eyid,e.clientX,e.clientY)},true);
+addEventListener('contextmenu',e=>{const r=e.target.closest?.('.eyc .eyt[data-eyid]');if(!r||String(getSelection()).trim())return;e.preventDefault();e.stopImmediatePropagation();if(eySecili(r))return eyTopMenu(e.clientX,e.clientY);eyBos();isMenu(r.dataset.eyid,e.clientX,e.clientY)},true);
 async function isYaz(id,ad,fn){const t=S.items.get(id);if(!t)return;const y=kop(t);y.f=y.f||{};fn(y);await kayitli(ad,()=>saveItem(y));render()}
 function isMenu(id,x,y){const t=S.items.get(id);if(!t)return;const f=t.f||{},E=[
     ['Öncelik',()=>digerAc(x,y,[1,2,3,0].map(n=>[(+f.on||0)===n?'✓ '+(n?ONC[n][1]:'Öncelik yok'):n?ONC[n][1]:'Öncelik yok',()=>isYaz(id,'Öncelik',t=>{if(n)t.f.on=n;else delete t.f.on})]))],['Çalışmayı başlat',()=>sycBas(id)]];
@@ -6702,7 +6702,7 @@ function tdYer(i){const f=i.f||{},L=eyL(),ad=k=>L.find(l=>l.id===k||l.tur===k)?.
 function tdAkil(l){const t=today(),B=x=>!x.done||x.doneAt===t,sat=(i,o)=>({i,dn:!!i.done,d:t,yb:1,...o}),c=(a,b)=>(a.i.c||0)-(b.i.c||0),A=tdIs(),N=A.filter(i=>!i.f?.tekrar);
   if(l.ak==='onem')return A.filter(i=>i.f?.onem&&(i.f.tekrar||B(i))).map(i=>i.f.tekrar?sat(i,{dn:!!i.dd?.[t],rec:1,yer:tdYer(i)[1]}):sat(i,{yer:tdYer(i)[1]})).sort(c);
   if(l.ak==='plan'){const hs=addD(hafB(t),6);return N.filter(i=>B(i)&&(i.f?.sontar||i.f?.tarih>=t)).map(i=>{const d=[i.f.sontar,i.f.tarih>=t?i.f.tarih:''].filter(Boolean).sort()[0],n=gunF(t,d);return sat(i,{pd:d,g:n<0?'Gecikmiş':n===0?'Bugün':n===1?'Yarın':d<=hs?'Bu hafta':d<=addD(hs,7)?'Gelecek hafta':'Daha sonra',yer:d===i.f.sontar?tdYer(i)[1]:'',ta:d!==i.f.sontar&&n>1?tdKisa(d):''})}).sort((a,b)=>tr(a.pd,b.pd)||c(a,b))}
-  if(l.ak==='biten')return N.filter(i=>i.done).sort((a,b)=>tr(b.doneAt||'',a.doneAt||'')||c(b,a)).slice(0,300).map(i=>sat(i,{g:!i.doneAt?'Daha önce':i.doneAt===t?'Bugün':i.doneAt===addD(t,-1)?'Dün':fmtD(i.doneAt)}));
+  if(l.ak==='biten')return N.filter(i=>i.done).sort((a,b)=>tr(b.doneAt||'',a.doneAt||'')||(b.c||0)-(a.c||0)).slice(0,300).map(i=>sat(i,{g:!i.doneAt?'Daha önce':i.doneAt===t?'Bugün':i.doneAt===addD(t,-1)?'Dün':fmtD(i.doneAt)}));
   return N.filter(B).map(i=>{const [n,g]=tdYer(i);return sat(i,{n,g})}).sort((a,b)=>a.n-b.n||c(a,b))}
 const TDSR=[['','Elle (sürükleyerek)'],['yildiz','Önemliler önce'],['on','Önceliğe göre'],['son','Son tarihe göre'],['ad','Ada göre']];
 {const _i=eyIsler;eyIsler=function(l,dn){if(l.tur==='akil')return tdAkil(l);const R=_i(l,dn);if(l.tur==='gun')for(const x of R)if(!x.rec&&x.i.f?.tarih!==dn.d){x.yb=1;x.yer=tdYer(x.i)[1];x.gc=x.i.f?.sontar!==dn.d}
@@ -7032,6 +7032,62 @@ function filmIzCiz(x){const B=$('#filmZ');if(!B)return;const ad=$('#f_t')?.value
 document.addEventListener('input',e=>{if(e.target.id==='f_t'&&FORM?.s?.k==='film')filmIzCiz(null)});
 addEventListener('click',e=>{const b=e.target.closest?.('[data-izle],[data-izal],#bulk');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(b.id==='bulk')return ytDlg(V.sec);if(b.dataset.izal){$('#f_izle').value=b.dataset.izal;return}const u=izlU(S.items.get(b.dataset.izle));if(!u)return;if(ytId(u))ytOpen(u,b.dataset.izle);else window.open(u,'_blank','noopener')},true);
 /*EK8-SON*/
+/*EK9-BAS*/
+/* EK9: kullanıcı (24 Aralık): "kutuları seç boyutlandır taşı vs tüm klasörlerde aynı sistemle çalışmalı". Eylem satırları da öteki kayıtlar gibi topluca seçilir: Ctrl+tık, Shift+tık, Ctrl+A; altta aynı çubuk. Aynı iş birkaç listede görünebildiği için anahtar liste|iş çiftidir. */
+V.eySec=V.eySec||new Set();
+let EYSON=null;
+const eyAnah=r=>(r.closest('.eyl')?.dataset.eyl||'')+'|'+r.dataset.eyid;
+const eySecR=()=>[...document.querySelectorAll('.eyc .eyt[data-eyid]')].filter(r=>V.eySec.has(eyAnah(r)));
+const eyIdler=()=>[...new Set(eySecR().map(r=>r.dataset.eyid))];
+const eySecili=r=>V.eySec.size>1&&V.eySec.has(eyAnah(r));
+function eySecBoya(){const T=V.sec==='eylem'?[...document.querySelectorAll('.eyc .eyt[data-eyid]')]:[],var_=new Set(T.map(eyAnah));for(const k of [...V.eySec])if(!var_.has(k))V.eySec.delete(k);
+  for(const r of T){const v=V.eySec.has(eyAnah(r));if(r.classList.contains('eysecili')!==v)r.classList.toggle('eysecili',v)}
+  let b=document.getElementById('eybar');const R=eySecR(),n=eyIdler().length;if(!n){b?.remove();return}
+  if(!b){b=document.createElement('div');b.id='eybar';b.className='selbar';document.body.append(b)}
+  const dn=R.every(r=>r.querySelector('[data-tk]')?.checked),hn=`<b>${n} seçili</b><button type="button" data-eb="hepsi">Tümünü seç</button><button type="button" data-eb="tik">${dn?'Tiki kaldır':'Tikle'}</button><button type="button" data-eb="tasi">Taşı</button><button type="button" data-eb="onem">${eyOnemli()?'Önemli işaretini kaldır':'Önemli yap'}</button><button type="button" data-eb="sil">Sil</button><button type="button" data-eb="bos" title="Seçimi kaldır (Esc)" aria-label="Seçimi kaldır">×</button>`;
+  if(b._h!==hn){b._h=hn;b.innerHTML=hn}}
+const eyOnemli=()=>eyIdler().every(id=>S.items.get(id)?.f?.onem);
+function eyBos(){if(V.eySec.size){V.eySec.clear();eySecBoya()}}
+function eyHepsi(kutu){const L=kutu?eyRowlar(kutu):[];if(!L.length)return false;V.eySec=new Set([...V.eySec,...L.map(eyAnah)]);eySecBoya();return true}
+/* tekrarlayan işin kendi satırı toplu taşınmaz, silinmez: silmek bütün günlerini götürürdü */
+const eyAyir=ids=>{const a=ids.filter(id=>!S.items.get(id)?.f?.tekrar);return [a,ids.length-a.length]};
+const eyAtla=n=>n?'; '+n+' tekrarlayan iş yerinde kaldı':'';
+async function eyTopTik(){const R=eySecR(),dn=R.every(r=>r.querySelector('[data-tk]')?.checked),G=new Map();for(const r of R){const c=r.querySelector('[data-tk]');if(c&&c.checked===dn)G.set(c.dataset.tk+'|'+c.dataset.d,[c.dataset.tk,c.dataset.d])}
+  await kayitli(dn?'Tikleri kaldırma':'Tikleme',async()=>{for(const [id,d] of G.values())await toggleTask(id,d,!dn)});eyBos();render();toastG(G.size+(dn?' işin tiki kaldırıldı':' iş tiklendi'))}
+async function eyTopOnem(){const ids=eyIdler(),v=eyOnemli();await kayitli('Önemli işareti',async()=>{for(const id of ids){const y=kop(S.items.get(id));y.f=y.f||{};if(v)delete y.f.onem;else y.f.onem=1;await saveItem(y)}});render()}
+function eyTopSil(){const [a,n]=eyAyir(eyIdler());if(!a.length)return toast('Tekrarlayan işler tek tek silinir');eyBos();if(V.eyDet&&a.includes(V.eyDet.id))sdKapa();copaAt(a).then(()=>{if(n)toast(a.length+' iş silindi'+eyAtla(n))})}
+const eyYaz=(i,l,dn)=>{const td=tdBirak(l,i);if(td)return td;const y=kop(i);y.f=y.f||{};for(const k of ['liste','donem','tarih'])delete y.f[k];Object.assign(y.f,eyYeniAlan(l,dn));return y};
+async function eyTopTasi(l){if(l.tur!=='akil'&&EYOZ.includes(l.tur))return toast('İşler bu listeye taşınamaz');const [a,n]=eyAyir(eyIdler());if(!a.length)return toast('Tekrarlayan iş kendi listesinde kalır');const dn=eyDonem({...l,id:'_'});
+  await kayitli('Taşıma',async()=>{for(const id of a)await saveItem(eyYaz(S.items.get(id),l,dn))});eyBos();render();toastG(`${a.length} iş "${l.ad}" listesine taşındı`+eyAtla(n))}
+const eyTopTasiMenu=(x,y)=>digerAc(x,y,eyL().filter(l=>['gun','hafta','ay','yil','liste'].includes(l.tur)).map(l=>[l.ad,()=>eyTopTasi(l)]));
+function eyTopMenu(x,y){const n=' ('+eyIdler().length+')',dn=eySecR().every(r=>r.querySelector('[data-tk]')?.checked);
+  sagMenu(x,y,[[(dn?'Tiki kaldır':'Tikle')+n,eyTopTik],[(eyOnemli()?'Önemli işaretini kaldır':'Önemli yap')+n,eyTopOnem],'-',['Çoğalt'+n,()=>{const ids=eyIdler();eyBos();kayitCogalt(ids)}],['Taşı'+n,()=>eyTopTasiMenu(x,y)],'-',['Sil'+n,eyTopSil]])}
+document.addEventListener('click',e=>{const b=e.target.closest?.('#eybar [data-eb]');if(!b)return;const k=b.dataset.eb,R=b.getBoundingClientRect();
+  if(k==='hepsi'){for(const q of new Set(eySecR().map(r=>r.closest('.eyl'))))eyHepsi(q)}else if(k==='bos')eyBos();else if(k==='tik')eyTopTik();else if(k==='onem')eyTopOnem();else if(k==='sil')eyTopSil();else if(k==='tasi')eyTopTasiMenu(R.left,R.top-8)});
+/* Ctrl/Shift ile basınca yazı imleci konmaz, satır seçilir */
+const eyDokun=e=>(e.ctrlKey||e.metaKey||e.shiftKey)&&!e.button&&!e.target.closest?.('input,button,a,.altl')?e.target.closest?.('.eyc .eyt[data-eyid]'):null;
+addEventListener('mousedown',e=>{EYSON=e.target.closest?.('.eyc .eyl[data-eyl]')&&!e.target.closest('.eyh')?e.target.closest('.eyl').dataset.eyl:null;const r=eyDokun(e);if(!r)return;if(e.shiftKey&&r.contains(document.activeElement))return;e.preventDefault()},true);
+addEventListener('click',e=>{const t=e.target;if(V.sec!=='eylem')return;const r=eyDokun(e);
+  if(r){if(e.shiftKey&&!V.eySec.size&&r.contains(document.activeElement))return;e.preventDefault();e.stopImmediatePropagation();document.activeElement?.blur?.();const k=eyAnah(r);
+    if(e.shiftKey){const L=eyRowlar(r.closest('.eyl')).map(eyAnah),z=L.indexOf(k);let a=L.indexOf(V.eyCur);if(a<0)a=z;for(let n=Math.min(a,z);n<=Math.max(a,z);n++)V.eySec.add(L[n])}else{V.eySec.has(k)?V.eySec.delete(k):V.eySec.add(k);V.eyCur=k}
+    return eySecBoya()}
+  const s=t.closest?.('.eyc .eyt[data-eyid]');if(s)V.eyCur=eyAnah(s);if(V.eySec.size&&t.closest?.('#main')&&!t.closest('.uc3,.eytut,[data-tk],[data-tdyld]'))eyBos()},true);
+/* Ctrl+A: satırda yazarken önce yazıyı, ikinci basışta bütün satırları seçer. Tek listede açık liste, yan yana düzende son dokunulan liste */
+function eyTus(e){if(V.sec!=='eylem')return false;const t=e.target,ed=t.closest?.('.eyc [data-eyed]'),ek=t.closest?.('.eyadd input'),dur=()=>{e.preventDefault();e.stopImmediatePropagation();return true};
+  if(!ed&&t.closest?.('input:not([type=checkbox]),textarea,select,[contenteditable]')&&!(ek&&!ek.value))return false;if(document.getElementById('sagMenu')||OV.innerHTML)return false;
+  if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='a'){const s=getSelection();if(ed&&ed.textContent&&String(s)!==ed.textContent)return false;
+    const q=ed||ek?t.closest('.eyl'):eySade()?document.querySelector('.eyc.sade .eyl'):[...document.querySelectorAll('.eyc .eyl[data-eyl]')].find(x=>x.dataset.eyl===(eySecR()[0]?.closest('.eyl').dataset.eyl||EYSON));if(!q||!eyRowlar(q).length)return !!(eySade()&&dur());s.removeAllRanges();document.activeElement?.blur?.();eyHepsi(q);return dur()}
+  if(ed||ek||!V.eySec.size)return false;if(e.key==='Escape'){eyBos();return dur()}if(e.key==='Delete'){eyTopSil();return dur()}if(e.key===' '&&!t.closest?.('button,input,a')){eyTopTik();return dur()}return false}
+/* seçililerden biri sürüklenince hepsi birlikte gider */
+addEventListener('drop',async e=>{if(!EYSUR||V.eySec.size<2)return;const id=EYSUR;if(!eyIdler().includes(id)||!document.querySelector('.eyt.eysur.eysecili'))return;const g=e.target.closest?.('.eyidx .eyi[data-eyi]'),r=e.target.closest?.('.eyc .eyt[data-eyid],.eyc .eyadd');if(!g&&!r)return;
+  e.preventDefault();e.stopImmediatePropagation();EYSUR=null;document.querySelectorAll('.eyhedef,.eysur,.sduz').forEach(x=>x.classList.remove('eyhedef','eysur','sduz'));
+  const box=r?.closest('.eyl'),l=eyL().find(x=>x.id===(g?g.dataset.eyi:box?.dataset.eyl));if(!l)return;if(g)return eyTopTasi(l);const ids=eyIdler();if(r.dataset.eyid&&ids.includes(r.dataset.eyid))return;
+  const R=eyRowlar(box),evde=new Set(R.map(x=>x.dataset.eyid)),K=R.filter(x=>!ids.includes(x.dataset.eyid)),A=ids.filter(q=>evde.has(q)||!S.items.get(q)?.f?.tekrar);if(!A.length)return toast('Tekrarlayan iş kendi listesinde kalır');let a,z;
+  if(r.classList.contains('eyadd')){a=Math.max(Date.now(),+K[K.length-1]?.dataset.c||0);z=a+(A.length+1)*1000}else{z=+r.dataset.c;const p=K[K.indexOf(r)-1];a=p?+p.dataset.c:z-1000*(A.length+1)}
+  if(EYOZ.includes(l.tur)&&A.some(q=>!evde.has(q)))return toast('İşler bu listeye taşınamaz');const dn=eyDonem(l);
+  await kayitli('Taşıma',async()=>{for(let n=0;n<A.length;n++){const i=S.items.get(A[n]);await saveItem({...(evde.has(i.id)?kop(i):eyYaz(i,l,dn)),c:a+(z-a)*(n+1)/(A.length+1)})}});eyBos();render();toastG(A.length+' iş taşındı'+eyAtla(ids.length-A.length))},true);
+CIZSONRA.push(()=>{if(V.eySec.size||document.getElementById('eybar'))eySecBoya()});
+/*EK9-SON*/
 /*EK-SON*/
 const k0=location.hash.slice(1);if(SM[k0])V.sec=k0;
 boot();
