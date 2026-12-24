@@ -7,5 +7,6 @@ Elle: `cd deneme && npm install && npx playwright install chromium && node calis
 - `bolum.js`: her bölümde ve her klasör çeşidinde ekle, düzenle, taşı, sil, geri al, kapat, yeniden aç
 - `kayit.js`: bozuk, boş, kayıp dosya; yedek ve geri dönüş; ikinci kopya; aynı kaydın iki yerde değişmesi
 - `bag.js`: ad değişince bağların korunması, aynı adlı kayıtlar
+- `calar.js`: dakikalı satırlar, benzer kayıtlar, kendiliğinden dolan listeler
 
 Yeni bölüm yahut klasör çeşidi eklenince `bolum.js` onu listeden kendiliğinden bulur.
