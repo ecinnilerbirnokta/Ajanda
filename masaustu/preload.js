@@ -6,6 +6,11 @@ contextBridge.exposeInMainWorld('ajandaMasaustu', {
   pasif: () => ipcRenderer.send('pasif'),
   aktif: () => ipcRenderer.send('aktifIste'),
   fare: ac => ipcRenderer.send('fare', !!ac),
+  ac: a => ipcRenderer.invoke('disAc', a, 'ac'),
+  birlikte: a => ipcRenderer.invoke('disAc', a, 'birlikte'),
+  goster: a => ipcRenderer.invoke('disAc', a, 'goster'),
+  pdf: o => ipcRenderer.invoke('pdf', o),
+  pdfHtml: t => ipcRenderer.invoke('pdfHtml', String(t)),
   onizle: u => ipcRenderer.invoke('onizle', String(u)),
 });
 ipcRenderer.on('mod', (e, m) => { try { document.documentElement.dataset.masaustu = m } catch { } });

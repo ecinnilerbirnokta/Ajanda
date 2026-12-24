@@ -44,6 +44,25 @@ const ISLEM = {
   async rename(a, b) { const pa = yol(a), pb = yol(b); await fsp.mkdir(path.dirname(pb), { recursive: true }); await fsp.rename(pa, pb) },
 };
 ipcMain.handle('fs', (e, op, a, b) => { if (e.sender !== win?.webContents || !ISLEM[op]) throw new Error('İzin yok'); return ISLEM[op](a, b) });
+/* Dosyayı bilgisayardaki programda açma (Word, Excel, PDF programı, Paint). Yalnız kütüphane klasörünün içindeki belge ve ortam dosyaları açılır; çalıştırılabilir dosya açılmaz */
+const ACILIR = new Set('docx doc rtf odt dotx xlsx xls ods csv tsv pptx ppt odp ppsx pdf epub mobi azw3 djvu djv txt md json xml png jpg jpeg gif webp bmp tif tiff svg heic avif mp3 m4a aac wav ogg oga opus flac mp4 m4v webm mov mkv avi srt vtt zip rar 7z'.split(' '));
+ipcMain.handle('disAc', async (e, a, k) => {
+  if (e.sender !== win?.webContents) throw new Error('İzin yok');
+  const p = yol(a), st = await fsp.stat(p).catch(() => null);
+  if (!st) throw new Error('Dosya bulunamadı');
+  if (k === 'goster') { shell.showItemInFolder(p); return true }
+  if (!st.isFile() || !ACILIR.has(path.extname(p).slice(1).toLowerCase())) throw new Error('Bu tür dosya buradan açılmaz');
+  // "Birlikte aç" penceresi yolu tırnaksız ister; kabuk kullanılmadığı için yol komut olarak yorumlanmaz
+  if (k === 'birlikte' && process.platform === 'win32') { require('child_process').execFile('rundll32.exe', ['shell32.dll,OpenAs_RunDLL ' + p], { windowsVerbatimArguments: true }, () => { }); return true }
+  const h = await shell.openPath(p); if (h) throw new Error(h); return true;
+});
+/* PDF: Not yaz sayfaları ekrandaki kağıt olarak, öteki kayıtlar ayrı ve kapalı bir pencerede (betiksiz) basılır */
+ipcMain.handle('pdf', async e => { if (e.sender !== win?.webContents) throw new Error('İzin yok'); return new Uint8Array(await win.webContents.printToPDF({ printBackground: true, preferCSSPageSize: true })) });
+ipcMain.handle('pdfHtml', async (e, t) => {
+  if (e.sender !== win?.webContents) throw new Error('İzin yok');
+  const f = path.join(app.getPath('temp'), 'analecta-' + crypto.randomBytes(8).toString('hex') + '.html'), w = new BrowserWindow({ show: false, webPreferences: { sandbox: true, contextIsolation: true, javascript: false } });
+  try { await fsp.writeFile(f, String(t)); await w.loadFile(f); return new Uint8Array(await w.webContents.printToPDF({ printBackground: true, pageSize: 'A4' })) } finally { w.destroy(); await fsp.rm(f, { force: true }).catch(() => { }) }
+});
 ipcMain.handle('rootName', e => e.sender === win?.webContents && cfg.kok ? path.basename(cfg.kok) : null);
 ipcMain.handle('pickRoot', async e => { if (e.sender !== win?.webContents) return null; return klasorSec() });
 ipcMain.on('pasif', e => { if (e.sender === win?.webContents) pasif() });
@@ -120,9 +139,16 @@ function anaPencere() {
   win = new BrowserWindow({
     x: a.x, y: a.y, width: a.width, height: a.height, frame: false, show: false, resizable: false, movable: false, minimizable: true, maximizable: false,
     skipTaskbar: true, focusable: false, backgroundColor: '#ece1cf', icon: IKON, title: AD(),
-    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: false },
+    webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: true },
   });
   win.setMenu(null);
+  // Yazım denetimi: Türkçe ve İngilizce; önerileri Shift ile sağ tık gösterir
+  try { const ses = win.webContents.session, L = ses.availableSpellCheckerLanguages || []; ses.setSpellCheckerLanguages(['tr', 'tr-TR', 'en-US'].filter(x => L.includes(x))) } catch { }
+  win.webContents.on('context-menu', (e, p) => {
+    if (!p.misspelledWord) return;
+    const o = p.dictionarySuggestions.slice(0, 8).map(x => ({ label: x, click: () => win.webContents.replaceMisspelling(x) }));
+    Menu.buildFromTemplate([...(o.length ? o : [{ label: 'Öneri yok', enabled: false }]), { type: 'separator' }, { label: 'Sözlüğe ekle', click: () => win.webContents.session.addWordToSpellCheckerDictionary(p.misspelledWord) }]).popup({ window: win });
+  });
   // Uygulamanın adı sayfada değişebilir (⚙ > Uygulamanın adı): pencere ve tepsi adı sayfa başlığını izler
   win.on('page-title-updated', (e, t) => { t = String(t || '').trim().slice(0, 40); if (t && t !== cfg.ad) { cfg.ad = t; kaydet(); trayMenu() } });
   win.webContents.setWindowOpenHandler(({ url }) => { if (/^https?:|^mailto:/i.test(url)) shell.openExternal(url); return { action: 'deny' } });
