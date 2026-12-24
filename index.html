@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-172">
+<meta name="ktp-surum" content="ktp-173">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -396,6 +396,10 @@ main :is(.kapak .kpar,.kapak .kpt,.kapak .kpg,.kapak .kptlar,.aklt).ps-lc ul.l l
 .sfuc{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:12px 0}.sfmt{white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere;unicode-bidi:plaintext}.sfbq{margin:12px 0;padding-left:12px;border-left:3px solid #7a3b1d;font-size:16px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
 .sftb{width:100%;border-collapse:collapse;margin:8px 0}.sftb td,.sftb th{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left}.sftb td:last-child,.sftb th:last-child{text-align:right}.sfiki{display:grid;grid-template-columns:3fr 2fr;gap:18px}@media(max-width:560px){.sfiki{grid-template-columns:1fr}}
 .sftur{margin:10px 0}.sftur .chip{display:inline-flex;gap:4px;align-items:center;cursor:pointer;border:1px solid var(--line)}.sfF details{margin-top:10px}.sfF summary{cursor:pointer}.sfei label{display:block}.sfei .sfch{min-height:25px}.sfei input{width:100%;margin-top:4px}#sfUy{color:var(--acc)}
+
+#korB{position:fixed;left:50%;transform:translateX(-50%);top:10px;z-index:9000;display:flex;flex-wrap:wrap;align-items:center;gap:8px;max-width:min(760px,calc(100vw - 20px));padding:10px 14px;border-radius:10px;border:1px solid #c2410c;background:#fff7ed;color:#2b1a10;box-shadow:0 6px 24px #0003;font-size:14px}#korB span{flex:1 1 300px}body:has(#koruP) #korB{display:none}#ydM{white-space:normal}
+.korS{border-top:1px solid #0002;padding:8px 0}.korS h4,#ydM h4{margin:10px 0 4px}.korS .row{margin:6px 0}.korS select{flex:1;min-width:0}
+.ydt{border-collapse:collapse;width:100%;font-size:13px}.ydt th,.ydt td{padding:4px 8px;border-bottom:1px solid #0002;text-align:right}.ydt tbody th,.ydt th:first-child{text-align:start}#ydM details{margin:8px 0}#ydM details ul{max-height:180px;overflow:auto}
 </style>
 <style>/*BICIMCSS-BAS*/
 /* Yüzen pencereler (Biçim paneli, renk seçici) */
@@ -1352,7 +1356,9 @@ async function put(col,id,data){
   if(!db){toast('Veritabanına bağlanılamadı, kaydedilmedi.');throw new Error('nodb')}
   data.u=Date.now();
   const e0=KAY||col==='items'?await ekOnce(col,id):null;
+  const ad0=col==='items'?bagAdDegis(id,e0,data):null;
   try{await db.collection(col).doc(id).set(data);if(col==='items')surumTut(id,e0,data)}catch(e){toast(e.code==='quota_exceeded'?'Depolama dolu: '+e.message:'Kaydedilemedi: '+(e.message||e.code));throw e}
+  if(ad0)await bagTasi(id,ad0,data.t);
 }
 /* yazmadan önceki hal: Yinele, toplu iş geri alma ve eski sürümler için */
 async function ekOnce(col,id){const R=KAY;let r=null;if(R){R.m=R.m||new Set();const a=col+'/'+id;if(!R.m.has(a)){R.m.add(a);R.push(r={c:col,id,d:null})}}let d=null;try{const sn=await db.collection(col).doc(id).get();if(sn.exists)d=JSON.parse(JSON.stringify(sn.data()))}catch(e){}if(r)r.d=d;return d}
@@ -1361,7 +1367,7 @@ async function del(col,id){if(!db)return;if(KAY)await ekOnce(col,id);try{await d
 const BOA={not:['note','Yeni not'],yazi:['body','Başlıksız yazı'],belge:['body','Yeni belge']};
 function ilkCumle(b){for(const l of mdDuz(String(b||'').slice(0,6000)).split('\n')){const t=l.replace(/\u200b/g,'').replace(/^\s*(?:[-*•] (?:\[[ xX]\] )?|\d+[.)] |> )/,'').replace(/(^|[^*])\*([^*]+)\*/g,'$1$2').replace(/\s+/g,' ').trim();if(!/[\p{L}\p{N}]/u.test(t))continue;const m=/^.{12,}?[.!?؟](?=["”»)]?\s+[\p{Lu}\p{Lo}"“«(])/u.exec(t);let c=m?m[0]:t;if(c.length>80)c=c.slice(0,81).replace(/\s+\S*$/,'').slice(0,80).replace(/[,;:]$/,'');return c.replace(/([^.])\.$/,'$1')}return ''}
 function basOto(i){const B=BOA[i?.s];if(!B)return i;const t=String(i.t||'').trim(),o=S.items.get(i.id),c=t&&!i.bo?'':ilkCumle(i[B[0]]);if(t&&!i.bo)return i;if(t&&o&&o.t!==i.t&&t!==c){const {bo,...x}=i;return x}return {...i,t:c||t||o?.t||B[1],bo:1}}
-const saveItem=i=>{const{id,...rest}=basOto(i);if(!rest.c)rest.c=Date.now();if(db)S.items.set(id,{...rest,id,u:Date.now()});return put('items',id,rest)};
+const saveItem=i=>{const{id,...rest}=basOto(i);if(!rest.c)rest.c=Date.now();if(db)S.items.set(id,{...rest,id,u:Date.now()});BDZ=null;return put('items',id,rest)};
 const saveCat=c=>{const{id,...rest}=c;return put('cats',id,rest)};
 async function ensureCat(sec,name,parent){const f=[...S.cats.values()].find(c=>c.s===sec&&low(c.name)===low(name)&&(c.parent||null)===(parent||null));if(f)return f.id;const id=uid();const c={s:sec,name,parent:parent||null,o:Date.now()};S.cats.set(id,{...c,id});await saveCat({id,...c});return id}
 async function mekanCat(placeId){const p=S.items.get(placeId);if(!p)return null;const root=await ensureCat('iktibas','Mekan',null);return ensureCat('iktibas',short(p.t),root)}
@@ -1403,6 +1409,30 @@ addEventListener('hashchange',()=>{sekSakla();closeOv();const k=location.hash.sl
 
 /* ---------- Markdown + [[bağlantı]] ---------- */
 function findByTitle(t){t=low(t).trim();for(const i of S.items.values())if(low(i.t).trim()===t)return i;return null}
+/* ---------- Ad değişince kopmayan bağlar: [[Ad]] ve [[Ad ^kimlik]] (24 Aralık) ----------
+   Kayıt yeniden adlandırılınca ona giden bağların yazısı da yenilenir; eski adlar i.ea'da kalır ki dışarıda yazılmış bağ da bulunsun. Aynı adda birkaç kayıt varsa hangisi olduğu sorulur ve kimlikle sabitlenir. */
+const BAGR=/\[\[([^\[\]]+)\]\]/g,BAGK=/\s*\^([\w-]+)$/;let BDZ=null;
+function bagDizin(){if(BDZ&&BDZ.n===S.items.size)return BDZ;const T=new Map(),E=new Map(),ek=(M,k,i)=>{k=low(k).trim();if(!k)return;const L=M.get(k);L?L.push(i):M.set(k,[i])};
+  for(const i of S.items.values()){ek(T,i.t,i);for(const a of i.ea||[])ek(E,a,i)}for(const L of T.values())if(L.length>1)L.sort((a,b)=>(a.s==='eylem')-(b.s==='eylem'));setTimeout(()=>{BDZ=null},0);return BDZ={n:S.items.size,T,E}}
+const bagAd=t=>{const m=BAGK.exec(t);return m&&S.items.has(m[1])?t.slice(0,m.index):t};
+/* bağın gittiği kayıtlar: önce kimlik, sonra ad, sonra eski ad */
+function bagCoz(t){const m=BAGK.exec(t);if(m&&S.items.has(m[1]))return [S.items.get(m[1])];const D=bagDizin(),k=low(t).trim(),k2=m?low(t.slice(0,m.index)).trim():k,L=D.T.get(k)||D.T.get(k2)||D.E.get(k)||D.E.get(k2)||[],A=L.filter(i=>i.s!=='eylem');return A.length?A:L}
+const bagVar=(x,fn)=>{const s=textOf(x);if(!s.includes('[['))return false;for(const m of s.matchAll(BAGR))if(fn(m[1]))return true;return false};
+/* kaydın bütün yazılarındaki bağları fn ile değiştirir; değişen olduysa yeni kaydı, yoksa null döndürür */
+const BAGX=new Set(['id','cat','ck','s','yer','kitap','mekan','ea','u','c','ay','bag','logo','ref','ust']);
+function bagDegis(x,fn){let n=0;const y=(v,k)=>typeof v==='string'?(v.includes('[[')?v.replace(BAGR,(m,t)=>{const r=fn(t);if(r==null||r===t)return m;n++;return '[['+r+']]'}):v):Array.isArray(v)?v.map(q=>y(q)):v&&typeof v==='object'?Object.fromEntries(Object.entries(v).map(([a,b])=>[a,BAGX.has(a)?b:y(b)])):v;
+  const o=Object.fromEntries(Object.entries(x).map(([a,b])=>[a,BAGX.has(a)||(a==='t'&&x.s!=='iktibas')?b:y(b)]));return n?o:null}
+const BAGZ=new Map();let BAGD=0;
+/* yazmadan önce: eski ad i.ea'ya eklenir; değişen eski adı döndürür */
+function bagAdDegis(id,e,d){if(!e||!d)return null;if(e.ea&&!d.ea)d.ea=e.ea;const a=String(e.t||'').trim(),b=String(d.t||'').trim();if(!a||!b||low(a)===low(b)||['iktibas','gun'].includes(d.s))return null;
+  let var_=false;for(const x of S.items.values())if(x.id!==id&&bagVar(x,t=>low(bagAd(t)).trim()===low(a)||BAGK.exec(t)?.[1]===id)){var_=true;break}
+  const z=BAGZ.get(id),ara=z&&Date.now()-z<120000;BAGZ.set(id,Date.now());/* yazarken art arda gelen ara adlar saklanmaz */
+  if(var_||(!ara&&!e.bo&&d.s!=='eylem'))d.ea=[a,...(d.ea||[]).filter(q=>low(q)!==low(a))].slice(0,10);if(d.ea){d.ea=d.ea.filter(q=>low(q)!==low(b));if(!d.ea.length)delete d.ea}return var_?a:null}
+async function bagTasi(id,eski,yeni){if(BAGD>2||/[\[\]]/.test(yeni))return;BAGD++;GSUS++;try{BDZ=null;const k=low(eski).trim(),L=[...S.items.values()],ayni=L.some(x=>x.id!==id&&x.s!=='eylem'&&low(x.t).trim()===k),cift=L.some(x=>x.id!==id&&low(x.t).trim()===low(yeni).trim()),tam=yeni.trim()+(cift?' ^'+id:'');
+  for(const x of L){if(x.id===id||(x.ay&&x.ay.t!=='ann'))continue;const o=bagDegis(x,t=>{const m=BAGK.exec(t);if(m&&m[1]===id)return yeni.trim()+' ^'+id;return !ayni&&!(m&&S.items.has(m[1]))&&low(t).trim()===k?tam:null});if(!o)continue;await saveItem(o);if(o.ay)await sfGeri(o)}}catch(e){console.warn('bağ',e)}finally{BAGD--;GSUS--;BDZ=null}}
+/* aynı adda birkaç kayıt: hangisi */
+function bagSec(t,L,kay){const P=ekPen('bagP','Hangi kayıt?',`<p class="mut sm-t" style="margin:4px 0 8px">“${h(bagAd(t))}” adında ${L.length} kayıt var.</p>${L.map(i=>`<div class="blrow"><span class="badge gr">${h(SM[i.s]?.n||'')}</span><button type="button" class="lnk" style="flex:1;text-align:start" data-bags="${h(i.id)}">${h(short(i.t))}</button><span class="mut sm-t">${h([i.f?.yazar||i.f?.yonetmen||i.f?.besteci,i.f?.yil,catPath(i.cat).map(c=>c.name).join(' > ')].filter(Boolean).join(', '))}</span></div>`).join('')}${kay?'<label class="row" style="margin-top:10px"><input type="checkbox" id="bagS" checked> Bu bağ hep seçtiğim kayda gitsin</label>':''}`,560);
+  P.addEventListener('click',async e=>{const b=e.target.closest('[data-bags]');if(!b)return;const id=b.dataset.bags,x=kay&&S.items.get(kay);if(x&&P.querySelector('#bagS')?.checked){const o=bagDegis(x,q=>q===t?bagAd(t).trim()+' ^'+id:null);if(o)await kayitli('Bağı sabitleme',async()=>{await saveItem(o);if(o.ay)await sfGeri(o)})}openItem(id)})}
 /* ---------- Not alanlarında yapılacaklar listesi (kullanıcı istedi, 22 Aralık): "- [ ] " kutucuk, "- [x] " tikli ----------
    Yazarken: not kutusunun köşesindeki ☐ düğmesi satır başına kutucuk koyar; Enter yeni kutucuk açar, boş kutucukta Enter listeyi bitirir.
    Okurken: kutucuğa tıklayınca tik konur ve kaydedilir (data-mdref olan yerlerde). */
@@ -1465,7 +1495,7 @@ new MutationObserver(()=>hGeriShow()).observe(OV,{childList:true});
 const mdDuz=s=>yzSade(String(s||'')).replace(/^\{¶[^}]*\}/gm,'').replace(/\{\^[^{}]*\}/g,'').replace(/^\{(?:içindekiler|sayfa sonu)\}$/gm,'').replace(/\{![0-9A-Za-z._-]{6,64}(?:\|[^{}|]*)?\}/g,'').replace(/^\s*\|(?:\s*:?-+:?\s*\|)+\s*$\n?/gm,'').replace(/^\s*\|(.*)\|\s*$/gm,(m,x)=>x.replace(/\\\|/g,'¦').replace(/\|/g,' · ').replace(/¦/g,'|').replace(/<br>/g,' ')).replace(/^#{1,3} /gm,'').replace(/\{\{[^|{}]*\|([^{}]*)\}\}/g,'$1').replace(/\{#[0-9a-fA-F]{6}\|([^}]*)\}/g,'$1').replace(/(\*\*|\+\+|==|\^\^)(.+?)\1/g,'$2');
 function md(src){
   const lines=String(src||'').split('\n');let out='',inList=false;
-  const inl=s=>zTok(h(s)).replace(/\[\[([^\]]+)\]\]/g,(m,t)=>{const tt=t.replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>');const f=findByTitle(tt);return `<button class="wl${f?'':' new'}" data-wl="${h(tt)}">${t}</button>`})
+  const inl=s=>zTok(h(s)).replace(/\[\[([^\]]+)\]\]/g,(m,t)=>{const tt=t.replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/&lt;/g,'<').replace(/&gt;/g,'>');const f=bagCoz(tt)[0];return `<button class="wl${f?'':' new'}" data-wl="${h(tt)}">${f?h(bagAd(tt)):t}</button>`})
    .replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*]+)\*/g,'$1<i>$2</i>')
    .replace(/\+\+([^+]+)\+\+/g,'<u>$1</u>').replace(/==([^=]+)==/g,'<mark>$1</mark>').replace(/\^\^([^^]+)\^\^/g,'<span class="mdbuy">$1</span>').replace(/\{(#[0-9a-fA-F]{6})\|([^}]*)\}/g,'<span style="color:$1">$2</span>')
    .replace(/(^|\s)#([\p{L}\p{N}_-]+)/gu,'$1<span class="tag">#$2</span>')
@@ -1481,8 +1511,8 @@ function md(src){
   if(inList||inCk)out+='</ul>';return out;
 }
 function textOf(i){if(i.s==='iktibas')return sfMetin(i);return [i.t,i.note,...(i.notes||[]).map(n=>n.t),i.body,...Object.values(i.f||{}).filter(v=>typeof v==='string'),i.poem&&Object.values(i.poem).join(' ')].join(' ')}
-function backlinks(i){const key='[['+low(i.t).trim()+']]';return items().filter(x=>x.id!==i.id&&!(x.ay&&x.ay.t!=='ann')&&low(textOf(x)).includes(key))}
-async function openWiki(t){const f=findByTitle(t);if(f)return openItem(f.id);const n={id:uid(),s:'not',t,note:'',c:Date.now()};await saveItem(n);closeOv();go('not',{note:n.id})}
+function backlinks(i){return items().filter(x=>x.id!==i.id&&!(x.ay&&x.ay.t!=='ann')&&bagVar(x,t=>bagCoz(t).some(y=>y.id===i.id)))}
+async function openWiki(t,kay){const L=bagCoz(t);if(L.length>1)return bagSec(t,L,kay);if(L[0])return openItem(L[0].id);const n={id:uid(),s:'not',t,note:'',c:Date.now()};await saveItem(n);closeOv();go('not',{note:n.id})}
 
 /* ---------- Ana çizim ---------- */
 /* Üst çubukta en sağda Çöp Kutusu (kullanıcı istedi): bölümdeyse o bölümün, Kapak'ta bütün çöp; üstüne sürükleyip bırakınca siler */
@@ -3854,7 +3884,7 @@ function openItem(id){if(S.items.get(id)?.s==='belge')return wdAc(id);
 }
 function personAgg(name){const n=low(name).trim();const out=[];
   for(const i of S.items.values()){if(i.s==='kisi')continue;const s=SM[i.s];let hit=(s?.f||[]).some(x=>x.ty==='person'&&low(i.f?.[x.k]).trim()===n);
-    if(!hit&&i.poem&&low(i.poem.sair).trim()===n)hit=true;if(!hit&&(i.bestes||[]).some(b=>low(b.besteci).trim()===n))hit=true;if(!hit&&low(textOf(i)).includes('[['+n+']]'))hit=true;if(hit)out.push(i)}
+    if(!hit&&i.poem&&low(i.poem.sair).trim()===n)hit=true;if(!hit&&(i.bestes||[]).some(b=>low(b.besteci).trim()===n))hit=true;if(!hit&&bagVar(i,t=>low(bagAd(t)).trim()===n||bagCoz(t).some(y=>y.s==='kisi'&&low(y.t).trim()===n)))hit=true;if(hit)out.push(i)}
   const by={};out.forEach(i=>(by[i.s]=by[i.s]||[]).push(i));
   return `<h3 style="margin-top:18px">Bu kişiye bağlı kayıtlar</h3>${out.length?Object.entries(by).map(([k,a])=>`<p style="margin:10px 0 2px"><b>${h(SM[k]?.n)}</b> <span class="mut sm-t">${SM[k]?.d?a.filter(x=>x.done).length+' / ':''}${a.length}</span></p><ul class="l">${a.map(x=>`<li>${x.done?'<span class="badge ok">✓</span>':''}<button class="lnk" data-open="${h(x.id)}">${h(short(x.t))}</button><span class="mut sm-t">${isPoem(x)?h((x.bestes||[]).map(b=>b.besteci).filter(Boolean).join(', ')):''}</span></li>`).join('')}</ul>`).join(''):'<p class="mut">Henüz bağlı kayıt yok.</p>'}`}
 
@@ -4204,7 +4234,7 @@ document.addEventListener('click',async e=>{
   if(d.close&&(e.target===el||el.tagName==='BUTTON')){closeOv();return}
   if(d.go){go(d.go,d.cat?{cat:d.cat}:{});return}
   if(d.open){closeOv();const it=S.items.get(d.open);if(it?.s==='gitgel'&&V.sec==='gitgel'&&!el.closest('.plcp')){selPlace(d.open);return}openItem(d.open);return}
-  if(d.wl){openWiki(d.wl);return}
+  if(d.wl){openWiki(d.wl,el.closest('[data-mdref]')?.dataset.mdref.split('|')[0]);return}
   if(d.person){closeOv();V.q=d.person;V.st='all';$('#gq').value=d.person;go('ara',{q:d.person});return;const p=items('kisi').find(x=>low(x.t).trim()===low(d.person).trim());if(p)openItem(p.id);else{await ensurePerson(d.person,'');setTimeout(()=>{const q=items('kisi').find(x=>low(x.t).trim()===low(d.person).trim());if(q)openItem(q.id)},300)}return}
   if(d.cat!==undefined&&!d.go){if(V.sec==='not'){if($('#n_b')){clearTimeout(nT);await notYaz()}V.note=null}V.cat=d.cat||null;V.sel=new Set();render();return}
   if(d.tab){V.tab=d.tab;render();return}
@@ -6838,11 +6868,11 @@ function masaKaynakca(){const ic=masaIc(),T=[...ic.querySelectorAll('[data-dn]')
 const HRT={ik:['Havuz','#2f6f8f'],ki:['Eser','#8a4b2a'],nt:['Not ve yazı','#4e7a3a'],kn:['Konu','#b0832a'],ks:['Kişi','#7a3f78'],mk:['Mekan','#3f7f78'],dn:['Dönem','#6b6b6b']};
 const hrTur=i=>i.s==='iktibas'?'ik':['not','yazi'].includes(i.s)?'nt':i.s==='kisi'?'ks':i.s==='gitgel'?'mk':'ki';
 function hrAg(){const D=new Map(),K=new Map(),W=new Map();const dg=(k,t,ad)=>{if(!D.has(k))D.set(k,{k,t,ad,n:new Map()});return D.get(k)},it=i=>dg(i.id,hrTur(i),i.s==='iktibas'?mdDuz(i.t).replace(/\s+/g,' ').slice(0,90):i.t),bag=(a,b,s)=>{if(a===b)return;const k=a.k<b.k?a.k+'\n'+b.k:b.k+'\n'+a.k,o=K.get(k);if(o){if(s&&!o.s.includes(s))o.s=[o.s,s].filter(Boolean).join(', ')}else{K.set(k,{a,b,s:s||''});a.n.set(b.k,b);b.n.set(a.k,a)}};
-  const KS=new Map();for(const i of items('kisi'))KS.set(sfAnah(i.t),i);for(const i of items('gitgel'))W.set(sfAnah(i.t),i);const et=(t,v)=>{const a=sfAnah(v),g=t==='ks'?KS.get(a):t==='mk'?W.get(a):null;return g?it(g):dg(t+':'+a,t,v)};const BT=new Map();for(const i of S.items.values())if(i.t&&i.s!=='eylem')BT.set(low(i.t).trim(),i);
+  const KS=new Map();for(const i of items('kisi'))KS.set(sfAnah(i.t),i);for(const i of items('gitgel'))W.set(sfAnah(i.t),i);const et=(t,v)=>{const a=sfAnah(v),g=t==='ks'?KS.get(a):t==='mk'?W.get(a):null;return g?it(g):dg(t+':'+a,t,v)};
   for(const i of S.items.values()){if(['eylem','gun','klasor','site','arzuhane'].includes(i.s))continue;
     if(i.s==='iktibas'){const x=it(i);for(const k of new Set([sfKy(i),i.f?.kitap,i.f?.mekan])){const y=S.items.get(k);if(y)bag(x,it(y),'kaynağı')}const u=S.items.get(i.ust);if(u)bag(x,it(u),'altında');for(const b of i.bag||[]){const y=S.items.get(b.id);if(y)bag(x,it(y),b.n||'bağlı')}for(const [k] of SFE)for(const v of i[k]||[])bag(x,et(k,v),'')}
     else{for(const v of i.tags||[])bag(it(i),et('kn',v),'');for(const v of atAd(i.f?.yazar))bag(it(i),et('ks',atTam(v)),'yazarı');for(const k of ['yonetmen','besteci'])if(i.f?.[k])bag(it(i),et('ks',i.f[k]),{yonetmen:'yönetmeni',besteci:'bestecisi'}[k])}
-    const s=[i.note,i.body,i.s==='iktibas'?i.t:'',...(i.notes||[]).map(n=>n.t)].join('\n');if(s.includes('[['))for(const m of s.matchAll(/\[\[([^\]]+)\]\]/g)){const y=BT.get(low(m[1]).trim());if(y&&y.id!==i.id)bag(it(i),it(y),'bağlantı')}if(['not','yazi'].includes(i.s))for(const m of s.matchAll(/(?:^|\s)#([\p{L}\p{N}_-]+)/gu))bag(it(i),et('kn',m[1]),'')}
+    const s=[i.note,i.body,i.s==='iktibas'?i.t:'',...(i.notes||[]).map(n=>n.t)].join('\n');if(s.includes('[['))for(const m of s.matchAll(/\[\[([^\]]+)\]\]/g)){const y=bagCoz(m[1])[0];if(y&&y.s!=='eylem'&&y.id!==i.id)bag(it(i),it(y),'bağlantı')}if(['not','yazi'].includes(i.s))for(const m of s.matchAll(/(?:^|\s)#([\p{L}\p{N}_-]+)/gu))bag(it(i),et('kn',m[1]),'')}
   return {D,K:[...K.values()]}}
 /* Yerleşim önceden hesaplanır, ekranda oynama olmaz */
 function hrYer(N,E){const n=N.length,R=60*Math.sqrt(n)+60;N.forEach((d,k)=>{const a=k*2.39996,r=R*Math.sqrt((k+.5)/n);d.x=Math.cos(a)*r;d.y=Math.sin(a)*r;d.vx=d.vy=0});const tur=n>250?160:260;for(let t=0;t<tur;t++){const al=.12*(1-t/tur)+.01;for(let i=0;i<n;i++){const a=N[i];for(let j=i+1;j<n;j++){const b=N[j];let dx=a.x-b.x,dy=a.y-b.y,q=dx*dx+dy*dy+.01;if(q>360000)continue;const f=5200/q*al*8;dx*=f/Math.sqrt(q)*4;dy*=f/Math.sqrt(q)*4;a.vx+=dx;a.vy+=dy;b.vx-=dx;b.vy-=dy}a.vx-=a.x*al*.03;a.vy-=a.y*al*.03}
@@ -8911,6 +8941,66 @@ addEventListener('click',e=>{const b=e.target.closest?.('[data-bdac],[data-bdb],
   if(d.gz==='kisa')return gzYaz('Durak sırası',m=>{const q=gzP(m);q.ids=gzSira(gzD(q)).map(i=>i.id)});
   if(d.gz==='tak'){if(!p.d)return toast('Önce günü seçin');const i={id:uid(),s:'etkinlik',t:p.ad,f:{tarih:p.d,link:gzUrl({...p})[0]?.u||dirUrl(gzD(p)[0])},note:gzD(p).map((x,k)=>`${k+1}. ${x.t}`).join('\n'),c:Date.now()};return kayitli('Takvime ekleme',()=>saveItem(i)).then(()=>toastG(fmtD(p.d)+' gününe eklendi'))}});
 /*EK14-SON*/
+/* ---------- Kayıt güvenliği: bozuk dosya uyarısı, yedekten dönüş, ikinci kopya, eksilen kayıt (24 Aralık) ---------- */
+const KADI={items:'Kayıtlar',cats:'Klasörler',meta:'Ayarlar',cop:'Silinenler',ann:'Kitap işaretleri',ocr:'Çıkarılan metinler',surum:'Eski sürümler'};
+/* başka bilgisayarda aynı anda değişen kaydın ezilen hali eski sürümlere girer (shell.js cakisma) */
+let ezmeT=null;window.ktpSurumEkle=(id,d)=>{surSira=surSira.then(async()=>{const D=db.collection('surum').doc(id),sn=await D.get(),L=sn.exists?ekKl(sn.data().L||[]):[],a=surOz(d);if(L.some(x=>JSON.stringify(x.d)===JSON.stringify(a)))return;L.unshift({z:d._u||d.u||Date.now(),k:Date.now(),d:ekKl(a)});await D.set({L:L.slice(0,30)});clearTimeout(ezmeT);ezmeT=setTimeout(()=>toast('Aynı kayıt iki yerde değişmiş; yenisi kaldı, öteki hali kaydın Eski sürümler penceresinde'),400)}).catch(e=>console.warn('surum',e))};
+function korBant(tur,yazi,dugme){let b=document.getElementById('korB');if(!tur){b?.remove();return}if(b?.dataset.tur===tur&&b.dataset.y===yazi)return;if(!b){b=document.createElement('div');b.id='korB';b.setAttribute('role','alert');document.body.append(b)}b.dataset.tur=tur;b.dataset.y=yazi;b.innerHTML=`<span>${h(yazi)}</span>${dugme.map(([l],n)=>`<button type="button" data-n="${n}"${n?'':' class="p"'}>${h(l)}</button>`).join('')}`;b.onclick=e=>{const x=e.target.closest('[data-n]');if(x)dugme[+x.dataset.n][1]()}}
+const korL=()=>Object.keys(window.KTP?.KORU||{});let korSon='';
+function korBak(){const L=korL().filter(c=>KTP.KORU[c].n>1);if(L.length)korBant('koru','Kayıt dosyası okunamadı ('+L.map(c=>KADI[c]).join(', ')+'). Üzerine yazılmıyor; yeni yazdıklarınız bu bilgisayarda bekliyor.',[['Çözümü seç',()=>koruDlg()]]);else if(document.getElementById('korB')?.dataset.tur==='koru'){korBant();if(korSon)toast('Kayıt dosyası yeniden okunuyor, bekleyenler kaydedildi')}korSon=L.join()}
+window.addEventListener('ktp-koru',korBak);
+async function koruDlg(){await KTP.koruYokla();const L=korL();if(!L.length){closeOv();return toast('Sorun kalmamış, dosya okunuyor')}
+  const B={};for(const c of L){B[c]=[];for(const n of (await KTP.yedekler(c)).reverse()){try{const o=KTP.coz(await KTP.FS.readFile(KTP.YEDEK+'/'+n,'utf8'));B[c].push({n,o,g:n.slice(c.length+1,-5),s:Object.values(o).filter(d=>!d._d).length})}catch(e){}if(B[c].length>9)break}}
+  const say=c=>[...KTP.col(c).values()].filter(d=>!d._d).length;
+  const P=ekPen('koruP','Kayıt dosyası okunamadı',`<p class="sm-t" style="margin:6px 0 10px">Önce OneDrive'ın eşitlemeyi bitirmesini bekleyip yeniden deneyin; dosya çoğu zaman kendiliğinden düzelir. Düzelmezse aşağıdan bir kaynak seçin. Bozuk dosya silinmez, yedek klasöründe saklanır.</p>
+   ${L.map(c=>`<section class="korS" data-c="${c}"><h4>${h(KADI[c])}</h4><p class="mut sm-t">Sebep: ${h(KTP.KORU[c].neden)}. Bu bilgisayardaki kopyada ${say(c)} kayıt var.</p>
+    ${B[c].length?`<div class="row"><select data-kory aria-label="Yedek">${B[c].map((b,n)=>`<option value="${n}">${h(fmtD(b.g))} yedeği, ${b.s} kayıt</option>`).join('')}</select><button type="button" class="p" data-kord>Yedekten dön</button></div><p class="mut sm-t">Seçilen yedek, bu bilgisayardaki kopyayla birleştirilir; her kaydın yeni hali kalır.</p>`:'<p class="mut sm-t">Bu dosyanın sağlam yedeği yok.</p>'}
+    ${say(c)?`<div class="row"><button type="button" data-korb>Yalnızca bu bilgisayardaki kopyayla sürdür (${say(c)} kayıt)</button></div>`:''}</section>`).join('')}
+   <div class="row" style="margin-top:12px"><span class="sp"></span><button type="button" data-kort>Yeniden dene</button></div>`,600);
+  P.addEventListener('click',async e=>{const s=e.target.closest('[data-c]'),c=s?.dataset.c,y=e.target.closest('[data-kord]'),b=e.target.closest('[data-korb]');if(e.target.closest('[data-kort]'))return koruDlg();if(!y&&!b)return;const d=y||b;d.disabled=true;
+    try{await KTP.koruCoz(c,y?B[c][+s.querySelector('[data-kory]').value].o:null);toast(KADI[c]+' geri geldi');if(korL().length)koruDlg();else{closeOv();render()}}catch(x){d.disabled=false;toast('Yapılamadı: '+(x.message||x))}})}
+window.koruDlg=koruDlg;
+/* ---- Yedekten geri dön ----
+   items, cats, meta, cop yedeği o günün ilk yazmasından önceki haldir: seçilen günün hali, o gün yahut sonrasındaki ilk yedektir. ann, ocr, surum yalnızca değişince yedeklenir: o gün yahut öncesindeki son yedek alınır. */
+async function yedekGun(){const F={};let L=[];try{L=await KTP.FS.readdir(KTP.YEDEK)}catch(e){}const G=[];for(const e of L){const m=/^(items|cats|meta|cop|ann|ocr|surum)-(\d{4}-\d\d-\d\d)\.json$/.exec(e.name);if(e.isFile&&m)(F[m[1]]=F[m[1]]||[]).push(m[2]);else if(e.isDirectory&&/^geri-oncesi-\d+$/.test(e.name))G.push(+e.name.slice(12))}for(const c in F)F[c].sort();
+  return {F,gun:[...new Set(Object.values(F).flat())].sort().reverse(),G:G.sort((a,b)=>b-a)}}
+async function yedekHal(Y,k){const oku=async p=>{try{return KTP.coz(await KTP.FS.readFile(p,'utf8'))}catch(e){return null}},R={};if(k[0]==='g'){for(const c of ['items','cats','meta','ann']){const o=await oku(KTP.YEDEK+'/geri-oncesi-'+k.slice(1)+'/'+c+'.json');if(o)R[c]=o}return R}
+  for(const c in Y.F){if(c==='cop')continue;const A=Y.F[c],g=KTP.BIG.has(c)?A.find(x=>x>=k):A.filter(x=>x<=k).pop();if(g){const o=await oku(KTP.YEDEK+'/'+c+'-'+g+'.json');if(o)R[c]=o}}return R}
+const YDX=new Set(['okuma','gorunumler','kullanim']);
+async function yedekFark(R){const D={};for(const c in R){const S0=KTP.BIG.has(c)?Object.fromEntries(KTP.col(c)):await KTP.tekHepsi(c),d=D[c]={eksik:[],silinmis:[],degisen:[],sonra:[]};for(const [id,o] of Object.entries(R[c])){if(o._d||(c==='meta'&&YDX.has(id)))continue;const x=S0[id];if(!x)d.eksik.push(id);else if(x._d)d.silinmis.push(id);else if(!KTP.ayniMi(x,o))d.degisen.push(id)}for(const [id,x] of Object.entries(S0))if(!x._d&&(!R[c][id]||R[c][id]._d)&&!(c==='meta'&&YDX.has(id)))d.sonra.push(id)}return D}
+async function yedekUygula(R,D,o){const z=Date.now(),K=KTP.YEDEK+'/geri-oncesi-'+z+'/';for(const c of ['items','cats','meta','ann']){const v=JSON.stringify(KTP.BIG.has(c)?Object.fromEntries(KTP.col(c)):await KTP.tekHepsi(c));await KTP.FS.writeFile(K+c+'.json',v);if((await KTP.FS.readFile(K+c+'.json','utf8'))!==v)throw new Error('şimdiki hal saklanamadı, hiçbir şey değiştirilmedi')}
+  let n=0;for(const c in D){if(c==='meta'&&!o.tam)continue;const Z={},d=D[c],tek=c==='ocr'||c==='surum',al=[...d.eksik,...(o.sil?d.silinmis:[]),...(o.tam&&!tek?d.degisen:[])];for(const id of al){const x=ekKl(R[c][id]);if(c==='items'&&x.s==='kutuphane'){const y=KTP.col('items').get(id)?.f?.yer;if(y)x.f={...x.f,yer:y}/* dosya sonradan taşındıysa şimdiki yeri geçerlidir */}Z[id]=x}if(o.tam&&o.cik&&['items','cats','ann'].includes(c))for(const id of d.sonra)Z[id]=null;const s=Object.keys(Z).length;if(s){await KTP.topluYaz(c,Z);if(c==='items'||c==='cats'||c==='ann')n+=s}}return n}
+async function yedekDlg(sec,yalniz){if(!window.KTP?.ROOT.ok)return toast('Önce kütüphane klasörünü seçin');if(korL().length)return koruDlg();const Y=await yedekGun();
+  const P=ekPen('ydP','Yedekten geri dön',Y.gun.length?`<p class="mut sm-t" style="margin:4px 0 8px">Soldan bir gün seçin; o günün başındaki hal ile şimdiki karşılaştırılır. Dönmeden önce şimdiki hal de saklanır, vazgeçerseniz listenin üstünden geri alırsınız.</p><div class="surg"><div class="surl">${Y.G.slice(0,8).map(z=>`<button type="button" data-yd="g${z}">Dönüşten önceki hal, ${h(surZ(z))}</button>`).join('')}${Y.gun.map(g=>`<button type="button" data-yd="${g}">${h(fmtD(g))}</button>`).join('')}</div><div class="surm" id="ydM"></div></div>`:'<div class="empty">Henüz yedek yok. İlk yedek, kayıtta bir değişiklik yapınca kendiliğinden alınır.</div>',860);if(!Y.gun.length)return;let R,D,no=0;
+  const ciz=async k=>{const q=++no;P.querySelectorAll('[data-yd]').forEach(b=>b.classList.toggle('on',b.dataset.yd===k));const Mm=P.querySelector('#ydM');Mm.innerHTML='<p class="mut">Karşılaştırılıyor</p>';const r=await yedekHal(Y,k),d=await yedekFark(r);if(q!==no)return;R=r;D=d;const T=['items','cats','ann','meta'].filter(c=>D[c]),top=a=>['items','cats','ann'].reduce((n,c)=>n+(D[c]?.[a].length||0),0),ek=top('eksik'),si=top('silinmis'),de=top('degisen'),so=top('sonra');
+    Mm.innerHTML=`<table class="ydt"><thead><tr><th></th><th>Şimdi yok</th><th>Sildiğiniz</th><th>Değişen</th><th>Sonradan eklenen</th></tr></thead><tbody>${T.map(c=>`<tr><th>${h(KADI[c])}</th>${['eksik','silinmis','degisen','sonra'].map(a=>`<td>${D[c][a].length}</td>`).join('')}</tr>`).join('')}</tbody></table>
+     ${D.items?.eksik.length?`<details><summary>Şimdi olmayan kayıtlar</summary><ul class="l">${D.items.eksik.slice(0,200).map(id=>`<li>${h(short(mdDuz(R.items[id].t)))}</li>`).join('')}</ul></details>`:''}
+     <h4>Yalnızca eksikleri getir</h4><p class="mut sm-t">Şimdiki kayıtlara dokunulmaz, o gün olup şimdi olmayanlar eklenir.</p>${si?`<label class="row"><input type="checkbox" id="ydS"> Sildiklerim de gelsin (${si})</label>`:''}<div class="row"><button type="button" class="p" data-yde ${ek||si?'':'disabled'}>Eksikleri getir</button></div>
+     ${yalniz?'':`<h4>O günkü hale dön</h4><p class="mut sm-t">Sonradan değişen ${de} kayıt o günkü haline döner, silinenler geri gelir, ayarlar da o güne döner.</p>${so?`<label class="row"><input type="checkbox" id="ydK" checked> Sonradan eklediklerim kalsın (${so})</label>`:''}<div class="row"><button type="button" data-ydt ${ek||si||de||so||D.meta?.degisen.length?'':'disabled'}>O günkü hale dön</button></div>`}`};
+  P.addEventListener('click',async e=>{const b=e.target.closest('[data-yd]');if(b)return ciz(b.dataset.yd);const x=e.target.closest('[data-yde],[data-ydt]');if(!x||x.disabled)return;const tam=x.hasAttribute('data-ydt'),o={tam,sil:tam||!!P.querySelector('#ydS')?.checked,cik:tam&&P.querySelector('#ydK')?.checked===false};
+    if(tam&&!x.dataset.emin){x.dataset.emin=1;x.classList.add('p');x.textContent='Eminim, o günkü hale dön';return}P.querySelectorAll('button').forEach(q=>q.disabled=true);
+    try{const n=await yedekUygula(R,D,o);closeOv();render();toast(n+' kayıt geri getirildi')}catch(q){P.querySelectorAll('button').forEach(w=>w.disabled=false);toast('Dönülemedi: '+(q.message||q))}});
+  await ciz(Y.gun.includes(sec)||/^g/.test(sec||'')?sec:Y.gun[0])}
+window.yedekDlg=yedekDlg;
+/* ---- Boş zamanda: öteki yedekler, ikinci kopya, eksilen kayıt ---- */
+async function guvenlikBak(){if(!window.KTP?.ROOT.ok||korL().length||!S.ok)return;
+  for(const c in KTP.TEKLER)try{await KTP.tekYedek(c)}catch(e){console.warn('yedek',c,e)}
+  const Kp=(await KTP.kopyaBul()).filter(k=>{try{return localStorage.getItem('ktp.kopya.'+k.ad)!==String(k.fark)}catch(e){return true}});
+  if(Kp.length)return korBant('kopya','OneDrive kayıt dosyasının ikinci bir kopyasını bırakmış ('+Kp.map(k=>k.ad+(k.bozuk?', okunamıyor':', '+k.fark+' farklı kayıt')).join('; ')+').',[['Birleştir',async()=>{korBant();try{for(const k of Kp)await KTP.kopyaBirlestir(k);toast('Birleştirildi; iki yerde değişen kayıtların öteki hali Eski sürümler\'de')}catch(e){toast('Birleştirilemedi: '+(e.message||e))}}],['Şimdi değil',()=>{for(const k of Kp)try{localStorage.setItem('ktp.kopya.'+k.ad,k.fark)}catch(e){}korBant()}]]);
+  let en=null;for(const n of (await KTP.yedekler('items')).slice(-3)){try{const o=KTP.coz(await KTP.FS.readFile(KTP.YEDEK+'/'+n,'utf8')),e=Object.keys(o).filter(id=>!o[id]._d&&!KTP.col('items').has(id));if(e.length>4&&e.length>(en?.e.length||0))en={g:n.slice(6,-5),e}}catch(x){}}
+  if(en){const im=en.g+':'+en.e.length;let son='';try{son=localStorage.getItem('ktp.eksik')}catch(e){}if(son!==im)korBant('eksik',fmtD(en.g)+' yedeğindeki '+en.e.length+' kayıt şimdi yok, silindiğine dair iz de yok.',[['Göster',()=>{korBant();yedekDlg(en.g,1)}],['Önemli değil',()=>{try{localStorage.setItem('ktp.eksik',im)}catch(e){}korBant()}]])}}
+window.guvenlikBak=guvenlikBak;
+{const bek=()=>S.ok?(yerEsle(),setTimeout(()=>(window.requestIdleCallback||setTimeout)(()=>guvenlikBak()),12000)):setTimeout(bek,1000);setTimeout(bek,1000);setInterval(guvenlikBak,3600000)}
+/* ---- Kitapta kalınan sayfa ve görünüm ayarları klasörde de durur: başka tarayıcıda da kaldığınız yerden ----
+   Tarayıcıdaki kopya (kutuphane.sayfa.*, ktp.lv) çalışmayı sürdürür; meta okuma ve gorunumler ile damgaya göre eşlenir. */
+function yerEs(ad,cur,yaz,ilkYerel){const zk='ktp.es.'+ad;let Z={};try{Z=JSON.parse(localStorage.getItem(zk)||'{}')}catch(e){}const U=meta(ad).L||{},O={...U};let y=0,m=0;
+  for(const k in cur)if(!Z[k]||Z[k][0]!==cur[k])Z[k]=[cur[k],!Z[k]&&U[k]&&!ilkYerel(cur[k],U[k][0])?0:Date.now()];
+  for(const k in U)if(!Z[k]||U[k][1]>Z[k][1]){if(cur[k]!==U[k][0]){yaz(k,U[k][0]);y=1}Z[k]=U[k]}
+  for(const k in Z)if(!U[k]||Z[k][1]>U[k][1]){O[k]=Z[k];m=1}
+  try{localStorage.setItem(zk,JSON.stringify(Z))}catch(e){}if(m)sessizMeta(ad,{L:O}).catch(()=>{});return y}
+function yerEsle(){if(!S.ok||KAY||!db)return;try{const P='kutuphane.sayfa.',A={};for(let n=0;n<localStorage.length;n++){const k=localStorage.key(n);if(k.startsWith(P))A[k.slice(P.length)]=+localStorage.getItem(k)||1}
+  yerEs('okuma',A,(k,v)=>localStorage.setItem(P+k,v),(a,b)=>a>b);const G=lvAll(),B=Object.fromEntries(Object.entries(G).map(([k,v])=>[k,JSON.stringify(v)]));let g=0;if(yerEs('gorunumler',B,(k,v)=>{G[k]=JSON.parse(v);g=1},()=>false)&&g){localStorage.setItem(LVK,JSON.stringify(G));rerender()}}catch(e){console.warn('yer',e)}}
+window.yerEsle=yerEsle;document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'){yerEsle();window.KTP?.hemenYaz?.()}});setInterval(yerEsle,60000);
 /*EK-SON*/
 /* İKİ PARMAKLA YAKINLAŞTIRMA (kullanıcı, 24 Aralık: "parmaklar yaklaşınca küçült açınca büyült, sayfanın istediğim noktasından"): dokunmatik yüzeyde hareket Ctrl'li tekerlek olayı olarak gelir. Bölümlerde ana alan (EZ, ktp.ez), PDF, kitap metni, yazı sayfası, resim ve pencereler kendi ölçeğiyle büyür. Hareket sürerken yalnız transform, bitince gerçek ölçek. */
 var EZ=1;const EZMN=.4,EZMX=4;
@@ -9422,6 +9512,7 @@ function ayListe(){const A=window.KTPA||{},b=A.bilgi?.()||{},kk=(k)=>kkLs(k,1)!=
     ...Object.keys(IZK).map(k=>['Öncelikli sitelerim: '+SM[k].n,izsL(k).filter(Boolean).map(izsAd).join(', ')||'Seçilmedi',{fn:()=>izsDlg(k),kal:1},'izleme sitesi bağlantı'])]],
    ['Kayıtlar',[
     ['Etiketler','Adını değiştir, birleştir, sil',{fn:()=>etkDlg(),kal:1}],['Şablonlar','Yeni kayıt kalıpları',{fn:()=>sabDlg(),kal:1},'kalıp'],['Mükerrer kayıtlar','Aynı kitabı, siteyi, filmi bulur ve birleştirir',{fn:()=>mukDlg(),kal:1},'çift tekrar'],
+    ['Yedekten geri dön','Her günün yedeği otomatik alınır; eksikler yahut o günkü hal geri gelir',{fn:()=>yedekDlg()},'yedek geri yükle kurtar kayıp'],
     ['Silinenler','Geri getirme ve boşaltma',{fn:()=>copDlg(),d:S.cop.size?S.cop.size+' öğe':'boş'},'çöp kutusu'],...(A.aktar?[['Eski uygulamadan aktar','Zip dosyasından kayıt alır',{fn:A.aktar},'içe aktar yedek']]:[])]],
    ['Klasör ve okuma',[
     ...(A.klasor?[['Kütüphane klasörü','Kitapların ve kayıtların durduğu klasör',{fn:A.klasor,d:b.klasor||''},'değiştir onedrive']]:[]),
