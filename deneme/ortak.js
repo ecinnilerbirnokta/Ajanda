@@ -1,6 +1,6 @@
 const http = require('http'), fs = require('fs'), path = require('path');
 const KOK = path.resolve(__dirname, '..'), V = '_Kutuphane/veri/', Y = '_Kutuphane/yedek/';
-const TUR = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.webmanifest': 'application/json', '.css': 'text/css' };
+const TUR = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.jpg': 'image/jpeg', '.webmanifest': 'application/json', '.css': 'text/css' };
 const sunucu = () => new Promise(res => {
   const s = http.createServer((q, r) => {
     let p = decodeURIComponent(q.url.split('?')[0]); if (p.endsWith('/')) p += 'index.html';

@@ -1,7 +1,7 @@
 /* Bütün denemeler: node calistir.js [adın bir parçası] */
 const { chromium } = require('playwright'), { sunucu, Ortam } = require('./ortak');
 (async () => {
-  const s = await sunucu(), b = await chromium.launch(), ara = process.argv[2] || '', T = Object.entries({ ...require('./kayit'), ...require('./bag'), ...require('./bolum'), ...require('./calar') }).filter(([a]) => a.includes(ara));
+  const s = await sunucu(), b = await chromium.launch(), ara = process.argv[2] || '', T = Object.entries({ ...require('./kayit'), ...require('./bag'), ...require('./bolum'), ...require('./calar'), ...require('./istek') }).filter(([a]) => a.includes(ara));
   let kotu = 0; const kos = async () => {
     for (let t; t = T.shift();) {
       const [ad, fn] = t, z = Date.now(), ctx = await b.newContext({ serviceWorkers: 'block', viewport: { width: 1360, height: 850 }, locale: 'tr-TR' }); await ctx.addInitScript(() => { window.KTP_TEST_OPFS = true });

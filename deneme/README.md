@@ -8,5 +8,6 @@ Elle: `cd deneme && npm install && npx playwright install chromium && node calis
 - `kayit.js`: bozuk, boş, kayıp dosya; yedek ve geri dönüş; ikinci kopya; aynı kaydın iki yerde değişmesi
 - `bag.js`: ad değişince bağların korunması, aynı adlı kayıtlar
 - `calar.js`: dakikalı satırlar, benzer kayıtlar, kendiliğinden dolan listeler
+- `istek.js`: kullanıcının istediği kitap ve sitenin bir kez eklenmesi
 
 Yeni bölüm yahut klasör çeşidi eklenince `bolum.js` onu listeden kendiliğinden bulur.
