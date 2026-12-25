@@ -32,4 +32,24 @@ module.exports = {
       const N = await o.e('for(let y=innerHeight-30;y>70;y-=12)for(let x=6;x<innerWidth-30;x+=30){const t=document.elementFromPoint(x,y);if(t&&bosMu(t))return [x,y]}'); iste(N, T[0] + ': boş yer yok'); await o.p.mouse.click(...N); await o.p.waitForTimeout(150); iste(!await o.p.$('.bpan,.rks2'), T[0] + ': kapanmadı' + (renk ? ' (renk seçici açık)' : ''));
     }
   },
+  'biçim: uygulamanın adında yazı tipi üstünde durunca önizlenir, tıklayınca kalır': async o => {
+    await o.koy(dosyalar(veri(), { [V + 'meta.json']: JSON.stringify({ gorunum: { par: { 'us:ad': { yf: 'Georgia, serif' } } } }) })); await o.ac(); const { p } = o; await p.waitForTimeout(1500);
+    const ad = () => p.evaluate(() => { const e = document.querySelector('header.top a.home'), c = getComputedStyle(e); return [e.textContent, c.fontFamily, c.fontStyle].join('|') }), ust = async q => { await p.hover(q); await p.waitForTimeout(800) }, cek = async () => { await p.mouse.move(3, 700); await p.waitForTimeout(150) };
+    const g0 = await ad(); iste(/Georgia/.test(g0), 'panelde verilen yazı tipi yok: ' + g0); await o.e('adDlg()'); await p.click('.addlg .osel');
+    iste(await p.locator('.olist .oi').count() > 50, 'yazı tipi listesi açılmadı'); iste(await p.locator('.olist .oi[style]').count() < 30, 'görünmeyen yazı tipleri de yüklendi'); await p.fill('.olist .oara', 'amiri');
+    await ust('.olist .oi:not([hidden])'); iste(/Amiri/.test(await ad()), 'yazı tipi önizlenmedi'); await cek(); iste(await ad() === g0, 'önizleme geri alınmadı'); await p.click('.olist .oi:not([hidden])');
+    await ust('[data-adsec=Bostan]'); iste(/^Bostan/.test(await ad()), 'ad önizlenmedi'); await cek(); iste(/^Analecta/.test(await ad()), 'ad geri dönmedi'); await p.click('[data-adsec=Bostan]'); await p.click('[data-adt=i]');
+    await o.e('OV.innerHTML="";go("dil")'); await p.waitForTimeout(1200); await p.reload(); await p.waitForTimeout(2000); const g1 = await ad(); iste(/^Bostan\|Amiri.*italic$/.test(g1), 'seçilen ad ve yazı kalmadı: ' + g1);
+  },
+  'biçim: görünüş, tema ve fonla eşitle seçenekleri önizlenir, çekilince geri döner': async o => {
+    await kur(o); const { p } = o, G = () => o.e('return JSON.stringify([gorM(),meta("tema")||{}])');
+    for (const [ac, q] of [['gorDlg()', '.gorp [data-gp="2"]'], ['0', '.gorp [data-gkw="3"]'], ['0', '.gorp [data-gyt=yk]'], ['OV.innerHTML="";temaPan()', '#tmPan [data-tmh="2"]'], ['document.getElementById("tmPan").remove();neyeUygula(300,300,["t:"+document.querySelector(".kapak .tile[data-tk]").dataset.tk])', '#sagMenu [data-onzm]']]) {
+      await o.e(ac); await p.waitForTimeout(250); const g = await G(); await p.hover(q); await p.waitForTimeout(800); iste(await G() !== g, q + ': önizlenmedi'); await p.mouse.move(3, 700); await p.waitForTimeout(150); iste(await G() === g, q + ': geri dönmedi');
+    }
+    await p.mouse.click(3, 700); await o.e('go("dil")'); await p.waitForTimeout(400); await o.e('bicimAc(["dl:k-en"])'); const s = await o.e('const x=document.querySelector(".bpan [data-bkap]");olistAc(x,x.nextElementSibling);return V.bKap'); await p.locator('.olist .oi').last().hover(); await p.waitForTimeout(800); iste(await o.e('return V.bKap') === s, 'neye uygula, üstünde durunca değişti');
+  },
+  'biçim: slaytta yazı tipi üstünde durmak sunumu değiştirmez': async o => {
+    await kur(o); const { p } = o; await o.e('await snYeni()'); await p.waitForTimeout(900); await o.e('snS().O.filter(x=>x.k==="k").forEach(x=>x.m="Başlık");SN.sec=new Set([snS().O[0].id]);snBit()'); await p.waitForTimeout(1200);
+    const J = () => o.e('return JSON.stringify(SN.sn)'), g = await J(); await p.click('[data-nf=font]+.osel'); await p.locator('.olist .oi:not(.on)').first().hover(); await p.waitForTimeout(800); iste(await J() !== g, 'önizlenmedi'); await p.mouse.move(700, 700); await p.waitForTimeout(1200); iste(await J() === g && await o.e('return JSON.stringify(S.items.get(SN.id).sn)') === g, 'sunum değişti');
+  },
 };
