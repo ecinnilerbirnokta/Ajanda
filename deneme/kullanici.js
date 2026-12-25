@@ -28,6 +28,12 @@ module.exports = {
     await kur(o); await o.e('S.meta.set("gorunum",{...gorM(),par:{"us:ad":{boy:80,ya:"start",yd:"ust"},"us:ara":{boy:90}}});render();ustBk()'); await o.p.waitForTimeout(400);
     iste(await o.p.evaluate(() => { const s = document.querySelector('header.top').getBoundingClientRect(); return ['a.home', '#gq'].every(x => { const r = document.querySelector('header.top ' + x).getBoundingClientRect(); return r.height > 10 && r.top >= s.top - 1 && r.bottom <= s.bottom + 1 }) }), 'ad yahut arama şeridin dışında');
   },
+  'kullanıcı: Devam edenler sıfırlanınca bildirim çıkmaz, Ctrl+Z geri getirir': async o => {
+    await kur(o); const p = o.p, say = () => o.e('return dvListe().length'); await o.e('for(const id of ["x1","kd-film"])await saveItem({...S.items.get(id),wip:true});go("home")'); await p.waitForTimeout(300); const n = await say(); iste(n > 1, 'liste kurulamadı');
+    await p.locator('[data-dvsif]').click(); await p.locator('#ovr button', { hasText: /^(Boşalt|Sıfırla|Evet|Tamam)$/ }).first().click(); await o.bekle(async () => await say() === 0, 'liste boşalmadı');
+    await p.waitForTimeout(300); iste(!/Liste boşaltıldı|Geri al/.test(await p.innerText('body')), 'bildirim çıktı');
+    await p.keyboard.press('Control+z'); await o.bekle(async () => await say() === n, 'Ctrl+Z geri getirmedi');
+  },
   'kullanıcı: dolu form Esc ile kapanmaz, boş form kapanır': async o => {
     await kur(o); const p = o.p; await o.e('go("film")'); await p.waitForTimeout(300);
     await o.e('editItem(null,"film")'); await p.waitForSelector('#frm'); await p.keyboard.press('Escape'); await p.waitForSelector('#frm', { state: 'detached' });
