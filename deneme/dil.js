@@ -74,6 +74,15 @@ module.exports = {
     await s.click('[data-dlsf="c|k"]'); iste(await s.locator('.dlsv').count() === 1, 'kadın sesi süzülmedi'); await s.click('[data-dlsd]'); iste((await son())[0] === 'Microsoft Hortense', 'dinletmedi'); iste((await o.e('return dlSes("fr").name')) === 'Microsoft Paul', 'dinlemek sesi değiştirdi'); await s.check('.dlsv input'); await s.locator('[data-dlsr="r"]').fill('80'); await s.locator('[data-dlsr="g"]').fill('50');
     await s.click('#dlSP .p'); iste((await s.textContent('.tams [data-dlsp]')) === 'Ses: Hortense', 'seçilen ses yazmadı'); await s.keyboard.press('ArrowRight'); const z = await son(); iste(z[0] === 'Microsoft Hortense' && z[2] === 'glace' && z[3] === .8 && z[4] === .5, 'ayar kartta geçmedi: ' + z);
   },
+  'dil: kutular satırda istenen sayıyla dizilir, yandan boyutlanınca serbest kalır': async o => {
+    await kur(o, 1); const s = o.p, sat = () => s.evaluate(() => { const S = {}; document.querySelectorAll('.dlkt1 .dlb').forEach(e => { const y = Math.round(e.getBoundingClientRect().top); S[y] = (S[y] || 0) + 1 }); return Object.values(S).join() });
+    await o.e('dlGit("");await dlMY(m=>{m.K.hx={ad:"Hintçe",dl:"en"}});render()'); await s.waitForSelector('.dlkt1'); iste(await o.e('return dlK("hx").dl') === 'hi', 'Hintçe klasörünün dili yanlış');
+    await s.setViewportSize({ width: 1000, height: 700 }); await s.click('[data-dlk="k-fa"]', { button: 'right' }); await s.locator('#sagMenu button', { hasText: 'Satırda kaç kutu' }).click(); await s.locator('#sagMenu button', { hasText: /^5 kutu/ }).click(); await o.bekle(async () => await sat() === '5,5', '5 kutu dizilmedi');
+    await o.yaz(); await o.ac(); await o.e('go("dil")'); await s.waitForSelector('.dlkt1'); iste(await sat() === '5,5', 'dizilim yenilenince bozuldu');
+    const r = await s.locator('[data-dlk="k-en"]').boundingBox(); await s.mouse.move(r.x + r.width - 1, r.y + 40); await s.waitForSelector('#okTut'); await s.mouse.down(); await s.mouse.move(r.x + r.width + 90, r.y + 40, { steps: 5 }); await s.mouse.up(); await o.bekle(async () => (await s.locator('[data-dlk="k-en"]').boundingBox()).width > r.width + 60, 'kutu boyutlanmadı');
+    await o.e('await geriAl()'); await o.bekle(async () => await sat() === '5,5', 'geri alınca dizilim dönmedi');
+    await s.mouse.click(500, 640, { button: 'right' }); iste(await s.locator('#sagMenu button', { hasText: 'Satırda kaç kutu' }).count() === 1, 'boş yerde seçenek yok');
+  },
   'dil: klasöre hazır konan defter açılışta kurulur, kaldırılan geri gelmez': async o => {
     const D = no => JSON.stringify({ no, G: [{ ad: 'Ev', W: [['house', 'haus', 'ev']], C: [] }], O: [], _u: 5 }); const s = o.p || await o.sayfa();
     await o.koy(dosyalar(undefined, { [V + 'dil/en-1.json']: D(1), [V + 'dil/en-2.json']: D(2), [V + 'dil/en-3.json']: 'yarım', [V + 'dil/bilinmeyen-1.json']: D(1) })); await o.ac(); await o.e('V.dk="en";go("dil")'); await s.waitForSelector('[data-dlk="d-en-2"]'); iste(await s.locator('.dls').count() === 3, 'defter sayısı yanlış');
