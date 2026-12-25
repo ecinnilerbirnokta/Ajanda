@@ -50,4 +50,9 @@ module.exports = {
     await s.click('[data-dlr="oku"]'); await o.bekle(async () => await s.textContent('.dlmet h1') === 'Le soir', 'sıradaki metin açılmadı'); await s.click('[data-dlr="oku"]'); await s.waitForSelector('.dlmet', { state: 'detached' }); await s.click('[data-dlust]'); await s.waitForSelector('[data-dlk="d-fr-1"] .dlbit');
     await s.click('[data-dlk="d-fr-y"]'); await s.click('[data-dlbas="1"]'); await s.waitForSelector('.dlkel'); iste(await s.textContent('.dlkel') === 'oiseau', 'yeni kelime kartı gelmedi');
   },
+  'dil: klasöre hazır konan defter açılışta kurulur, kaldırılan geri gelmez': async o => {
+    const D = no => JSON.stringify({ no, G: [{ ad: 'Ev', W: [['house', 'haus', 'ev']], C: [] }], O: [], _u: 5 }); const s = o.p || await o.sayfa();
+    await o.koy(dosyalar(undefined, { [V + 'dil/en-1.json']: D(1), [V + 'dil/en-2.json']: D(2), [V + 'dil/en-3.json']: 'yarım', [V + 'dil/bilinmeyen-1.json']: D(1) })); await o.ac(); await o.e('V.dk="en";go("dil")'); await s.waitForSelector('[data-dlk="d-en-2"]'); iste(await s.locator('.dls').count() === 3, 'defter sayısı yanlış');
+    await s.click('[data-dlk="d-en-1"]', { button: 'right' }); await s.locator('#sagMenu button', { hasText: /^Kaldır$/ }).click(); await s.waitForSelector('[data-dlk="d-en-1"]', { state: 'detached' }); await o.yaz(); await o.kapat(); await o.ac(); await o.e('await new Promise(r=>setTimeout(r,2500));await dlTara();V.dk="en";V.dn=null;go("dil")'); await s.waitForSelector('[data-dlk="d-en-2"]'); iste(!await s.locator('[data-dlk="d-en-1"]').count(), 'kaldırılan defter geri geldi');
+  },
 };
