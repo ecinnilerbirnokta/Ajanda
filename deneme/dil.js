@@ -1,0 +1,53 @@
+/* Dil defterleri: uydurma küçük bir Fransızca Word dosyasıyla baştan sona */
+const { dosyalar, iste, V } = require('./ortak'), zlib = require('zlib');
+const crc = b => zlib.crc32 ? zlib.crc32(b) : (() => { let c = ~0; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = c >>> 1 ^ (c & 1 ? 0xedb88320 : 0) } return ~c >>> 0 })();
+/* sıkıştırmasız zip */
+const zip = F => { const P = [], M = []; let o = 0; for (const [ad, t] of Object.entries(F)) { const n = Buffer.from(ad), d = Buffer.from(t), h = Buffer.alloc(30), m = Buffer.alloc(46), c = crc(d); h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(20, 4); h.writeUInt32LE(c, 14); h.writeUInt32LE(d.length, 18); h.writeUInt32LE(d.length, 22); h.writeUInt16LE(n.length, 26); m.writeUInt32LE(0x02014b50, 0); m.writeUInt16LE(20, 4); m.writeUInt16LE(20, 6); h.copy(m, 16, 14, 28); m.writeUInt32LE(o, 42); P.push(h, n, d); M.push(m, n); o += 30 + n.length + d.length } const md = Buffer.concat(M), e = Buffer.alloc(22); e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(M.length / 2, 8); e.writeUInt16LE(M.length / 2, 10); e.writeUInt32LE(md.length, 12); e.writeUInt32LE(o, 16); return Buffer.concat([...P, md, e]) };
+const r = t => t.split(/\*([^*]+)\*/).map((x, k) => x && `<w:r>${k % 2 ? '<w:rPr><w:b/></w:rPr>' : ''}<w:t xml:space="preserve">${x}</w:t></w:r>`).join(''), p = t => `<w:p>${r(t)}</w:p>`, tab = R => `<w:tbl>${R.map(x => `<w:tr>${x.map(c => `<w:tc>${c.split('\n').map(p).join('')}</w:tc>`).join('')}</w:tr>`).join('')}</w:tbl>`;
+const defter = n => p('Kelime Defteri ' + n) + p('1. Grup: Ev') + tab([['', 'Kelime', 'Okunuş', 'Anlam'], ['1', 'maison', 'me-ZON', 'ev'], ['2', 'glace', 'glas', '1. buz\n2. dondurma']])
+  + tab([['', 'Fransızca', 'Türkçe', 'Anlam'], ['1', 'La *maison* est grande.', 'Ev büyük.', ''], ['2', 'Ma *maison* est ici.', 'Evim burada.', ''], ['3', 'Une *maison* bleue.', 'Mavi bir ev.', ''], ['4', 'La *maison* dort.', 'Ev uyuyor.', ''], ['5', 'La *glace* fond.', 'Buz eriyor.', 'glace 1'], ['6', 'Une *glace* au citron.', 'Limonlu bir dondurma.', 'glace 2']])
+  + p('Okuma Defteri ' + n) + p('1. Le matin Haber') + p('La *maison* est calme. Un oiseau chante.') + p('Kelimeler: maison (ev)') + p('Ev sakin. Bir kuş ötüyor.') + p('2. Le soir Mektup') + p('La *glace* fond.') + p('Kelimeler: glace (buz) Tekrar: maison (ev)') + p('Buz eriyor.');
+const docx = (...N) => ({ name: 'Deneme.docx', mimeType: 'application/octet-stream', buffer: zip({ '[Content_Types].xml': '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>', '_rels/.rels': '<?xml version="1.0"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="r1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>', 'word/document.xml': `<?xml version="1.0"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${N.map(defter).join('')}</w:body></w:document>` }) });
+const sesler = () => { // taklit sesler: ne okunduğu __soz'da
+  window.__soz = []; const ses = (name, lang, localService) => ({ name, lang, localService, voiceURI: name });
+  window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t } };
+  Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [ses('Microsoft Hortense', 'fr-FR', true), ses('Microsoft Paul', 'fr-FR', true), ses('Google français', 'fr-FR', false), ses('Microsoft Tolga', 'tr-TR', true)], speak(u) { window.__soz.push([u.voice?.name, u.lang, u.text]); setTimeout(() => u.onend?.(), 5) }, cancel() { }, addEventListener() { } } });
+};
+const ekle = async (o, ...N) => { const s = o.p; await s.click('#main [data-dlek]'); await s.setInputFiles('#dlEf', docx(...N)); await s.waitForSelector('[data-dleo]') };
+const kur = async (o, ...N) => { await o.ctx.addInitScript(sesler); await o.koy(dosyalar()); await o.ac(); await o.e('go("dil")'); await o.p.waitForSelector('.dlkt1'); await ekle(o, ...N); await o.p.click('[data-dleo]'); await o.p.waitForSelector('.dlkt2') };
+module.exports = {
+  'dil: diller klasör olur, Word dosyası kendi diline kurulur, geri alınır': async o => {
+    await o.ctx.addInitScript(sesler); await o.koy(dosyalar()); await o.ac(); await o.e('go("dil")'); const s = o.p; await s.waitForSelector('.dlkt1');
+    const A = await s.locator('.dlkt1 .dlb b').allTextContents(); for (const a of ['İngilizce', 'Farsça', 'Fransızca', 'Almanca', 'İtalyanca', 'Rusça', 'Latince', 'Yunanca', 'Farsça YDS']) iste(A.includes(a), 'klasör yok: ' + a);
+    await ekle(o, 1, 2); iste(await s.inputValue('#dlEk') === 'fr', 'dosyadaki dil seçilmedi'); await s.click('[data-dleo]'); await s.waitForSelector('[data-dlk="d-fr-2"]');
+    await o.yaz(); const D = await o.json(V + 'dil/fr-1.json'); iste(D.G[0].W[1][2] === '1. buz\n2. dondurma' && D.G[0].C.length === 6 && D.O.length === 2 && D.O[0].tur === 'Haber', 'defter yanlış okundu: ' + JSON.stringify(D).slice(0, 400));
+    await s.click('[data-dlk="d-fr-1"]', { button: 'right' }); await s.locator('#sagMenu button', { hasText: /^Kaldır$/ }).click(); await s.waitForSelector('[data-dlk="d-fr-1"]', { state: 'detached' });
+    await o.e('await geriAl()'); await s.click('[data-dlk="d-fr-1"]'); await s.waitForSelector('.dlw1'); iste(await s.locator('.dlw1').count() === 2, 'geri gelen defter boş');
+    await o.kapat(); await o.ac(); await o.e('V.dk="fr";V.dn=2;go("dil")'); await s.waitForSelector('.dlw1');
+    await o.e('dlGit("fr")'); await ekle(o, 1); await s.selectOption('#dlEy', 'son'); await s.click('[data-dleo]'); await s.waitForSelector('[data-dlk="d-fr-3"]');
+  },
+  'dil: işaretlenmeyen kart yine gelir, grup bitince defter biter, 2. tur cümleleri değişir': async o => {
+    await kur(o, 1); const s = o.p, kel = () => s.textContent('.dlkel'); await s.click('[data-dlk="d-fr-1"]'); await s.click('[data-dlbas="1"]'); await s.waitForSelector('.dlkart');
+    iste(await kel() === 'maison' && await s.textContent('.dlokn') === 'me-ZON', 'kart yanlış'); const z = await s.evaluate(() => window.__soz.at(-1)); iste(z[0] === 'Microsoft Paul' && z[1] === 'fr-FR' && z[2] === 'maison', 'erkek sesiyle okunmadı: ' + z);
+    await s.keyboard.press('1'); iste(await kel() === 'glace', 'sıradaki gelmedi'); await s.keyboard.press('Space'); iste((await s.textContent('.dlanl')).includes('dondurma'), 'anlam açılmadı'); await s.keyboard.press('2'); iste(await kel() === 'maison', 'işaretlenmeyen kart gelmedi');
+    await s.keyboard.press('2'); await s.waitForSelector('.dlkart.son'); await s.keyboard.press('z'); iste(!await o.e('return dlP("fr").o["1|maison"]'), 'önceki karta dönünce işaret kalkmadı'); await s.keyboard.press('2'); await s.waitForSelector('.dlkart.son');
+    iste((await s.textContent('.dlkart')).includes('Grup bitti'), 'grup bitmedi'); await s.keyboard.press('Space'); const c = () => s.locator('.dlcum p').allTextContents(), a = await c(); iste(a.length === 2, '2. turda iki cümle yok'); await s.keyboard.press('1'); await s.keyboard.press('1'); const b = await c(); iste(b.length === 2 && !b.some(x => a.includes(x)), 'aynı cümleler geldi: ' + b);
+    await s.keyboard.press('Escape'); await o.yaz(); await o.kapat(); await o.ac(); await o.e('V.dk="fr";V.dn=null;go("dil")'); await s.waitForSelector('[data-dlk="d-fr-1"] .dlbit'); await o.e('dlGit("fr|1")'); await s.waitForSelector('.dldev[data-dlt="o"]');
+    await s.locator('.dltk').first().click(); await s.waitForSelector('.dldev[data-dlt="o"]', { state: 'detached' }); await o.e('await geriAl()'); await s.waitForSelector('.dldev[data-dlt="o"]');
+  },
+  'dil: alıştırmalar doğruyu yanlışı ayırır': async o => {
+    await kur(o, 1); const s = o.p; await s.click('[data-dlk="d-fr-1"]');
+    await s.click('[data-dlbas="anlam"]'); for (let k = 0; k < 2; k++) { const t = await s.textContent('.dlcum p'), d = /fond/.test(t) ? 0 : 1; await s.click(`[data-dlc="s${k ? d : 1 - d}"]`); iste(await s.locator('.dlsec .dog').textContent().then(x => x.includes(d ? 'dondurma' : 'buz')), 'doğru cevap gösterilmedi'); iste(await s.locator('.dlsec .yan').count() === (k ? 0 : 1), 'yanlış işaretlenmedi'); await s.keyboard.press('Space') } iste(await s.locator('.dlsoru').count() === 1, 'yanlış soru yeniden gelmedi'); await s.keyboard.press('Escape');
+    await s.click('[data-dlbas="kur"]'); await s.keyboard.press('Space'); await s.waitForSelector('.dlcum'); await s.keyboard.press('Escape');
+    await s.click('[data-dlbas="bosluk"]'); await s.waitForSelector('#dlYz'); iste(await s.locator('.dlbos').count() === 2, 'boşluk yok'); const m = /citron|fond/.test(await s.textContent('.dlkart')); await s.fill('#dlYz', m ? 'Glace' : 'Maison'); await s.keyboard.press('Enter'); await s.waitForSelector('.dlkh.dog');
+  },
+  'dil: okurken bilinmeyen kelime yeni listeye girer, metin sesle okunur': async o => {
+    await kur(o, 1); const s = o.p; await s.click('[data-dlk="d-fr-1"]'); await s.click('[data-dlt="o"]'); await s.click('[data-dloku="0"]'); await s.waitForSelector('.dlmet');
+    iste(await s.textContent('.dlv') === 'maison' && await s.evaluate(() => getComputedStyle(document.querySelector('.dlv')).color) === 'rgb(0, 0, 0)', 'liste kelimesi koyu değil');
+    await s.evaluate(() => { window.__soz = [] }); await s.click('[data-dlr="din"]'); await o.bekle(() => s.evaluate(() => window.__soz.length === 2), 'metin okunmadı'); const L = await s.evaluate(() => window.__soz); iste(L.every(x => x[0] === 'Microsoft Paul') && L[1][2] === 'Un oiseau chante.', 'okunan: ' + JSON.stringify(L));
+    await s.locator('.dlw', { hasText: 'oiseau' }).click(); await s.fill('#dlPa', 'kuş'); await s.click('[data-dlpe]'); await s.waitForSelector('.dlw.yn');
+    const y = (await o.e('return dlP("fr").y'))[0]; iste(y.k === 'oiseau' && y.an === 'kuş' && y.c === 'Un ⟦oiseau⟧ chante.' && y.t === 'Bir kuş ötüyor.', 'kayıt eksik: ' + JSON.stringify(y));
+    await s.click('[data-dlr="oku"]'); await o.bekle(async () => await s.textContent('.dlmet h1') === 'Le soir', 'sıradaki metin açılmadı'); await s.click('[data-dlr="oku"]'); await s.waitForSelector('.dlmet', { state: 'detached' }); await s.click('[data-dlust]'); await s.waitForSelector('[data-dlk="d-fr-1"] .dlbit');
+    await s.click('[data-dlk="d-fr-y"]'); await s.click('[data-dlbas="1"]'); await s.waitForSelector('.dlkel'); iste(await s.textContent('.dlkel') === 'oiseau', 'yeni kelime kartı gelmedi');
+  },
+};
