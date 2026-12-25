@@ -34,6 +34,24 @@ module.exports = {
     await p.waitForTimeout(300); iste(!/Liste boşaltıldı|Geri al/.test(await p.innerText('body')), 'bildirim çıktı');
     await p.keyboard.press('Control+z'); await o.bekle(async () => await say() === n, 'Ctrl+Z geri getirmedi');
   },
+  'kullanıcı: Okunacak elle dolar, kitap sayfası ve sağ tık listelere ekler, Listeyi temizle kaydı silmeden boşaltır': async o => {
+    await kur(o); const p = o.p, say = (k, s = 'kutuphane') => o.e('return items(a[1]).filter(i=>durUy(a[0],i)).length', k, s);
+    await o.e('for(let n=0;n<5;n++)await saveItem({id:"lt"+n,s:"kutuphane",t:"Liste kitabı "+n,f:{},c:Date.now()});go("kutuphane")'); await p.waitForTimeout(400);
+    iste(await say('open') === 0 && await say('open', 'film') === 0, 'Okunacak kendiliğinden dolu');
+    const hep = await o.e('return items("kutuphane").length');
+    await o.e('openItem("lt0")'); await p.click('.ov [data-durk="open|lt0"]'); await p.waitForSelector('.ov [data-durk="open|lt0"][aria-pressed=true]'); await p.click('.ov [data-durk="pri|lt0"]'); await p.waitForSelector('.ov [data-durk="pri|lt0"][aria-pressed=true]');
+    iste(await say('open') === 1 && await say('pri') === 1, 'kitap sayfasından eklenmedi'); await o.e('closeOv()');
+    await o.e('V.st="hepsi";render()'); await p.waitForTimeout(300); await p.locator('#main [data-rid="lt1"]').first().click({ button: 'right' }); await p.locator('#sagMenu button', { hasText: 'Listelerim' }).click(); await p.locator('#sagMenu button', { hasText: 'Okunacak' }).click(); await o.bekle(async () => await say('open') === 2, 'sağ tıktan eklenmedi');
+    await o.e('durMenu(["lt1"],300,300)'); iste(await p.locator('#sagMenu .smsec').count() === 1 && /Okunacak/.test(await p.innerText('#sagMenu .smsec')), 'seçili liste belli değil'); await p.keyboard.press('Escape');
+    await p.click('[data-stc=open]'); await p.waitForTimeout(300); iste(await p.locator('#main .kcard').count() === 2, 'Okunacak listesi yanlış');
+    await p.click('[data-durtem=open]'); await p.locator('#ovr button[type=submit]').click(); await o.bekle(async () => await say('open') === 0, 'liste boşalmadı');
+    await p.waitForTimeout(300); iste(await o.e('return items("kutuphane").length') === hep && await say('pri') === 1, 'kayıt silindi yahut öteki liste bozuldu'); iste(!await p.locator('.toast').count(), 'bildirim çıktı');
+    await p.keyboard.press('Control+z'); await o.bekle(async () => await say('open') === 2, 'Ctrl+Z geri getirmedi');
+    await o.e('const i=S.items.get("lt0");await saveItem({...i,wip:true})'); iste(await say('open') === 1, 'okunmaya başlanan kitap Okunacak\'ta kaldı');
+    await o.e('localStorage.setItem("kutuphane.sayfa.lt2","12");localStorage.setItem("kutuphane.sayfa.lt0","9");V.st="all";render()'); iste(await say('wip') >= 2, 'başlanmış kitap Okunuyor\'da yok'); await p.waitForTimeout(300);
+    await p.click('[data-okksec]'); await p.locator('#sagMenu button', { hasText: 'Listeyi temizle: Okunuyor' }).click(); await p.locator('#ovr button[type=submit]').click(); await o.bekle(async () => await say('wip') === 0, 'Okuma köşesi boşalmadı'); iste(await o.e('return okKayitlar().length') === 0, 'şerit dolu kaldı');
+    await p.click('[data-stc=pri]', { button: 'right' }); await p.locator('#sagMenu button', { hasText: 'Listeyi temizle' }).click(); await p.locator('#ovr button[type=submit]').click(); await o.bekle(async () => await say('pri') === 0, 'Öncelikli boşalmadı');
+  },
   'kullanıcı: dolu form Esc ile kapanmaz, boş form kapanır': async o => {
     await kur(o); const p = o.p; await o.e('go("film")'); await p.waitForTimeout(300);
     await o.e('editItem(null,"film")'); await p.waitForSelector('#frm'); await p.keyboard.press('Escape'); await p.waitForSelector('#frm', { state: 'detached' });
