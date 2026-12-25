@@ -413,7 +413,7 @@ async function uygEkle() {
   if (kurulu()) { bilgi('Uygulama olarak ekli', (window.KTP_AD || 'Analecta') + ' bu cihazda zaten uygulama olarak açık. Başlat menüsünde ve görev çubuğunda "Analecta" adıyla bulunur; görev çubuğundaki simgesine sağ tıklayıp <b>Görev çubuğuna sabitle</b> diyebilirsiniz.'); return }
   if (KURP) { KURP.prompt(); try { await KURP.userChoice } catch { } KURP = null; return }
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), and = /android/i.test(navigator.userAgent);
-  bilgi('Uygulama olarak ekle', ios ? 'Safari\'de alttaki <b>Paylaş</b> düğmesine basın, sonra <b>Ana Ekrana Ekle</b> deyin.' : and ? 'Chrome\'da sağ üstteki <b>⋮</b> menüsünden <b>Ana ekrana ekle</b> yahut <b>Uygulamayı yükle</b> deyin.' : 'Edge\'de sağ üstteki <b>…</b> menüsünden <b>Uygulamalar › Bu siteyi uygulama olarak yükle</b> deyin. Chrome\'da adres çubuğunun sağındaki yükleme simgesine yahut <b>⋮ › Yayınla, kaydet ve paylaş › Sayfayı uygulama olarak yükle</b> yoluna basın. Uygulama kendi penceresinde açılır, Başlat menüsüne ve görev çubuğuna eklenir.') }
+  bilgi('Uygulama olarak ekle', ios ? 'Safari\'de alttaki <b>Paylaş</b> düğmesine basın, sonra <b>Ana Ekrana Ekle</b> deyin.' : and ? 'Chrome\'da sağ üstteki <b>⋮</b> menüsünden <b>Ana ekrana ekle</b> yahut <b>Uygulamayı yükle</b> deyin.' : 'Chrome\'da adres çubuğunun sağındaki yükleme simgesine yahut <b>⋮ › Yayınla, kaydet ve paylaş › Sayfayı uygulama olarak yükle</b> yoluna basın. Uygulama kendi penceresinde açılır, Başlat menüsüne ve görev çubuğuna eklenir.') }
 function anaYap() {
   try { navigator.clipboard?.writeText(ADRES)?.catch?.(() => { }) } catch { }
   const ios = /iphone|ipad|ipod/i.test(navigator.userAgent), and = /android/i.test(navigator.userAgent);

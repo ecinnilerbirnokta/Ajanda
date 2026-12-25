@@ -1,0 +1,39 @@
+/* Kullanıcı gibi: tıkla, yaz, yenile. Her biri bir kere yaşanmış bir tıkanmayı korur. */
+const { dosyalar, ornek, iste } = require('./ortak');
+const kur = async o => {
+  const O = ornek(); O.items['kd-not'] = { id: 'kd-not', s: 'not', t: 'Deneme notu', note: 'ilk hali', f: {}, c: 1 };
+  O.items['kd-film'] = { id: 'kd-film', s: 'film', t: 'Deneme filmi', f: {}, c: 1 };
+  await o.koy(dosyalar(O)); await o.ac(); await o.p.waitForTimeout(800);
+};
+const parlak = "(c=>{const m=c.match(/[\\d.]+/g).map(Number);return (m[0]*3+m[1]*6+m[2])/10})";
+module.exports = {
+  'kullanıcı: yazarken sayfa yenilenince not kaybolmaz': async o => {
+    await kur(o); const p = o.p;
+    await o.e('go("not");V.note="kd-not";V.nedit=1;render()'); await p.waitForTimeout(500);
+    await p.locator('#main [contenteditable=true]').first().click(); await p.keyboard.press('Control+End'); await p.keyboard.type(' SONRADAN');
+    await o.ac(); await o.bekle(() => o.e('return S.items.get("kd-not").note.includes("SONRADAN")'), 'yazı yenilemede kayboldu');
+    // yeni yazılmış kaydın üstüne eski taslak binmez
+    await p.evaluate(() => localStorage.setItem('kutuphane.taslak', JSON.stringify([{ id: 'kd-not', al: 'note', v: 'ESKİ', ad: 'x', z: 1 }])));
+    await o.ac(); await p.waitForTimeout(800); iste(await o.e('return S.items.get("kd-not").note.includes("SONRADAN")'), 'eski taslak yeninin üstüne bindi');
+  },
+  'kullanıcı: dolu form Esc ile kapanmaz, boş form kapanır': async o => {
+    await kur(o); const p = o.p; await o.e('go("film")'); await p.waitForTimeout(300);
+    await o.e('editItem(null,"film")'); await p.waitForSelector('#frm'); await p.keyboard.press('Escape'); await p.waitForSelector('#frm', { state: 'detached' });
+    await o.e('editItem(null,"film")'); await p.click('#f_t'); await p.keyboard.type('Yarım film'); await p.keyboard.press('Escape'); await p.waitForTimeout(300);
+    iste(await p.locator('#frm').count() && await p.inputValue('#f_t') === 'Yarım film', 'yarım form Esc ile kayboldu');
+  },
+  'kullanıcı: satırın boş yerine tıklamak kaydı açar': async o => {
+    await kur(o); const p = o.p; await o.e('go("belge",{cat:null});await saveItem({id:"kd-b",s:"belge",t:"Belgem",f:{},c:Date.now()});render()'); await p.waitForTimeout(400);
+    const r = await p.locator('#main ul.l>li[data-rid="kd-b"]').boundingBox(); await p.mouse.click(r.x + r.width * .6, r.y + r.height / 2); await p.waitForSelector('#wd');
+  },
+  'kullanıcı: bilgisayar koyu görünümdeyken yazılar okunur, menü ekrandan taşmaz': async o => {
+    await o.sayfa(); await o.p.emulateMedia({ colorScheme: 'dark' }); await kur(o); const p = o.p;
+    for (const s of ['film', 'eylem', 'not', 'kutuphane']) {
+      await o.e('go(a[0])', s); await p.waitForTimeout(300);
+      const k = await p.evaluate(P => { const L = eval(P); return [...document.querySelectorAll('#main input:not([type=checkbox]),#main button,#main select')].filter(e => e.offsetWidth && !e.disabled).map(e => { const c = getComputedStyle(e); return [c.backgroundColor, c.color, (e.textContent || e.placeholder || '').trim().slice(0, 30)] }).filter(([b, , t]) => t && b.startsWith('rgb(')).filter(([b, c]) => Math.abs(L(b) - L(c)) < 60) }, parlak);
+      iste(!k.length, s + ' okunmuyor: ' + JSON.stringify(k.slice(0, 3)));
+    }
+    await o.e('go("eylem")'); await p.waitForTimeout(400); await p.mouse.click(1330, 820, { button: 'right' }); await p.waitForSelector('#sagMenu'); await p.waitForTimeout(300);
+    const m = await p.locator('#sagMenu').boundingBox(); iste(m.x >= 0 && m.y >= 0 && m.x + m.width <= 1360 && m.y + m.height <= 850, 'menü ekrandan taştı: ' + JSON.stringify(m));
+  },
+};
