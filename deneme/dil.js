@@ -11,7 +11,7 @@ const docx = (...N) => ({ name: 'Deneme.docx', mimeType: 'application/octet-stre
 const sesler = () => { // taklit sesler: ne okunduğu __soz'da
   window.__soz = []; const ses = (name, lang, localService) => ({ name, lang, localService, voiceURI: name });
   window.SpeechSynthesisUtterance = class { constructor(t) { this.text = t } };
-  Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [ses('Microsoft Hortense', 'fr-FR', true), ses('Microsoft Paul', 'fr-FR', true), ses('Google français', 'fr-FR', false), ses('Microsoft Tolga', 'tr-TR', true)], speak(u) { window.__soz.push([u.voice?.name, u.lang, u.text]); setTimeout(() => u.onend?.(), 5) }, cancel() { }, addEventListener() { } } });
+  Object.defineProperty(window, 'speechSynthesis', { value: { getVoices: () => [ses('Microsoft Hortense', 'fr-FR', true), ses('Microsoft Paul', 'fr-FR', true), ses('Google français', 'fr-FR', false), ses('Microsoft Tolga', 'tr-TR', true)], speak(u) { window.__soz.push([u.voice?.name, u.lang, u.text, u.rate, u.volume]); setTimeout(() => u.onend?.(), 5) }, cancel() { }, addEventListener() { } } });
 };
 const ekle = async (o, ...N) => { const s = o.p; await s.click('#main [data-dlek]'); await s.setInputFiles('#dlEf', docx(...N)); await s.waitForSelector('[data-dleo]') };
 const kur = async (o, ...N) => { await o.ctx.addInitScript(sesler); await o.koy(dosyalar()); await o.ac(); await o.e('go("dil")'); await o.p.waitForSelector('.dlkt1'); await ekle(o, ...N); await o.p.click('[data-dleo]'); await o.p.waitForSelector('.dlkt2') };
@@ -68,6 +68,11 @@ module.exports = {
     await s.click('[data-dlk="k-fa"]', { button: 'right' }); await s.locator('#sagMenu button', { hasText: /^Düzenle/ }).click(); await s.waitForSelector('.bpan'); iste(await s.isEnabled('.bpan [data-ba="logo"]'), 'logo düğmesi kapalı'); await o.e('await kimKaydet("dk:fa",{sm:"🌙"});await kimKaydet("dd:fr|1",{ad:"Temel"})'); await s.waitForSelector('[data-dlk="k-fa"] .ksem'); iste((await s.textContent('[data-dlk="k-fa"]')).includes('Farsça Deyim'), 'logo adı sildi');
     await o.e('document.querySelector(".bpan")?.remove();V.xsec=new Set(["dl:k-de"]);xsecBoya()'); await s.keyboard.press('Delete'); await o.bekle(async () => !(await ad()).includes('Almanca'), 'Delete silmedi'); await o.e('await geriAl()'); await o.bekle(async () => (await ad()).includes('Almanca'), 'geri gelmedi');
     await o.e('dlGit("fr")'); await s.waitForSelector('[data-dlk="d-fr-1"]'); iste((await s.textContent('[data-dlk="d-fr-1"] b')) === 'Temel', 'defterin adı görünmedi');
+  },
+  'dil: ses seçenekleri: dinlenir, seçilir, hız ve yükseklik kartta geçerli olur': async o => {
+    await kur(o, 1); const s = o.p, son = () => s.evaluate(() => window.__soz.at(-1)); await s.click('[data-dlk="d-fr-1"]'); await s.click('[data-dlbas="1"]'); iste((await s.textContent('.tams [data-dlsp]')) === 'Ses: Paul', 'ses adı yok'); await s.click('.tams [data-dlsp]'); await s.waitForSelector('.dlsv'); iste(await s.locator('.dlsv').count() === 3, 'sesler eksik');
+    await s.click('[data-dlsf="c|k"]'); iste(await s.locator('.dlsv').count() === 1, 'kadın sesi süzülmedi'); await s.click('[data-dlsd]'); iste((await son())[0] === 'Microsoft Hortense', 'dinletmedi'); iste((await o.e('return dlSes("fr").name')) === 'Microsoft Paul', 'dinlemek sesi değiştirdi'); await s.check('.dlsv input'); await s.locator('[data-dlsr="r"]').fill('80'); await s.locator('[data-dlsr="g"]').fill('50');
+    await s.click('#dlSP .p'); iste((await s.textContent('.tams [data-dlsp]')) === 'Ses: Hortense', 'seçilen ses yazmadı'); await s.keyboard.press('ArrowRight'); const z = await son(); iste(z[0] === 'Microsoft Hortense' && z[2] === 'glace' && z[3] === .8 && z[4] === .5, 'ayar kartta geçmedi: ' + z);
   },
   'dil: klasöre hazır konan defter açılışta kurulur, kaldırılan geri gelmez': async o => {
     const D = no => JSON.stringify({ no, G: [{ ad: 'Ev', W: [['house', 'haus', 'ev']], C: [] }], O: [], _u: 5 }); const s = o.p || await o.sayfa();
