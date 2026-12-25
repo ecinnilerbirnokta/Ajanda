@@ -21,8 +21,12 @@ app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 const AYAR = () => path.join(app.getPath('userData'), 'ayar.json');
 const AD = () => (cfg && cfg.ad) || 'Analecta';
 let cfg = {};
-try { cfg = JSON.parse(fs.readFileSync(AYAR(), 'utf8')) } catch { cfg = {} }
-const kaydet = () => { try { fs.mkdirSync(path.dirname(AYAR()), { recursive: true }); fs.writeFileSync(AYAR(), JSON.stringify(cfg, null, 2)) } catch (e) { console.error(e) } };
+let ayarVar = false; // ayar dosyası bu çalışmada okundu yahut yazıldı
+try { cfg = JSON.parse(fs.readFileSync(AYAR(), 'utf8')); ayarVar = true } catch { cfg = {} }
+// Şifresini unutan kullanıcı ayar.json'u siler. Program kapanmamışsa (pencere kapanınca arkada çalışır) eski şifre bellekte kalıyor,
+// yeni şifre ekranı gelmiyor, ilk kayıtta da dosyaya geri yazılıyordu. Dosya silindiyse bellekteki şifre de bırakılır; klasör seçimi kalır.
+const silindiMi = () => { if (ayarVar && !fs.existsSync(AYAR())) { ayarVar = false; delete cfg.sifre; return true } return false };
+const kaydet = () => { silindiMi(); try { fs.mkdirSync(path.dirname(AYAR()), { recursive: true }); fs.writeFileSync(AYAR(), JSON.stringify(cfg, null, 2)); ayarVar = true } catch (e) { console.error(e) } };
 const ozet = (pw, salt) => crypto.scryptSync(String(pw), Buffer.from(salt, 'hex'), 32).toString('hex');
 
 /* ---------- Klasör erişimi (yalnızca seçilen e-Kütüphane klasörünün içi) ---------- */
@@ -278,7 +282,8 @@ function aktif() {
 
 /* ---------- Şifre penceresi ---------- */
 function kilitAc() {
-  if (kilit && !kilit.isDestroyed()) { kilit.show(); kilit.focus(); return }
+  const silindi = silindiMi();
+  if (kilit && !kilit.isDestroyed()) { if (silindi) kilit.reload(); kilit.show(); kilit.focus(); return }
   kilit = new BrowserWindow({
     width: 380, height: 270, frame: false, resizable: false, alwaysOnTop: true, skipTaskbar: false, show: false, center: true, backgroundColor: '#f8f2e7', icon: IKON, title: AD(),
     webPreferences: { preload: path.join(__dirname, 'kilit-preload.js'), contextIsolation: true, sandbox: true },
@@ -292,7 +297,8 @@ const kilitten = e => kilit && e.sender === kilit.webContents;
 ipcMain.handle('kilit-durum', e => kilitten(e) ? { yeni: !cfg.sifre, klasor: !!cfg.kok, ad: AD() } : null);
 let deneme = 0, bekle = 0;
 ipcMain.handle('kilit-dene', async (e, pw) => {
-  if (!kilitten(e) || !cfg.sifre) return { ok: false };
+  if (!kilitten(e)) return { ok: false };
+  if (silindiMi() || !cfg.sifre) { kilit.reload(); return { ok: false } } // dosya silinmiş: yeni şifre ekranına geç
   if (Date.now() < bekle) return { ok: false, msg: 'Biraz bekleyip tekrar deneyin.' };
   const ok = crypto.timingSafeEqual(Buffer.from(ozet(pw, cfg.sifre.salt), 'hex'), Buffer.from(cfg.sifre.hash, 'hex'));
   if (!ok) { deneme++; if (deneme >= 5) { bekle = Date.now() + 30000; deneme = 0 } return { ok: false, msg: 'Şifre yanlış.' } }
