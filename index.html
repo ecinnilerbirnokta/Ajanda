@@ -1546,10 +1546,11 @@ function taslakL(){const L=[],ad=k=>document.getElementById(k)?.value.trim()??nu
   if(SN){const c=S.items.get(SN.id),js=JSON.stringify(SN.sn);if(c&&js!==JSON.stringify(c.sn))L.push({id:SN.id,sn:js,ad:ad('sn_t'),z:Date.now()})}return L}
 const taslakTut=()=>{if(!S.ok)return;try{const L=taslakL();if(L.length)localStorage.setItem(TSLK,JSON.stringify(L))}catch(e){}};
 addEventListener('beforeunload',e=>{taslakTut();if(!window.ajandaMasaustu&&formKorur()){e.preventDefault();e.returnValue=''}});addEventListener('pagehide',taslakTut);document.addEventListener('visibilitychange',()=>{if(document.hidden)taslakTut()});
-async function taslakGeri(){let L=[];try{L=JSON.parse(localStorage.getItem(TSLK)||'[]');localStorage.removeItem(TSLK)}catch(e){}let k=0;
+async function taslakGeri(){let L=[],ham=null;try{ham=localStorage.getItem(TSLK);L=JSON.parse(ham||'[]')}catch(e){}let k=0;
   for(const d of L){const c=S.items.get(d.id);if(!c||(c.u||0)>d.z)continue;/* daha sonra başka yerde yazılmışsa o kalır */
     let n={...sfKlon(c)};if(d.sn){if(d.sn===JSON.stringify(c.sn))continue;n.sn=JSON.parse(d.sn)}else{if(d.v===alOku(c,d.al)&&(!d.ad||d.ad===c.t))continue;n=alYaz(n,d.al,d.v)}
     if(d.ad)n.t=d.ad;else if(d.ad===''&&BOA[c.s]){n.t='';n.bo=1}await saveItem(n);k++}
+  try{if(k)await window.KTP?.flushAll?.();if(localStorage.getItem(TSLK)===ham)localStorage.removeItem(TSLK)}catch(e){}/* ancak yazılınca silinir: yazılırken yine yenilenirse taslak durur */
   if(k){render();toast('Kapanırken yarım kalan yazınız yerine kondu')}}
 {let n=0;const bak=()=>{if(S.ok)return taslakGeri();if(n++<600)setTimeout(bak,200)};setTimeout(bak,200)}
 function geri(){

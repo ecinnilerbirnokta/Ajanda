@@ -13,6 +13,7 @@ module.exports = {
     await p.locator('#main [contenteditable=true]').first().click(); await p.keyboard.press('Control+End'); await p.keyboard.type(' SONRADAN');
     await o.ac(); await o.bekle(() => o.e('return S.items.get("kd-not").note.includes("SONRADAN")'), 'yazı yenilemede kayboldu');
     // yeni yazılmış kaydın üstüne eski taslak binmez
+    await o.yaz();
     await p.evaluate(() => localStorage.setItem('kutuphane.taslak', JSON.stringify([{ id: 'kd-not', al: 'note', v: 'ESKİ', ad: 'x', z: 1 }])));
     await o.ac(); await p.waitForTimeout(800); iste(await o.e('return S.items.get("kd-not").note.includes("SONRADAN")'), 'eski taslak yeninin üstüne bindi');
   },
