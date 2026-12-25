@@ -81,7 +81,7 @@ module.exports = {
     await o.yaz(); await o.ac(); await o.e('go("dil")'); await s.waitForSelector('.dlkt1'); iste(await sat() === '5,5', 'dizilim yenilenince bozuldu');
     const r = await s.locator('[data-dlk="k-en"]').boundingBox(); await s.mouse.move(r.x + r.width - 1, r.y + 40); await s.waitForSelector('#okTut'); await s.mouse.down(); await s.mouse.move(r.x + r.width + 90, r.y + 40, { steps: 5 }); await s.mouse.up(); await o.bekle(async () => (await s.locator('[data-dlk="k-en"]').boundingBox()).width > r.width + 60, 'kutu boyutlanmadı');
     await o.e('await geriAl()'); await o.bekle(async () => await sat() === '5,5', 'geri alınca dizilim dönmedi');
-    await s.mouse.click(500, 640, { button: 'right' }); iste(await s.locator('#sagMenu button', { hasText: 'Satırda kaç kutu' }).count() === 1, 'boş yerde seçenek yok');
+    await s.mouse.click(60, 520, { button: 'right' }); iste(await s.locator('#sagMenu button', { hasText: 'Satırda kaç kutu' }).count() === 1, 'boş yerde seçenek yok');
   },
   'dil: klasöre hazır konan defter açılışta kurulur, kaldırılan geri gelmez': async o => {
     const D = no => JSON.stringify({ no, G: [{ ad: 'Ev', W: [['house', 'haus', 'ev']], C: [] }], O: [], _u: 5 }); const s = o.p || await o.sayfa();
