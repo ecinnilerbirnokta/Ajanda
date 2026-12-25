@@ -26,14 +26,17 @@ module.exports = {
     await o.kapat(); await o.ac(); await o.e('V.dk="fr";V.dn=2;go("dil")'); await s.waitForSelector('.dlw1');
     await o.e('dlGit("fr")'); await ekle(o, 1); await s.selectOption('#dlEy', 'son'); await s.click('[data-dleo]'); await s.waitForSelector('[data-dlk="d-fr-3"]');
   },
-  'dil: işaretlenmeyen kart yine gelir, grup bitince defter biter, 2. tur cümleleri değişir': async o => {
-    await kur(o, 1); const s = o.p, kel = () => s.textContent('.dlkel'); await s.click('[data-dlk="d-fr-1"]'); await s.click('[data-dlbas="1"]'); await s.waitForSelector('.dlkart');
+  'dil: oklar gezdirir, yıldız öğrendim olur, yeni tur yalnız kalanlarla açılır, sıfırlanır': async o => {
+    await kur(o, 1); const s = o.p, kel = () => s.textContent('.dlkel'), say = () => s.textContent('.dlil span:last-child'), yil = () => s.click('.dlyl'); await s.click('[data-dlk="d-fr-1"]'); await s.click('[data-dlbas="1"]'); await s.waitForSelector('.dlkart');
     iste(await kel() === 'maison' && await s.textContent('.dlokn') === 'me-ZON', 'kart yanlış'); const z = await s.evaluate(() => window.__soz.at(-1)); iste(z[0] === 'Microsoft Paul' && z[1] === 'fr-FR' && z[2] === 'maison', 'erkek sesiyle okunmadı: ' + z);
-    await s.keyboard.press('1'); iste(await kel() === 'glace', 'sıradaki gelmedi'); await s.keyboard.press('Space'); iste((await s.textContent('.dlanl')).includes('dondurma'), 'anlam açılmadı'); await s.keyboard.press('2'); iste(await kel() === 'maison', 'işaretlenmeyen kart gelmedi');
-    await s.keyboard.press('2'); await s.waitForSelector('.dlkart.son'); await s.keyboard.press('z'); iste(!await o.e('return dlP("fr").o["1|maison"]'), 'önceki karta dönünce işaret kalkmadı'); await s.keyboard.press('2'); await s.waitForSelector('.dlkart.son');
-    iste((await s.textContent('.dlkart')).includes('Grup bitti'), 'grup bitmedi'); await s.keyboard.press('Space'); const c = () => s.locator('.dlcum p').allTextContents(), a = await c(); iste(a.length === 2, '2. turda iki cümle yok'); await s.keyboard.press('1'); await s.keyboard.press('1'); const b = await c(); iste(b.length === 2 && !b.some(x => a.includes(x)), 'aynı cümleler geldi: ' + b);
+    await s.keyboard.press('ArrowRight'); iste(await kel() === 'glace' && await say() === '2 / 2', 'sağ ok ilerletmedi'); await s.keyboard.press('ArrowLeft'); iste(await kel() === 'maison', 'sol ok geri götürmedi'); iste(!Object.keys(await o.e('return dlP("fr").o')).length, 'ok işaret koydu');
+    await yil(); iste(await kel() === 'maison' && await s.getAttribute('.dlyl', 'aria-pressed') === 'true', 'yıldız konmadı'); await s.click('[data-dlc="son"]'); await s.keyboard.press('Space'); iste((await s.textContent('.dlanl')).includes('dondurma'), 'anlam açılmadı'); await s.keyboard.press('ArrowRight'); iste((await s.textContent('.dlkart.son')).includes('Tur bitti'), 'tur bitmedi');
+    await s.keyboard.press('Space'); iste(await kel() === 'glace' && await say() === '1 / 1', 'yeni turda öğrenilen de geldi'); await s.keyboard.press('y'); await s.keyboard.press('ArrowRight'); iste((await s.textContent('.dlkart.son')).includes('Grup bitti'), 'grup bitmedi');
+    await s.keyboard.press('Space'); const c = () => s.locator('.dlcum p').allTextContents(), a = await c(); iste(a.length === 2, '2. turda iki cümle yok'); await s.keyboard.press('ArrowRight'); await s.keyboard.press('ArrowRight'); await s.keyboard.press('Space'); const b = await c(); iste(b.length === 2 && !b.some(x => a.includes(x)), 'aynı cümleler geldi: ' + b);
     await s.keyboard.press('Escape'); await o.yaz(); await o.kapat(); await o.ac(); await o.e('V.dk="fr";V.dn=null;go("dil")'); await s.waitForSelector('[data-dlk="d-fr-1"] .dlbit'); await o.e('dlGit("fr|1")'); await s.waitForSelector('.dldev[data-dlt="o"]');
     await s.locator('.dltk').first().click(); await s.waitForSelector('.dldev[data-dlt="o"]', { state: 'detached' }); await o.e('await geriAl()'); await s.waitForSelector('.dldev[data-dlt="o"]');
+    await s.click('[data-dlsif]'); await s.waitForSelector('.dlw1.o', { state: 'detached' }); await o.e('await geriAl()'); await s.waitForSelector('.dlw1.o');
+    await s.click('[data-dlbas="1"]'); await s.click('[data-dlc="sif"]'); await s.waitForSelector('.dlkel'); iste(await say() === '1 / 2', 'sıfırlayınca kelimeler dönmedi');
   },
   'dil: alıştırmalar doğruyu yanlışı ayırır': async o => {
     await kur(o, 1); const s = o.p; await s.click('[data-dlk="d-fr-1"]');
