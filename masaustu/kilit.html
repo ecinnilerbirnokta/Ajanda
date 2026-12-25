@@ -21,7 +21,7 @@ input{font:15px system-ui;padding:7px 9px;border:1px solid #c9b48a;border-radius
 </form>
 <script>
 let yeni=false;const $=i=>document.getElementById(i);
-kilit.durum().then(d=>{if(!d)return;if(d.ad){$('ad').textContent=d.ad;document.title=d.ad}yeni=d.yeni;if(yeni){$('t').textContent=(d.ad||'Analecta')+' için bir şifre belirleyin (en az 4 karakter)';$('p2').hidden=false;$('b').textContent='Kaydet ve aç';$('h').textContent='Şifre bu bilgisayarda saklanır; unutursanız programı yeniden kurmak gerekir.'}$('p1').focus()});
+kilit.durum().then(d=>{if(!d)return;if(d.ad){$('ad').textContent=d.ad;document.title=d.ad}yeni=d.yeni;if(yeni){$('t').textContent=(d.ad||'Analecta')+' için bir şifre belirleyin (en az 4 karakter)';$('p2').hidden=false;$('b').textContent='Kaydet ve aç';$('h').textContent='Şifre bu bilgisayarda saklanır; unutmayın.'}$('p1').focus()});
 $('x').onclick=()=>kilit.kapat();
 addEventListener('keydown',e=>{if(e.key==='Escape')kilit.kapat()});
 $('f').onsubmit=async e=>{e.preventDefault();const a=$('p1').value;$('m').textContent='';
