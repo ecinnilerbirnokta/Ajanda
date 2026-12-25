@@ -26,6 +26,17 @@ module.exports = {
       iste(C[0], ad + ': çerçeve çizilmedi'); if (hep) iste(C.every(Boolean), ad + ': Hepsi hepsine geçmedi ' + C.filter(Boolean).length + '/' + C.length); await o.e('S.meta.set("gorunum",{...gorM(),par:{}});render()');
     }
   },
+  'biçim: üstüne gelince boyut kutucukları çıkmaz, kenardan boyutlanır, seçilince çıkar': async o => {
+    await kur(o); const { p } = o; for (const [ad, sec, sel, vur] of [['klasör yuvarlağı', 'gitgel', '#main .kyt', '.kyr'], ['mekan yuvarlağı', 'gitgel', '#main .card.krd', '.krc'], ['alt klasör kutusu', 'not', '#main .aklt', '.tile'], ['Kapak klasörü', 'home', '#main .kapak .tile[data-tk]', '']]) {
+      await o.e('V.cat=null;V.dk="";V.dn=null;go(a[0]);if(a[1]){V.cat="c-gitgel0";render()}', sec, sel.includes('krd')); await p.waitForSelector(sel); await p.waitForTimeout(400); if (sec === 'home') { await o.e('kpSerbesteGec();render()'); await p.waitForSelector('.kpt>.kptk', { state: 'attached' }) } if (sec === 'not') { await o.e('await aklYaz({...aklD(),ks:1},"Taşıma");render()'); await p.waitForSelector('.aklt>.aklk', { state: 'attached' }) } await p.mouse.move(3, 3); await p.waitForTimeout(300);
+      const L = p.locator(sel).first(), C = vur ? L.locator(vur).first() : L, bak = () => C.evaluate(e => { const c = getComputedStyle(e); return c.boxShadow + c.transform + c.borderColor }), w = async () => (await C.boundingBox()).width;
+      const gor = () => p.evaluate(() => [...document.querySelectorAll('.aklk,.kptk')].filter(x => getComputedStyle(x).opacity > 0).length);
+      const v0 = await bak(), w0 = await w(); await C.hover(); await p.waitForTimeout(350); iste(!await gor(), ad + ': kutucuk çıktı'); iste(await bak() !== v0, ad + ': belirginleşmedi');
+      const q = await p.locator('#okTut .aklk-se,#main .aklk-se,.kptk-se').first().boundingBox(), x = q.x + 5, y = q.y + 5; await p.mouse.move(x, y); await p.waitForTimeout(300); iste(await p.evaluate(([x, y]) => getComputedStyle(document.elementFromPoint(x, y)).cursor, [x, y]) === 'nwse-resize', ad + ': köşede boyut imleci yok'); if (vur !== '.tile' && vur) iste(await bak() !== v0, ad + ': köşede vurgu söndü');
+      await p.mouse.down(); await p.mouse.move(x + 45, y + 45, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(500); await p.mouse.move(3, 3); await p.waitForTimeout(300); iste(await w() > w0 + 10, ad + ': köşeden boyutlanmadı');
+      if (sel.includes('krd')) continue; await p.keyboard.press('Escape'); await C.click({ modifiers: ['Control'] }); await p.waitForTimeout(300); iste(await gor() >= 4, ad + ': seçilince kutucuk çıkmadı'); await p.keyboard.press('Escape');
+    }
+  },
   'biçim: boşluğa tek tık paneli ve açık renk seçiciyi kapatır': async o => {
     await kur(o); for (const T of TUR) for (const renk of [0, 1]) {
       await git(o, T[1], T[2]); await o.e('bicimAc([a[0]]);if(a[1]){document.querySelector(".bpan [data-bsek=cizgi]").click();document.querySelector(".bpan [data-bc=kb]").click()}', await anahtar(o, T), renk); await o.p.waitForTimeout(200);
