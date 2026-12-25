@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-182">
+<meta name="ktp-surum" content="ktp-183">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -10156,10 +10156,17 @@ function dlEkDlg(f0,files){const sec=()=>P.querySelector('#dlEk').value,P=ekPen(
   const oku=async L=>{const F=[...L].filter(x=>/\.(pdf|docx)$/i.test(x.name));if(!F.length)return toast('PDF yahut Word dosyası seçin');const no=++is;R=null;E.innerHTML='<p>Dosya okunuyor</p>';try{let D=[],dil='';for(const x of F){const r=await dlDosyaOku(x,(a,b)=>{if(!P.isConnected||no!==is)return false;E.innerHTML=`<p>Dosya okunuyor</p>${dlBar(a,b)}`;return true});if(!r)return;dil=dil||r.dil;for(const d of r.D){const v=D.find(q=>q.no===d.no);if(v&&!v.O.length!==!d.O.length&&!v.G.length!==!d.G.length){v.G.push(...d.G);v.O.push(...d.O)}else D.push(v?{...d,no:Math.max(...D.map(q=>q.no))+1}:d)}}if(no!==is||!P.isConnected)return;if(!D.length){E.innerHTML='<p class="dluy">Bu dosyada defter düzeni bulunamadı. Dosyada "Kelime Defteri 1" başlığı ile Okunuş ve Anlam sütunlu tablolar, okuma için "Okuma Defteri 1" başlığı aranır.</p>';return}R={dil,D};goster()}catch(x){console.warn(x);if(P.isConnected)E.innerHTML=`<p class="dluy">Dosya okunamadı: ${h(x.message||x)}</p>`}};
   P.querySelector('#dlEf').onchange=e=>oku(e.target.files);P.querySelector('#dlEk').onchange=()=>R&&goster();P.dosya=oku;
   P.addEventListener('click',async e=>{if(e.target.closest('[data-dles]'))return P.querySelector('#dlEf').click();const b=e.target.closest('[data-dleo]');if(!b||!R)return;const f=sec(),son=P.querySelector('#dlEy')?.value==='son',D=R.D;if(!f)return;b.disabled=true;b.textContent='Ekleniyor';is++;
-    try{let n=Math.max(0,...dlNo(f));const L=D.map(d=>({...d,no:son?++n:d.no}));await kayitli('Defter ekleme',async()=>{for(const d of L){await put('dil',f+'-'+d.no,ekKl(d));DLC.set(f+'-'+d.no,d)}await dlMY(m=>{m.D[f]=m.D[f]||{};for(const d of L)m.D[f][d.no]={g:d.G.length,w:d.G.reduce((a,g)=>a+g.W.length,0),c:d.G.reduce((a,g)=>a+g.C.length,0),o:d.O.length};if(m.K[f]?.sil)delete m.K[f].sil})});closeOv();V.dk=f;V.dn=null;if(V.sec==='dil')render();else go('dil');toastG(L.length+' defter eklendi')}catch(x){b.disabled=false;b.textContent='Ekle';toast('Eklenemedi: '+(x.message||x))}});
+    try{let n=Math.max(0,...dlNo(f));const L=D.map(d=>({...d,no:son?++n:d.no}));await kayitli('Defter ekleme',async()=>{for(const d of L){await put('dil',f+'-'+d.no,ekKl(d));DLC.set(f+'-'+d.no,d)}await dlMY(m=>{m.D[f]=m.D[f]||{};for(const d of L)m.D[f][d.no]=dlOz(d);if(m.K[f]?.sil)delete m.K[f].sil})});closeOv();V.dk=f;V.dn=null;if(V.sec==='dil')render();else go('dil');toastG(L.length+' defter eklendi')}catch(x){b.disabled=false;b.textContent='Ekle';toast('Eklenemedi: '+(x.message||x))}});
   if(files)oku(files)}
 document.addEventListener('drop',e=>{if(V.sec!=='dil'||DRAG||!hasFiles(e)||TAMS)return;const F=[...e.dataTransfer.files],P=document.getElementById('dlE');if(!P&&OV.innerHTML)return;e.preventDefault();e.stopImmediatePropagation();if(P)P.dosya(F);else dlEkDlg(V.dk||'',F)},true);
 document.addEventListener('dragover',e=>{if(V.sec!=='dil'||DRAG||!hasFiles(e)||TAMS)return;e.preventDefault();e.stopImmediatePropagation();e.dataTransfer.dropEffect='copy'},true);
+/* ---------- Kayıt klasörüne hazır konmuş defterler (kullanıcı, 25 Aralık: "başka bi kurulum öner mesela sayfa yenile"): veri/dil içinde olup listede olmayan sağlam defter açılışta kendiliğinden kurulur. Kaldırılan defterin dosyasında silindi izi kaldığından geri gelmez ---------- */
+let DLTR=0;
+async function dlTara(){if(DLTR||KAY||!S.ok||!window.KTP?.ROOT.ok||document.getElementById('dlE'))return 0;DLTR=1;try{let L;try{L=await KTP.FS.readdir(KTP.VERI+'/dil')}catch(e){return 0}const Y=[];
+  for(const e of L){const m=e.isFile&&/^(.+)-(\d+)\.json$/.exec(e.name);if(!m)continue;const f=decodeURIComponent(m[1]),no=+m[2];if(!dlK(f)||dlD(f)[no])continue;const d=await dlDoc(f,no).catch(()=>null);if(d&&Array.isArray(d.O)&&(d.G.length||d.O.length))Y.push([f,no,d])}
+  const Z=Y.filter(([f,no])=>!dlD(f)[no]);if(!Z.length||KAY)return 0;await dlMY(m=>{for(const [f,no,d] of Z)(m.D[f]=m.D[f]||{})[no]=dlOz(d)});if(V.sec==='dil'||V.sec==='home')render();toast(Z.length+' dil defteri kuruldu');return Z.length}catch(e){console.warn('dil',e);return 0}finally{DLTR=0}}
+const dlOz=d=>({g:d.G.length,w:d.G.reduce((a,g)=>a+g.W.length,0),c:d.G.reduce((a,g)=>a+g.C.length,0),o:d.O.length});
+{let n=0;const bak=()=>{if(S.ok&&window.KTP?.ROOT.ok)return setTimeout(dlTara,1500);if(n++<900)setTimeout(bak,1000)};setTimeout(bak,1000)}addEventListener('hashchange',()=>{if(location.hash==='#dil')dlTara()});
 /* ---------- Çıktı al ---------- */
 {const _c=ciAc;ciAc=function(){if(V.sec!=='dil')return _c.apply(this,arguments);return dlCikti()}}
 async function dlCikti(){const K=V.dk&&dlK(V.dk);if(!K)return exportDialog(dlKL().map(K=>{const S1=dlSay(K.id),N=dlNo(K.id);return {s:'dil',t:K.ad,kun:[['Defter',N.length],['Kelime',N.reduce((a,n)=>a+S1.w(n),0)],['Öğrenilen',N.reduce((a,n)=>a+S1.o(n),0)]],note:''}}),SM.dil.n,'dil');
