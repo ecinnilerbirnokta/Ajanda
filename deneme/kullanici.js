@@ -71,6 +71,16 @@ module.exports = {
     await o.yaz(); iste((await o.json(V + 'meta.json')).listeler?.L?.length === 1, 'liste dosyaya yazılmadı');
     for (const s of ['film', 'gitgel', 'muzik', 'ashane']) { await o.e('go(a[0])', s); await p.waitForTimeout(250); iste(await p.locator('[data-klyeni]').count() === 1, s + ' bölümünde Yeni liste yok') }
   },
+  'kullanıcı: Devam edenler ad gösterir, sayfadaki kapağı sürüklemek yeni kayıt açmaz': async o => {
+    await kur(o); const p = o.p;
+    await o.e('await saveItem({id:"ka1",s:"kutuphane",t:"Kapaklı kitap",f:{},img:["my0lzh57ef3cjq2d.jpg"],c:Date.now()});await saveItem({id:"ka2",s:"kutuphane",t:"my0lzh57ef3cjq2d",f:{},img:["my3fb9noefzqkqb3.jpg"],wip:true,c:Date.now()});await saveItem({id:"ka3",s:"kutuphane",t:"kitab1mukaddime",f:{},c:Date.now()});await adOnar();go("kapak")'); await p.waitForTimeout(400);
+    iste(await o.e('return S.items.get("ka2").t') === 'Kapaklı kitap', 'kod adı kaldı'); iste(!/my0lzh57/.test(await p.innerText('#main')), 'Kapak\'ta kod görünüyor'); iste(await o.e('return S.items.get("ka3").t') === 'kitab1mukaddime', 'resimsiz kaydın adı değişti');
+    iste(/^Resim /.test(await o.e('return daAd("my0lzh57ef3cjq2d.jpg")')) && await o.e('return daAd("Hos_Sada.jpg")') === 'Hos Sada', 'dosya adı yanlış okundu');
+    await o.e('go("kutuphane")'); await p.waitForTimeout(400); const n = await o.e('return items("kutuphane").length');
+    const birak = ic => p.evaluate(ic => { const m = document.querySelector('#main'), d = new DataTransfer(), c = document.createElement('canvas'); c.width = c.height = 4; const b = atob(c.toDataURL('image/png').split(',')[1]); d.items.add(new File([Uint8Array.from(b, x => x.charCodeAt(0))], 'kapak.png', { type: 'image/png' })); const y = t => m.dispatchEvent(new DragEvent(t, { bubbles: true, cancelable: true, dataTransfer: d })); if (ic) y('dragstart'); y('dragover'); y('drop') }, ic);
+    await birak(true); await p.waitForTimeout(700); iste(await o.e('return items("kutuphane").length') === n, 'içeriden sürüklenen kapak kayıt açtı');
+    await birak(false); await o.bekle(async () => await o.e('return items("kutuphane").length') === n + 1, 'dışarıdan bırakılan resim eklenmedi');
+  },
   'kullanıcı: dolu form Esc ile kapanmaz, boş form kapanır': async o => {
     await kur(o); const p = o.p; await o.e('go("film")'); await p.waitForTimeout(300);
     await o.e('editItem(null,"film")'); await p.waitForSelector('#frm'); await p.keyboard.press('Escape'); await p.waitForSelector('#frm', { state: 'detached' });

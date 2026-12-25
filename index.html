@@ -3805,9 +3805,10 @@ async function addBooks(files,cat){if(!dsk?.fs){toast('Kitap eklemek için önce
 const hasFiles=e=>[...(e.dataTransfer?.types||[])].includes('Files');
 function dropTarget(e){const pane=OV.querySelector('[data-ekadd]');if(pane)return {ek:pane.dataset.ekadd,el:pane.closest('.pane')};if(DR||(RD&&$('#rdr')&&!$('#rdr').hidden))return null;
   if(V.sec==='kutuphane'&&!OV.innerHTML&&dsk?.fs){const t=e.target.closest?.('[data-drop]');return {cat:t?(t.dataset.drop||null):V.cat,el:t||$('#main')}}return daHedef(e)}
-document.addEventListener('dragover',e=>{if(DRAG||!hasFiles(e))return;e.preventDefault();const t=dropTarget(e);e.dataTransfer.dropEffect=t?'copy':'none';document.querySelectorAll('.dropon').forEach(x=>x!==t?.el&&x.classList.remove('dropon'));t?.el?.classList.add('dropon')});
+/* sayfadaki bir kapak sürüklenince tarayıcı onu dosya gibi gösterir: içeriden gelen resim yeni kayıt olmaz (ktp-195) */
+document.addEventListener('dragover',e=>{if(DRAG||!hasFiles(e))return;e.preventDefault();const t=icSur?null:dropTarget(e);e.dataTransfer.dropEffect=t?'copy':'none';document.querySelectorAll('.dropon').forEach(x=>x!==t?.el&&x.classList.remove('dropon'));t?.el?.classList.add('dropon')});
 document.addEventListener('dragleave',e=>{if(!e.relatedTarget)document.querySelectorAll('.dropon').forEach(x=>x.classList.remove('dropon'))});
-document.addEventListener('drop',e=>{if(DRAG||!hasFiles(e))return;e.preventDefault();document.querySelectorAll('.dropon').forEach(x=>x.classList.remove('dropon'));const t=dropTarget(e);const fs=[...e.dataTransfer.files];if(!fs.length)return;
+document.addEventListener('drop',e=>{if(DRAG||!hasFiles(e))return;e.preventDefault();if(icSur)return;document.querySelectorAll('.dropon').forEach(x=>x.classList.remove('dropon'));const t=dropTarget(e);const fs=[...e.dataTransfer.files];if(!fs.length)return;
   if(!t){toast(dsk?.fs?'Kitapları Kütüphane bölümüne, öteki dosyaları bir kaydın sayfasına bırakın':'Önce kütüphane klasörünü seçin');return}if(t.ek)ekAdd(t.ek,fs);else if(t.yeni||!fs.some(f=>BOOKX.test(f.name)))disarAl({files:fs,cat:t.cat});else addBooks(fs,t.cat)});
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-ekopen],[data-ekdel],[data-ekadd],#kadd');if(!b)return;e.stopPropagation();
   if(b.id==='kadd'){pickFiles(f=>addBooks(f,V.cat));return}if(b.dataset.ekadd){const id=b.dataset.ekadd;pickFiles(f=>ekAdd(id,f));return}
@@ -10371,7 +10372,12 @@ addEventListener('selectstart',e=>{if(K)e.preventDefault()},true)}
 
 /* DIŞARIDAN YAPIŞTIRMA VE BIRAKMA: metin, bağlantı, resim ve dosya açık klasörde kayıt olur; Ctrl+Z geri alır. YouTube, film ve tarif bağlantıları eskisi gibi kendi pencereleriyle tanınır. */
 const DAYAZI=['not','yazi','risale','belge','iktibas'],daBag=t=>{t=t.trim();if(/^http:\/\//i.test(t))t='https'+t.slice(4);else if(/^www\.\S+$/i.test(t))t='https://'+t;return /^https:\/\/\S+$/i.test(t)&&safeUrl(t)?t:''};
-const daAd=n=>/^(image|resim|clipboard|unnamed)?\.(png|jpe?g|webp|gif)$/i.test(n||'')||!n?'Resim '+fmtD(today()):n.replace(/\.[^.]+$/,'').replace(/_/g,' ');
+/* uygulamanın kendi resim kodu (shell.js rid): ad yerine geçmez */
+const adKod=t=>/^(?=.*\d)(?=.*[a-z])[a-z0-9]{14,18}$/.test(t||'');
+/* ktp-195 öncesinde sürüklenen kapaktan doğan, adı resim kodu olan kayıt o kapağın sahibinin adını alır */
+async function adOnar(){let n=0;for(const i of [...S.items.values()]){if(!i.img?.length||!adKod(i.t))continue;const o=[...S.items.values()].find(x=>x.id!==i.id&&!adKod(x.t)&&(x.img||[]).some(g=>String(g).split('.')[0]===i.t));await saveItem({...ekKl(i),t:o?.t||'Adsız'});n++}return n}
+{const bak=()=>S.ok&&window.KTP?.ROOT.ok?adOnar().then(n=>n&&render(),e=>console.warn('ad',e)):setTimeout(bak,1000);setTimeout(bak,1500)}
+const daAd=n=>/^(image|resim|clipboard|unnamed)?\.(png|jpe?g|webp|gif)$/i.test(n||'')||!n||adKod(n.replace(/\.[^.]+$/,''))?'Resim '+fmtD(today()):n.replace(/\.[^.]+$/,'').replace(/_/g,' ');
 const daBagAd=u=>{try{const a=new URL(u),yer=(/\/maps\/place\/([^/@]+)/.exec(a.pathname)||[])[1],s=decodeURIComponent((yer||a.pathname.split('/').filter(Boolean).pop()||'').replace(/%(?![0-9a-f]{2})/gi,'%25')).replace(/\.(html?|php|aspx?)$/i,'').replace(/[-_+]+/g,' ').trim();return /\p{L}{3}/u.test(s)&&!/^[\w]{12,}$/.test(s)?s.charAt(0).toLocaleUpperCase('tr')+s.slice(1):izsAd(izSite(u))||ksHost(u)}catch(e){return ksHost(u)}};
 const daBolum=()=>!V.sec||['home','eylem','hafiz','dil'].includes(V.sec)?'':V.sec;
 let DAIS=0;
