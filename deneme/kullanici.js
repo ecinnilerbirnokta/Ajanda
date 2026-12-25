@@ -17,6 +17,17 @@ module.exports = {
     await p.evaluate(() => localStorage.setItem('kutuphane.taslak', JSON.stringify([{ id: 'kd-not', al: 'note', v: 'ESKİ', ad: 'x', z: 1 }])));
     await o.ac(); await p.waitForTimeout(800); iste(await o.e('return S.items.get("kd-not").note.includes("SONRADAN")'), 'eski taslak yeninin üstüne bindi');
   },
+  'kullanıcı: üst şeritte sekme yok, bölüme her giriş kökten başlar, yenileyince yerinde kalır': async o => {
+    await kur(o); const p = o.p; await p.evaluate(() => localStorage.setItem('ktp.sekme', '[{"k":"film","v":{"cat":"c-film0"}}]')); await o.ac();
+    await o.e('go("film",{cat:"c-film0"})'); await p.waitForTimeout(300); await o.e('go("not")'); await p.waitForTimeout(300); await o.e('go("film")'); await p.waitForTimeout(300);
+    iste(await o.e('return V.cat===null'), 'bölüm kökten başlamadı'); iste(!await p.locator('#sek,.sekb').count(), 'sekme duruyor'); iste(await p.evaluate(() => localStorage.getItem('ktp.sekme') === null), 'eski sekme kaydı duruyor');
+    await o.e('go("film",{cat:"c-film0"})'); await p.waitForTimeout(300); await p.reload(); await o.bekle(() => o.e('return V.sec==="film"&&V.cat==="c-film0"'), 'yenileyince alt klasör kayboldu');
+    await p.click('#hGeri'); await p.waitForTimeout(300); iste(await o.e('return !V.cat||V.sec!=="film"'), 'Geri çalışmadı');
+  },
+  'kullanıcı: ada kutu boyu verilse de üst şeritte görünür': async o => {
+    await kur(o); await o.e('S.meta.set("gorunum",{...gorM(),par:{"us:ad":{boy:80,ya:"start",yd:"ust"},"us:ara":{boy:90}}});render();ustBk()'); await o.p.waitForTimeout(400);
+    iste(await o.p.evaluate(() => { const s = document.querySelector('header.top').getBoundingClientRect(); return ['a.home', '#gq'].every(x => { const r = document.querySelector('header.top ' + x).getBoundingClientRect(); return r.height > 10 && r.top >= s.top - 1 && r.bottom <= s.bottom + 1 }) }), 'ad yahut arama şeridin dışında');
+  },
   'kullanıcı: dolu form Esc ile kapanmaz, boş form kapanır': async o => {
     await kur(o); const p = o.p; await o.e('go("film")'); await p.waitForTimeout(300);
     await o.e('editItem(null,"film")'); await p.waitForSelector('#frm'); await p.keyboard.press('Escape'); await p.waitForSelector('#frm', { state: 'detached' });
