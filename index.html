@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-196">
+<meta name="ktp-surum" content="ktp-197">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -1640,7 +1640,7 @@ function ustCop(){document.getElementById('hCop')?.remove();return;/* kullanıc�
   if(!b){b=document.createElement('button');b.id='hCop';b.type='button';b.dataset.copdrop='1';b.onclick=()=>copDlg(b.dataset.sec||null)}
   if(top.lastElementChild!==b)top.append(b);const g=document.getElementById('ktpSet');b.style.cssText=(g?.style.cssText||'background:transparent;color:inherit;border:1px solid rgba(255,255,255,.4);border-radius:3px;min-height:30px;padding:2px 10px;cursor:pointer')+';font-size:13px';
   const sec=V.sec&&SM[V.sec]?V.sec:'';b.dataset.sec=sec;const n=[...S.cop.values()].filter(c=>!sec||copSec(c,sec)).length;b.textContent='🗑'+(n?' '+n:'');b.title=(sec?SM[sec].n+': ':'')+'Çöp Kutusu'+(n?' ('+n+' öğe)':' (boş)')+'. Kayıt yahut klasör sürükleyip buraya bırakarak silebilirsiniz.'}
-function render(){okunurSonra();try{ucGozle()}catch(e){}try{ustCop()}catch(e){}try{kimUygula()}catch(e){}try{if(!V.sel.size)document.getElementById('selbar')?.remove()}catch(e){}try{gorApply()}catch(e){}try{hGeriShow()}catch(e){}try{adUygula()}catch(e){}try{ssCiz();siteKur();filmKur()}catch(e){}try{hTarih()}catch(e){}try{requestAnimationFrame(tkOlc);requestAnimationFrame(ksOkDurum);tkPenCiz();requestAnimationFrame(()=>{if(V.tkPenAcik&&!document.querySelector('#main .kapak #tkPen'))tkPenCiz()})}catch(e){}try{requestAnimationFrame(()=>{if(document.getElementById('sbq')?.value)sbAraCiz();if(document.activeElement?.id==='sbq2')sbDDciz()})}catch(e){}try{ksHead();hTarih()}catch(e){}
+function render(){okunurSonra();try{ucGozle()}catch(e){}try{ustCop()}catch(e){}try{kimUygula()}catch(e){}try{if(!V.sel.size)document.getElementById('selbar')?.remove()}catch(e){}try{gorApply()}catch(e){}try{hGeriShow()}catch(e){}try{adUygula()}catch(e){}try{ssCiz();siteKur();filmKur();lyAyir()}catch(e){}try{hTarih()}catch(e){}try{requestAnimationFrame(tkOlc);requestAnimationFrame(ksOkDurum);tkPenCiz();requestAnimationFrame(()=>{if(V.tkPenAcik&&!document.querySelector('#main .kapak #tkPen'))tkPenCiz()})}catch(e){}try{requestAnimationFrame(()=>{if(document.getElementById('sbq')?.value)sbAraCiz();if(document.activeElement?.id==='sbq2')sbDDciz()})}catch(e){}try{ksHead();hTarih()}catch(e){}
   try{bolKur()}catch(e){console.error(e)}
   const sec=V.sec;
   if(sec==='home'){renderHome();try{kpSerbestCiz()}catch(e){console.error(e)}return}
@@ -3280,7 +3280,23 @@ const safeName=n=>String(n).replace(/[\\/:*?"<>|]/g,'-').trim().replace(/[. ]+$/
 const catDir=cat=>cat?catPath(cat).map(c=>safeName(c.name)).join('/'):'';
 const yerBase=y=>y.replace(/\/$/,'').split('/').pop();
 const dskSyncOn=()=>{try{return localStorage.getItem('kutuphane.dskEs')!=='0'}catch{return true}};
-async function catOfSegs(segs){let parent=null,key='';for(const nm of segs){key+='/'+nm;const f=[...S.cats.values()].find(c=>c.s==='kutuphane'&&c.name===nm&&(c.parent||null)===parent);let id=f?.id;
+/* LATİN DÜNYASI, YUNAN DÜNYASI (kullanıcı, 26 Aralık: "latince ve yunanca yerine latin dünyası yunan dünyası iki ayrı kategori olabilir"): eski klasör bir kez ikiye ayrılır, iki dile ortak kitaplar ikisinde de görünür. Diskteki klasör yerinde durur; ona sonradan konan kitap lyYol ile yeni kategorisine girer. Meta 'latyun' = {v:1, l, y} */
+const LYESKI='Latince ve Yunanca';let lyIs=false;
+const lyKok=()=>cats('kutuphane').find(c=>!c.parent&&c.name===LYESKI);
+/* diskteki yol -> {p:üst kategori, s:kalan klasörler, ck:öteki kategori}; bu klasörden değilse null */
+function lyYol(segs){const m=meta('latyun');if(segs?.[0]!==LYESKI||!m.v||lyKok()||!S.cats.has(m.l)||!S.cats.has(m.y))return null;
+  return segs[1]==='Latince'?{p:m.l,s:segs.slice(2)}:segs[1]==='Yunanca'?{p:m.y,s:segs.slice(2)}:{p:m.l,s:[],ck:[m.y]}}
+async function lyAyir(){if(lyIs||!S.ok||!db||meta('latyun').v)return;const R=lyKok();if(!R)return;lyIs=true;
+  try{const al=async(eski,ad,o)=>{const c=kids('kutuphane',R.id).find(c=>c.name===eski);if(c){await klYaz({...c,name:ad,parent:null,o});return c.id}
+      const v=cats('kutuphane').find(c=>!c.parent&&c.name===ad);if(v)return v.id;const id=uid();await klYaz({id,s:'kutuphane',name:ad,parent:null,o});return id};
+    const l=await al('Latince','Latin dünyası',R.o??0),y=await al('Yunanca','Yunan dünyası',(R.o??0)+.5),K=desc(R.id);
+    for(const i of items('kutuphane').filter(i=>kd(i,K))){const c=ekKl(i),T=[...new Set([c.cat,...(c.ck||[])].filter(Boolean).flatMap(k=>K.has(k)?[l,y]:[k]))];c.cat=T[0];c.ck=T.slice(1);await saveItem(c)}
+    /* eski kutunun yeri Latin dünyası'na kalır; Yunan dünyası boş yere oturur */
+    const A=meta('altkl'),t=A['kutuphane|']?.tp;if(t?.[R.id]){const tp={...t,[l]:t[R.id]};delete tp[R.id];const n={...A,'kutuphane|':{...A['kutuphane|'],tp}};delete n.id;await sessizMeta('altkl',n)}
+    GSUS++;try{await copAt(R.name,SM.kutuphane.n+' kategorisi',[...K].map(k=>['cats',S.cats.get(k)]))}finally{GSUS--}
+    if(K.has(V.cat))V.cat=null;await sessizMeta('latyun',{v:1,l,y});render()}
+  catch(e){console.warn('lyAyir',e)}finally{lyIs=false}}
+async function catOfSegs(segs){const m=lyYol(segs);let parent=m?m.p:null,key=m?m.p:'';if(m)segs=m.s;for(const nm of segs){key+='/'+nm;const f=[...S.cats.values()].find(c=>c.s==='kutuphane'&&c.name===nm&&(c.parent||null)===parent);let id=f?.id;
     if(!id){id='kc-'+hsh(key);const c={s:'kutuphane',name:nm,parent,o:Date.now(),u:Date.now()};await db.collection('cats').doc(id).set(c);S.cats.set(id,{...c,id})}parent=id}return parent}
 async function dskWalk(){const root=kok().replace(/[\\/]+$/,''),top=root.split(/[\\/]/).pop()||'kok';const out=[];const first=await dsk.fs.readdir(root);
   const off=offTops(first.filter(e=>e.isDirectory).map(e=>e.name));
@@ -3305,7 +3321,7 @@ async function syncRecs(files,off,manual){
     const miss=mine.filter(i=>!recs.has(i.f.yer)&&!off.has(i.f.yer.includes('/')?i.f.yer.split('/')[0]:''));
     const g=(L,k)=>{const m=new Map();for(const x of L){const b=k(x);m.set(b,(m.get(b)||[]).concat([x]))}return m};
     const nb=g(nw,r=>yerBase(r.yer)),mb=g(miss,i=>yerBase(i.f.yer));let mv=0;const used=new Set();
-    for(const [b,L] of mb){const R=nb.get(b);if(L.length!==1||!R||R.length!==1)continue;const it=L[0],r=R[0];const c=JSON.parse(JSON.stringify(it));c.f.yer=r.yer;c.cat=r.segs.length?await catOfSegs(r.segs):null;await saveItem(c);used.add(r.yer);mv++}
+    for(const [b,L] of mb){const R=nb.get(b);if(L.length!==1||!R||R.length!==1)continue;const it=L[0],r=R[0];const c=JSON.parse(JSON.stringify(it));c.f.yer=r.yer;c.cat=r.segs.length?await catOfSegs(r.segs):null;{const k=lyYol(r.segs)?.ck;if(k)c.ck=[...new Set([...(c.ck||[]),...k])]}await saveItem(c);used.add(r.yer);mv++}
     nw=nw.filter(r=>!used.has(r.yer));const lost=miss.length-mv;
     if(mv)toast(`${mv} kitabın yeri klasörde değişmiş; uygulamada da güncellendi`);
     if(nw.length>100&&!dsk?.fs){if(mv)render();folderPlan(files);return}
@@ -3919,13 +3935,13 @@ async function folderRun(nw,rm=[],offTops=[]){if(!db){toast('Veritabanına bağl
   const used=new Set(items('kutuphane').map(i=>i.cat).filter(Boolean));
   for(const c of [...S.cats.values()])if(c.s==='kutuphane'&&/^kutuphane-\d{3}$/.test(c.id)){const set=desc(c.id);if(![...set].some(x=>used.has(x))){await del('cats',c.id);S.cats.delete(c.id)}}
   const cm=new Map();let o=0;
-  async function catOf(segs){let parent=null,key='';for(const nm of segs){key+='/'+nm;if(!cm.has(key)){say('Kategoriler kuruluyor: '+nm);
+  async function catOf(segs){const m=lyYol(segs);let parent=m?m.p:null,key=m?m.p:'';if(m)segs=m.s;for(const nm of segs){key+='/'+nm;if(!cm.has(key)){say('Kategoriler kuruluyor: '+nm);
       const f=[...S.cats.values()].find(c=>c.s==='kutuphane'&&c.name===nm&&(c.parent||null)===parent);let id=f?.id;
       if(!id){id='kc-'+hsh(key);const c={s:'kutuphane',name:nm,parent,o:++o,u:Date.now()};await db.collection('cats').doc(id).set(c);S.cats.set(id,{...c,id})}cm.set(key,id)}parent=cm.get(key)}return parent}
   for(const r of nw)r.cat=r.fixCat!==undefined?r.fixCat:r.segs.length?await catOf(r.segs):null;
   let done=0,fail=0;const now=Date.now();const q=nw.slice();
   async function one(r){const f={yer:r.yer,tur:r.tur};if(r.yazar)f.yazar=r.yazar;if(r.yil)f.yil=r.yil;if(r.sayfa)f.sayfa=r.sayfa;
-    const d={s:'kutuphane',t:r.t,cat:r.cat,f,c:now,u:Date.now()};
+    const d={s:'kutuphane',t:r.t,cat:r.cat,f,c:now,u:Date.now()},ck=r.fixCat===undefined&&lyYol(r.segs)?.ck;if(ck)d.ck=ck;
     for(let k=0;k<6;k++){try{await db.collection('items').doc('k-'+hsh(r.yer)).set(d);done++;return}catch(e){if(e.code==='quota_exceeded')throw e;await new Promise(x=>setTimeout(x,800*(k+1)))}}fail++}
   async function worker(){while(q.length){await one(q.shift());if(done%10===0)say(`Aktarılıyor: ${done} / ${nw.length}`)}}
   await Promise.all([worker(),worker(),worker(),worker()]);
