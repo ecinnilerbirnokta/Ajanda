@@ -11,6 +11,7 @@ Elle: `cd deneme && npm install && npx playwright install chromium && node calis
 - `dil.js`: uydurma Fransızca Word dosyasıyla dil defterleri: ekleme, kartlar, alıştırmalar, okuma, yeni kelimeler
 - `bicim.js`: düzenleme paneli her klasör ve kutuda aynı mı: yazının yeri, çerçeve, neye uygula, boşluk tıkı; En, Boy ve Mesafe her bölümde topluca
 - `calar.js`: dakikalı satırlar, benzer kayıtlar, kendiliğinden dolan listeler
+- `gitgel.js`: Gitgel'in tek şerit düzeni: türler, süzgeçler, Araçlar, ilçe kapama
 - `kategori.js`: Latince ve Yunanca'nın iki kategoriye ayrılması, eski klasörden gelen yeni kitap
 
 Yeni bölüm yahut klasör çeşidi eklenince `bolum.js` onu listeden kendiliğinden bulur.
