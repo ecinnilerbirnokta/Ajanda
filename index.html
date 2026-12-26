@@ -9597,8 +9597,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&V.gsa){e.stopPropag
 /* seçilen örnekte bir sıraya sekiz mekan sığıyor: yuvarlak boyu bir kez küçülür, sonra kullanıcının ayarı kalır */
 let gsBirIs=false;CIZSONRA.push(()=>{if(gsBirIs||V.sec!=='gitgel'||!S.ok||!items('gitgel').length||meta('gitgel').ts)return;gsBirIs=true;
   /* açılışta öteki bir kerelik işler de biçimi yazar; onlar bitsin, yazılan kaldıysa işaretlensin */
-  setTimeout(async()=>{try{for(let n=0;n<4;n++){const c=krBic('kr:gitgel');if(c.sk!=='daire'||(c.is||kkLs('ktp.kyb2',80))<=66)break;GSUS++;try{await parYaz(['kr:gitgel'],{is:66})}finally{GSUS--}await new Promise(r=>setTimeout(r,500))}
-    const m={...meta('gitgel'),ts:1};delete m.id;S.meta.set('gitgel',{...m,id:'gitgel'});await saveMeta('gitgel',m);if(V.sec==='gitgel')rerender()}catch(e){gsBirIs=false;console.warn('gitgel',e)}},600)});
+  /* kullanıcı bu arada başka bölüme geçtiyse yahut biçim paneli açıksa araya girmez, sonraki açılışta yapar */
+  const uygun=()=>V.sec==='gitgel'&&!document.querySelector('.bpan');
+  setTimeout(async()=>{try{for(let n=0;n<4;n++){if(!uygun()){gsBirIs=false;return}const c=krBic('kr:gitgel');if(c.sk!=='daire'||(c.is||kkLs('ktp.kyb2',80))<=66)break;GSUS++;try{await parYaz(['kr:gitgel'],{is:66})}finally{GSUS--}await new Promise(r=>setTimeout(r,500))}
+    if(!uygun()){gsBirIs=false;return}const m={...meta('gitgel'),ts:1};delete m.id;S.meta.set('gitgel',{...m,id:'gitgel'});await saveMeta('gitgel',m)}catch(e){gsBirIs=false;console.warn('gitgel',e)}},600)});
 /*EK12-SON*/
 /*EK13-BAS*/
 /* EK13 (listede 34, 35, 36): okurken Kelimat'a ekleme; hafızlıkta tekrar planı, takılınan yerler, ezber sınaması */
