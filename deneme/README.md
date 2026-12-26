@@ -9,7 +9,7 @@ Elle: `cd deneme && npm install && npx playwright install chromium && node calis
 - `kayit.js`: bozuk, boş, kayıp dosya; yedek ve geri dönüş; ikinci kopya; aynı kaydın iki yerde değişmesi
 - `bag.js`: ad değişince bağların korunması, aynı adlı kayıtlar
 - `dil.js`: uydurma Fransızca Word dosyasıyla dil defterleri: ekleme, kartlar, alıştırmalar, okuma, yeni kelimeler
-- `bicim.js`: düzenleme paneli her klasör ve kutuda aynı mı: yazının yeri, çerçeve, neye uygula, boşluk tıkı
+- `bicim.js`: düzenleme paneli her klasör ve kutuda aynı mı: yazının yeri, çerçeve, neye uygula, boşluk tıkı; En, Boy ve Mesafe her bölümde topluca
 - `calar.js`: dakikalı satırlar, benzer kayıtlar, kendiliğinden dolan listeler
 
 Yeni bölüm yahut klasör çeşidi eklenince `bolum.js` onu listeden kendiliğinden bulur.
