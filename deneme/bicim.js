@@ -1,7 +1,7 @@
 /* Düzenleme paneli her klasör ve kutuda aynı mı: yazının ve adın dokuz yeri, çerçeve, neye uygula, boşluğa tıklayınca kapanma */
 const { ornek, dosyalar, iste, bugun, V } = require('./ortak');
 const veri = () => { const O = ornek(40); for (const k of [0, 1, 2]) O.cats['c-gitgel' + k] = { s: 'gitgel', name: 'Tür ' + k, parent: null, o: k, _u: 1 }; for (let i = 0; i < 4; i++) { O.items['g' + i] = { s: 'gitgel', t: 'Mekan ' + i, cat: 'c-gitgel' + i % 2, f: { il: 'İstanbul' }, c: 1, u: 1, _u: 1 }; O.items['e' + i] = { s: 'eylem', t: 'İş ' + i, f: { tarih: bugun() }, c: 1, u: 1, _u: 1 } } return O };
-const kur = async o => { await o.koy(dosyalar(veri(), { [V + 'meta.json']: JSON.stringify({ altkl: { 'not|': { kut: 1 } } }) })); await o.ac(); await o.p.waitForSelector('.kapak .tile[data-tk]'); await o.p.waitForTimeout(1500) };
+const kur = async (o, ek = {}) => { await o.koy(dosyalar(veri(), { [V + 'meta.json']: JSON.stringify({ altkl: { 'not|': { kut: 1 } }, ...ek }) })); await o.ac(); await o.p.waitForSelector('.kapak .tile[data-tk]'); await o.p.waitForTimeout(1500) };
 /* [ad, bölüm, seçici, anahtar öneki, dataset adı, ad öğesi, dikey ölçülür] */
 const TUR = [['Kapak klasörü', 'home', '.kapak .tile[data-tk]', 't:', 'tk', 'b'], ['alt klasör kutusu', 'not', '#main .aklt', 'c:', 'akl', 'b'], ['küçük klasör düğmesi', 'muzik', '#main .aklc>.chip', 'c:', 'cat', '.cad'], ['yuvarlak', 'gitgel', '#main .kyt', 'c:', 'akl', 'b'],
   ['dil klasörü', 'dil', '#main [data-dlk]', '', 'bk', 'b'], ['sure', 'hafiz', '#main [data-bk^="hz:"]', '', 'bk', 'b'], ['Siteler satırı', 'site', '#main [data-bk^="sb:"]', '', 'bk', '.sbad']];
@@ -77,5 +77,34 @@ module.exports = {
   'biçim: slaytta yazı tipi üstünde durmak sunumu değiştirmez': async o => {
     await kur(o); const { p } = o; await o.e('await snYeni()'); await p.waitForTimeout(900); await o.e('snS().O.filter(x=>x.k==="k").forEach(x=>x.m="Başlık");SN.sec=new Set([snS().O[0].id]);snBit()'); await p.waitForTimeout(1200);
     const J = () => o.e('return JSON.stringify(SN.sn)'), g = await J(); await p.click('[data-nf=font]+.osel'); await p.locator('.olist .oi:not(.on)').first().hover(); await p.waitForTimeout(800); iste(await J() !== g, 'önizlenmedi'); await p.mouse.move(700, 700); await p.waitForTimeout(1200); iste(await J() === g && await o.e('return JSON.stringify(S.items.get(SN.id).sn)') === g, 'sunum değişti');
+  },
+  'biçim: mekan ve tür yuvarlağının dış çemberi, boşluğu, iç çemberi, içi, logosu, şekli ve yazısı ayrı ayrı; Çerçeve yok; geri al': async o => {
+    await kur(o, { gitgel: { kh: 1, stl: 1, ts: 1 } }); const { p } = o; await git(o, 'gitgel', '#main .card.krd');
+    for (const [ad, k, dis, ic, yazi] of [['mekan', 'kr:gitgel', '.card.krd .krc', '', '.card.krd .lnk b'], ['tür', 'c:c-gitgel0', '.kyt[data-akl=c-gitgel0] .kyr', '.kyi', '.kyt[data-akl=c-gitgel0] b']]) {
+      const ol = () => p.evaluate(([dis, ic, yazi]) => { const D = document.querySelector('#main ' + dis), c = getComputedStyle(D), i = ic ? getComputedStyle(D.querySelector(ic)) : getComputedStyle(D, '::before'), s = D.querySelector('svg'), y = getComputedStyle(document.querySelector('#main ' + yazi)); return { kal: c.borderTopWidth, renk: c.borderTopColor, bos: c.paddingTop, ic: i.backgroundColor, icC: getComputedStyle(ic ? D.querySelector(ic) : D, '::after').boxShadow, logo: getComputedStyle(s).color, boy: s.getBoundingClientRect().width / D.clientWidth, yf: y.fontFamily, yr: y.color, yk: y.fontWeight, kose: c.borderTopLeftRadius } }, [dis, ic, yazi]);
+      await o.e('await parYaz([a[0]],{kb:"#ff0000",kw:3,cbo:5,ic:"#00aa00",icw:2,kk:"#2244aa",lgr:"#ffee00",lgb:90,yf:"Georgia",yr:"#aa0000",yk:1,am:"kare"},"yerine")', k); await p.waitForTimeout(250); const r = await ol();
+      iste(r.kal === '3px' && r.renk === 'rgb(255, 0, 0)' && r.bos === '5px' && r.ic === 'rgb(34, 68, 170)' && /0, 170, 0/.test(r.icC) && r.logo === 'rgb(255, 238, 0)' && r.boy > .7 && /Georgia/.test(r.yf) && r.yr === 'rgb(170, 0, 0)' && r.yk === '700' && r.kose === '0px', ad + ': ' + JSON.stringify(r));
+      await o.e('bicimAc([a[0]]);document.querySelector(".bpan [data-bsek=cizgi]").click()', k); await p.click('.bpan [data-bsay=cizgi] [data-bb=kw][data-v="0"]'); await p.mouse.move(400, 800); await p.waitForTimeout(250);
+      iste(await o.e('return krMi(a[0])?krBic(a[0]).kw===0:gorM().par[a[0]].kw===0', k) && await p.evaluate(d => { const c = getComputedStyle(document.querySelector('#main ' + d)); return c.borderTopWidth === '0px' || /rgba\(0, 0, 0, 0\)/.test(c.borderTopColor) }, dis), ad + ': Çerçeve yok uygulanmadı');
+      await o.e('bicimKapa();await geriAl()'); await p.waitForTimeout(250); iste((await ol()).kal === '3px', ad + ': geri alma çerçeveyi getirmedi'); await o.e('await parYaz([a[0]],{},"sil")', k);
+    }
+  },
+  'biçim: hızlı yol sayfayı baştan kurmadan aynı sonucu verir': async o => {
+    await kur(o, { gitgel: { kh: 1, stl: 1, ts: 1 } }); const { p } = o, B = [{ kk: '#2244aa' }, { kb: '#ff0000', kw: 4, cbo: 3 }, { am: 'altigen', gl: 2 }, { is: 120, lgb: 80, yb: 130 }, { ya: 'end', ba: 'start', uk: '#ffcc00' }, { op: 50, kd: 'puantiye' }, { sk: 'kare' }];
+    const al = () => p.evaluate(() => [...document.querySelectorAll('#main :is(.card,.krc,.im,.gtr,.kyt,.kyr,.kyi,.gsy,[data-bk],ul.l>li)')].map(e => [...e.classList].sort().join(' ') + '|' + (e.getAttribute('style') || '').replace(/--ara:[^;]*;?/g, '').replace(/;?\s*$/, '')).join('\n'));
+    for (const [sec, k, sel] of [['gitgel', 'kr:gitgel', '.card.krd'], ['gitgel', 'c:c-gitgel0', '.kyt'], ['kutuphane', 'c:c-kutuphane0', '.kyt'], ['film', 'kr:film', '.card'], ['hafiz', 'hz:1', '[data-bk="hz:1"]']]) {
+      if (sec === 'film') await p.evaluate(() => localStorage.setItem('ktp.lv', '{"film":{"v":"izgara"}}')); await git(o, sec, '#main ' + sel);
+      for (const b of B) { await o.e('await parYaz([a[0]],a[1],"yerine")', k, b); await p.waitForTimeout(120); const h = await al(); await o.e('render()'); await p.waitForTimeout(120); const t = await al(); if (h !== t) { const x = h.split('\n'), y = t.split('\n'), i = x.findIndex((q, j) => q !== y[j]); throw new Error(`${sec} ${k} ${JSON.stringify(b)}: ${x[i]} ### ${y[i]}`) } }
+      if (sec !== 'hafiz') { const ayni = await o.e('await parYaz([a[0]],{op:90},"yerine");const e=document.querySelector("#main "+a[1]);await parYaz([a[0]],{kk:"#118833"},"yerine");return e.isConnected', k, sel); iste(ayni, sec + ': renk değişince sayfa baştan kuruldu') } await o.e('await parYaz([a[0]],{},"sil")', k);
+    }
+  },
+  'biçim: liste görünümünde de sağ tık > Düzenle paneli açar, satırlara topluca ve tek tek uygulanır': async o => {
+    await kur(o, { gitgel: { kh: 1, stl: 1, ts: 1 } }); const { p } = o; for (const [sec, v] of [['gitgel', 'liste'], ['film', 'liste'], ['film', 'kliste'], ['muzik', 'liste'], ['iktibas', 'liste'], ['not', 'liste']]) {
+      await o.e('const q=lvAll();q[a[0]]={...(q[a[0]]||{}),v:a[1]};localStorage.setItem(LVK,JSON.stringify(q));go(a[0]);V.cat=null;render()', sec, v); const S = '#main ul.l>li[data-rid]'; await p.waitForSelector(S); await p.waitForTimeout(300);
+      await p.locator(S).first().click({ button: 'right', position: { x: 150, y: 8 } }); await p.locator('#sagMenu button', { hasText: /^Düzenle/ }).first().click(); await p.waitForSelector('.bpan'); iste(/satırlar$/.test(await p.innerText('.bpan .bph')), sec + ' ' + v + ': panel satırlar için açılmadı');
+      await o.e('await parYaz(["lr:"+a[0]],{kk:"#2244aa",kb:"#ff0000",kw:2,br:"#ffee00"})', sec); const C = () => p.evaluate(S => [...document.querySelectorAll(S)].map(e => { const c = getComputedStyle(e); return c.backgroundColor + c.borderTopWidth }), S);
+      let R = await C(); iste(R.length > 1 && R.every(x => x === 'rgb(34, 68, 170)2px'), sec + ' ' + v + ': hepsine geçmedi ' + R[0]); await p.click('.bpan [data-krhep]'); const k = await o.e('return V.bHedef[0]'); iste(/^li:/.test(k), 'tek satıra geçmedi');
+      await o.e('await parYaz([a[0]],{kk:"#118833"});bicimKapa()', k); R = await C(); iste(R.filter(x => x.startsWith('rgb(17, 136, 51)')).length === 1, sec + ': tek satır ayrılmadı'); await o.e('S.meta.set("gorunum",{...gorM(),par:{}});render()');
+    }
   },
 };
