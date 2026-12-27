@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-200">
+<meta name="ktp-surum" content="ktp-201">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -5143,7 +5143,7 @@ function bicimCiz(){const W=document.querySelector('.bpan');if(!W)return;const L
   const kart=et?rb('ck','Zemin',{ek:'cko'})+dk('cko','Saydamlık',{min:0,max:100,u:'%',def:100})+rb('cb','Çerçeve',{ek:'cbw'})+dk('cbw','Kalınlık',{min:0,max:6,u:'px',def:1})+rb('cr','Ad')+rb('ct','Tarih')+dk('cw','Genişlik',{min:100,max:360,step:10,u:'px',def:150})+dk('cg','Görsel',{min:30,max:120,step:5,u:'%',def:62})+dk('crd','Köşe',{min:0,max:24,u:'px',def:4})+dk('cgp','Ara boşluk',{min:0,max:30,u:'px',def:8}):'';
   const geo=(/^us:/.test(L[0])&&L[0]!=='us:ara'?'':bGeo(L))+pmPan(L)+(/^us:/.test(L[0])?'':araSat());
   const skI=(k,ad)=>[k,`<i class="bks" style="${(KYS[{yuv:'yuvkare',oval:'daire'}[ad]||ad]||KYS.kare)[1]}${ad==='oval'?';width:17px;height:11px':!ad||ad==='_'?';width:17px;height:12px':''}"></i>`];
-  const sekil=(L.every(lsMi)?'':sat2('Şekil',`<span class="bgrp bskl">${yuvD?dug('am',Object.entries(KYS).map(([k,[ad]])=>[...skI(k,k),ad])):dug('sk',[...SKL.map(([x,n])=>[...skI(x||'_',x),n])],1)}</span>`,1)+(krD?btns('sk','Görünüş',[['daire','Yuvarlak, altında ad'],['_','Kart']]):''))+dk('rd','Köşe',{min:0,max:60,u:'px',def:4})+(L.every(krMi)?'':simge)
+  const sekil=(L.every(k=>k.startsWith('c:'))&&aklGorVar()?sat2('Görünüm',`<span class="bgrp">${aklGorL().map(([q,,ad])=>`<button type="button" data-akg="${q}" class="btg ${q===aklSu()?"on":""}" aria-pressed="${q===aklSu()}" title="Bu sayfadaki bütün kategoriler">${ad}</button>`).join('')}</span>`,1):'')+(L.every(lsMi)?'':sat2('Şekil',`<span class="bgrp bskl">${yuvD?dug('am',Object.entries(KYS).map(([k,[ad]])=>[...skI(k,k),ad])):dug('sk',[...SKL.map(([x,n])=>[...skI(x||'_',x),n])],1)}</span>`,1)+(krD?btns('sk','Görünüş',[['daire','Yuvarlak, altında ad'],['_','Kart']]):''))+dk('rd','Köşe',{min:0,max:60,u:'px',def:4})+(L.every(krMi)?'':simge)
     +alt('Efekt')+btns('gl','Gölge',[['','Yok'],[1,'Hafif'],[2,'Orta'],[3,'Belirgin']])+dk('op','Görünürlük',{min:10,max:100,step:5,u:'%',def:100});
   W.querySelector('.bph').textContent=bAd(L);
   const SK=[['dolgu','Dolgu',dolgu],['cizgi','Çerçeve',cizgi,'Kutunun çerçevesi: rengi, kalınlığı, türü'],['yazi','Yazı',yazi],['paragraf','Paragraf',paragraf],['bas',tk?'Üst şerit':kutuB?'Ad':'Başlık',bas],['kart','Kart',kart],['geo','Boyut',geo,'Boyut, konum ve aralık'],['sekil','Şekil',sekil,'Şekil ve efekt']].filter(x=>x[2].trim()),ac=SK.some(x=>x[0]===BSEK())?BSEK():SK[0][0];
@@ -5191,7 +5191,8 @@ function bGeoBtn(L){const c=L.length,b=(k,t,ad='',kap)=>`<button type="button" c
 /* kategori yuvarlak mı çiziliyor; ekranda değilse bölümün görünüşüne bakılır */
 /* alt klasörleri yuvarlak gösteren bölümler */
 const cipMi=k=>k.startsWith('c:')&&!!bEl(k)?.matches('.chip');
-const YUVK=['kutuphane','gitgel'],kyMi=k=>{if(!k.startsWith('c:'))return false;const e=bEl(k);return e?e.matches('.kyt'):YUVK.includes(V.sec)&&aklD().yuv!==0};
+/* kategoriler her bölümde yuvarlak gösterilebilir (kullanıcı, 27 Aralık: "film kategorilerinin kutusu da düzenlenebilmeli yuvarlak vs bazı alternatifleri olmalı"); Kütüphane ve Gitgel'de baştan öyledir, ötekilerde yuv:1 seçilince */
+const YUVK=['kutuphane','gitgel'],yuvMu=(k,d)=>YUVK.includes(k)?d.yuv!==0:d.yuv===1,kyMi=k=>{if(!k.startsWith('c:'))return false;const e=bEl(k);return e?e.matches('.kyt'):yuvMu(V.sec,aklD())};
 /* klasör gibi kutular: adı ve altında sayısı yahut çubuğu olanlar. Liste ve şerit başlıkları (Eylem, Devam, sütun) hep üstte durduğundan onlarda yalnız sola, ortaya, sağa seçilir */
 const klasorMu=k=>/^(t|c|dl|hz|hp|sb|kr|ki):/.test(k)||k==='klasor';
 const altAcik=()=>yzKay('altkl')!==0;
@@ -5205,11 +5206,10 @@ const ARADIM=()=>[['Araları sürgüyle ayarla',()=>araMenu()]];
 function panYer(k){const A=[],ayir=()=>{if(A.length&&A[A.length-1][0]!=='-')A.push(['-'])},diz=(cur,yaz)=>A.push(['Diz: '+(DIZ.find(x=>x[0]===cur)||DIZ[0])[1].replace(/ \(.*\)$/,''),()=>dizMenu(cur,yaz)]);
   const kap=V.sec==='home'||!V.sec;if(kap&&(k==='klasor'||k.startsWith('t:'))){diz(kpDiz(),kpDizYaz);A.push(...ARADIM(),['Boşlukları kapat',kpSik]);if(kpSerbest())A.push(['Klasörleri ızgaraya diz',kpIzgara]);else if(Object.keys(kpTp()).length)A.push(['Izgaradan çık, kendi yerlerine döndür',()=>kpTpYaz(kpTp(),1,'Kendi yerlerine döndürme').then(bicimTazele)])}
   if(kap&&k==='etk'&&tkGom())A.push(['Takvimi ayrı kutu yap',()=>tkAyriYap(1)]);if(kap&&k==='takvim')A.push(['Takvimi Yaklaşan etkinliklerin içine al',()=>tkAyriYap(0)]);if(kap&&(k==='takvim'||k==='etk'&&tkGom()))A.push(...hcMenu());
-  if(!kap&&(k.startsWith('c:')||k==='bs:'+V.sec)&&(V.sec!=='site'||V.cat)&&kids(ekK(),aklUst()).length){const d=aklD(),yv=YUVK.includes(V.sec)&&d.yuv!==0;if(!d.lst)diz(aklDiz(),aklDizYaz);
-    if(!d.lst&&yv){A.push(['Yuvarlakları sürgüyle boyutlandır',()=>boyPan([k])],['Kategorileri kutu olarak göster',()=>aklYaz({...aklD(),yuv:0},'Kutu görünümü')])}
-    else if(!d.lst){if(!aklCip(V.sec,d)){A.push(...ARADIM(),['Boşlukları kapat',aklSik]);if(aklSerbest())A.push(['Klasörleri ızgaraya diz',aklIzgara]);else if(Object.keys(aklTp()).length)A.push(['Izgaradan çık, kendi yerlerine döndür',()=>aklYaz({...aklD(),ks:1},'Kendi yerlerine döndürme').then(bicimTazele)])}if(YUVK.includes(V.sec))A.push(['Kategorileri yuvarlak göster',()=>aklYaz({...aklD(),yuv:1,ks:0},'Yuvarlak görünüm')])}
-    if(!YUVK.includes(V.sec))A.push(aklCip(V.sec,d)?['Alt klasörleri kutu olarak göster',()=>aklYaz({...aklD(),lst:0,kut:1},'Kutu görünümü')]:['Alt klasörleri küçük düğme olarak göster',()=>aklYaz({...aklD(),lst:0,kut:0,ks:0},'Küçük düğme görünümü')]);
-    A.push(d.lst?['Alt klasörleri kutu olarak göster',()=>aklYaz({...aklD(),lst:0,kut:1},'Kutu görünümü')]:['Alt klasörleri liste olarak göster',()=>aklYaz({...aklD(),lst:1},'Liste görünümü')])}
+  if(!kap&&(k.startsWith('c:')||k==='bs:'+V.sec)&&(V.sec!=='site'||V.cat)&&kids(ekK(),aklUst()).length){const d=aklD(),yv=yuvMu(V.sec,d),cp=aklCip(V.sec,d);if(!d.lst)diz(aklDiz(),aklDizYaz);
+    if(!d.lst&&yv)A.push(['Yuvarlakları sürgüyle boyutlandır',()=>boyPan([k])]);
+    else if(!d.lst&&!cp){A.push(...ARADIM(),['Boşlukları kapat',aklSik]);if(aklSerbest())A.push(['Klasörleri ızgaraya diz',aklIzgara]);else if(Object.keys(aklTp()).length)A.push(['Izgaradan çık, kendi yerlerine döndür',()=>aklYaz({...aklD(),ks:1},'Kendi yerlerine döndürme').then(bicimTazele)])}
+    const su=aklSu();for(const [q,ad] of aklGorL())if(q!==su)A.push(['Kategorileri '+ad+' göster',()=>aklGor(q)])}
   if(k.startsWith('ok:'))A.push(['Şeritte ne dönsün: '+okSecAd(),()=>okSecMenu(...dizXY)],['Boyunu ilk haline döndür',()=>{kkYaz(okhK(),0);render()}]);
   if(k==='bs:'+V.sec&&document.querySelector('#main .grid .card[data-rid]')){ayir();A.push(['Kartların şekli, boyu ve rengi',()=>{V.krSec=[];bicimAc(['kr:'+V.sec])}])}
   const el=bEl(k),b=el&&okBul(el);if(b){const O=okMenu(b);if(O.length){ayir();A.push(...O)}}
@@ -5236,7 +5236,7 @@ function bicimBagla(W,L0,C){const L=L0,LA=()=>{const H=bKapL(L0);return altAcik(
   dkBagla(W.querySelector('.bpi'),(k,v,son)=>{if(k==='ara'){if(v!=='')araPanel(v/100*8,son);return}if(/^g[xywh]$/.test(k)){if(v!=='')bGeoYaz(/^g[wh]$/.test(k)?bKapL(L):L,k,v,son);return}if(v===''){yaz({[k]:''});return}
     const p={[k]:(k==='yb'&&v===100)||(/^(ko|uko|cko)$/.test(k)&&v===100)||(k==='op'&&v===100)?'':v};if(k==='kw'&&!C[0]?.kb&&v>0)p.kb=bEf(L[0],'kb')||'#b3261e';if(k==='icw'&&!C[0]?.ic&&v>0)p.ic='#9a5a36';if(k==='blw'&&!C[0]?.bl)p.bl=bEf(L[0],'bl')||'#b3261e';if(k==='lcw'&&!C[0]?.lc)p.lc=bEf(L[0],'lc')||'#d8cab0';if(k==='cbw'&&!C[0]?.cb)p.cb='#b3261e';yaz(p)});
   W.querySelector('[data-arsc]')?.addEventListener('change',e=>araKapsam(!!e.target.value).then(bicimTazele));W.querySelector('[data-arelle]')?.addEventListener('click',()=>V.sec==='home'||!V.sec?kpSik():aklSik());
-  W.querySelector('[data-krhep]')?.addEventListener('change',e=>{const a=L[0][0];bicimAc(e.target.checked?[a+'r:'+V.sec]:(V.krSec||[]).map(x=>a+'i:'+x))});
+  W.querySelectorAll('[data-akg]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.akg!==aklSu())aklGor(b.dataset.akg)}));W.querySelector('[data-krhep]')?.addEventListener('change',e=>{const a=L[0][0];bicimAc(e.target.checked?[a+'r:'+V.sec]:(V.krSec||[]).map(x=>a+'i:'+x))});
   W.querySelectorAll('[data-bh]').forEach(b=>b.onclick=()=>(L[0].startsWith('c:')?aklHizala:kpHizala)(L.map(k=>k.slice(2)),b.dataset.bh));
   W.querySelectorAll('[data-ba]').forEach(b=>b.onclick=()=>{const a=b.dataset.ba,P=gorM().par||{};
     if(a==='kop'){V.bKopya=JSON.parse(JSON.stringify(P[L[0]]||{}));toast('Biçim kopyalandı; başka bir öğeyi seçip Yapıştır\'a basın');bicimTazele()}
@@ -5481,6 +5481,7 @@ V.asec=V.asec||new Set();
 const aklUst=()=>V.sec==='yazi'?null:V.sec==='gitgel'?gsUst():V.cat,aklKey=()=>V.sec+'|'+(aklUst()||'');
 const aklM=()=>meta('altkl')||{};
 const aklD=()=>aklM()[aklKey()]||{};
+const AKGOR=[['cip','küçük düğme olarak','Düğme'],['yuv','yuvarlak','Yuvarlak'],['kut','kutu olarak','Kutu'],['lst','liste olarak','Liste']],aklLstsiz=()=>['not','yazi'].includes(ekK()),/* bu iki bölümde liste seçilince de küçük düğme çizilir */aklGorL=()=>AKGOR.filter(x=>!(x[0]==='cip'&&YUVK.includes(V.sec))&&!(x[0]==='lst'&&aklLstsiz())),aklSu=()=>{const d=aklD();return d.lst?aklLstsiz()?'cip':'lst':yuvMu(V.sec,d)?'yuv':aklCip(V.sec,d)?'cip':'kut'},aklGorVar=()=>V.sec&&V.sec!=='home'&&(V.sec!=='site'||V.cat)&&kids(ekK(),aklUst()).length>0,aklGor=q=>aklYaz({...aklD(),lst:+(q==='lst'),yuv:+(q==='yuv'),...(q==='lst'?{}:{kut:+(q==='kut')}),...(q==='yuv'||q==='cip'?{ks:0}:{})},'Kategori görünümü').then(bicimTazele);
 const aklSerbest=()=>!!aklD().ks;
 const aklTp=()=>aklD().tp||{};
 async function aklYaz(d,ad){const k=aklKey(),eski=aklM()[k];const n={...aklM(),[k]:d};S.meta.set('altkl',n);render();await saveMeta('altkl',n);
@@ -5497,9 +5498,9 @@ function aklArtiYer(L){L=L.filter(Boolean);if(!L.length)return null;const W=docu
 function aklArtiKoy(T){const B=document.querySelector('#main .akl.serbest'),e=B?.querySelector('.artk');if(!e)return;T=T||aklTp();const L=aklKeys().map(k=>T[k]),r=aklArtiYer(L);if(!r)return;Object.assign(e.style,{left:r.x+'%',top:r.y+'px',width:r.w+'%',height:r.h+'px'});B.style.height=Math.max(120,...[...L,r].filter(Boolean).map(q=>q.y+q.h+16))+'px'}
 /* renderSection'dan çağrılır; liste görünümü seçildiyse boş döner (eski liste çizilir) */
 /* kullanıcı, 24 Aralık: "daha iyi bi görünüm olabilir fazla yer tutuyor": klasörler kendiliğinden küçük düğmeler olarak yan yana durur; sağ tık > kutu olarak göster ile eski kutular. Elle dizilmiş kutular (ks) yerinde kalır; Film'de istek üzerine o da küçülür */
-const aklCip=(k,d)=>!d.lst&&!d.kut&&!YUVK.includes(k)&&(!d.ks||k==='film');
+const aklCip=(k,d)=>!d.lst&&!yuvMu(k,d)&&!d.kut&&!YUVK.includes(k)&&(!d.ks||k==='film');
 function aklCipHtml(s,ch,d){if((!d.diz||d.diz==='elle')&&d.sira){const n=c=>{const i=d.sira.indexOf(c.id);return i<0?1e6:i};ch=[...ch].sort((a,b)=>n(a)-n(b))}return `<div class="aklc">${dizSirala(ch.map(c=>({k:'c:'+c.id,n:c.name,say:dizAltSay(s.k,c.id),c})),d.diz).map(({c})=>{const n=aklSay(s,c);return `<button type="button" class="chip ${s.k==='yazi'&&c.id===yzUst(V.cat)?.id?'on':''} ${n?'':'bos'}" data-cat="${h(c.id)}" data-drop="${h(c.id)}" style="${genelStil('c:'+c.id).replace(/"/g,"'")}">${kimIk(c)}<span class="cad">${h(c.name)}${kids(s.k,c.id).length?' ›':''}</span>${n?` <small>${n}</small>`:''}</button>`}).join('')}</div>`}
-function altKlHtml(s,ch){const d=aklD();if(d.lst||(s.k==='site'&&!V.cat))return '';if(aklCip(s.k,d))return aklCipHtml(s,ch,d);if(YUVK.includes(s.k)&&d.yuv!==0)return kyuvHtml(s,(!d.diz||d.diz==='elle')&&d.sira?[...ch].sort((a,b)=>(d.sira.indexOf(a.id)+1||1e6)-(d.sira.indexOf(b.id)+1||1e6)):dizSirala(ch.map(c=>({k:'c:'+c.id,n:c.name,say:dizAltSay(s.k,c.id),c})),d.diz).map(x=>x.c));if(!d.ks)ch=dizSirala(ch.map(c=>({k:'c:'+c.id,n:c.name,say:dizAltSay(s.k,c.id),c})),d.diz).map(x=>x.c);const serb=!!d.ks,T={...(d.tp||{})};
+function altKlHtml(s,ch){const d=aklD();if(d.lst||(s.k==='site'&&!V.cat))return '';if(aklCip(s.k,d))return aklCipHtml(s,ch,d);if(yuvMu(s.k,d))return kyuvHtml(s,(!d.diz||d.diz==='elle')&&d.sira?[...ch].sort((a,b)=>(d.sira.indexOf(a.id)+1||1e6)-(d.sira.indexOf(b.id)+1||1e6)):dizSirala(ch.map(c=>({k:'c:'+c.id,n:c.name,say:dizAltSay(s.k,c.id),c})),d.diz).map(x=>x.c));if(!d.ks)ch=dizSirala(ch.map(c=>({k:'c:'+c.id,n:c.name,say:dizAltSay(s.k,c.id),c})),d.diz).map(x=>x.c);const serb=!!d.ks,T={...(d.tp||{})};
   if(serb){const R=ch.map(c=>T[c.id]).filter(Boolean);const w0=R[0]?.w||14,h0=R[0]?.h||92;let yeni=false;
     for(const c of ch)if(!T[c.id]){T[c.id]=aklArtiYer(ch.map(q=>T[q.id]))||{x:0,y:0,w:w0,h:h0};yeni=true}/* yeni klasör artının durduğu yere gelir */
     if(yeni){const k=aklKey();setTimeout(()=>{const n={...aklM(),[k]:{...(aklM()[k]||{}),tp:T}};S.meta.set('altkl',n);saveMeta('altkl',n)},0)}}
@@ -7314,14 +7315,14 @@ document.addEventListener('keydown',async e=>{const x=e.target,L=x.closest?.('.a
     e.preventDefault();e.stopPropagation();const y=kop(a),k=uid();y.alt=[...(y.alt||[]),{i:k,t:v,d:b.done?1:0},...(b.alt||[])];V.altA.add(a.id);ALTO={id:a.id,a:k,t:Date.now()};await kayitli('Alt iş yapma',async()=>{await saveItem(y);await copItem(b)});render()}},true);
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-altac],[data-alts],[data-eyis],[data-sycbas],[data-rap],[data-sycsec]');if(!b)return;e.preventDefault();e.stopPropagation();const D=b.dataset,R=b.getBoundingClientRect();
   if(D.altac){V.altA.has(D.altac)?V.altA.delete(D.altac):V.altA.add(D.altac);render()}else if(D.alts)altIs(b.closest('.altl').dataset.altl,'Alt iş silme',t=>{t.alt=t.alt.filter(a=>a.i!==D.alts)});
-  else if(D.eyis)isMenu(D.eyis,R.left,R.bottom+3);else if(D.sycbas)sycBas(D.sycbas);else if(D.rap!==undefined)rapAc(D.rap);else sycSec(R.left,R.bottom+4)},true);
-addEventListener('contextmenu',e=>{const r=e.target.closest?.('.eyc .eyt[data-eyid]');if(!r||String(getSelection()).trim())return;e.preventDefault();e.stopImmediatePropagation();if(eySecili(r))return eyTopMenu(e.clientX,e.clientY);eyBos();isMenu(r.dataset.eyid,e.clientX,e.clientY)},true);
+  else if(D.eyis)isMenu(D.eyis,R.left,R.bottom+3,b.closest('.eyt')?.querySelector('[data-tk]')?.dataset.d);else if(D.sycbas)sycBas(D.sycbas);else if(D.rap!==undefined)rapAc(D.rap);else sycSec(R.left,R.bottom+4)},true);
+addEventListener('contextmenu',e=>{const r=e.target.closest?.('.eyc .eyt[data-eyid]');if(!r||String(getSelection()).trim())return;e.preventDefault();e.stopImmediatePropagation();if(eySecili(r))return eyTopMenu(e.clientX,e.clientY);eyBos();isMenu(r.dataset.eyid,e.clientX,e.clientY,r.querySelector('[data-tk]')?.dataset.d)},true);
 async function isYaz(id,ad,fn){const t=S.items.get(id);if(!t)return;const y=kop(t);y.f=y.f||{};fn(y);await kayitli(ad,()=>saveItem(y));render()}
-function isMenu(id,x,y){const t=S.items.get(id);if(!t)return;const f=t.f||{},E=[
+function isMenu(id,x,y,gun){const t=S.items.get(id);if(!t)return;const f=t.f||{},E=[
     ['Öncelik',()=>digerAc(x,y,[1,2,3,0].map(n=>[(+f.on||0)===n?'✓ '+(n?ONC[n][1]:'Öncelik yok'):n?ONC[n][1]:'Öncelik yok',()=>isYaz(id,'Öncelik',t=>{if(n)t.f.on=n;else delete t.f.on})]))],['Çalışmayı başlat',()=>sycBas(id)]];
   if(f.tekrar)E.push(['Rapor',()=>rapAc(id)]);else if(f.tarih)E.push(['Yarına ertele',()=>isYaz(id,'Erteleme',t=>{t.f.tarih=addD(today(),1)})],['Gelecek haftaya ertele',()=>isYaz(id,'Erteleme',t=>{t.f.tarih=addD(hafB(today()),7)})]);
   E.push(tdNotOge(t),['Eski sürümler',()=>surumDlg(id)]);
-  sagMenu(x,y,[['Aç',()=>editTask(t)],['Adını değiştir',()=>ask('İşin adı',t.t,v=>{if(v)isYaz(id,'Ad değişikliği',t=>{t.t=v})})],'-',...tdIsMenu(t,x,y),'-',['Çoğalt',()=>kayitCogalt([id])],...tdTasi(t,x,y),['Alt iş ekle',()=>altAc(id,1)],'-',['Bağlantıyı kopyala',()=>bagKop('#ac='+encodeURIComponent(id))],['Diğer işler',()=>digerAc(x,y,E)],'-',['Sil',async()=>{await copItem(t);render();toast('İş silindi')}]])}
+  sagMenu(x,y,[eySade()?['Düzenle',()=>sdAc(id,gun)]:['Aç',()=>editTask(t)],['Adını değiştir',()=>ask('İşin adı',t.t,v=>{if(v)isYaz(id,'Ad değişikliği',t=>{t.t=v})})],'-',...tdIsMenu(t,x,y),'-',['Çoğalt',()=>kayitCogalt([id])],...tdTasi(t,x,y),['Alt iş ekle',()=>altAc(id,1)],'-',['Bağlantıyı kopyala',()=>bagKop('#ac='+encodeURIComponent(id))],['Diğer işler',()=>digerAc(x,y,E)],'-',['Sil',async()=>{await copItem(t);render();toast('İş silindi')}]])}
 const altFormHtml=t=>`<div class="w altf" id="t_alt"><span>Alt işler</span><div class="altfl">${(t.alt||[]).map(a=>altFs(a,t)).join('')}</div><button type="button" class="sm" data-altfe="1">+ Alt iş</button></div>`;
 const altFs=(a,t)=>`<div class="row" data-i="${h(a.i)}">${t?.f?.tekrar?'':`<input type="checkbox" ${a.d?'checked':''} aria-label="Yapıldı">`}<input class="altt" value="${h(a.t||'')}" aria-label="Alt iş"><button type="button" class="sm g" data-altfx="1" aria-label="Alt işi sil">×</button></div>`;
 const altFormOku=()=>[...document.querySelectorAll('#t_alt [data-i]')].map(r=>({i:r.dataset.i,t:r.querySelector('.altt').value.trim(),d:r.querySelector('[type=checkbox]')?.checked?1:0})).filter(a=>a.t);
@@ -7457,7 +7458,7 @@ document.addEventListener('click',e=>{const b=e.target.closest?.('[data-tdyld],[
 function tdBirak(l,i,box){if(l.tur==='akil'){const f={...i.f},t=today();if(l.ak==='onem')f.onem=1;else if(l.ak==='plan'&&!f.tekrar)f.sontar=f.sontar||t;else if(l.ak==='biten'&&!f.tekrar)return {...i,done:true,doneAt:t};return {...i,f}}return null}
 /*EKTD-SON*/
 /*EKSD-BAS*/
-/* EKSD: kullanıcı (24 Aralık): "eylem listesinde bi zahmet var daha basit olmalı not takibi uygulamasındaki gibi". Sade görünüm: solda listeler, ortada seçilen tek liste, sağda tıklanan işin ayrıntısı. Eski kutulu görünüm "Yan yana" düğmesinde durur (meta eylem.sade 0). */
+/* EKSD: kullanıcı (24 Aralık): "eylem listesinde bi zahmet var daha basit olmalı not takibi uygulamasındaki gibi". Sade görünüm: solda listeler, ortada seçilen tek liste, sağda sağ tık > Düzenle denen işin ayrıntısı. Eski kutulu görünüm "Yan yana" düğmesinde durur (meta eylem.sade 0). */
 const sdSec=L=>{const v=V.eySec??kkLs('ktp.eysec','gun');return L.some(l=>l.id===v)?v:(L.find(l=>l.tur==='gun')||L[0])?.id},sdGec=id=>{V.eySec=id;V.eyDet=null;kkYaz('ktp.eysec',id)};
 /* Tekrarlayan işler ayrı listede; tek liste görünürken bugünün işleriyle birlikte de görünsün */
 {const _i=eyIsler;eyIsler=function(l,dn){const R=_i(l,dn);if(l.tur!=='gun'||!eySade())return R;const v=new Set(R.map(x=>x.i.id)),T=tasksOn(dn.d).filter(x=>x.rec&&!v.has(x.t.id)).sort((a,b)=>tr(a.t.f?.saat||'99',b.t.f?.saat||'99')||(a.t.c||0)-(b.t.c||0));return [...R,...T.map(x=>({i:x.t,dn:x.dn,d:dn.d,rec:1,yb:1,g:'Tekrarlayan işler'}))]}}
@@ -7484,12 +7485,14 @@ document.addEventListener('input',e=>{const x=e.target;if(x.dataset?.sd&&x.close
 /* panelde yazılan, kutudan çıkınca kaydolur */
 document.addEventListener('focusout',e=>{const x=e.target,P=x.closest?.('.sdp');if(!P||SDCIZ||!x.isConnected)return;const id=P.dataset.id,t=S.items.get(id),v=x.value;if(!t)return;if(x.dataset.sd==='ad'){const a=v.trim();if(a&&a!==t.t)isYaz(id,'Ad değişikliği',i=>{i.t=a});else if(!a)x.value=t.t}else if(x.dataset.sd==='not'&&v!==(t.note||''))isYaz(id,'Not',i=>{i.note=v})},true);
 document.addEventListener('keydown',e=>{const P=e.target.closest?.('.sdp');if(P&&e.target.dataset.sd==='ad'&&e.key==='Enter'){e.preventDefault();e.target.blur();return}if(e.key==='Escape'&&V.eyDet&&document.querySelector('.sdp')&&!document.querySelector('#sagMenu,#ovr .ov,#tdTar')){if(P)e.target.blur();sdKapa()}});
-/* işe tıklayınca ayrıntı; boş yere tıklayınca yeni iş */
-document.addEventListener('focusin',e=>{const r=V.eyDet&&e.target.closest?.('.eyc.sade .eyt[data-eyid]');if(r&&e.target.matches('.tt'))sdAc(r.dataset.eyid,r.querySelector('[data-tk]')?.dataset.d)});
+/* kullanıcı (27 Aralık): "madde tıklayınca düzenleme paleti çıkıyor çıkmamalı". İşe tıklayınca yalnız yazısı düzenlenir; ayrıntı sağ tık > Düzenle ile açılır, başka işe yahut boşa tıklayınca kapanır. Boş yere tıklayınca yeni iş */
+const sdDis=t=>{if(V.eyDet&&t.closest?.('#main')&&!t.closest('.sdp')&&t.closest('.eyt[data-eyid]')?.dataset.eyid!==V.eyDet.id){const a=document.activeElement;if(a?.closest?.('.sdp'))a.blur();sdKapa()}};
+/* basınca: panelde yazılan kaydolurken satırlar yeniden çizilir, tık düşerdi; basılan işin yazısına imleç konur */
+document.addEventListener('pointerdown',e=>{if(e.button||!V.eyDet||!document.activeElement?.closest?.('.sdp'))return;const r=e.target.closest?.('.eyc.sade .eyt[data-eyid] .tt')?.closest('.eyt');sdDis(e.target);if(r&&!V.eyDet){EYSONL=r.closest('.eyl')?.dataset.eyl||'';V.eyOdak={id:r.dataset.eyid,pos:'son',t:Date.now()}}},true);
 document.addEventListener('click',e=>{const t=e.target,b=t.closest?.('[data-eygor],[data-sdr]');if(b){e.preventDefault();e.stopPropagation();if(b.dataset.eygor)return sdMeta(b.dataset.eygor==='sade'?1:0);const P=b.closest('.sdp'),id=P.dataset.id,i=S.items.get(id),R=b.getBoundingClientRect(),x=R.left,y=R.bottom+2,k=b.dataset.sdr;if(!i)return sdKapa();
     if(k==='kapa')sdKapa();else if(k==='bugun')i.gnm?.includes(today())?tdGunCik(id,today()):tdGunEkle(id);else if(k==='son')tdSonMenu(id,x,y);else if(k==='tekrar'||k==='form')editTask(i);else if(k==='on')digerAc(x,y,[1,2,3,0].map(n=>[((+i.f?.on||0)===n?'✓ ':'')+(n?ONC[n][1]:'Öncelik yok'),()=>isYaz(id,'Öncelik',t=>{if(n)t.f.on=n;else delete t.f.on})]));
     else if(k==='liste')tdTasi(i,x,y)[0]?.[1]();else if(k==='syc')sycBas(id);else if(k==='not')tdNot(id);else if(k==='sil')(async()=>{sdKapa();await copItem(i);render();toast('İş silindi')})();return}
-  const C=t.closest?.('.eyc.sade');if(!C||e.ctrlKey||e.metaKey||e.shiftKey)return;const r=t.closest('.eyt[data-eyid]');if(r){if(!t.closest('input,button'))sdAc(r.dataset.eyid,r.querySelector('[data-tk]')?.dataset.d);return}
+  sdDis(t);const C=t.closest?.('.eyc.sade');if(!C||e.ctrlKey||e.metaKey||e.shiftKey||t.closest('.eyt[data-eyid]'))return;
   if(t.closest('.eyadd')||t.matches('.eyb,.eyl,.eyc'))C.querySelector('.eyadd input')?.focus()});
 document.addEventListener('click',e=>{const b=eySade()&&e.target.closest?.('.eyc.sade [data-altac]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();sdAc(b.dataset.altac,b.closest('.eyt').querySelector('[data-tk]')?.dataset.d)},true);
 /* iş, soldaki listenin üstüne bırakılınca oraya geçer */
