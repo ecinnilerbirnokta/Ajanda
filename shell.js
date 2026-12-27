@@ -83,7 +83,7 @@ if (AM) {
 const MEM = {}, SUBS = {}, LOADED = {}, MT = {}, TIMERS = {};
 const col = c => MEM[c] || (MEM[c] = new Map());
 const live = c => [...col(c).entries()].filter(([, d]) => !d._d);
-function emit(c) { const docs = live(c).map(([id, d]) => ({ id, exists: true, data: () => strip(d) })); const snap = { docs, metadata: { fromCache: !LOADED[c] } }; (SUBS[c] || []).forEach(f => { try { f(snap) } catch (e) { console.error(e) } }) }
+function emit(c) { const docs = live(c).map(([id, d]) => ({ id, exists: true, r: d, data: () => strip(d) })); const snap = { docs, metadata: { fromCache: !LOADED[c] } }; (SUBS[c] || []).forEach(f => { try { f(snap) } catch (e) { console.error(e) } }) }
 const strip = d => { const { _u, _d, ...r } = d; return JSON.parse(JSON.stringify(r)) };
 const stamp = d => d._u || d.u || 0;
 /* KIRLI: bu oturumda yazılıp henüz dosyaya geçmeyen kayıtlar. TABAN: kaydın dosyada en son görülen damgası.
