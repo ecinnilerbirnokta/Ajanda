@@ -6,6 +6,8 @@ const kur = async (o, ek = {}) => { await o.koy(dosyalar(veri(), { [V + 'meta.js
 const TUR = [['Kapak klasörü', 'home', '.kapak .tile[data-tk]', 't:', 'tk', 'b'], ['alt klasör kutusu', 'not', '#main .aklt', 'c:', 'akl', 'b'], ['küçük klasör düğmesi', 'muzik', '#main .aklc>.chip', 'c:', 'cat', '.cad'], ['yuvarlak', 'gitgel', '#main .kyt', 'c:', 'akl', 'b'],
   ['dil klasörü', 'dil', '#main [data-dlk]', '', 'bk', 'b'], ['sure', 'hafiz', '#main [data-bk^="hz:"]', '', 'bk', 'b'], ['Siteler satırı', 'site', '#main [data-bk^="sb:"]', '', 'bk', '.sbad']];
 const git = async (o, sec, sel) => { await o.e('V.cat=null;V.dk="";V.dn=null;go(a[0])', sec); await o.p.waitForSelector(sel); await o.p.waitForTimeout(400) };
+/* panelin kendi açılır listesi gerçek select'i gizler */
+const kimSec = (p, v) => p.$eval('.bpan [data-krkim]', (e, v) => { e.value = v; e.dispatchEvent(new Event('change', { bubbles: true })) }, v);
 const anahtar = (o, [, , sel, on, ds]) => o.p.evaluate(([sel, on, ds]) => on + document.querySelector(sel).dataset[ds], [sel, on, ds]);
 module.exports = {
   'biçim: yazının ve adın yeri her klasörde dokuz yere gider, seçenekler aynı': async o => {
@@ -101,9 +103,9 @@ module.exports = {
   'biçim: liste görünümünde de sağ tık > Düzenle paneli açar, satırlara topluca ve tek tek uygulanır': async o => {
     await kur(o, { gitgel: { kh: 1, stl: 1, ts: 1 } }); const { p } = o; for (const [sec, v] of [['gitgel', 'liste'], ['film', 'liste'], ['film', 'kliste'], ['muzik', 'liste'], ['iktibas', 'liste'], ['not', 'liste']]) {
       await o.e('const q=lvAll();q[a[0]]={...(q[a[0]]||{}),v:a[1]};localStorage.setItem(LVK,JSON.stringify(q));go(a[0]);V.cat=null;render()', sec, v); const S = '#main ul.l>li[data-rid]'; await p.waitForSelector(S); await p.waitForTimeout(300);
-      await p.locator(S).first().click({ button: 'right', position: { x: 150, y: 8 } }); await p.locator('#sagMenu button', { hasText: /^Düzenle/ }).first().click(); await p.waitForSelector('.bpan'); iste(/satırlar$/.test(await p.innerText('.bpan .bph')), sec + ' ' + v + ': panel satırlar için açılmadı');
+      await p.locator(S).first().click({ button: 'right', position: { x: 150, y: 8 } }); await p.locator('#sagMenu button', { hasText: /^Düzenle/ }).first().click(); await p.waitForSelector('.bpan'); iste(/^li:/.test(await o.e('return V.bHedef[0]')), sec + ' ' + v + ': panel seçilen satır için açılmadı'); await kimSec(p, 'lr:' + sec); iste(/satırlar$/.test(await p.innerText('.bpan .bph')), sec + ': bütün satırlar seçilmedi');
       await o.e('await parYaz(["lr:"+a[0]],{kk:"#2244aa",kb:"#ff0000",kw:2,br:"#ffee00"})', sec); const C = () => p.evaluate(S => [...document.querySelectorAll(S)].map(e => { const c = getComputedStyle(e); return c.backgroundColor + c.borderTopWidth }), S);
-      let R = await C(); iste(R.length > 1 && R.every(x => x === 'rgb(34, 68, 170)2px'), sec + ' ' + v + ': hepsine geçmedi ' + R[0]); await p.click('.bpan [data-krhep]'); const k = await o.e('return V.bHedef[0]'); iste(/^li:/.test(k), 'tek satıra geçmedi');
+      let R = await C(); iste(R.length > 1 && R.every(x => x === 'rgb(34, 68, 170)2px'), sec + ' ' + v + ': hepsine geçmedi ' + R[0]); await kimSec(p, 'i'); const k = await o.e('return V.bHedef[0]'); iste(/^li:/.test(k), 'tek satıra geçmedi');
       await o.e('await parYaz([a[0]],{kk:"#118833"});bicimKapa()', k); R = await C(); iste(R.filter(x => x.startsWith('rgb(17, 136, 51)')).length === 1, sec + ': tek satır ayrılmadı'); await o.e('S.meta.set("gorunum",{...gorM(),par:{}});render()');
     }
   },
@@ -131,6 +133,21 @@ module.exports = {
       await p.click('.bpan .bskl [data-bb=am][data-v=kemer]'); await p.mouse.move(400, 800); await o.e('await parYaz([a[0]],{kk:"#2244aa"})', 'c:c-' + sec + '0'); await p.waitForTimeout(250);
       const r = await p.evaluate(S => { const e = document.querySelector(S); return [getComputedStyle(e.querySelector('.kyr')).borderRadius, getComputedStyle(e.querySelector('.kyi')).backgroundColor].join('|') }, K('.kyt')); iste(/50% 50% 6% 6%.*\|rgb\(34, 68, 170\)/.test(r), sec + ': şekil yahut renk geçmedi ' + r);
       await o.e('bicimKapa()'); await p.locator(K('.kyt') + ' .kyb').click(); iste(await o.e('return V.cat') === 'c-' + sec + '0', sec + ': yuvarlak klasörü açmadı'); await o.e('V.cat=null;render();for(let i=0;i<3;i++)await geriAl()'); await p.waitForTimeout(250); iste(await p.locator(K('.kyt')).count() === 0, sec + ': geri alınmadı')
+    }
+  },
+  'biçim: kategorinin hepsi seçilince yalnız o kategori, bölümün hepsi seçilince hepsi boyanır; kart ve satırda; geri alınır': async o => {
+    await kur(o, { gitgel: { kh: 1, stl: 1, ts: 1 } }); const { p } = o;
+    for (const [sec, v] of [['gitgel', 'izgara'], ['gitgel', 'liste'], ['kutuphane', 'izgara'], ['film', 'izgara'], ['muzik', 'izgara'], ['muzik', 'liste']]) {
+      const ad = sec + ' ' + v, K = `c-${sec}0`, L = `c-${sec}1`, a = v === 'liste' ? 'l' : 'k', S = a === 'l' ? '#main ul.l>li[data-rid]' : '#main .grid .card[data-rid]';
+      await o.e('S.meta.set("gorunum",{...gorM(),par:{}});V.sel=new Set();const q=lvAll();q[a[0]]={...(q[a[0]]||{}),v:a[1]};localStorage.setItem(LVK,JSON.stringify(q));go(a[0])', sec, v); await p.waitForTimeout(300);
+      /* Kütüphane kökünde kitap görünmez: orada hepsi, bir kategori açıkken seçilir */ const ac = async (cat, tum) => { await o.e('bicimKapa();V.cat=a[0];V.sel=new Set();render()', cat); await p.waitForSelector(S); await p.waitForTimeout(250); await o.e('V.sel=new Set(items(V.sec).filter(i=>a[0]||!V.cat||kd(i,desc(V.cat))).map(i=>i.id));selBoya()', tum); await p.locator(S).first().click({ button: 'right', position: a === 'l' ? { x: 150, y: 8 } : { x: 40, y: 40 } }); await p.locator('#sagMenu button', { hasText: /^Düzenle/ }).first().click(); await p.waitForSelector('.bpan [data-krkim]', { state: 'attached' }); return o.e('return V.bHedef.join()') };
+      const boya = (k, kk) => o.e('await parYaz([a[0]],{kk:a[1],kw:2,kb:a[1]})', k, kk), renk = () => o.e('return items(V.sec).map(i=>[i.cat,krBic(a[0]+"i:"+i.id).kk||"",document.querySelector(a[1]+`[data-rid="${i.id}"]`)?.getAttribute("style")||""])', a, S.replace('[data-rid]', ''));
+      let k = await ac(K); iste(k === a + 't:' + K, ad + ': kategorinin hepsi seçiliyken hedef ' + k.slice(0, 60)); await boya(k, '#2244aa'); k = await ac(L); await boya(k, '#aa2244');
+      await o.e('bicimKapa();V.cat=null;V.sel=new Set();render()'); await p.waitForTimeout(250); let R = await renk(); iste(R.some(x => x[0] === K) && R.every(x => x[1] === (x[0] === K ? '#2244aa' : x[0] === L ? '#aa2244' : '')), ad + ': renkler türe göre ayrılmadı');
+      const g = R.filter(x => x[2] && x[0] === K); iste(!g.length || g.every(x => /34, ?68, ?170|2244aa/i.test(x[2])) || sec === 'gitgel', ad + ': ekranda boyanmadı ' + (g[0] || [])[2]);
+      k = await ac(sec === 'kutuphane' ? K : null, 1); iste(k === a + 'r:' + sec, ad + ': hepsi seçiliyken hedef ' + k.slice(0, 60)); await boya(k, '#118833'); R = await renk(); iste(R.every(x => x[1] === '#118833'), ad + ': hepsine geçmedi');
+      await o.e('bicimKapa();await geriAl()'); R = await renk(); iste(R.filter(x => x[0] === K).every(x => x[1] === '#2244aa'), ad + ': geri alınmadı');
+      await o.e('V.sel=new Set();krAc([items(V.sec).find(i=>i.cat===a[0]).id])', K); iste(/^.i:/.test(await o.e('return V.bHedef[0]')), ad + ': tek kayıt yalnız kendine uygulanmıyor'); await kimSec(p, a + 't:' + K); iste(await o.e('return V.bHedef[0]') === a + 't:' + K, ad + ': türün hepsi seçilemedi'); await o.e('bicimKapa()');
     }
   },
 };
