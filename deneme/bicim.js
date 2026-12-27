@@ -107,4 +107,30 @@ module.exports = {
       await o.e('await parYaz([a[0]],{kk:"#118833"});bicimKapa()', k); R = await C(); iste(R.filter(x => x.startsWith('rgb(17, 136, 51)')).length === 1, sec + ': tek satır ayrılmadı'); await o.e('S.meta.set("gorunum",{...gorM(),par:{}});render()');
     }
   },
+  'biçim: maddeye tıklayınca hiçbir listede düzenleme paneli açılmaz; Eylem ayrıntısı yalnız sağ tık > Düzenle ile': async o => {
+    await kur(o); const { p } = o, ac = () => p.evaluate(() => document.querySelectorAll('.bpan,.sdp').length), S = '.eyl[data-eyl=alc] .eyt .tt';
+    await o.e('go("eylem");await eySave([...eyL(),{id:"alc",ad:"Alacaklar",tur:"liste",x:0,y:0,w:30,h:50,sab:1}]);for(const t of ["Kalem","Defter"])await saveItem({id:"al"+t,s:"eylem",t,f:{liste:"alc"},c:Date.now()});sdGec("alc")');
+    for (const sade of [1, 0]) {
+      await o.e('S.meta.set("eylem",{...meta("eylem"),sade:a[0]});render()', sade); await p.waitForSelector(S); await p.waitForTimeout(400);
+      for (const n of [0, 1]) { await p.locator(S).nth(n).click(); await p.waitForTimeout(300); iste(await ac() === 0, 'sade ' + sade + ': tıklayınca panel açıldı'); iste(await p.locator(S).nth(n).evaluate(e => e === document.activeElement), 'madde yazılamıyor') }
+      if (!sade) continue; const duz = async () => { await p.locator(S).first().click({ button: 'right' }); await p.locator('#sagMenu button', { hasText: /^Düzenle/ }).first().click(); await p.waitForSelector('.sdp') };
+      await duz(); await p.fill('.sdp .sdu textarea', 'Kurşun kalem'); await p.locator(S).nth(1).click(); await p.waitForTimeout(400); iste(await ac() === 0, 'başka maddeye tıklayınca panel kapanmadı'); iste(await o.e('return [...S.items.values()].some(i=>i.t==="Kurşun kalem")'), 'panelde yazılan kaydolmadı');
+      await duz(); await p.locator('.sdp [data-sdr=son]').click(); await p.waitForSelector('#sagMenu'); iste(await ac() === 1, 'paneldeki düğme paneli kapattı'); await p.keyboard.press('Escape'); await p.locator('.eyc.sade .eyb').first().click({ position: { x: 200, y: 3 } }).catch(() => {}); await o.e('sdKapa()');
+    }
+    for (const sec of ['film', 'not', 'iktibas', 'muzik', 'gitgel']) {
+      await o.e('const q=lvAll();q[a[0]]={...(q[a[0]]||{}),v:"liste"};localStorage.setItem(LVK,JSON.stringify(q));go(a[0]);V.cat=null;render()', sec); const L = '#main ul.l>li[data-rid]'; await p.waitForSelector(L); await p.waitForTimeout(300);
+      await p.locator(L).first().click({ position: { x: 150, y: 8 } }); await p.waitForTimeout(400); iste(await ac() === 0, sec + ': satıra tıklayınca panel açıldı'); await o.e('OV.innerHTML=""')
+    }
+  },
+  'biçim: kategoriler her bölümde düğme, yuvarlak, kutu, liste olur; yuvarlakta şekil ve renk uygulanır, geri alınır': async o => {
+    await kur(o, { gitgel: { kh: 1, stl: 1, ts: 1 }, altkl: {} }); const { p } = o; for (const sec of ['film', 'muzik', 'not']) {
+      await o.e('go(a[0]);V.cat=null;render()', sec); const K = q => `#main ${q}[data-${q === '.chip' ? 'cat' : 'akl'}="c-${sec}0"]`; await p.waitForSelector(K('.chip')); await p.waitForTimeout(300);
+      await p.locator(K('.chip')).first().click({ button: 'right' }); await p.locator('#sagMenu button', { hasText: /^Düzenle/ }).first().click(); await p.click('.bpan [data-bsek=sekil]');
+      const sec2 = async (q, S) => { await p.click(`.bpan [data-akg=${q}]`); await p.mouse.move(400, 800); if (S) await p.waitForSelector(S); await p.waitForTimeout(250); iste(await p.locator(`.bpan [data-akg=${q}].on`).count() === 1, sec + ' ' + q + ': düğme seçili değil') };
+      await sec2('kut', K('.aklt:not(.kyt)')); if (sec === 'not') iste(await p.locator('.bpan [data-akg=lst]').count() === 0, 'not: liste seçeneği görünüyor'); else { await sec2('lst'); iste(await p.locator(K('.aklt') + ',' + K('.chip')).count() === 0, sec + ': liste olmadı') } await sec2('yuv', K('.kyt'));
+      await p.click('.bpan .bskl [data-bb=am][data-v=kemer]'); await p.mouse.move(400, 800); await o.e('await parYaz([a[0]],{kk:"#2244aa"})', 'c:c-' + sec + '0'); await p.waitForTimeout(250);
+      const r = await p.evaluate(S => { const e = document.querySelector(S); return [getComputedStyle(e.querySelector('.kyr')).borderRadius, getComputedStyle(e.querySelector('.kyi')).backgroundColor].join('|') }, K('.kyt')); iste(/50% 50% 6% 6%.*\|rgb\(34, 68, 170\)/.test(r), sec + ': şekil yahut renk geçmedi ' + r);
+      await o.e('bicimKapa()'); await p.locator(K('.kyt') + ' .kyb').click(); iste(await o.e('return V.cat') === 'c-' + sec + '0', sec + ': yuvarlak klasörü açmadı'); await o.e('V.cat=null;render();for(let i=0;i<3;i++)await geriAl()'); await p.waitForTimeout(250); iste(await p.locator(K('.kyt')).count() === 0, sec + ': geri alınmadı')
+    }
+  },
 };
