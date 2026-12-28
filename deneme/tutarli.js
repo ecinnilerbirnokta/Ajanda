@@ -43,10 +43,10 @@ module.exports = {
     await o.e('window.__n=0;const i=items("muzik")[1];await saveItem({...i,t:"Çizimsiz kayıt"})'); await p.waitForTimeout(900); iste((await p.textContent('#main')).includes('Çizimsiz kayıt'), 'çizmeden kaydedilen kayıt ekrana gelmedi');
   },
   'tutarlı: çizim tek geçişte oturur, ikinci geçiş hiçbir şeyi değiştirmez': async o => {
-    await kur(o); /* notların Havuz'a bir kerelik taşınması (açılıştan 5 sn sonra) ölçümün ortasına denk gelmesin */ await o.e('if(!sfHazir())await sfTasi(1)'); await o.bekle(() => o.e('return !!sfHazir()&&!SFT_IS'), 'Havuz taşıması bitmedi', 20000);
-    const S = await o.e('for(const m of Object.keys(BMOD))await bolEkle("Deneme "+m,m);return SEC.filter(s=>s.k!=="klasor").map(s=>s.k)');
+    /* internetten gelen resim açılamayınca gizlenir (visibility); çizimle ilgisi yok, denemede ağ kapalı olduğundan sayılmaz */
+    await kur(o); await o.otur(); const S = await o.e('for(const m of Object.keys(BMOD))await bolEkle("Deneme "+m,m);return SEC.filter(s=>s.k!=="klasor").map(s=>s.k)');
     for (const k of ['home', ...S]) for (const v of k === 'home' ? [''] : ['liste', 'izgara']) {
-      await git(o, k, v); const r = await o.e(`const al=()=>[...document.querySelectorAll('#main *')].filter(e=>!e.closest('.ambi')).map(e=>e.tagName+' '+[...e.attributes].filter(x=>x.name!=='data-oku').map(x=>x.name+'='+x.value.replace(/color: rgb[^;]*!important;/,'').trim()).join(' '));const x=al(),i=document.createElement('i');M.append(i);await new Promise(r=>setTimeout(r,30));i.remove();await new Promise(r=>setTimeout(r,120));const y=al(),n=x.findIndex((q,j)=>q!==y[j]);return n<0?'':x[n].slice(0,200)+' >> '+(y[n]||'').slice(0,200)`); iste(!r, k + ' ' + v + ': ' + r)
+      await git(o, k, v); const r = await o.e(`const al=()=>[...document.querySelectorAll('#main *')].filter(e=>!e.closest('.ambi')).map(e=>e.tagName+' '+[...e.attributes].filter(x=>x.name!=='data-oku'&&!(e.tagName==='IMG'&&x.name==='style'&&x.value==='visibility: hidden;')).map(x=>x.name+'='+x.value.replace(/color: rgb[^;]*!important;/,'').trim()).join(' '));const x=al(),i=document.createElement('i');M.append(i);await new Promise(r=>setTimeout(r,30));i.remove();await new Promise(r=>setTimeout(r,120));const y=al(),n=x.findIndex((q,j)=>q!==y[j]);return n<0?'':x[n].slice(0,200)+' >> '+(y[n]||'').slice(0,200)`); iste(!r, k + ' ' + v + ': ' + r)
     }
   },
 };

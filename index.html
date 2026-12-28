@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-211">
+<meta name="ktp-surum" content="ktp-212">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -8090,14 +8090,15 @@ async function filmAfisle(){if(filmAfIs||!assets||!db||!navigator.onLine)return;
     if(B.length>=15)try{await bos()}catch(e){}await new Promise(z=>setTimeout(z,1200))}
   try{await bos()}catch(e){}/* filmAfIs açık kalır: aynı açılışta yeniden denenmez */}
 /*RESIM-BAS*/
-/* RESİM GALERİSİ (kullanıcı, 28 Aralık: "resim galerisi de ekleyeceğiz ana sayfaya, burada akımlara göre en ünlü tabloları derleyeceğiz"): her akım bir klasör. Hazır liste resim/liste.json'dadır; bir kez eklenir, silinen yeniden gelmez (meta 'resimler' {v,ek}).
+/* RESİM GALERİSİ (kullanıcı, 28 Aralık: "resim galerisi de ekleyeceğiz ana sayfaya, burada akımlara göre en ünlü tabloları derleyeceğiz"): her akım bir klasör. Hazır liste resim/liste.json'dadır; bir kez eklenir, silinen yeniden gelmez (meta 'resimler' {v,ek}). b: esere dair bilgi bağlantıları (kullanıcı: "bunları ekleyebilir miyiz"); sürüm 2'de eklenmiş eserlere de bir kez konur, kullanıcının bağlantılarına ve yazdıklarına dokunulmaz. Aynı sürümde Türk resmi klasörü Osmanlı resmi oldu (kullanıcı: "osmanlı resmi de kategori olacak") ve Osmanlı minyatürleri oraya da girdi.
    Kimlikler sabittir ki iki cihaz aynı kaydı iki kez açmasın. Listeye eser eklenince RESIM_V artar. */
-const RESIM_V=1;let resimIs=false;
+const RESIM_V=2;let resimIs=false;
 async function resimKur(){if(resimIs||!S.ok||!db||meta('resimler').v>=RESIM_V)return;resimIs=true;
-  try{const r=await fetch('resim/liste.json');if(!r.ok)throw new Error(r.status);const D=await r.json(),m=meta('resimler'),ek=new Set(m.ek||[]),kl=new Map(),gor=x=>x.w?{rw:x.w,rwg:x.wg}:{rg:x.id};let o=Date.now();
-    const klas=async n=>{if(kl.has(n))return kl.get(n);let id=cats('resim').find(c=>!c.parent&&araS(c.name)===araS(n))?.id;if(!id){const k=D.k.find(x=>x.ad===n);id='rsk-'+k.id;const c={s:'resim',name:n,parent:null,o:o+D.k.indexOf(k),iu:rgYol({s:'resim',...gor(D.L.find(x=>x.id===k.kapak))})};S.cats.set(id,{...c,id});await saveCat({id,...c})}kl.set(n,id);return id};
-    for(const x of D.L){if(ek.has(x.id))continue;ek.add(x.id);const id='rs-'+x.id;if(S.items.has(id)||S.cop.has(id))continue;const A=[];for(const n of x.k)A.push(await klas(n));const [cat,...ck]=A;
-      await saveItem({id,s:'resim',cat,...(ck.length?{ck}:{}),t:x.t,...gor(x),f:{ressam:x.r,yil:x.y,yer:x.yer,teknik:x.tk,ozgun:x.oz,kaynak:x.u,hak:x.hak},note:x.n,done:false,c:o++})}
+  try{const r=await fetch('resim/liste.json');if(!r.ok)throw new Error(r.status);const D=await r.json(),m=meta('resimler'),ek=new Set(m.ek||[]),kl=new Map(),gor=x=>x.w?{rw:x.w,rwg:x.wg}:{rg:x.id},bag=x=>(x.b||[]).map(([l,u])=>({l,u}));let o=Date.now();
+    const OR='Osmanlı resmi',eskiT=S.cats.get('rsk-turk-resmi');if(m.v===1&&eskiT?.name==='Türk resmi'){const c={...eskiT,name:OR};S.cats.set(c.id,c);await saveCat(c)}
+    const klas=async n=>{if(kl.has(n))return kl.get(n);const k=D.k.find(x=>x.ad===n);let id=S.cats.has('rsk-'+k.id)?'rsk-'+k.id:cats('resim').find(c=>!c.parent&&araS(c.name)===araS(n))?.id;if(!id){id='rsk-'+k.id;const c={s:'resim',name:n,parent:null,o:o+D.k.indexOf(k),iu:rgYol({s:'resim',...gor(D.L.find(x=>x.id===k.kapak))})};S.cats.set(id,{...c,id});await saveCat({id,...c})}kl.set(n,id);return id};
+    for(const x of D.L){const id='rs-'+x.id;if(ek.has(x.id)){const i=S.items.get(id),v=new Set((i?.links||[]).map(l=>l.u)),y=bag(x).filter(l=>!v.has(l.u)),yk=i&&x.k.includes(OR)?await klas(OR):null,kn=yk&&i.cat!==yk&&!i.ck?.includes(yk);if(i&&(y.length||kn))await saveItem({...i,...(y.length?{links:[...(i.links||[]),...y]}:{}),...(kn?{ck:[...(i.ck||[]),yk]}:{})});continue}ek.add(x.id);if(S.items.has(id)||S.cop.has(id))continue;const A=[];for(const n of x.k)A.push(await klas(n));const [cat,...ck]=A;
+      await saveItem({id,s:'resim',cat,...(ck.length?{ck}:{}),t:x.t,...gor(x),f:{ressam:x.r,yil:x.y,yer:x.yer,teknik:x.tk,ozgun:x.oz,kaynak:x.u,hak:x.hak},note:x.n,...(x.b?{links:bag(x)}:{}),done:false,c:o++})}
     const v={...meta('resimler'),v:RESIM_V,ek:[...ek]};delete v.id;S.meta.set('resimler',{...v,id:'resimler'});await saveMeta('resimler',v);render()}catch(e){console.warn('resimKur',e)}finally{setTimeout(()=>{resimIs=false},60000)}}
 /* resme tıklayınca tam ekran; oklarla o anda listelenen öteki resimlere geçilir */
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-rgb]');if(!b)return;e.preventDefault();const y=i=>rgYol(i,1)||(i?.img?.[0]?imgUrl(i.img[0]):''),L=[...new Set([...document.querySelectorAll('#main .grid [data-rid],#main ul.l [data-rid]')].map(x=>x.dataset.rid))].filter(id=>y(S.items.get(id))),id=b.dataset.rgb;if(!L.includes(id))L.splice(0,L.length,id);lightbox(L.map(k=>y(S.items.get(k))),L.indexOf(id),L.map(k=>{const i=S.items.get(k);return [i.t,i.f?.ressam,i.f?.yil].filter(Boolean).join(' · ')}))});
