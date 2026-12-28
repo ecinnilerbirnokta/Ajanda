@@ -7779,20 +7779,21 @@ const MZSITE=[
  {k:'omar',yol:['Musiki arşivleri'],t:'OMAR, Osmanlı Dönemi Müziği Merkezi',u:'https://osmanlimuzigi.istanbul.edu.tr/tr/_',n:'İstanbul Üniversitesi Osmanlı Dönemi Müziği Uygulama ve Araştırma Merkezi. Darülelhan\'ın tarihçesi, dergisi ve merkezin yayınları.'},
  {k:'omarsivyt',yol:['Musiki arşivleri'],t:'OMARŞİV YouTube kanalı',u:'https://www.youtube.com/@OMARsiv',n:'OMAR\'ın arşiv kayıtlarını yayımladığı YouTube kanalı.'},
  {k:'omarsiv',yol:['Musiki arşivleri'],t:'OMARŞİV, Osmanlı Dönemi Müziği Multimedya Arşivi',u:'http://omarsiv.istanbul.edu.tr/',n:'İstanbul Üniversitesi Osmanlı Dönemi Müziği Merkezi\'nin (OMAR) arama ve karşılaştırma portalı. Darülelhan Külliyatı\'nın taş plaklardan aktarılan sesleri, nota ve basılı eserlerin dijital kopyaları.'}],
-/* yolu olmayan listenin klasörü, ilk parçayı yayımlayan sanatçının adını alır */
+/* ic yazılmamış albümde icracı, YouTube'un "Ad - Topic" kanalından okunur */
 MZLISTE=[
  {k:'halveti2',l:'PLLLoey-OufCCkx1sIanCZDpG9pVzn6utC',yol:['Tekke ve Tasavvuf Musikisi','İlahiler','Halveti (Şabani) İlahileri 2']},
  {k:'bezmara',l:'PL4qmn9o4l1ZXhPFDHcL0v-Gcws5Quoqq5',yol:['Klasik Osmanlı Musikisi','Bezmara'],ic:'Bezmara'},
  {k:'bezmara2',l:'PLOP8MwvFE7nO2xprJPEGpPVZqU-O5PFis',yol:['Klasik Osmanlı Musikisi','Bezmara','Mecmuadan Saz ve Söz'],ic:'Bezmara'},
- {k:'album1',l:'OLAK5uy_nWOBtaDh_fbyo1qS2J5W1_-GPZuGHWipw'},
+ {k:'hardasan',l:'OLAK5uy_nWOBtaDh_fbyo1qS2J5W1_-GPZuGHWipw',yol:['Azerbaycan Musikisi','Hardasan, Azeri Şarkıları']},
+ {k:'mihri',l:'OLAK5uy_nUu1290YqfT7t2x9-TPejqkD-TOOff7KM',yol:['Klasik Osmanlı Musikisi','Mihrinağmeler']},
  {k:'ugurlu1',l:'PLEm7E2kiTDT2OivTkCB3k2ZFn3w5EJNTw',yol:['Klasik Osmanlı Musikisi','Meral Uğurlu, Türk Müziğinde 1. Klasik Dönem'],ic:'Meral Uğurlu'}],MZSURE=7*864e5;
 let mzIs=false;const mzDnd=new Set();
 /* var olan klasör şapkasına bakılmadan bulunur: "İlahiler" = "İlâhîler" */
 async function mzYol(yol){let p=null;for(const n of yol){const v=kids('muzik',p).find(c=>araS(c.name)===araS(n));p=v?v.id:await ensureCat('muzik',n,p)}return p}
-async function mzListe(x){const e=(meta('muzikek').l||{})[x.k],O=ytOkuyucu();let A=[],ad=x.yol?.at(-1),ic=x.ic;
-  try{try{A=await O.liste(x.l)}catch(_){}if(!A.length)return;if(!e&&!x.yol){const b=await ytBilgi(A[0],O);ic=(b?.k||'').replace(/ - Topic$/,'').trim();if(!ic)return;ad=ic}}finally{O.bit()}
-  const gor=new Set(e?.g||[]),yeni=[...new Set(A)].filter(v=>!gor.has(v)),cat=e?e.c:await mzYol(x.yol||[ad]);ad=ad||S.cats.get(cat)?.name;
-  if(yeni.length){const Y=await ytEkle('muzik',yeni.map(v=>({u:'https://www.youtube.com/watch?v='+v})),{cat,liste:0});if(ic||x.ic)for(const i of Y)await saveItem({...S.items.get(i.id),f:{...i.f,icraci:ic||x.ic}});
+async function mzListe(x){const e=(meta('muzikek').l||{})[x.k],O=ytOkuyucu();let A=[],ic=x.ic;const ad=x.yol.at(-1);
+  try{try{A=await O.liste(x.l)}catch(_){}if(!A.length)return;if(!ic)ic=/^(.+) - Topic$/.exec((await ytBilgi(A[0],O))?.k||'')?.[1]||''}finally{O.bit()}
+  const gor=new Set(e?.g||[]),yeni=[...new Set(A)].filter(v=>!gor.has(v)),cat=e?e.c:await mzYol(x.yol);
+  if(yeni.length){const Y=await ytEkle('muzik',yeni.map(v=>({u:'https://www.youtube.com/watch?v='+v})),{cat,liste:0});if(ic)for(const i of Y)await saveItem({...S.items.get(i.id),f:{...i.f,icraci:ic}});
     /* başka klasörde zaten duran parça bu klasörde de görünür */
     for(const v of yeni){const i=ytVar('muzik',v);if(i&&i.cat!==cat&&!i.ck?.includes(cat))await saveItem({...i,ck:[...(i.ck||[]),cat]})}
     const ids=yeni.map(v=>ytVar('muzik',v)?.id).filter(Boolean),L=clL(),c=L.find(c=>c.id==='cl-mz-'+x.k);if(ids.length&&(c||!e)){const y=c?L.map(q=>q===c?{...c,ids:[...new Set([...c.ids,...ids])]}:q):[...L,{id:'cl-mz-'+x.k,ad,ids}];await sessizMeta('calma',{L:y})}}
