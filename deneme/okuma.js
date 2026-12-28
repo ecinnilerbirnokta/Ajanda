@@ -59,4 +59,30 @@ module.exports = {
     await s.click('[data-dq=q]'); const i = await bul(o, 'Mevlevi ayini'); iste(i.tr === 'iktibas' && i.kunye.includes('Ahmet Deneme') && konu(i, 'tarih'), JSON.stringify(i)); await s.click('#drd .rpop [data-pp=no]');
     await S(); await s.click('[data-dq=yr]'); await yaz(o, '#drd .rpop', 'EPUB yorumu'); const y = await bul(o, 'EPUB yorumu'); iste(y.tr === 'yorum' && y.ust === 'Mevlevi ayini', JSON.stringify(y));
   },
+  async 'havuz: kullanıcının kendi Havuz kutusu kayıtlara bağlanır, ikinci kutu kalkar'(o) {
+    const sv = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="currentColor"><path d="M5 24h30"/></svg>', yer = { x: 43, y: 60, w: 20, h: 18 };
+    await o.koy(veri({ items: { b1: { s: 'belge', t: 'Eski belgem', body: 'metin', f: {}, c: 1, u: 1, _u: 1 }, h1: { s: 'iktibas', tr: 'iktibas', t: 'Bir iktibas', f: {}, c: 1, u: 1, _u: 1 } } }, { sefine: { v: 1 }, gorunum: { tabloSor: 1 }, kimlik: { 'go:belge': { ad: 'Havuz', sv, lr: '#1b657e' } }, kapak: { gz: ['yazi'], sira: ['go:kutuphane', 'go:iktibas', 'go:belge'], tp: { 'go:belge': yer, 'go:iktibas': { x: 22, y: 81, w: 20, h: 18 } } } }));
+    await o.ac(); await o.bekle(() => o.e(`return !!meta('sefine').kb`), 'kutu bağlanmadı', 15000);
+    const r = await o.e(`return {n:SM.iktibas.n,sv:SM.iktibas.sv,lr:SM.iktibas.lr,b:SM.belge.n,gz:kpGz(),k:meta('kapak'),bel:items('belge').length,once:meta('sefine').bagOnce.kimlik['go:belge'].ad}`);
+    iste(r.n === 'Havuz' && r.sv === sv && r.lr === '#1b657e' && r.b === 'Not yaz' && r.bel === 1 && r.once === 'Havuz', JSON.stringify(r)); iste(r.gz.join() === 'yazi,belge' && r.k.tp['go:iktibas'].x === 43 && !r.k.tp['go:belge'] && r.k.sira.join() === 'go:kutuphane,go:iktibas', JSON.stringify(r.k));
+    await o.e('go("home")'); await o.p.waitForSelector('.tile[data-tk="go:iktibas"]'); iste(await o.p.locator('.tile b', { hasText: /^Havuz$/ }).count() === 1, 'iki Havuz var'); if (process.env.EKRAN) await o.p.screenshot({ path: process.env.EKRAN + '/kapak.png' });
+    await o.p.click('.tile[data-tk="go:iktibas"] button'); await o.p.waitForSelector('#main .sfr'); await o.p.click('[data-sf=notyaz]'); await o.p.waitForFunction(() => document.querySelector('#main')?.innerText.includes('Eski belgem'));
+    await o.yaz(); await o.kapat(); await o.ac(); await o.bekle(() => o.e(`return !!SM.iktibas.sv&&kpGz().includes('belge')&&SM.belge.n==='Not yaz'`), 'yeniden açınca bozuldu');
+  },
+  async 'havuz: ilişkili kayıt, geçiş, bakım, öteki yazılış, derleme'(o) {
+    const k = (t, ek = {}) => ({ s: 'iktibas', tr: 'iktibas', t, f: {}, kn: [], c: 1, u: 1, _u: 1, ...ek });
+    await o.koy(veri({ items: {
+      a: k("Rauf Mutluay'ın dediği gibi lonca zanaatkarları Üsküdar'da imalathane kurmuştu; Servet ve Sefalet Tarihi bunu anlatır.", { kn: ['iktisat'] }), b: k('Başka bir metin', { kn: ['iktisat'] }), c: k('Hafez gazelleri', { kz: 'Bir künye' }), d: k('İlgisiz söz'),
+      k2: { s: 'kutuphane', t: 'Servet ve Sefalet Tarihi: bir deneme', f: { yazar: 'Mutluay, Rauf' }, c: 1, u: 1, _u: 1 }, g: { s: 'gitgel', t: 'Bir Yer', f: { ilce: 'Üsküdar' }, c: 1, u: 1, _u: 1 } } }));
+    await o.ac(); const s = o.p, x = id => o.e('return S.items.get(a[0])', id);
+    const G = await o.e(`return sfGecis(S.items.get('a')).map(g=>g.tur+':'+g.v)`); iste(G.sort().join() === ['id:k2', 'ks:Rauf Mutluay', 'mk:Üsküdar'].sort().join(), 'geçiş: ' + G);
+    await o.e(`go('iktibas')`); await s.waitForSelector('#main .sfr'); await o.e(`sfAc('a')`); await s.waitForSelector('.sfil'); iste((await s.locator('.sfil li').allTextContents()).length === 1, 'ilişkili'); if (process.env.EKRAN) await s.locator('.sfgc').scrollIntoViewIfNeeded(), await s.screenshot({ path: process.env.EKRAN + '/iliski.png' });
+    await s.click('.sfgc [data-g="id:k2"][data-sf^=gec]'); await o.bekle(async () => (await x('a')).bag?.some(b => b.id === 'k2'), 'geçiş bağlanmadı'); await s.click('.sfgc [data-g="ks:Rauf Mutluay"][data-sf^=gec]'); await o.bekle(async () => (await x('a')).ks?.includes('Rauf Mutluay'), 'kişi eklenmedi');
+    await s.click('.sfgc [data-g^="mk:"][data-sf^=geh]'); await o.bekle(async () => (await x('a')).gy?.length === 1, 'geçilmedi'); await s.click('.sfil [data-sf^=ilb]'); await o.bekle(async () => (await x('a')).bag?.some(b => b.id === 'b' && b.n === 'aynı konu'), 'ilişki bağlanmadı');
+    await o.e('closeOv()'); await s.click('[data-sf=bakim]'); await s.waitForSelector('#sfBk'); const B = await s.locator('#sfBk .chip').allTextContents(); iste(B[0].endsWith(' 3') && B[1].endsWith(' 2') && B[3].endsWith(' 1'), 'bakım: ' + B); if (process.env.EKRAN) await s.screenshot({ path: process.env.EKRAN + '/bakim.png' }); await o.e('closeOv()');
+    iste(await o.e(`V.q='hafız';const r=sfSuz().map(x=>x.id).join();V.q='';return r`) === 'c', 'öteki yazılış'); iste(await o.e(`const f=araKos('حافظ gazel');return f(araS('Hafız gazelleri'))&&!f(araS('Hafız kasideleri'))&&!araKos('sadi')(araS('Saatler'))`), 'araKos');
+    await o.e(`go('iktibas')`); await s.click('[data-sf=derle]'); await o.e(`window.open=()=>null;0`); await s.click('[data-dp=claude]'); await s.fill('#sfDy', 'Loncalar anlatılır [1]. Sonuç [2-3].'); await s.click('#sfDg'); await s.click('#sfDk'); const z = await o.bekle(() => o.e(`return items('iktibas').find(x=>x.yz)`), 'derleme eklenmedi'); iste(z.tr === 'not' && z.yz.m === 'Claude' && z.bag.length === 3, JSON.stringify(z));
+    await s.click('[data-sf^=benim]'); await o.bekle(async () => (await x(z.id)).yz.ok, 'benimsenmedi'); await o.e(`closeOv();V.fv={yz:'0'};render()`); iste(await s.locator('#main .sfr').count() === 4, 'YZ süzgeci');
+    await o.e(`kimSimge('go:iktibas')`); await s.fill('#ksAra', 'ahtapot'); iste(await s.locator('.lggrid button').count() === 1, 'logo arama'); await s.fill('#ksAra', ''); await s.click('[data-lgg="Deniz"]'); if (process.env.EKRAN) await s.screenshot({ path: process.env.EKRAN + '/logolar.png' }); await s.click('.lggrid button >> nth=0'); await o.bekle(() => o.e('return !!SM.iktibas.sv'), 'logo seçilmedi');
+  },
 };
