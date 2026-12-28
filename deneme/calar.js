@@ -3,7 +3,7 @@ const { dosyalar, iste } = require('./ortak');
 const YT = n => [{ l: 'İzle', u: 'https://www.youtube.com/watch?v=aaaaaaaaaa' + n }];
 const veri = () => {
   const items = {}, ek = (id, o) => { items[id] = { id, f: {}, c: 1.7e12, u: 1.7e12, _u: 1.7e12, ...o } };
-  ek('a', { s: 'muzik', t: 'Bir', f: { besteci: 'Itri' }, links: YT(1), fav: true }); ek('b', { s: 'muzik', t: 'İki', f: { besteci: 'Itri' }, links: YT(2) }); ek('c', { s: 'muzik', t: 'Üç', f: { besteci: 'Dede' } });
+  ek('a', { s: 'muzik', t: 'Bir', f: { besteci: 'Örnek Bestekar' }, links: YT(1), fav: true }); ek('b', { s: 'muzik', t: 'İki', f: { besteci: 'Örnek Bestekar' }, links: YT(2) }); ek('c', { s: 'muzik', t: 'Üç', f: { besteci: 'Dede' } });
   ek('v', { s: 'video', t: 'Ders', links: YT(3), note: 'Açıklama\n0:00 Giriş\n12:30 - Konu', tags: ['nadirkelam'] }); ek('k', { s: 'kutuphane', t: 'Kitap', tags: ['nadirkelam'] });
   return dosyalar({ items, cats: {} });
 };
