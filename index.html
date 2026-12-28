@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-203">
+<meta name="ktp-surum" content="ktp-204">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -1429,7 +1429,8 @@ const POEM=[T('ilkMisra','İlk mısra'),P('sair','Şair'),A('metin','Şiirin öz
 /* ---------- Yardımcılar ---------- */
 const $=s=>document.querySelector(s), M=$('#main'), OV=$('#ovr');
 const h=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const safeUrl=u=>/^https:\/\//i.test(u||'')?u:'';
+/* OMARŞİV yalnız http ile yayında */
+const safeUrl=u=>/^(https:\/\/|http:\/\/omarsiv\.istanbul\.edu\.tr(\/|$))/i.test(u||'')?u:'';
 const dirUrl=i=>{const f=i.f||{};const d=(+f.lat&&+f.lng&&!f.yaklasik)?`${+f.lat},${+f.lng}`:[i.t,f.ilce,f.il||'İstanbul'].filter(Boolean).join(', ');return 'https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(d)};
 const tr=(a,b)=>String(a||'').localeCompare(String(b||''),'tr');
 const low=s=>String(s||'').toLocaleLowerCase('tr');
@@ -1665,7 +1666,7 @@ function ustCop(){document.getElementById('hCop')?.remove();return;/* kullanıc�
   if(!b){b=document.createElement('button');b.id='hCop';b.type='button';b.dataset.copdrop='1';b.onclick=()=>copDlg(b.dataset.sec||null)}
   if(top.lastElementChild!==b)top.append(b);const g=document.getElementById('ktpSet');b.style.cssText=(g?.style.cssText||'background:transparent;color:inherit;border:1px solid rgba(255,255,255,.4);border-radius:3px;min-height:30px;padding:2px 10px;cursor:pointer')+';font-size:13px';
   const sec=V.sec&&SM[V.sec]?V.sec:'';b.dataset.sec=sec;const n=[...S.cop.values()].filter(c=>!sec||copSec(c,sec)).length;b.textContent='🗑'+(n?' '+n:'');b.title=(sec?SM[sec].n+': ':'')+'Çöp Kutusu'+(n?' ('+n+' öğe)':' (boş)')+'. Kayıt yahut klasör sürükleyip buraya bırakarak silebilirsiniz.'}
-function render(){okunurSonra();try{ustCop()}catch(e){}try{kimUygula()}catch(e){}try{if(!V.sel.size)document.getElementById('selbar')?.remove()}catch(e){}try{gorApply()}catch(e){}try{hGeriShow()}catch(e){}try{adUygula()}catch(e){}try{ssCiz();siteKur();filmKur();lyAyir()}catch(e){}try{hTarih()}catch(e){}try{requestAnimationFrame(tkOlc);requestAnimationFrame(ksOkDurum);tkPenCiz();requestAnimationFrame(()=>{if(V.tkPenAcik&&!document.querySelector('#main .kapak #tkPen'))tkPenCiz()})}catch(e){}try{requestAnimationFrame(()=>{if(document.getElementById('sbq')?.value)sbAraCiz();if(document.activeElement?.id==='sbq2')sbDDciz()})}catch(e){}try{ksHead();hTarih()}catch(e){}
+function render(){okunurSonra();try{ustCop()}catch(e){}try{kimUygula()}catch(e){}try{if(!V.sel.size)document.getElementById('selbar')?.remove()}catch(e){}try{gorApply()}catch(e){}try{hGeriShow()}catch(e){}try{adUygula()}catch(e){}try{ssCiz();siteKur();filmKur();lyAyir();mzKur()}catch(e){}try{hTarih()}catch(e){}try{requestAnimationFrame(tkOlc);requestAnimationFrame(ksOkDurum);tkPenCiz();requestAnimationFrame(()=>{if(V.tkPenAcik&&!document.querySelector('#main .kapak #tkPen'))tkPenCiz()})}catch(e){}try{requestAnimationFrame(()=>{if(document.getElementById('sbq')?.value)sbAraCiz();if(document.activeElement?.id==='sbq2')sbDDciz()})}catch(e){}try{ksHead();hTarih()}catch(e){}
   try{bolKur()}catch(e){console.error(e)}
   const sec=V.sec;
   if(sec==='home'){renderHome();try{kpSerbestCiz()}catch(e){console.error(e)}return}
@@ -1830,6 +1831,7 @@ function kimMenu(k,x,y,ek){const b=kimBilgi(k);if(!b)return;const git=o=>o!=='-'
 const digerAc=(x,y,L)=>setTimeout(()=>sagMenu(x,y,L),0);
 /* bu ekranda klasör açılabiliyorsa açan işlev, yoksa null */
 function klEkle(){const s=V.sec;if(!s||s==='home')return ()=>kpDlg();if(['eylem','iktibas','hafiz','ara'].includes(s)||!SM[s])return null;return ()=>klYeni()}
+document.addEventListener('click',e=>{if(e.target.closest?.('[data-klekle]')){e.preventDefault();klEkle()?.()}});
 function klYeni(){const b=document.createElement('button');b.id='newcat';b.hidden=true;document.getElementById('main').append(b);b.click();b.remove()}
 const bagKop=async u=>{const t=/^https?:/.test(u)?u:(/^https:/.test(location.protocol)?location.href.split('#')[0]:'https://ecinnilerbirnokta.github.io/Ajanda/')+u;try{await navigator.clipboard.writeText(t);toast('Bağlantı kopyalandı')}catch{ask('Bağlantı',t,()=>{},'Tamam')}};
 /* pano: kesilen yahut kopyalanan kayıt ve klasörler; aynı bölümde yapıştırılır */
@@ -2975,7 +2977,7 @@ function renderSection(s){
   M.innerHTML=`${banner()}
   <div class="row"><button class="sm geri" data-geri="1" title="Bir önceki adıma dön" aria-label="Geri">‹</button><h2 data-kimh="go:${h(s.k)}">${kimIk(s)}${V.cat?`<button class="lnk h2l" data-cat="" data-drop="" title="${h(s.n)} ana sayfasına dön">${h(s.n)}</button>`:h(s.n)}</h2><span class="sp"></span>
    <button id="exp">Çıktı al${V.sel.size?' ('+V.sel.size+' seçili)':''}</button>${s.k==='belge'?'<button type="button" class="hb" data-wd="al" title="Bilgisayardaki Word belgesini (.docx) yahut PowerPoint sunumunu (.pptx) buraya alır">Word, PowerPoint dosyası al</button><button type="button" class="hb" id="snYeniB" title="Boş bir slayt sunumu açar">Yeni sunum</button>':''}${s.bulk?'<button id="bulk" title="Bağlantıyı bu sayfaya Ctrl+V ile yapıştırabilir yahut sürükleyebilirsiniz de">YouTube\'dan ekle</button>':''}${s.k==='kutuphane'?`${window.KTP_STANDALONE?'':`<button class="hb p" id="ktpExp" title="Bütün bölümlerin kayıtlarını, notlarını ve resimlerini yeni uygulamaya taşımak için tek bir dosyaya indirir">Yeni uygulamaya aktar</button>`}${dsk?.fs?'':`<button class="hb" id="fbind" title="OneDrive'daki e-Kütüphane klasörünü seçin: yeni eklenen kitaplar gelir, yeri değişenler düzelir, bu oturumda bütün kitaplar sorulmadan açılır">${FILES.size?'Eşitle ✓':'Eşitle'}</button>`}${dsk?.fs?`<button class="hb p" id="kadd" title="Bilgisayardan kitap seçin; dosyalar açık klasöre kopyalanır, kaydı açılır. Dosyaları buraya sürükleyip bırakabilirsiniz de.">Kitap ekle</button><button class="hb" id="dskE" title="OneDrive klasörüyle şimdi eşitle: yeni eklenen kitaplar gelir, yeri değişenler düzelir">Eşitle</button><button class="hb" id="kokB" title="${kok()==='@'?'Kayıtların durduğu klasör; başka klasör seçmek için tıklayın':h(kok())}">Klasör: ${h(window.KTP?.ROOT?.name||kok().split(/[\\/]/).filter(Boolean).pop()||'')} ✓</button>`:dskInst==='available'?`<button class="hb" id="dskI" title="Masaüstü uygulamasında kitaplar dosya sorulmadan açılır">Masaüstü uygulaması kur</button>`:dskInst==='installed'&&dsk?.install?.open?`<button class="hb" id="dskO">Uygulamada aç</button>`:''}${FILES.size&&assets&&!dsk?.fs?`<button class="hb" id="pdfUp\" title="Bağlı klasördeki PDF'leri uygulamaya bir kez yükler; sonra kitaplar dosya sormadan, her cihazda açılır">${pdfUp?`Yükleniyor ${pdfUp.n} / ${pdfUp.all} · Durdur`:'Kitapları yükle'}</button>`:''}<button class="hb" id="fimp" title="Bilgisayardaki kitap klasörünü seçin; dosya adlarından kayıt açılır, dosyalar yüklenmez">Aktar</button>`:''}
-   ${s.k==='kutuphane'?'':s.k==='site'?'<button class="p" id="siteEkleB" title="Bağlantıyı yapıştırın, kategorisini seçin">Ekle</button>':'<button class="p" id="add">Yeni kayıt</button>'}</div>
+   ${s.k==='kutuphane'?'':s.k==='site'?'<button class="p" id="siteEkleB" title="Bağlantıyı yapıştırın, kategorisini seçin">Ekle</button>':'<button class="p" id="add">Yeni kayıt</button>'}${klEkle()?'<button type="button" class="'+(s.k==='kutuphane'?'hb':'')+'" data-klekle="1" title="Bulunduğunuz yere yeni klasör açar; boş yere sağ tıklayınca da çıkar">Klasör ekle</button>':''}</div>
   ${(s.k==='kutuphane'&&!V.cat)||s.k!=='kutuphane'?fRow:''}
   ${tabs?`<div class="tabs">${tabs.map(([k,l])=>`<button data-tab="${k}" class="${V.tab===k?'on':''}">${l}</button>`).join('')}</div>`:''}
   ${s.k==='kelimat'&&V.tab==='rev'?reviewView():`
@@ -5207,7 +5209,8 @@ function bGeoBtn(L){const c=L.length,b=(k,t,ad='',kap)=>`<button type="button" c
 /* alt klasörleri yuvarlak gösteren bölümler */
 const cipMi=k=>k.startsWith('c:')&&!!bEl(k)?.matches('.chip');
 /* kategoriler her bölümde yuvarlak gösterilebilir (kullanıcı, 27 Aralık: "film kategorilerinin kutusu da düzenlenebilmeli yuvarlak vs bazı alternatifleri olmalı"); Kütüphane ve Gitgel'de baştan öyledir, ötekilerde yuv:1 seçilince */
-const YUVK=['kutuphane','gitgel'],yuvMu=(k,d)=>YUVK.includes(k)?d.yuv!==0:d.yuv===1,kyMi=k=>{if(!k.startsWith('c:'))return false;const e=bEl(k);return e?e.matches('.kyt'):yuvMu(V.sec,aklD())};
+/* Müzik de baştan yuvarlaktır (kullanıcı, 28 Aralık: "görünümü düzenle genel temaya uydur"); küçük düğme seçeneği onda durur */
+const YUVK=['kutuphane','gitgel'],yuvMu=(k,d)=>YUVK.includes(k)||k==='muzik'&&!d.kut&&!d.ks?d.yuv!==0:d.yuv===1,kyMi=k=>{if(!k.startsWith('c:'))return false;const e=bEl(k);return e?e.matches('.kyt'):yuvMu(V.sec,aklD())};
 /* klasör gibi kutular: adı ve altında sayısı yahut çubuğu olanlar. Liste ve şerit başlıkları (Eylem, Devam, sütun) hep üstte durduğundan onlarda yalnız sola, ortaya, sağa seçilir */
 const klasorMu=k=>/^(t|c|dl|hz|hp|sb|kr|ki):/.test(k)||k==='klasor';
 const altAcik=()=>yzKay('altkl')!==0;
@@ -7736,7 +7739,7 @@ const IZSV={film:['mubi.com','youtube.com','archive.org','netflix.com','tabii.co
 const izSite=u=>{try{const a=new URL(u).hostname.replace(/^(www|tv|m)\./,'');return a==='youtu.be'?'youtube.com':a}catch(e){return ''}},izsL=k=>{const L=meta('izsite')[k];return Array.isArray(L)?L:IZSV[k]||[]},izsAd=a=>IZSA[a]||items('site').find(x=>izSite(x.f?.adres||'')===a)?.t||a.split('.').slice(0,-1).filter((x,n,L)=>n===L.length-1||!/^(com|net|org|gen|web|co)$/.test(L[n+1])||!n).filter(x=>!/^(com|net|org|gen|web|co)$/.test(x)).at(-1)?.replace(/^./,x=>x.toLocaleUpperCase('tr'))||a,izsN=(k,a)=>{const n=izsL(k).findIndex(x=>x&&(a===x||a.endsWith('.'+x)));return n<0?99:n};
 /* kaydın bütün izleme adresleri, öncelik sırasıyla */
 const izlH=i=>{if(!i)return [];if(SM[i.s]?.bol){const u=safeUrl(i.f?.izle);return u?[u]:[]}if(!IZK[i.s])return [];const L=[i.f?.izle,clKay(i)?.u,...(i.links||[]).filter(l=>/^([iİ]zle|dinle)$/i.test(l.l||'')||l.u&&(ytId(l.u)||izsN(i.s,izSite(l.u))<99)).map(l=>l.u)].map(u=>u&&safeUrl(u)).filter(Boolean);return [...new Set(L)].map((u,n)=>[u,izsN(i.s,izSite(u)),n]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0])},izlU=i=>izlH(i)[0]||'';
-const izB=i=>{const L=izlH(i),u=L[0];return u?`<button type="button" class="izb" data-izle="${h(i.id)}" title="${i.s==='muzik'?'Dinle':'İzle'}: ${h(L.map(x=>izsAd(izSite(x))).join(', '))}" aria-label="${i.s==='muzik'?'Dinle':'İzle'}">▶</button>`:IZK[i.s]?`<button type="button" class="izyok" data-izbul="${h(i.id)}" title="Link yok; sitelerimde bul">Link yok · <u>Bul</u></button>`:''};
+const izB=i=>{const L=izlH(i),u=L[0];return u?`<button type="button" class="izb" data-izle="${h(i.id)}" title="${i.s==='muzik'?'Dinle':'İzle'}: ${h(L.map(x=>izsAd(izSite(x))).join(', '))}" aria-label="${i.s==='muzik'?'Dinle':'İzle'}">▶</button>`:i.s==='muzik'&&(i.links||[]).some(l=>safeUrl(l.u))?'':IZK[i.s]?`<button type="button" class="izyok" data-izbul="${h(i.id)}" title="Link yok; sitelerimde bul">Link yok · <u>Bul</u></button>`:''};
 const izAra=(i,a)=>{const q=/^[\u0000-\u024f\s\u2010-\u2027]+$/.test(i.f?.ozgun||'')&&i.f.ozgun||i.t,e=encodeURIComponent;return a==='youtube.com'?'https://www.youtube.com/results?search_query='+e([q,i.f?.yonetmen||i.f?.besteci||i.f?.icraci||''].join(' ').trim()):a==='archive.org'?'https://archive.org/search?query='+e(q):'https://www.google.com/search?q='+e('site:'+a+' '+q+(i.f?.yil?' '+i.f.yil:''))};
 function izBul(id){const i=S.items.get(id);if(!i)return;const geri=!!document.querySelector('.ov [data-item="'+CSS.escape(id)+'"]'),P=ekPen('izbP',(izlU(i)?'Başka sitede bul: ':'Link yok: ')+h(short(i.t)),`<p class="mut sm-t">Sitelerinizde arayın, bulduğunuz sayfanın adresini aşağıya yapıştırın.</p><div class="izbl">${izsL(i.s).filter(Boolean).map((a,n)=>`<a class="btn" href="${h(izAra(i,a))}" target="_blank" rel="noopener">${n+1}. ${h(izsAd(a))}</a>`).join('')||'<span class="mut">Site seçilmemiş.</span>'}</div><form class="row"><input type="url" placeholder="https:// adresini yapıştırın" aria-label="İzleme adresi" style="flex:1"><button class="p">Ekle</button></form><button type="button" class="sm g" data-izsd="${h(i.s)}">Sitelerimi düzenle</button>`,480);
   P.querySelector('form').onsubmit=async e=>{e.preventDefault();const u=P.querySelector('input').value.trim();if(!u)return;closeOv();if(geri)openItem(id);await bagYaz(id,u)}}
@@ -7769,6 +7772,36 @@ async function ytEkle(k,L,{cat=null,liste=1,cal='',yaz=ytSoyle}={}){const O=ytOk
 let YTSUR=0;
 function ytDlg(k,metin=''){const P=ekPen('ytE',"YouTube'dan ekle",`<form class="izf"><label>Bağlantılar<textarea data-t data-zyok rows="6" placeholder="Her satıra bir bağlantı. Video yahut oynatma listesi olabilir.">${h(metin)}</textarea></label><label>Klasör<select data-c>${catOptions(k,V.sec===k?V.cat:null)}</select></label><label class="fl ck" data-lw hidden><input type="checkbox" data-l checked> Oynatma listesinin bütün videolarını ekle</label><label class="fl ck"><input type="checkbox" data-k> Çalma listesi olarak da kaydet</label><input data-ad placeholder="Çalma listesinin adı" aria-label="Çalma listesinin adı" hidden autocomplete="off"><div class="row"><span class="mut sm-t" data-s role="status">Başlık, kanal ve süre YouTube'dan okunur.</span><span class="sp"></span><button class="p">Ekle</button></div></form>`,560),q=s=>P.querySelector(s),bak=()=>{q('[data-lw]').hidden=!ytSatir(q('[data-t]').value).some(x=>ytList(x.u)&&ytId(x.u))};bak();q('[data-t]').oninput=bak;q('[data-k]').onchange=e=>{q('[data-ad]').hidden=!e.target.checked;if(e.target.checked)q('[data-ad]').focus()};q('[data-t]').focus();
   q('form').onsubmit=async e=>{e.preventDefault();const L=ytSatir(q('[data-t]').value),S_=q('[data-s]'),yaz=t=>{if(S_.isConnected)S_.textContent=t};if(!L.length){yaz('Önce bağlantıyı yapıştırın');return}if(YTSUR)return;YTSUR=1;const b=q('button.p');b.disabled=true;try{await ytEkle(k,L,{cat:q('[data-c]').value||null,liste:q('[data-l]').checked,cal:q('[data-k]').checked?(q('[data-ad]').value.trim()||'YouTube listesi'):'',yaz})}finally{YTSUR=0;b.disabled=false}if(P.isConnected)closeOv()}}
+/* HAZIR MÜZİK KAYITLARI (kullanıcı, 28 Aralık: "bu müzikle ilgili uygun yere ya da yeni klasöre"): siteler ilk açılışta bir kez, oynatma listeleri Müzik açılınca eklenir. Liste indirilmez, parçalar bağlantıdır; haftada bir yeniden okunur, listeye sonradan giren parçalar da gelir.
+   Meta 'muzikek' {ek:[eklenen siteler], l:{<anahtar>:{c:klasör, g:[görülen video kimlikleri], t:okunma}}}: silinen kayıt yeniden eklenmez, klasörü silinen liste artık okunmaz. Okunamayan liste sonraki açılışta yeniden denenir. */
+const MZSITE=[
+ {k:'mahfuzat',yol:['Musiki arşivleri'],t:'Mahfuzat, Klasik Türk Musikisinin Tarihi Repertuarı',u:'https://mahfuzat.com/',n:'XV-XVIII. yüzyıllarda bestelenmiş eserlerin veri tabanı. Yazma ve matbu güfte mecmualarına, nota defterlerine dayanır; her eserin makamı, usulü, bestekarı, güftesi ve kaynağı yazılıdır. İstanbul Üniversitesi Türkiyat Araştırmaları Enstitüsü.'},
+ {k:'omar',yol:['Musiki arşivleri'],t:'OMAR, Osmanlı Dönemi Müziği Merkezi',u:'https://osmanlimuzigi.istanbul.edu.tr/tr/_',n:'İstanbul Üniversitesi Osmanlı Dönemi Müziği Uygulama ve Araştırma Merkezi. Darülelhan\'ın tarihçesi, dergisi ve merkezin yayınları.'},
+ {k:'omarsivyt',yol:['Musiki arşivleri'],t:'OMARŞİV YouTube kanalı',u:'https://www.youtube.com/@OMARsiv',n:'OMAR\'ın arşiv kayıtlarını yayımladığı YouTube kanalı.'},
+ {k:'omarsiv',yol:['Musiki arşivleri'],t:'OMARŞİV, Osmanlı Dönemi Müziği Multimedya Arşivi',u:'http://omarsiv.istanbul.edu.tr/',n:'İstanbul Üniversitesi Osmanlı Dönemi Müziği Merkezi\'nin (OMAR) arama ve karşılaştırma portalı. Darülelhan Külliyatı\'nın taş plaklardan aktarılan sesleri, nota ve basılı eserlerin dijital kopyaları.'}],
+/* yolu olmayan listenin klasörü, ilk parçayı yayımlayan sanatçının adını alır */
+MZLISTE=[
+ {k:'halveti2',l:'PLLLoey-OufCCkx1sIanCZDpG9pVzn6utC',yol:['Tekke ve Tasavvuf Musikisi','İlahiler','Halveti (Şabani) İlahileri 2']},
+ {k:'bezmara',l:'PL4qmn9o4l1ZXhPFDHcL0v-Gcws5Quoqq5',yol:['Klasik Osmanlı Musikisi','Bezmara'],ic:'Bezmara'},
+ {k:'bezmara2',l:'PLOP8MwvFE7nO2xprJPEGpPVZqU-O5PFis',yol:['Klasik Osmanlı Musikisi','Bezmara','Mecmuadan Saz ve Söz'],ic:'Bezmara'},
+ {k:'album1',l:'OLAK5uy_nWOBtaDh_fbyo1qS2J5W1_-GPZuGHWipw'},
+ {k:'ugurlu1',l:'PLEm7E2kiTDT2OivTkCB3k2ZFn3w5EJNTw',yol:['Klasik Osmanlı Musikisi','Meral Uğurlu, Türk Müziğinde 1. Klasik Dönem'],ic:'Meral Uğurlu'}],MZSURE=7*864e5;
+let mzIs=false;const mzDnd=new Set();
+/* var olan klasör şapkasına bakılmadan bulunur: "İlahiler" = "İlâhîler" */
+async function mzYol(yol){let p=null;for(const n of yol){const v=kids('muzik',p).find(c=>araS(c.name)===araS(n));p=v?v.id:await ensureCat('muzik',n,p)}return p}
+async function mzListe(x){const e=(meta('muzikek').l||{})[x.k],O=ytOkuyucu();let A=[],ad=x.yol?.at(-1),ic=x.ic;
+  try{try{A=await O.liste(x.l)}catch(_){}if(!A.length)return;if(!e&&!x.yol){const b=await ytBilgi(A[0],O);ic=(b?.k||'').replace(/ - Topic$/,'').trim();if(!ic)return;ad=ic}}finally{O.bit()}
+  const gor=new Set(e?.g||[]),yeni=[...new Set(A)].filter(v=>!gor.has(v)),cat=e?e.c:await mzYol(x.yol||[ad]);ad=ad||S.cats.get(cat)?.name;
+  if(yeni.length){const Y=await ytEkle('muzik',yeni.map(v=>({u:'https://www.youtube.com/watch?v='+v})),{cat,liste:0});if(ic||x.ic)for(const i of Y)await saveItem({...S.items.get(i.id),f:{...i.f,icraci:ic||x.ic}});
+    /* başka klasörde zaten duran parça bu klasörde de görünür */
+    for(const v of yeni){const i=ytVar('muzik',v);if(i&&i.cat!==cat&&!i.ck?.includes(cat))await saveItem({...i,ck:[...(i.ck||[]),cat]})}
+    const ids=yeni.map(v=>ytVar('muzik',v)?.id).filter(Boolean),L=clL(),c=L.find(c=>c.id==='cl-mz-'+x.k);if(ids.length&&(c||!e)){const y=c?L.map(q=>q===c?{...c,ids:[...new Set([...c.ids,...ids])]}:q):[...L,{id:'cl-mz-'+x.k,ad,ids}];await sessizMeta('calma',{L:y})}}
+  const m=meta('muzikek');await sessizMeta('muzikek',{ek:m.ek||[],l:{...m.l,[x.k]:{c:cat,g:[...new Set([...gor,...A])],t:Date.now()}}})}
+async function mzKur(){if(mzIs||!S.ok||!db)return;const M0=meta('muzikek'),T=MZSITE.filter(x=>!M0.ek?.includes(x.k)),L=V.sec==='muzik'&&!YTSUR?MZLISTE.filter(x=>{const e=M0.l?.[x.k];return !mzDnd.has(x.k)&&(!e||S.cats.has(e.c)&&Date.now()-e.t>MZSURE)}):[];if(!T.length&&!L.length)return;mzIs=true;
+  try{if(T.length){for(const x of T)if(!items('muzik').some(i=>(i.links||[]).some(l=>l.u===x.u)))await saveItem({id:'mz-'+x.k,s:'muzik',t:x.t,cat:await mzYol(x.yol),f:{},note:x.n,links:[{l:'Siteyi aç',u:x.u}],c:Date.now()});
+      const m=meta('muzikek');await sessizMeta('muzikek',{ek:[...(m.ek||[]),...T.map(x=>x.k)],l:m.l||{}});render()}
+    for(const x of L){if(YTSUR)break;mzDnd.add(x.k);YTSUR=1;try{await mzListe(x)}finally{YTSUR=0}}if(L.length&&V.sec==='muzik')render()}
+  catch(e){console.warn('mzKur',e)}finally{mzIs=false}}
 /* sayfaya yapıştırma ve sürükleme */
 async function ytAl(t){const k=V.sec,L=ytSatir(t).filter(x=>ytId(x.u)||ytList(x.u));if(!L.length)return;if(L.length>1||ytList(L[0].u))return ytDlg(k,L.map(x=>(x.t?x.t+' ':'')+x.u).join('\n'));if(YTSUR)return;YTSUR=1;ytSoyle("YouTube'dan okunuyor");try{await ytEkle(k,L,{cat:V.cat||null})}finally{YTSUR=0}}
 const ytBos=()=>YTB.includes(V.sec)&&!OV.innerHTML.trim()&&!DR&&!TAMS;

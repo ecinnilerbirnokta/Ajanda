@@ -13,7 +13,7 @@ const cek = async (o, i, dy, tus) => { const { p } = o, e = p.locator('#main ul.
 module.exports = {
   'tutarlı: klasörlerin sağ tık listesi her bölümde aynı temel işleri taşır': async o => {
     await kur(o); const { p } = o;
-    for (const [s, sel] of [['kutuphane', '#main .kyt'], ['gitgel', '#main .kyt'], ['not', '#main .aklt'], ['film', '#main .aklc>.chip[data-cat]'], ['muzik', '#main .aklc>.chip[data-cat]'], ['site', '#main .sbsatir .sbh']]) {
+    for (const [s, sel] of [['kutuphane', '#main .kyt'], ['gitgel', '#main .kyt'], ['not', '#main .aklt'], ['film', '#main .aklc>.chip[data-cat]'], ['muzik', '#main .kyt'], ['site', '#main .sbsatir .sbh']]) {
       await git(o, s); const L = await menu(o, sel); for (const x of ['Aç', 'Düzenle', 'Adını değiştir', 'Kes', 'Kopyala', 'Çoğalt', 'Taşı', 'Bağlantıyı kopyala', 'Klasör ekle', 'Kayıt ekle', 'Sil', 'Özellikler']) iste(L.includes(x), s + ': "' + x + '" yok: ' + L.join(', ')); iste(!L.some(x => /\.\.\.|…/.test(x)), s + ': üç nokta'); await p.keyboard.press('Escape')
     }
     await git(o, 'site'); await menu(o, '#main .sbsatir .sbh'); await sec(o, /^Düzenle/); await p.waitForSelector('.bpan'); let k = await o.e('return V.bHedef.join()'); iste(k.startsWith('sb:'), 'Siteler satırı: panel hedefi ' + k);
