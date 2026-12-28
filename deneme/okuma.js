@@ -85,4 +85,17 @@ module.exports = {
     await s.click('[data-sf^=benim]'); await o.bekle(async () => (await x(z.id)).yz.ok, 'benimsenmedi'); await o.e(`closeOv();V.fv={yz:'0'};render()`); iste(await s.locator('#main .sfr').count() === 4, 'YZ süzgeci');
     await o.e(`kimSimge('go:iktibas')`); await s.fill('#ksAra', 'ahtapot'); iste(await s.locator('.lggrid button').count() === 1, 'logo arama'); await s.fill('#ksAra', ''); await s.click('[data-lgg="Deniz"]'); if (process.env.EKRAN) await s.screenshot({ path: process.env.EKRAN + '/logolar.png' }); await s.click('.lggrid button >> nth=0'); await o.bekle(() => o.e('return !!SM.iktibas.sv'), 'logo seçilmedi');
   },
+  async 'havuz: konu, kişi, mekan sayfası ve her kayıtta mekan etiketi'(o) {
+    const k = (t, ek = {}) => ({ s: 'iktibas', tr: 'iktibas', t, f: {}, kn: [], c: 1, u: 1, _u: 1, ...ek }), d = { c: 1, u: 1, _u: 1 };
+    await o.koy(veri({ items: { a: k('Bir', { kn: ['Tasavvuf'], ks: ['Rauf Mutluay'], mk: ['Üsküdar'] }), b: k('İki', { kn: ['tasavvuf', 'iktisat'], ks: ['Mutluay, Rauf'] }), c: k('Üç'),
+      k2: { s: 'kutuphane', t: 'Servet Tarihi', f: { yazar: 'Mutluay, Rauf' }, tags: ['Tasavvuf'], ...d }, g: { s: 'gitgel', t: 'Bir Yer', f: { ilce: 'Üsküdar' }, ...d } } }));
+    await o.ac(); const s = o.p, x = id => o.e('return S.items.get(a[0])', id), sf = () => s.locator('#main .etkl li').allTextContents();
+    await o.e(`go('iktibas')`); await s.click('[data-sf=dizin]'); await s.click('#sfDz [data-sf="dizin|ks"]'); await s.fill('#dzQ', 'rauf'); iste(await s.locator('#dzL li').count() === 1 && /Havuz'da 2.*bölümlerde 1/.test(await s.locator('#dzL li').textContent()), 'dizin: ' + await s.locator('#dzL').textContent()); if (process.env.EKRAN) await s.screenshot({ path: process.env.EKRAN + '/dizin.png' });
+    await s.click('#dzL button'); await s.waitForSelector('.etsy'); iste(await s.locator('#main .sfr').count() === 2 && (await sf()).join().includes('Servet Tarihi'), 'kişi sayfası: ' + await sf());
+    await o.e(`openItem('k2')`); await s.click('[data-edit=k2]'); await s.fill('#x_mk', 'üsküdar, Şiraz'); await s.locator('#frm button[type=submit]').click(); await o.bekle(async () => (await x('k2')).mk?.join() === 'Üsküdar,Şiraz', 'mekan yazılmadı');
+    await o.e(`closeOv();openItem('k2')`); await s.click('.pane [data-sf="et|mk|Üsküdar"]'); await s.waitForSelector('.etsy'); iste((await sf()).length === 2 && await s.locator('#main .sfr').count() === 1, 'mekan sayfası: ' + await sf());
+    await o.e(`go('iktibas',{fv:{kn:'Tasavvuf'}})`); await s.click('[data-sf^=ettn]'); await s.fill('#etTx', 'Kısa tanım'); await s.click('#etTk'); await s.waitForSelector('.etsy .sfmt'); iste(/iktisat/.test(await s.locator('.etsy').textContent()), 'birlikte geçen'); if (process.env.EKRAN) await s.screenshot({ path: process.env.EKRAN + '/konu.png' });
+    await o.e(`await etkDegis('kn',['Tasavvuf','tasavvuf'],'Tasavvuf tarihi');await etkDegis('mk',['Şiraz'],'')`); iste(await o.e(`return etTn('kn','Tasavvuf tarihi')==='Kısa tanım'&&!etTn('kn','Tasavvuf')`) && (await x('k2')).mk.join() === 'Üsküdar', 'ad değişince tanım kaldı');
+    await o.e('V.fv={};render()'); iste(!await s.locator('.etsy').count(), 'süzgeçsiz sayfa kalktı mı'); await o.yaz(); await o.ac(); await o.bekle(() => o.e(`return etTn('kn','Tasavvuf tarihi')==='Kısa tanım'&&S.items.get('k2').mk?.[0]==='Üsküdar'`), 'yeniden açınca kayboldu');
+  },
 };
