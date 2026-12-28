@@ -16,5 +16,6 @@ Elle: `cd deneme && npm install && npx playwright install chromium && node calis
 - `muzik.js`: Müzik klasörlerinin yuvarlakları, Klasör ekle, hazır siteler, YouTube listelerinin takibi (taklit oynatıcıyla)
 - `yazi.js`: Risale ve Kapak klasörlerinde sayfaların, kartların ve klasör yolunun düzenlenmesi
 - `kategori.js`: Latince ve Yunanca'nın iki kategoriye ayrılması, eski klasörden gelen yeni kitap
+- `okuma.js`: okurken alınan iktibas, not, yorum ve sorular Havuz'da toplanıyor mu: eski alıntıların taşınması, PDF ve metin dosyasında dört düğme, konu etiketi, yan panel
 
 Yeni bölüm yahut klasör çeşidi eklenince `bolum.js` onu listeden kendiliğinden bulur.
