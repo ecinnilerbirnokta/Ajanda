@@ -33,6 +33,8 @@ class Ortam {
   async json(yol) { return JSON.parse(await this.oku(yol)) }
   async liste(yol) { return this.p.evaluate(async y => { try { let d = await navigator.storage.getDirectory(); for (const x of y.split('/').filter(Boolean)) d = await d.getDirectoryHandle(x); const L = []; for await (const n of d.keys()) L.push(n); return L.sort() } catch { return [] } }, yol) }
   async ac(hazir = true) { if (!this.p) await this.sayfa(); await this.p.goto(this.url); await this.p.waitForFunction(h => window.__e && (!h || window.__e('S.ok')), hazir, { timeout: 20000 }) }
+  /* bölüm açılınca bir kerelik işler (Müzik listeleri, Gitgel'in ilk düzeni) bitince sayfa bir daha çizilir; yavaş makinede bu, ölçümün ortasına denk geliyordu. Sayfa 350 ms yeniden çizilmeyene kadar beklenir */
+  otur() { return this.e('const M=document.getElementById("main");let y=M.firstElementChild,t=performance.now();const b=t;while(performance.now()-t<350&&performance.now()-b<15000){await new Promise(r=>setTimeout(r,30));if(M.firstElementChild!==y||mzIs){y=M.firstElementChild;t=performance.now()}}') }
   async kapat() { await this.p.goto(this.url + 'bos.html') }
   /* uygulamanın içinde çalıştır */
   e(kod, ...a) { return this.p.evaluate(([k, a]) => { window.__a = a; return window.__e('(async()=>{const a=window.__a;' + k + '})()') }, [kod, a]) }

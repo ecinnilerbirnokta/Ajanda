@@ -9,7 +9,7 @@ Elle: `cd deneme && npm install && npx playwright install chromium && node calis
 - `kayit.js`: bozuk, boş, kayıp dosya; yedek ve geri dönüş; ikinci kopya; aynı kaydın iki yerde değişmesi
 - `bag.js`: ad değişince bağların korunması, aynı adlı kayıtlar
 - `dil.js`: uydurma Fransızca Word dosyasıyla dil defterleri: ekleme, kartlar, alıştırmalar, okuma, yeni kelimeler
-- `bicim.js`: düzenleme paneli her klasör ve kutuda aynı mı: yazının yeri, çerçeve, neye uygula, boşluk tıkı; En, Boy ve Mesafe her bölümde topluca
+- `bicim.js`: düzenleme paneli her klasör ve kutuda aynı mı: yazının yeri, çerçeve, neye uygula, boşluk tıkı; En, Boy ve Mesafe her bölümde topluca; kapaklı kartta yazı alanı kapaktan ayrı
 - `calar.js`: dakikalı satırlar, benzer kayıtlar, kendiliğinden dolan listeler
 - `gitgel.js`: Gitgel'in tek şerit düzeni: türler, süzgeçler, Araçlar, ilçe kapama
 - `tutarli.js`: her bölümde aynı sağ tık, satır boyunun kenardan ayarlanması, bir kayıtta tek çizim, çizimin tek geçişte oturması
