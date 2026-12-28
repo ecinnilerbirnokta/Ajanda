@@ -13,6 +13,7 @@ Elle: `cd deneme && npm install && npx playwright install chromium && node calis
 - `calar.js`: dakikalı satırlar, benzer kayıtlar, kendiliğinden dolan listeler
 - `gitgel.js`: Gitgel'in tek şerit düzeni: türler, süzgeçler, Araçlar, ilçe kapama
 - `tutarli.js`: her bölümde aynı sağ tık, satır boyunun kenardan ayarlanması, bir kayıtta tek çizim, çizimin tek geçişte oturması
+- `muzik.js`: Müzik klasörlerinin yuvarlakları, Klasör ekle, hazır siteler, YouTube listelerinin takibi (taklit oynatıcıyla)
 - `kategori.js`: Latince ve Yunanca'nın iki kategoriye ayrılması, eski klasörden gelen yeni kitap
 
 Yeni bölüm yahut klasör çeşidi eklenince `bolum.js` onu listeden kendiliğinden bulur.
