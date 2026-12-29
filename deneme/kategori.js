@@ -55,4 +55,11 @@ module.exports = {
     // içeriden başlığa bırakınca yeniden ana klasör
     await o.e("V.cat='k4';render()"); await o.otur(); const b = await p.locator('#main h2 [data-drop=""]').boundingBox(); await sur('k1', b); await p.mouse.up(); await o.bekle(async () => await ust('k1') === null && await ust('k2') === 'k4', 'üste çıkmadı');
   },
+  async 'kategori: video klasörleri Kütüphane ile aynı adda, konan video o kitapların altında akar'(o) {
+    const cats = { ob: { s: 'kutuphane', name: 'Osmanlı', parent: 'ta', o: 1 }, ta: { s: 'kutuphane', name: 'Tarih', parent: null, o: 1 }, zz: { s: 'kutuphane', name: 'Tezyinat', parent: null, o: 1 }, vz: { s: 'video', name: 'Tezyinat', parent: null, o: 1 } }, items = { k1: { s: 'kutuphane', cat: 'ob', t: 'Kitap', f: {}, c: 1 }, v1: { s: 'video', cat: 'vz', t: 'Bambaşka bir ad', f: {}, c: 1 } };
+    await o.koy(dosyalar({ items, cats })); await o.ac(); await o.otur(); const ad = id => o.e('return S.cats.get(a[0])?.name', id), serit = async c => { await o.e("go('kutuphane',{cat:a[0]})", c); await o.p.waitForTimeout(200); return o.e("return [...document.querySelectorAll('#main .ilg .okkray>.okkk')].map(x=>x.dataset.open)") };
+    iste(await ad('ob') === 'Osmanlı Tarihi' && await ad('podk-osmanli') === 'Osmanlı Tarihi', 'adlar paralel değil: ' + await ad('podk-osmanli')); iste(await ad('podk-edebiyat') === 'Edebiyat', 'karşılığı olmayanın adı değişti');
+    iste((await serit('zz'))[0] === 'v1', 'video aynı adlı klasörde akmadı'); await o.e("await saveItem({...S.items.get('v1'),cat:'podk-osmanli'})"); iste((await serit('ob')).includes('v1') && !(await serit('zz')).includes('v1'), 'taşınan video yeni yerinde akmadı');
+    await o.e("await klYaz({...S.cats.get('zz'),name:'Tezhip'});await adEsi('zz','Tezyinat')"); iste(await ad('vz') === 'Tezhip', 'aynı adlı klasörün adı değişmedi');
+  },
 };
