@@ -285,7 +285,7 @@ function kilitAc() {
   const silindi = silindiMi();
   if (kilit && !kilit.isDestroyed()) { if (silindi) kilit.reload(); kilit.show(); kilit.focus(); return }
   kilit = new BrowserWindow({
-    width: 380, height: 270, frame: false, resizable: false, alwaysOnTop: true, skipTaskbar: false, show: false, center: true, backgroundColor: '#f8f2e7', icon: IKON, title: AD(),
+    width: 380, height: 300, frame: false, resizable: false, alwaysOnTop: true, skipTaskbar: false, show: false, center: true, backgroundColor: '#f8f2e7', icon: IKON, title: AD(),
     webPreferences: { preload: path.join(__dirname, 'kilit-preload.js'), contextIsolation: true, sandbox: true },
   });
   kilit.setMenu(null);
@@ -299,9 +299,10 @@ let deneme = 0, bekle = 0;
 ipcMain.handle('kilit-dene', async (e, pw) => {
   if (!kilitten(e)) return { ok: false };
   if (silindiMi() || !cfg.sifre) { kilit.reload(); return { ok: false } } // dosya silinmiş: yeni şifre ekranına geç
-  if (Date.now() < bekle) return { ok: false, msg: 'Biraz bekleyip tekrar deneyin.' };
+  // Bekleme sürerken doğru şifre de kabul edilmez; pencere kalan saniyeyi gösterir (kullanıcı şifreyi bozuk sanmıştı)
+  if (Date.now() < bekle) return { ok: false, bekle: Math.ceil((bekle - Date.now()) / 1000) };
   const ok = crypto.timingSafeEqual(Buffer.from(ozet(pw, cfg.sifre.salt), 'hex'), Buffer.from(cfg.sifre.hash, 'hex'));
-  if (!ok) { deneme++; if (deneme >= 5) { bekle = Date.now() + 30000; deneme = 0 } return { ok: false, msg: 'Şifre yanlış.' } }
+  if (!ok) { deneme++; if (deneme >= 5) { bekle = Date.now() + 30000; deneme = 0; return { ok: false, bekle: 30 } } return { ok: false, msg: 'Şifre yanlış.' } }
   deneme = 0; await acildi(); return { ok: true };
 });
 ipcMain.handle('kilit-kur', async (e, pw) => {

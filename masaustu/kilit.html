@@ -7,15 +7,17 @@ html,body{margin:0;height:100%;background:#f8f2e7;color:#1d1d1b;font:14px/1.5 sy
 .bar span{flex:1}.bar button{-webkit-app-region:no-drag;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:3px;cursor:pointer;padding:0 8px;font-size:15px}
 form{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 input{font:15px system-ui;padding:7px 9px;border:1px solid #c9b48a;border-radius:3px;background:#fff}
+.uy{color:#7a5200;font-size:12.5px}.goz{background:transparent;border:1px solid #c9b48a;border-radius:3px;padding:6px 10px;font:13px system-ui;color:#1d1d1b;cursor:pointer}.ok:disabled{opacity:.5;cursor:default}
 .row{display:flex;gap:8px;align-items:center}.sp{flex:1}
-.ok{background:#4b5a2a;color:#fff;border:0;border-radius:3px;padding:7px 16px;font:14px system-ui;cursor:pointer}
+.ok{white-space:nowrap;background:#4b5a2a;color:#fff;border:0;border-radius:3px;padding:7px 16px;font:14px system-ui;cursor:pointer}
 .msg{color:#a3261e;min-height:20px;font-size:13px}.mut{color:#6b6253;font-size:12.5px}
 </style></head><body>
 <div class="bar"><span id="ad">Analecta</span><button id="x" title="Kapat (pasif kalır)">×</button></div>
 <form id="f">
   <div id="t">Şifrenizi girin</div>
-  <input id="p1" type="password" autocomplete="off" autofocus>
+  <div class="row"><input id="p1" class="sp" style="min-width:0" type="password" autocomplete="off" autofocus><button type="button" class="goz" id="goz">Göster</button></div>
   <input id="p2" type="password" autocomplete="off" placeholder="Şifreyi tekrar yazın" hidden>
+  <div class="uy" id="u" hidden></div>
   <div class="msg" id="m"></div>
   <div class="row"><span class="mut" id="h">Ctrl+Alt+A ile her zaman açılır.</span><span class="sp"></span><button class="ok" id="b">Aç</button></div>
 </form>
@@ -24,7 +26,16 @@ let yeni=false;const $=i=>document.getElementById(i);
 kilit.durum().then(d=>{if(!d)return;if(d.ad){$('ad').textContent=d.ad;document.title=d.ad}yeni=d.yeni;if(yeni){$('t').textContent=(d.ad||'Analecta')+' için bir şifre belirleyin (en az 4 karakter)';$('p2').hidden=false;$('b').textContent='Kaydet ve aç';$('h').textContent='Şifre bu bilgisayarda saklanır; unutmayın.'}$('p1').focus()});
 $('x').onclick=()=>kilit.kapat();
 addEventListener('keydown',e=>{if(e.key==='Escape')kilit.kapat()});
+$('goz').onclick=()=>{const g=$('p1').type==='password';$('p1').type=$('p2').type=g?'text':'password';$('goz').textContent=g?'Gizle':'Göster';$('p1').focus()};
+// Şifre gizli yazıldığı için Caps Lock ve kapalı Num Lock fark edilmiyordu
+let num=false;const uyar=e=>{if(!e.getModifierState)return;const c=e.getModifierState('CapsLock');
+  if(e.getModifierState('NumLock'))num=false;else if(e.type==='keydown'&&/^Numpad[0-9]$/.test(e.code||''))num=true;
+  $('u').textContent=[c?'Caps Lock açık, harfler büyük yazılıyor.':'',num?'Num Lock kapalı, sağdaki rakamlar yazılmıyor.':''].filter(Boolean).join(' ');$('u').hidden=!c&&!num};
+addEventListener('keydown',uyar);addEventListener('keyup',uyar);addEventListener('mousedown',uyar);
+let say=0;function beklet(sn){clearInterval(say);const son=Date.now()+sn*1000;const yaz=()=>{const k=Math.ceil((son-Date.now())/1000);
+  if(k<=0){clearInterval(say);$('b').disabled=false;$('m').textContent='Şimdi yeniden deneyebilirsiniz.';$('p1').focus();$('p1').select();return}
+  $('b').disabled=true;$('m').textContent='5 yanlış deneme oldu. '+k+' saniye bekleyin; bu sürede doğru şifre de kabul edilmez.'};yaz();say=setInterval(yaz,500)}
 $('f').onsubmit=async e=>{e.preventDefault();const a=$('p1').value;$('m').textContent='';
   if(yeni){if(a.length<4){$('m').textContent='Şifre en az 4 karakter olmalı.';return}if(a!==$('p2').value){$('m').textContent='İki şifre aynı değil.';return}const r=await kilit.kur(a);if(!r.ok)$('m').textContent=r.msg||'Kaydedilemedi.';return}
-  const r=await kilit.dene(a);if(!r.ok){$('m').textContent=r.msg||'Şifre yanlış.';$('p1').select()}};
+  const r=await kilit.dene(a);if(r.bekle){beklet(r.bekle);return}if(!r.ok){$('m').textContent=r.msg||'Şifre yanlış.';$('p1').select()}};
 </script></body></html>
