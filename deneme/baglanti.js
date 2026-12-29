@@ -42,7 +42,7 @@ module.exports = {
     i = await o.e("return bgOku('https://music.amazon.com/podcasts/1/x')"); iste(i.t === "Mantıku't-Tayr Dersleri" && i.B?.length === 3, 'Amazon: ' + JSON.stringify(i));
     i = await ekle(o, 'https://hatali.test/kayip-kitap'); iste(i.t === 'Kayip kitap', 'hata sayfasının başlığı ad oldu: ' + i.t);
     i = await ekle(o, 'https://bilinmez.test/yazma-eserler'); iste(i.t === 'Yazma eserler', 'okunamayan sitenin adı adresten: ' + i.t);
-    iste(!await o.e("return items('video').some(i=>i.id.startsWith('pod-')&&sfNotAl(i))"), "tanıtım yazısı Havuz'a girer");
+    iste(!await o.e("return [...items('video'),...items('muzik')].some(i=>i.id.startsWith('pod-')&&sfNotAl(i))"), "tanıtım yazısı Havuz'a girer");
   },
   async 'bağlantı: RSS bölümleri, yeni bölüm kendiliğinden gelir, dinlenen işareti durur'(o) {
     const D = await kur(o); const { p } = o, i = await ekle(o, 'https://besle.test/feed.xml'); iste(i.t === 'Kurum & Dersler' && i.note === 'Tanıtım' && i.pb.rss, JSON.stringify(i)); let B = await o.e('return podAl(a[0])', i.id); iste(B.length === 2 && B[0].a === 'https://ses.test/r2.mp3' && B[0].s === 3723 && B[0].d === '2026-06-02', JSON.stringify(B));

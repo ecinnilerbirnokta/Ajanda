@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-221">
+<meta name="ktp-surum" content="ktp-222">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -8209,13 +8209,22 @@ const PODK=[['edebiyat','Edebiyat','s-nh-tuy'],['osmanli','Osmanlı','s-yp-cadir
  ['sanat','deroche','Histoire du Coran. Texte et transmission, François Déroche','Collège de France','https://podcasts.apple.com/fr/podcast/histoire-du-coran-texte-et-transmission-fran%C3%A7ois-d%C3%A9roche/id986046913',0,'Fransızca','Arapça yazmalar uzmanı François Déroche\'un dersleri: Kuran metninin yazılı intikali, Emevi devri mushafları. 63 bölüm.'],
  ['sanat','ucla','An Introduction to Islamic Manuscript Culture','Evyn Kropf ve başkaları, UCLA','https://www.international.ucla.edu/cnes/islamic',1,'İngilizce','Kodikoloji dersleri: kağıt, cilt, cetvel, yazı, temellük kayıtları, tavsif. 10 kayıt, 2019.'],
  ['sanat','gotha','Gotha Manuscript Talks','Forschungsbibliothek Gotha','https://www.uni-erfurt.de/en/forschungsbibliothek-gotha/bibliothek/angebote/mediathek/videos/gespraechsreihe-gotha-manuscript-talks',1,'Çoğu İngilizce, birkaçı Almanca','İslam yazmaları ve kitap kültürü üzerine konuşmalar. 28 video.']];
+/* MÜZİK MÜZİKTE DURUR (kullanıcı, 29 Aralık: "videolarda osmanlı müziği altındaki dosya müzik klasörüne alınabilir müzikle ilgili herşey müzik klasöründe olsun"): hazır müzik dizileri Müzik bölümünde açılır. Önce Video/Podcast'e konmuş klasör bir kez, içindekilerle ve kullanıcının eklediği alt klasörlerle taşınır (meta 'podek' mz). Kimlik, not, işaret ve bölümler aynı kalır; Müzik'te yeri olmayan alan yazının başına geçer. */
+const PODS=k=>k==='muzik'?'muzik':'video',PODIC={neva:{icraci:'Murat Aydemir, Salih Bilgin'},cantemir:{besteci:'Dimitri Kantemir',icraci:'Neva Özgen, Murat Aydemir'}};
+const podMz=(i,cat,D)=>{const n=ekKl(i),f=i.f||{},not=SM.video.f.filter(a=>f[a.k]).map(a=>a.l+': '+f[a.k]).join('\n');n.s='muzik';n.cat=cat;n.f={...PODIC[i.id.replace(/^pod-/,'')]};n.note=[not,i.note].filter(Boolean).join('\n');if(n.ck){n.ck=n.ck.filter(k=>k!==cat&&(S.cats.get(k)?.s==='muzik'||D?.has(k)));if(!n.ck.length)delete n.ck}return n};
+/* önce kayıtlar, sonra klasörler: yarıda kalırsa sonraki açılışta kaldığı yerden sürer */
+async function podTasi(klas){const ad=araS('Osmanlı müziği'),A=cats('video').filter(c=>c.id==='podk-muzik'||!c.parent&&araS(c.name)===ad),D=new Set(A.flatMap(c=>[...desc(c.id)])),P=new Set(PODL.filter(x=>x[0]==='muzik').map(x=>'pod-'+x[1])),L=items('video').filter(i=>D.has(i.cat)||P.has(i.id));if(!A.length&&!L.length)return;
+  const var_=kids('muzik',null).find(c=>araS(c.name)===ad)?.id,hedef=var_||A[0]?.id||await klas('muzik'),kok=new Set(A.map(c=>c.id));
+  for(const i of L)await saveItem(podMz(i.ck?{...i,ck:[...new Set(i.ck.map(k=>kok.has(k)?hedef:k))]}:i,D.has(i.cat)&&!kok.has(i.cat)?i.cat:hedef,D));
+  for(const i of items('video'))if(i.ck?.some(k=>D.has(k))){const n=ekKl(i);n.ck=n.ck.filter(k=>!D.has(k));if(!n.ck.length)delete n.ck;await saveItem(n)}
+  for(const id of D){const c=S.cats.get(id);if(kok.has(id)&&id!==hedef){await del('cats',id);S.cats.delete(id)}else await klYaz({...c,s:'muzik',parent:id===hedef?null:kok.has(c.parent)?hedef:c.parent})}}
 let podIs=false;
-async function podKur(){if(podIs||!S.ok||!db)return;const ek=new Set(meta('podek').ek||[]),L=PODL.filter(x=>!ek.has(x[1]));if(!L.length)return;podIs=true;
+async function podKur(){if(podIs||!S.ok||!db)return;const ek=new Set(meta('podek').ek||[]),L=PODL.filter(x=>!ek.has(x[1]));if(!L.length&&meta('podek').mz)return;podIs=true;
   try{const LG=new Map((await logoLib().catch(()=>[])).flatMap(g=>g.L.map(q=>[q[0],q[2]]))),kl=new Map();let o=Date.now();
-    const klas=async k=>{if(kl.has(k))return kl.get(k);const n=PODK.findIndex(x=>x[0]===k),[,name,lg]=PODK[n];let id=kids('video',null).find(c=>araS(c.name)===araS(name))?.id;if(!id){id='podk-'+k;const c={s:'video',name,parent:null,o:o+n,...(LG.get(lg)?{sv:LG.get(lg)}:{})};S.cats.set(id,{...c,id});await saveCat({id,...c})}kl.set(k,id);return id};
-    for(const [k,kim,t,kanal,u,vid,dil,not] of L){ek.add(kim);const id='pod-'+kim;if(S.items.has(id)||S.cop.has(id)||items('video').some(i=>(i.links||[]).some(l=>l.u===u)))continue;
-      await saveItem({id,s:'video',cat:await klas(k),t,f:{kanal},note:'Dil: '+dil+'\n'+not,links:[{l:vid?'İzle':'Dinle',u}],done:false,c:o++})}
-    const v={...meta('podek'),ek:[...ek]};delete v.id;await sessizMeta('podek',v);render()}
+    const klas=async k=>{if(kl.has(k))return kl.get(k);const n=PODK.findIndex(x=>x[0]===k),[,name,lg]=PODK[n];const s=PODS(k);let id=kids(s,null).find(c=>araS(c.name)===araS(name))?.id;if(!id){id='podk-'+k;const c={s,name,parent:null,o:o+n,...(LG.get(lg)?{sv:LG.get(lg)}:{})};S.cats.set(id,{...c,id});await saveCat({id,...c})}kl.set(k,id);return id};if(!meta('podek').mz)await podTasi(klas);
+    for(const [k,kim,t,kanal,u,vid,dil,not] of L){ek.add(kim);const id='pod-'+kim;if(S.items.has(id)||S.cop.has(id)||[...items('video'),...items('muzik')].some(i=>(i.links||[]).some(l=>l.u===u)))continue;
+      const x={id,s:'video',cat:await klas(k),t,f:{kanal},note:'Dil: '+dil+'\n'+not,links:[{l:vid?'İzle':'Dinle',u}],done:false,c:o++};await saveItem(PODS(k)==='muzik'?podMz(x,x.cat):x)}
+    const v={...meta('podek'),ek:[...ek],mz:1};delete v.id;await sessizMeta('podek',v);render()}
   catch(e){console.warn('podKur',e)}finally{setTimeout(()=>{podIs=false},60000)}}
 /*POD-SON*/
 /*KDO-BAS*/
@@ -8360,8 +8369,8 @@ async function podCek(p){if(p.ap){const o=await bgApple(p.ap,p.c);if(o)return o}
 async function podBak(id){const i=S.items.get(id),p=podK(i);if(!p||p.tek)return 0;let o=null;try{o=await podCek(p)}catch(e){}const E=await podAl(id);if(!o?.B?.length||!S.items.has(id))return -1;const ay=b=>[b.i,b.a,b.t+'|'+(b.d||'')].filter(Boolean),V0=new Set((E||[]).flatMap(ay)),Y=E?o.B.filter(b=>!ay(b).some(x=>V0.has(x))):[];if(!E||Y.length)await podYaz(id,E?[...Y,...E]:o.B);
   const c=S.items.get(id),kap=!c.kap&&!c.img?.length&&o.kap;if(FORM?.i?.id!==id&&(Y.length||kap))await saveItem({...ekKl(c),...(kap?{kap}:{}),...(Y.length?{pbY:(c.pbY||0)+Y.length}:{})});return Y.length||(kap?.5:0)}
 let podBk=0;const PODSURE=864e5;
-async function podTaze(){if(podBk||!S.ok||!db||V.sec!=='video'||navigator.onLine===false)return;const t=()=>meta('podsor').t||{},L=items('video').filter(i=>podK(i)&&!podK(i).arc&&!podK(i).tek&&Date.now()-(t()[i.id]||0)>PODSURE);if(!L.length)return;podBk=1;let n=0,deg=0;
-  try{for(const i of L){if(FORM)break;const y=await podBak(i.id);if(y>0){deg=1;n+=Math.floor(y)}await sessizMeta('podsor',{t:{...Object.fromEntries(Object.entries(t()).filter(([k])=>S.items.has(k))),[i.id]:Date.now()-(y<0?PODSURE-36e5:0)}});await new Promise(r=>setTimeout(r,400))}if(deg&&!OV.innerHTML&&V.sec==='video')render();if(n)toast(n+' yeni bölüm geldi')}catch(e){console.warn('podTaze',e)}finally{setTimeout(()=>{podBk=0},60000)}}
+async function podTaze(){const sc=V.sec;if(podBk||!S.ok||!db||!['video','muzik'].includes(sc)||navigator.onLine===false)return;const t=()=>meta('podsor').t||{},L=items(sc).filter(i=>podK(i)&&!podK(i).arc&&!podK(i).tek&&Date.now()-(t()[i.id]||0)>PODSURE);if(!L.length)return;podBk=1;let n=0,deg=0;
+  try{for(const i of L){if(FORM)break;const y=await podBak(i.id);if(y>0){deg=1;n+=Math.floor(y)}await sessizMeta('podsor',{t:{...Object.fromEntries(Object.entries(t()).filter(([k])=>S.items.has(k))),[i.id]:Date.now()-(y<0?PODSURE-36e5:0)}});await new Promise(r=>setTimeout(r,400))}if(deg&&!OV.innerHTML&&V.sec===sc)render();if(n)toast(n+' yeni bölüm geldi')}catch(e){console.warn('podTaze',e)}finally{setTimeout(()=>{podBk=0},60000)}}
 {const _s=sub;sub=function(s,i){const r=_s(s,i);return i?.pbY&&s&&(s.k==='video'||s.k==='muzik')?[r,i.pbY+' yeni bölüm'].filter(Boolean).join(' · '):r}}
 {const _y=ytKap;ytKap=function(i){return _y(i)||(i&&!i.img?.[0]&&['video','muzik'].includes(i.s)&&safeUrl(i.kap)||'')}}
 const podM=id=>meta('podyer')[id]||{},podMy=async(id,f)=>{const m={...meta('podyer')};delete m.id;const v={y:{...m[id]?.y},d:{...m[id]?.d}};f(v);m[id]=v;await sessizMeta('podyer',m)},podDk=s=>s?Math.max(1,Math.round(s/60))+' dk':'';
