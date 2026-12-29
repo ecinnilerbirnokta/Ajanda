@@ -29,7 +29,7 @@ module.exports = {
     iste(await o.p.evaluate(() => { const s = document.querySelector('header.top').getBoundingClientRect(); return ['a.home', '#gq'].every(x => { const r = document.querySelector('header.top ' + x).getBoundingClientRect(); return r.height > 10 && r.top >= s.top - 1 && r.bottom <= s.bottom + 1 }) }), 'ad yahut arama şeridin dışında');
   },
   'kullanıcı: Devam edenler sıfırlanınca bildirim çıkmaz, Ctrl+Z geri getirir': async o => {
-    await kur(o); const p = o.p, say = () => o.e('return dvListe().length'); await o.e('for(const id of ["x1","kd-film"])await saveItem({...S.items.get(id),wip:true});go("home")'); await p.waitForTimeout(300); const n = await say(); iste(n > 1, 'liste kurulamadı');
+    await kur(o); const p = o.p, say = () => o.e('return dvL().length'); await o.e('for(const id of ["x1","kd-film"])await saveItem({...S.items.get(id),wip:true});go("home")'); await p.waitForTimeout(300); const n = await say(); iste(n > 1, 'liste kurulamadı');
     await p.locator('[data-dvsif]').click(); await p.locator('#ovr button', { hasText: /^(Boşalt|Sıfırla|Evet|Tamam)$/ }).first().click(); await o.bekle(async () => await say() === 0, 'liste boşalmadı');
     await p.waitForTimeout(300); iste(!/Liste boşaltıldı|Geri al/.test(await p.innerText('body')), 'bildirim çıktı');
     await p.keyboard.press('Control+z'); await o.bekle(async () => await say() === n, 'Ctrl+Z geri getirmedi');
