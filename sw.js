@@ -1,7 +1,7 @@
 /* Kütüphane hizmet işçisi: uygulama dosyalarını çevrimdışı saklar, _blob/<id> resimlerini sayfadan ister. */
-const SURUM = 'ktp-225';
+const SURUM = 'ktp-226';
 const KABUK = ['./', 'index.html', 'shell.js', 'lib/anthropic.js', 'lib/logolar.js', 'manifest.webmanifest?v=2', 'icon-192.png', 'icon-512.png'];
-const RESIM = 'resim-1'; // galerinin resimleri: bir kez iner, sürüm değişince silinmez
+const RESIM = 'resim-1'; // galerinin resimleri: bir kez iner, sürüm değişince silinmez (yalnız ktp-<no> önbellekleri silinir; doğal sesin modeli de böylece kalır)
 /* Sürüm asla geriye gitmez (kullanıcı: "bir anda eski haline döndü"): sunucunun ara belleği bir süre eski sw.js verirse daha eski sürüm kurulmaz; dosyalar sürüme özel adresle alınır ve index.html'in sürümü denetlenir. */
 const surNo = k => +((/^ktp-(\d+)$/.exec(k) || [])[1] || 0);
 self.addEventListener('install', e => { e.waitUntil((async () => {
@@ -10,7 +10,7 @@ self.addEventListener('install', e => { e.waitUntil((async () => {
   await Promise.all(KABUK.map(async u => { const r = await fetch(u + (u.includes('?') ? '&' : '?') + 'sv=' + SURUM, { cache: 'reload' }); if (!r.ok) throw new Error('alınamadı: ' + u); await c.put(u, r) }));
   const ix = await (await c.match('index.html')).text(); if (!ix.includes('content="' + SURUM + '"')) { await caches.delete(SURUM); throw new Error('sunucu henüz eski index.html veriyor') }
   await self.skipWaiting() })()) });
-self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== SURUM && k !== RESIM).map(k => caches.delete(k)))).then(() => self.clients.claim()).then(() => { setTimeout(eskiyiYenile, 300) })) });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => surNo(k) && k !== SURUM).map(k => caches.delete(k)))).then(() => self.clients.claim()).then(() => { setTimeout(eskiyiYenile, 300) })) });
 // Not: eskiyiYenile etkinleşme beklenirken çağrılmaz; yeni sayfa isteği etkinleşmenin bitmesini beklediği için kilitlenirdi.
 /* Yeni sürüm etkinleşince açık pencerelere haber verilir. Cevap vermeyen pencere eski koddadır (sürüm denetimi bozuk olan eski kopya): kendiliğinden yeniden yüklenir. */
 async function eskiyiYenile() {
