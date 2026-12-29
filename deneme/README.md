@@ -16,6 +16,7 @@ Elle: `cd deneme && npm install && npx playwright install chromium && node calis
 - `muzik.js`: Müzik klasörlerinin yuvarlakları, Klasör ekle, hazır siteler, YouTube listelerinin takibi (taklit oynatıcıyla)
 - `yazi.js`: Risale ve Kapak klasörlerinde sayfaların, kartların ve klasör yolunun düzenlenmesi
 - `resim.js`: Resim galerisi: akım klasörleri, hazır eserler ve görselleri, silinenin dönmemesi, bilgi bağlantılarının eski kayda bir kez eklenmesi, görünümler, tam ekran
+- `podcast.js`: Video/Podcast bölümündeki hazır diziler: dört klasör, bağlantılar, silinenin dönmemesi, kullanıcının kendi kaydının korunması
 - `kdo.js`: Klasik Düşünce Okulu ders dizileri: klasörler, silinenin dönmemesi, dizide ders ders ilerleme (taklit oynatıcıyla)
 - `kategori.js`: Latince ve Yunanca'nın iki kategoriye ayrılması, eski klasörden gelen yeni kitap
 - `okuma.js`: okurken alınan iktibas, not, yorum ve sorular Havuz'da toplanıyor mu: eski alıntıların taşınması, PDF ve metin dosyasında dört düğme, konu etiketi, yan panel

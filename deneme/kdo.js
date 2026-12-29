@@ -21,7 +21,7 @@ module.exports = {
   async 'kdo: klasörler Video bölümünde açılır, silinen dizi dönmez'(o) {
     await kur(o); const { p } = o; await o.e('go("video")'); await p.click('#main .kyt:has-text("Klasik Düşünce Okulu") .kyb'); await p.waitForSelector('#main .kyt:has-text("Tasavvuf")');
     iste(await p.locator('#main .kyuv .kyt').count() === D.k.filter(k => !k.ust).length, 'klasör sayısı'); iste(!await o.e("return cats('video').some(c=>!logoVar(c))"), 'logosuz klasör'); await p.click('#main .kyt:has-text("Felsefe") .kyb'); await p.waitForSelector('#main .kyt:has-text("Antik Yunan")');
-    const x = bul(x => x.h); await o.e("await copItem(S.items.get(a[0]))", 'kdo-' + x.l); await o.yaz(); await o.kapat(); await o.ac(); await p.waitForTimeout(1500); iste(await o.e("return items('video').length") === D.L.length - 1, 'silinen döndü');
+    const x = bul(x => x.h); await o.e("await copItem(S.items.get(a[0]))", 'kdo-' + x.l); await o.yaz(); await o.kapat(); await o.ac(); await p.waitForTimeout(1500); iste(await o.e("return items('video').filter(i=>i.id.startsWith('kdo-')).length") === D.L.length - 1 && !await o.e("return S.items.has(a[0])", 'kdo-' + x.l), 'silinen döndü');
   },
   async 'kdo: dersler sırayla sürer, ders seçilir, kalınan ders hatırlanır, not kendi dersine yazılır'(o) {
     await kur(o); await taklit(o); const { p } = o, x = bul(x => !x.ters && !x.par), L = [x.v, 'ikinciders1', 'ucuncuders1']; await ac(o, x, L); let d = await durum(o); iste(d.v === x.v && d.n === 0 && d.k === 3, 'açılış: ' + JSON.stringify(d));
