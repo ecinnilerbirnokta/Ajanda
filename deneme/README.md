@@ -8,7 +8,7 @@ Elle: `cd deneme && npm install && npx playwright install chromium && node calis
 - `kullanici.js`: kullanıcı gibi tıkla, yaz, yenile; yarım yazı, dolu form, satır tıkı, koyu görünüm
 - `kayit.js`: bozuk, boş, kayıp dosya; yedek ve geri dönüş; ikinci kopya; aynı kaydın iki yerde değişmesi
 - `bag.js`: ad değişince bağların korunması, aynı adlı kayıtlar
-- `dil.js`: uydurma Fransızca Word dosyasıyla dil defterleri: ekleme, kartlar, alıştırmalar, okuma, yeni kelimeler
+- `dil.js`: uydurma Fransızca Word dosyasıyla dil defterleri: ekleme, kartlar, alıştırmalar, okuma, yeni kelimeler, tıklanan kelimenin anlamları, doğal ses (taklit işçiyle; gerçek model inmez)
 - `bicim.js`: düzenleme paneli her klasör ve kutuda aynı mı: yazının yeri, çerçeve, neye uygula, boşluk tıkı; En, Boy ve Mesafe her bölümde topluca; kapaklı kartta yazı alanı kapaktan ayrı
 - `calar.js`: dakikalı satırlar, benzer kayıtlar, kendiliğinden dolan listeler
 - `gitgel.js`: Gitgel'in tek şerit düzeni: türler, süzgeçler, Araçlar, ilçe kapama
