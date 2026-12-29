@@ -24,7 +24,7 @@ const dosyalar = (o = ornek(), ek = {}) => ({ [V + 'items.json']: JSON.stringify
 
 class Ortam {
   constructor(ctx, url) { this.ctx = ctx; this.url = url; this.hata = [] }
-  async sayfa() { const p = this.p = await this.ctx.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => this.hata.push(e.message.slice(0, 300))); p.on('dialog', d => d.accept().catch(() => { })); return p }
+  async sayfa() { const p = this.p = await this.ctx.newPage(); p.setDefaultTimeout(8000); p.on('pageerror', e => { /* Playwright'ın service worker engeli, bağlantı okuyan kapalı çerçevede kendisi hata yazar; uygulamanın hatası değildir */ if (!/serviceWorker' property.*sandboxed/.test(e.message)) this.hata.push(e.message.slice(0, 300)) }); p.on('dialog', d => d.accept().catch(() => { })); return p }
   async koy(F) {
     if (!this.p) await this.sayfa(); if (!this.p.url().startsWith(this.url)) await this.p.goto(this.url + 'bos.html');
     await this.p.evaluate(async F => { for (const [p, t] of Object.entries(F)) { const ps = p.split('/'); let d = await navigator.storage.getDirectory(); for (const x of ps.slice(0, -1)) d = await d.getDirectoryHandle(x, { create: true }); if (t === null) { await d.removeEntry(ps.at(-1)).catch(() => { }); continue } const w = await (await d.getFileHandle(ps.at(-1), { create: true })).createWritable(); await w.write(t); await w.close() } }, F);
