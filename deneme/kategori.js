@@ -23,4 +23,46 @@ module.exports = {
     // çöpten geri getirilen eski klasör yeniden ayrılmaz
     await o.e("await copGeriGetir([...S.cop.values()].find(c=>c.n===a[0]));render();await new Promise(r=>setTimeout(r,500))", K); iste((await hal(o)).kok.includes(K), 'geri getirilen klasör yeniden silindi');
   },
+  async 'kategori: alt klasörler ana klasör, filozoflar ayrı'(o) {
+    const cats = {}, items = {}, kl = (id, name, parent) => { cats[id] = { s: 'kutuphane', name, parent, o: 1, _u: 1 } }, ki = (id, cat, yer, ek) => { items[id] = { s: 'kutuphane', t: id, cat, f: { yer, ...(ek?.f || {}) }, note: 'not ' + id, fav: true, c: 1, u: 1, _u: 1, ...(ek?.o || {}) } };
+    kl('fe', 'Felsefe', null); kl('an', 'Antik Yunan ve Latin', 'fe'); kl('di', 'Dil Felsefesi', 'fe'); kl('fa', 'Fars Dili ve Edebiyatı', null); kl('fs', 'Şiir', 'fa'); kl('ro', 'Öykü-Roman', 'fa'); kl('sh', 'Sâdık Hidayet', 'ro'); kl('ar', 'Arap Dili ve Edebiyatı', null); kl('as', 'Şiir', 'ar'); kl('x', 'Genel', 'ar'); kl('y', 'Genel', 'fe');
+    ki('Kratylos', 'an', 'Felsefe/Antik Yunan ve Latin/Kratylos.pdf', { f: { yazar: 'Platon' } }); ki('Tractatus', 'di', 'Felsefe/Dil Felsefesi/Tractatus.pdf', { f: { yazar: 'Ludwig Wittgenstein' }, o: { ck: ['an'] } }); ki('Dilin Kökeni', 'di', 'Felsefe/Dil Felsefesi/Dilin Kökeni.pdf'); ki('divan', 'fs', 'Fars Dili ve Edebiyatı/Şiir/divan.pdf'); ki('kör', 'sh', 'Fars Dili ve Edebiyatı/Öykü-Roman/Sâdık Hidayet/kör.pdf');
+    await o.koy(dosyalar({ items, cats })); await o.ac(); await o.bekle(() => o.e("return meta('klyol').v===1"), 'düzleşmedi');
+    const hal = () => o.e("const A=id=>S.cats.get(id)?.name,k={};for(const i of items('kutuphane'))k[i.t]=[i.cat,...(i.ck||[])].map(A).join('+');return {k,n:items('kutuphane').length,kok:kids('kutuphane',null).map(c=>c.name),alt:cats('kutuphane').filter(c=>c.parent).length,ek:items('kutuphane').every(i=>i.fav&&i.note==='not '+i.t)}");
+    const bak = h => { iste(h.n === 5 && h.ek && !h.alt, 'kayıt yahut klasör bozuldu: ' + JSON.stringify(h)); for (const n of ['Platon', 'Aristoteles', 'Hegel', 'Wittgenstein', 'Fars Şiiri', 'Arap Şiiri', 'Fars Öykü ve Romanı', 'Sâdık Hidayet', 'Genel', 'Genel (Felsefe)']) iste(h.kok.includes(n) || /^Genel/.test(n) && h.kok.some(k => k === 'Genel (Arap Dili ve Edebiyatı)'), 'klasör yok: ' + n + ' ' + h.kok); iste(new Set(h.kok).size === h.kok.length, 'aynı adlı iki klasör'); iste(h.k.Kratylos === 'Platon' && h.k.Tractatus === 'Wittgenstein+Antik Yunan ve Latin Düşüncesi' && h.k['Dilin Kökeni'] === 'Dil Felsefesi', 'filozoflar: ' + JSON.stringify(h.k)) };
+    bak(await hal()); await o.yaz(); await o.kapat(); await o.ac(); bak(await hal());
+    // eski disk klasörüne konan yeni kitap yeni klasörüne girer; klasör iç içe konduktan sonra da
+    const es = ek => o.e(`const f=y=>({name:y.split('/').pop(),webkitRelativePath:'kok/'+y,size:9});await syncRecs(items('kutuphane').map(i=>f(i.f.yer)).concat(a[0].map(f)),new Set(),true)`, ek), n0 = (await hal()).kok.length;
+    await es(['Fars Dili ve Edebiyatı/Şiir/yeni1.pdf', 'Fars Dili ve Edebiyatı/Şiir/Rubai/yeni2.pdf']);
+    let h = await o.bekle(async () => { const h = await hal(); return h.k.yeni1 && h.k.yeni2 && h }, 'yeni kitap girmedi'); iste(h.k.yeni1 === 'Fars Şiiri' && h.k.yeni2 === 'Rubai' && h.kok.length === n0, 'eski klasör yeniden açıldı: ' + JSON.stringify(h));
+    await o.e("await klTasi('fs','fa');await klTasi('sh','ro')"); await es(['Fars Dili ve Edebiyatı/Şiir/yeni3.pdf', 'Fars Dili ve Edebiyatı/Öykü-Roman/Sâdık Hidayet/yeni4.pdf']);
+    h = await o.bekle(async () => { const h = await hal(); return h.k.yeni3 && h.k.yeni4 && h }, 'yeni kitap girmedi'); iste(h.k.yeni3 === 'Fars Şiiri' && h.k.yeni4 === 'Sâdık Hidayet', 'iç içe konduktan sonra yanlış yerde');
+    await o.yaz(); await o.kapat(); await o.ac(); iste((await hal()).alt === 3, 'kullanıcının iç içe koyduğu yeniden düzleşti');
+  },
+  async 'kategori: klasörü sürükleyip başka klasörün içine koyma'(o) {
+    const cats = {}, items = {}; for (const [i, n] of ['Aruz', 'Belagat', 'Çeviri', 'Dergi', 'Edebiyat'].entries()) { cats['k' + i] = { s: 'kutuphane', name: n, parent: null, o: i, _u: 1 }; items['b' + i] = { s: 'kutuphane', t: 'Kitap ' + i, cat: 'k' + i, f: {}, c: 1, u: 1, _u: 1 } }
+    await o.koy(dosyalar({ items, cats })); await o.ac(); const { p } = o; await o.e("V.sec='kutuphane';V.cat=null;render()"); await o.otur();
+    const kutu = id => p.locator(`#main .kyt[data-akl="${id}"] .kyr`).boundingBox(), ust = id => o.e("return S.cats.get(a[0]).parent||null", id);
+    const sur = async (id, h, oran = .5) => { const a = await kutu(id), b = typeof h === 'string' ? await kutu(h) : h; await p.mouse.move(a.x + a.width / 2, a.y + a.height / 2); await p.mouse.down(); await p.mouse.move(b.x + b.width * oran, b.y + b.height / 2, { steps: 12 }); return b };
+    await sur('k0', 'k3'); iste(await p.locator('.kyt.klic[data-akl="k3"]').count() === 1, 'bırakılacak klasör belli olmadı'); await p.mouse.up(); await o.bekle(async () => await ust('k0') === 'k3', 'klasör içine girmedi');
+    iste(await o.e("return items('kutuphane').length===5&&S.items.get('b0').cat==='k0'"), 'kitap bozuldu');
+    await p.waitForSelector('.toast:has-text("taşındı")'); await o.otur(); await p.keyboard.press('Control+z'); await o.bekle(async () => await ust('k0') === null, 'geri alınmadı');
+    // kenarına bırakınca yanına dizilir, içine girmez
+    await o.otur(); await sur('k0', 'k3', 1.05); await p.waitForTimeout(400); await p.mouse.up(); await p.waitForTimeout(400); iste(await ust('k0') === null, 'kenara bırakılan içine girdi');
+    iste(await o.e("return aklKeys().indexOf('k0')>aklKeys().indexOf('k2')"), 'sıra değişmedi: ' + await o.e("return JSON.stringify([aklKeys(),aklD(),[...document.querySelectorAll('#main .kyt')].map(x=>[x.offsetLeft,x.offsetWidth])])"));
+    // birkaçı birden
+    await o.e("V.asec=new Set(['k1','k2']);aklBoya()"); await sur('k1', 'k4'); await p.mouse.up(); await o.bekle(async () => await ust('k1') === 'k4' && await ust('k2') === 'k4', 'seçililer birlikte girmedi');
+    // içeriden başlığa bırakınca yeniden ana klasör
+    await o.e("V.cat='k4';render()"); await o.otur(); const b = await p.locator('#main h2 [data-drop=""]').boundingBox(); await sur('k1', b); await p.mouse.up(); await o.bekle(async () => await ust('k1') === null && await ust('k2') === 'k4', 'üste çıkmadı');
+  },
+  async 'kategori: video klasörleri Kütüphane ile aynı adda, konan video o kitapların altında akar'(o) {
+    const cats = { ob: { s: 'kutuphane', name: 'Osmanlı', parent: 'ta', o: 1 }, ta: { s: 'kutuphane', name: 'Tarih', parent: null, o: 1 }, zz: { s: 'kutuphane', name: 'Tezyinat', parent: null, o: 1 }, vz: { s: 'video', name: 'Tezyinat', parent: null, o: 1 } }, items = { k1: { s: 'kutuphane', cat: 'ob', t: 'Kitap', f: {}, c: 1 }, v1: { s: 'video', cat: 'vz', t: 'Bambaşka bir ad', f: {}, c: 1 } };
+    await o.koy(dosyalar({ items, cats })); await o.ac(); await o.otur(); const ad = id => o.e('return S.cats.get(a[0])?.name', id), serit = async c => { await o.e("go('kutuphane',{cat:a[0]})", c); await o.p.waitForTimeout(200); return o.e("return [...document.querySelectorAll('#main .ilg .okkray>.okkk')].map(x=>x.dataset.open)") };
+    iste(await ad('ob') === 'Osmanlı Tarihi' && await ad('podk-osmanli') === 'Osmanlı Tarihi', 'adlar paralel değil: ' + await ad('podk-osmanli')); iste(await ad('podk-edebiyat') === 'Edebiyat', 'karşılığı olmayanın adı değişti');
+    iste((await serit('zz'))[0] === 'v1', 'video aynı adlı klasörde akmadı'); await o.e("await saveItem({...S.items.get('v1'),cat:'podk-osmanli'})"); iste((await serit('ob')).includes('v1') && !(await serit('zz')).includes('v1'), 'taşınan video yeni yerinde akmadı');
+    await o.e("await klYaz({...S.cats.get('zz'),name:'Tezhip'});await adEsi('zz','Tezyinat')"); iste(await ad('vz') === 'Tezhip', 'aynı adlı klasörün adı değişmedi');
+    // sonradan açılan aynı adlı klasörler: video, müzik
+    await o.e("await klYaz({id:'yk',s:'kutuphane',name:'Yepyeni Konu',parent:null,o:9});await klYaz({id:'yv',s:'video',name:'Yepyeni konu',parent:null,o:9});await klYaz({id:'ym',s:'muzik',name:'Yepyeni Konu',parent:null,o:9});await saveItem({id:'v2',s:'video',cat:'yv',t:'Ders',f:{},c:1});await saveItem({id:'m2',s:'muzik',cat:'ym',t:'Ezgi',f:{},c:1});await saveItem({id:'k2',s:'kutuphane',cat:'yk',t:'Yeni kitap',f:{},c:1})");
+    iste((await serit('yk')).sort().join() === 'm2,v2', 'yeni klasörler bağlanmadı'); for (const [s, c] of [['video', 'yv'], ['muzik', 'ym']]) { await o.e('go(a[0],{cat:a[1]})', s, c); await o.p.waitForTimeout(200); iste(await o.p.locator('#main .ilg .okkray>.okkk[data-open="k2"]').count(), s + ': kitap görünmedi') }
+  },
 };
