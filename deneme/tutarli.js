@@ -34,7 +34,7 @@ module.exports = {
     await git(o, 'muzik', 'liste'); const e = await p.locator('#main ul.l>li[data-rid]').first().boundingBox(); await p.mouse.move(e.x + e.width - 200, e.y + e.height / 2); await p.waitForTimeout(100); await p.mouse.click(e.x + e.width - 200, e.y + e.height - 2); await p.waitForSelector('.ov .pane'); iste(!await p.$('.bpan'), 'tıklayınca panel açıldı');
   },
   'tutarlı: silinmiş bölüm adresi Kapak olur, Kapak düzenlenir': async o => {
-    await kur(o); await o.p.goto(o.url + '#yok-boyle-bolum'); await o.p.reload(); await o.p.waitForSelector('.kapak .tile[data-tk]'); await o.bekle(() => o.e('return V.sec==="home"'), 'bölüm Kapak sayılmadı'); await o.p.waitForTimeout(500);
+    await kur(o); await o.p.goto(o.url + '#yok-boyle-bolum'); await o.p.reload(); await o.p.waitForSelector('.kapak .tile[data-tk]'); await o.bekle(() => o.e('return V.sec==="home"'), 'bölüm Kapak sayılmadı'); await o.otur();
     await menu(o, '.kapak .tile[data-tk]'); await sec(o, /^Düzenle/); await o.p.waitForSelector('.bpan'); for (const k of ['yazi', 'risale', 'dil', 'hafiz', 'kutuphane']) { await git(o, k); iste(await o.e('return V.sec') === k, k + ' Kapak\'a döndü') }
   },
   'tutarlı: bir kayıt sayfayı bir kez çizer; başka yerden gelen değişiklik de çizilir': async o => {
