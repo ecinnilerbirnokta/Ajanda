@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-217">
+<meta name="ktp-surum" content="ktp-218">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -1406,7 +1406,7 @@ const P=(k,l)=>({k,l,ty:'person'}), T=(k,l)=>({k,l,ty:'text'}), N=(k,l)=>({k,l,t
 const SEC=[
  {k:'kutuphane',n:'Kütüphane',d:'Okudum',t:'Kitap adı',wip:'Okunuyor',abc:1,f:[P('yazar','Yazar'),T('yayinevi','Yayınevi'),N('yil','Yıl'),N('sayfa','Sayfa sayısı'),SL('tur','Tür',['kitap','makale','ansiklopedi maddesi','nüsha','ders notu','ses kaydı','video']),T('dil','Dil'),T('sehir','Basım yeri'),T('ceviren','Çeviren yahut hazırlayan'),T('dergi','Dergi yahut ansiklopedi adı (makale ve madde için)'),T('cilt','Cilt, sayı (ör. 5/2)'),T('isbn','ISBN'),T('yer','Dosyanın klasördeki yeri')],flt:['yazar','tur','dil']},
  {k:'film',n:'Film',d:'İzledim',t:'Film adı',dn:'İzlendi',wip:'İzleniyor',grid:1,f:[P('yonetmen','Yönetmen'),T('oyuncu','Oyuncular'),N('yil','Yıl'),T('ulke','Ülke'),T('ozgun','Özgün adı'),N('sure','Süre (dakika)'),T('eser','Uyarlandığı eser'),U('izle','İzleme bağlantısı')],flt:['yonetmen','ulke'],prog:'yonetmen'},
- {k:'video',n:'Video/Podcast',d:'İzledim',dn:'İzlendi',wip:'İzleniyor',t:'Video başlığı',f:[T('kanal','Kanal'),N('sure','Süre (dakika)')],flt:['kanal'],bulk:1},
+ {k:'video',n:'Video/Podcast',d:'İzledim',dn:'İzlendi',wip:'İzleniyor',t:'Video başlığı',f:[T('kanal','Kanal'),T('hoca','Hoca'),T('ders','Ders sayısı'),N('sure','Süre (dakika)')],flt:['kanal','hoca'],bulk:1},
  {k:'muzik',n:'Müzik',d:'Dinledim',wip:'Yarım kaldı',t:'Eser adı',f:[P('besteci','Besteci'),T('icraci','İcracı'),T('donem','Dönem'),T('makam','Makam'),T('usul','Usul'),T('form','Form'),R('film','Bağlı film','film')],flt:['besteci','icraci','makam','usul','form'],prog:'besteci',bulk:1},
  {k:'resim',n:'Resim galerisi',d:'Gördüm',t:'Eser adı',grid:1,f:[P('ressam','Ressam'),T('yil','Yıl'),T('yer','Bulunduğu yer'),T('teknik','Teknik'),T('ozgun','Özgün adı'),U('kaynak','Görselin kaynağı'),T('hak','Görselin hakkı')],flt:['ressam','yer'],prog:'ressam'},
  {k:'gitgel',n:'Gitgel defteri',d:'Gittim',t:'Mekan adı',f:[T('ulke','Ülke'),SL('il','İl',IL),T('ilce','İlçe'),T('semt','Semt'),T('adres','Adres'),U('harita','Google Haritalar bağlantısı'),U('duyuru','Duyuru / etkinlik sayfası'),N('lat','Enlem'),N('lng','Boylam')],flt:['il','ilce']},
@@ -1678,7 +1678,7 @@ function ustCop(){document.getElementById('hCop')?.remove();return;/* kullanıc�
   if(!b){b=document.createElement('button');b.id='hCop';b.type='button';b.dataset.copdrop='1';b.onclick=()=>copDlg(b.dataset.sec||null)}
   if(top.lastElementChild!==b)top.append(b);const g=document.getElementById('ktpSet');b.style.cssText=(g?.style.cssText||'background:transparent;color:inherit;border:1px solid rgba(255,255,255,.4);border-radius:3px;min-height:30px;padding:2px 10px;cursor:pointer')+';font-size:13px';
   const sec=V.sec&&SM[V.sec]?V.sec:'';b.dataset.sec=sec;const n=[...S.cop.values()].filter(c=>!sec||copSec(c,sec)).length;b.textContent='🗑'+(n?' '+n:'');b.title=(sec?SM[sec].n+': ':'')+'Çöp Kutusu'+(n?' ('+n+' öğe)':' (boş)')+'. Kayıt yahut klasör sürükleyip buraya bırakarak silebilirsiniz.'}
-function render(){okunurSonra();try{ustCop()}catch(e){}try{kimUygula()}catch(e){}try{if(!V.sel.size)document.getElementById('selbar')?.remove()}catch(e){}try{gorApply()}catch(e){}try{hGeriShow()}catch(e){}try{adUygula()}catch(e){}try{ssCiz();siteKur();filmKur();lyAyir();mzKur();resimKur();podKur()}catch(e){}try{hTarih()}catch(e){}try{requestAnimationFrame(tkOlc);requestAnimationFrame(ksOkDurum);tkPenCiz();requestAnimationFrame(()=>{if(V.tkPenAcik&&!document.querySelector('#main .kapak #tkPen'))tkPenCiz()})}catch(e){}try{requestAnimationFrame(()=>{if(document.getElementById('sbq')?.value)sbAraCiz();if(document.activeElement?.id==='sbq2')sbDDciz()})}catch(e){}try{ksHead();hTarih()}catch(e){}
+function render(){okunurSonra();try{ustCop()}catch(e){}try{kimUygula()}catch(e){}try{if(!V.sel.size)document.getElementById('selbar')?.remove()}catch(e){}try{gorApply()}catch(e){}try{hGeriShow()}catch(e){}try{adUygula()}catch(e){}try{ssCiz();siteKur();filmKur();lyAyir();mzKur();resimKur();podKur();kdoKur()}catch(e){}try{hTarih()}catch(e){}try{requestAnimationFrame(tkOlc);requestAnimationFrame(ksOkDurum);tkPenCiz();requestAnimationFrame(()=>{if(V.tkPenAcik&&!document.querySelector('#main .kapak #tkPen'))tkPenCiz()})}catch(e){}try{requestAnimationFrame(()=>{if(document.getElementById('sbq')?.value)sbAraCiz();if(document.activeElement?.id==='sbq2')sbDDciz()})}catch(e){}try{ksHead();hTarih()}catch(e){}
   try{bolKur()}catch(e){console.error(e)}
   const sec=V.sec;
   if(sec==='home'){renderHome();try{kpSerbestCiz()}catch(e){console.error(e)}return}
@@ -3892,7 +3892,7 @@ async function ytOpen(url,itemId){const v=ytId(url);if(!v){window.open(url,'_bla
   DR={el,box:el.querySelector('.drm'),i:it||{id:'yt-'+v.id,t:'YouTube'},kind:'yt',urls:[],ann:{p:{}},key:'kutuphane.yt.'+v.id,vid:v.id,item:it?it.id:null,back:null,fs:18,mode:'krem'};
   DR.kh=e=>{if(!DR||document.documentElement.classList.contains('ustac'))return;if(e.target.closest&&e.target.closest('.drs textarea')&&e.key!=='Escape')return;if(e.key==='Escape'){drBack();e.stopPropagation();e.preventDefault()}};document.addEventListener('keydown',DR.kh,true);DR.pd=()=>{};document.addEventListener('pointerdown',DR.pd,true);
   el.addEventListener('click',drClick);
-  const me=DR;me.sira=CALG;let st=v.s;if(!st&&!clBastan(me)){try{st=+localStorage.getItem(me.key)||0}catch(e){}const o=ilrAl()[me.item];if(o&&st>=o[1]-10)st=0}const box=el.querySelector('.ytp');
+  const me=DR;me.sira=CALG;let st=v.s;if(!st&&!clBastan(me)){try{st=+localStorage.getItem(me.key)||0}catch(e){}const o=ilrAl()[me.item];if(o&&!it?.dz&&st>=o[1]-10)st=0}const box=el.querySelector('.ytp');
   try{const YT=await ytLib();if(DR!==me&&MC!==me)return;me.yt=new YT.Player(box,{host:'https://www.youtube-nocookie.com',videoId:v.id,width:'100%',height:'100%',playerVars:{start:Math.floor(st),rel:0,playsinline:1,autoplay:1}});
     me.iv=setInterval(()=>{try{const t=me.yt?.getCurrentTime?.();if(t>5&&me.yt.getPlayerState?.()!==0){localStorage.setItem(me.key,String(Math.floor(t)));ilrYaz(me)}}catch(e){}},5000)}
   catch(e){if(DR!==me&&MC!==me)return;const f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(v.id)+'?rel=0&start='+Math.floor(st);f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;box.replaceWith(f)}
@@ -8217,6 +8217,17 @@ async function podKur(){if(podIs||!S.ok||!db)return;const ek=new Set(meta('podek
     const v={...meta('podek'),ek:[...ek]};delete v.id;await sessizMeta('podek',v);render()}
   catch(e){console.warn('podKur',e)}finally{setTimeout(()=>{podIs=false},60000)}}
 /*POD-SON*/
+/*KDO-BAS*/
+/* KLASİK DÜŞÜNCE OKULU (kullanıcı, 28 Aralık: "klasik düşünce okulu kanalında da bazı videoları bu şekilde tasnif etmek istiyorum", "videolara"): kanalın oynatma listeleri kdo.json'da başlıklara ayrılmıştır, her ders dizisi Video bölümünde bir kayıttır. Video indirilmez.
+   Kaydın dz alanı {l: oynatma listesi, ters: YouTube'da sondan başa dizilmiş, n: listenin yalnız ilk dersten başlayan n dersi}. Bir kez eklenir, silinen dönmez (meta 'kdo' {v,ek}); listeye dizi eklenince KDO_V artar. */
+const KDO_V=1;let kdoIs=false;
+async function kdoKur(){if(kdoIs||!S.ok||!db||meta('kdo').v>=KDO_V)return;kdoIs=true;
+  try{const r=await fetch('kdo.json');if(!r.ok)throw new Error(r.status);const D=await r.json(),ek=new Set(meta('kdo').ek||[]),kl=new Map(),LG=new Map((await logoLib().catch(()=>[])).flatMap(g=>g.L.map(q=>[q[0],q[2]])));let o=Date.now();
+    const ac=async(id,name,parent,o,lg)=>{const c={s:'video',name,parent,o,...(LG.get(lg)?{sv:LG.get(lg)}:{})};S.cats.set(id,{...c,id});await saveCat({id,...c});return id},kok=cats('video').find(c=>!c.parent&&araS(c.name)===araS('Klasik Düşünce Okulu'))?.id||await ac('kdok','Klasik Düşünce Okulu',null,o,'s-mk-kut-lamba'),klas=async k=>{if(kl.has(k))return kl.get(k);const n=D.k.findIndex(x=>x.id===k),x=D.k[n],ust=x.ust?await klas(x.ust):kok;let id=kids('video',ust).find(c=>araS(c.name)===araS(x.ad))?.id;if(!id)id=await ac('kdok-'+k,x.ad,ust,n,x.lg);kl.set(k,id);return id};
+    for(const x of D.L){if(ek.has(x.l))continue;ek.add(x.l);const id='kdo-'+x.l;if(S.items.has(id)||S.cop.has(id))continue;
+      await saveItem({id,s:'video',cat:await klas(x.k),t:x.t,f:{kanal:'Klasik Düşünce Okulu',...(x.h?{hoca:x.h}:{}),ders:x.n+' ders'},links:[{l:'İzle',u:'https://www.youtube.com/watch?v='+x.v+'&list='+x.l}],dz:{l:x.l,...(x.ters?{ters:1}:{}),...(x.par?{n:x.n}:{})},done:false,c:o++})}
+    const v={...meta('kdo'),v:KDO_V,ek:[...ek]};delete v.id;S.meta.set('kdo',{...v,id:'kdo'});await saveMeta('kdo',v);render()}catch(e){console.warn('kdoKur',e)}finally{setTimeout(()=>{kdoIs=false},60000)}}
+/*KDO-SON*/
 /*RESIM-BAS*/
 /* RESİM GALERİSİ (kullanıcı, 28 Aralık: "resim galerisi de ekleyeceğiz ana sayfaya, burada akımlara göre en ünlü tabloları derleyeceğiz"): her akım bir klasör. Hazır liste resim/liste.json'dadır; bir kez eklenir, silinen yeniden gelmez (meta 'resimler' {v,ek}). b: esere dair bilgi bağlantıları (kullanıcı: "bunları ekleyebilir miyiz"); sürüm 2'de eklenmiş eserlere de bir kez konur, kullanıcının bağlantılarına ve yazdıklarına dokunulmaz. Aynı sürümde Türk resmi klasörü Osmanlı resmi oldu (kullanıcı: "osmanlı resmi de kategori olacak") ve Osmanlı minyatürleri oraya da girdi.
    Kimlikler sabittir ki iki cihaz aynı kaydı iki kez açmasın. Listeye eser eklenince RESIM_V artar. */
@@ -10385,6 +10396,21 @@ addEventListener('pointerdown',e=>{const el=e.target.closest?.('#mcal');if(!el||
  const ac=(md,fn)=>{if(!md)return [fn(),null];if(MC)mcKapat();if(!MCAC){const p=fn();return [p,DR]}const sk=DR;DR=null;let p,d;try{p=fn();d=DR}finally{DR=sk}if(d)mcYap(d);return [p,d]};
  const _y=ytOpen;ytOpen=async function(u,id){const v=ytId(u);if(v&&!CALG){if(MC?.kind==='yt'&&MC.vid===v.id){mcBuyut();if(v.s)clGit(DR,v.s);return clBas(DR)}CAL=null}const [p,d]=ac(!!v,()=>_y(u,id));await p;hizTak(d)};
  const _d=docOpen;docOpen=async function(i,f){const md=['ses','video'].includes(FK(f.name));if(md&&!CALG)CAL=null;const [p,d]=ac(md,()=>_d(i,f));await p;hizTak(d)}}
+/* ---------- Ders dizisi (kaydın dz alanı): dersler sırayla sürer, seçilen derse geçilir, kalınan ders hatırlanır (localStorage ktp.dz {kayıt: ders kimliği}) ---------- */
+const DZL=new Map(),dzAl=()=>{try{return JSON.parse(localStorage.getItem('ktp.dz')||'{}')}catch(e){return {}}},dzKoy=(id,v)=>{const o=dzAl();o[id]=v;try{localStorage.setItem('ktp.dz',JSON.stringify(o))}catch(e){}};
+async function dzDersler(i){const z=i.dz;let L=DZL.get(z.l);if(!L){const O=ytOkuyucu();try{L=await O.liste(z.l)}catch(e){L=[]}finally{O.bit()}if(L.length)DZL.set(z.l,L)}L=z.ters?[...L].reverse():[...L];if(z.n){const n=L.indexOf(ytId(izlU(i))?.id);if(n>=0)L=L.slice(n,n+z.n)}return L}
+function dzCiz(d){const z=d.dz,b=d.el.querySelector('.rb .sp');d.el.querySelector('.dzs')?.remove();if(!z||!b)return;b.insertAdjacentHTML('beforebegin',`<select class="drhz dzs" title="Ders seç" aria-label="Ders seç">${z.L.map((v,n)=>`<option value="${n}" ${n===z.n?'selected':''}>${n+1}. ders / ${z.L.length}</option>`).join('')}</select>`);d.el.querySelector('.dzs').onchange=e=>{e.target.blur();dzGit(d,+e.target.value)}}
+/* dersin kendi başlığı YouTube'dan gelince üst şeritte görünür */
+const dzAd=d=>{try{const q=d.yt?.getVideoData?.();if(q?.title&&q.video_id===d.vid)d.el.querySelector('.rt').textContent=q.title}catch(e){}};
+function dzGit(d,n){const z=d.dz,v=z?.L[n];if(!v)return false;const T=d.el.querySelector('.ytN')?.value||'';if(d.vid!==v){const t=clT(d),s=clS(d);if(t>5&&s&&t<s-10)try{localStorage.setItem(d.key,String(Math.floor(t)))}catch(e){}}z.n=n;d.vid=v;d.key='kutuphane.yt.'+v;dzKoy(d.item,v);let st=0;try{st=+localStorage.getItem(d.key)||0}catch(e){}d.yt?.loadVideoById?.({videoId:v,startSeconds:st});d.el.querySelector('.ytx').href='https://www.youtube.com/watch?v='+v+'&list='+S.items.get(d.item)?.dz?.l;dzCiz(d);if(d===DR){ytCount();if(!d.el.querySelector('.drs').hidden){ytSide();const y=d.el.querySelector('.ytN');if(y&&T)y.value=T}}return true}
+{const _y=ytOpen;ytOpen=async function(u,id){const i=S.items.get(id),v=ytId(u);if(!i?.dz||!v)return _y(u,id);const ilk=ytId(izlU(i))?.id;if(v.id===ilk&&!v.s){const son=dzAl()[id];if(son&&son!==ilk){v.id=son;u='https://www.youtube.com/watch?v='+son}}
+   const M=clMed(MC)&&MC.dz&&MC.item===id?MC:null;if(M&&!CALG){const n=M.dz.L.indexOf(v.id);if(n>=0){const ayni=M.vid===v.id;mcBuyut();if(!ayni)dzGit(M,n);if(v.s)clGit(M,v.s);return clBas(M)}}
+   await _y(u,id);const d=[DR,MC].find(x=>x?.kind==='yt'&&x.item===id);if(!d)return;dzKoy(id,v.id);d.yt?.addEventListener('onStateChange',e=>{if(e.data===1)dzAd(d)});
+   const L=await dzDersler(i);if(d!==DR&&d!==MC)return;if(!L.length)return toast('Derslerin listesi okunamadı, yalnız bu ders açıldı');const n=L.indexOf(d.vid);d.dz={L,n:Math.max(0,n)};if(n<0)dzGit(d,0);else dzCiz(d);
+   d.yt?.addEventListener('onError',()=>{if((d===DR||d===MC)&&d.dz.n<L.length-1){toast('Bu ders açılamadı, sıradakine geçildi');dzGit(d,d.dz.n+1)}})};
+ const _i=ilrYaz;ilrYaz=function(d){if(!S.items.get(clId(d))?.dz)return _i(d);const z=d.dz,t=clT(d),s=clS(d);if(z&&t>3&&s)ilrKoy(clId(d),z.n+t/s,z.L.length)};
+ const _g=clGec;clGec=function(y){const d=clA(),z=d?.dz;if(z){if(y>0&&z.n<z.L.length-1)return dzGit(d,z.n+1);if(y<0&&(z.n||clT(d)>5)){if(clT(d)>5){clGit(d,0);return clBas(d)}return dzGit(d,z.n-1)}}return _g(y)};
+ const _d=clDug;clDug=()=>{const B=_d(),z=clA()?.dz;if(z&&z.n<z.L.length-1)B[1]=B[1].replace(/(data-cln="1") disabled/,'$1');return B}}
 addEventListener('click',e=>{const b=e.target.closest?.('[data-clk],[data-clx]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();if(e.detail)b.blur();if(b.dataset.clx)return clCikar(+b.dataset.clx);({kar:clKarDeg,tek:clTekDeg,dur:()=>{clDur(clA());setTimeout(mcAk,120)},kuc:mcKucult,buy:mcBuyut,kap:mcKapat})[b.dataset.clk]?.()},true);
 
 /* ---------- Kısayollar: tam ekran çalarda, küçükte yalnız odak çalardayken (sayfada boşluk ve oklar listenindir) ---------- */
@@ -10416,7 +10442,7 @@ function uykKoy(v){UYK=v;clCiz();toast(v?uykYaz():'Uyku zamanlayıcısı kapand�
 setInterval(()=>{if(!UYK)return;const d=clA();if(!d&&!CALG){UYK=null;return}if(!UYK.t)return;if(Date.now()<UYK.t){for(const b of document.querySelectorAll('[data-uyk]'))b.title=uykYaz();return}UYK=null;if(d&&clOyn(d))clDur(d);clCiz();toast('Süre doldu, çalma durdu')},1000);
 function uykMenu(b){const r=b.getBoundingClientRect();sagMenu(r.left,r.bottom+4,[...[15,30,45,60,90].map(n=>[n+' dakika sonra dursun',()=>uykKoy({t:Date.now()+n*60000})]),['Bu parça bitince dursun',()=>uykKoy({son:1})],...(UYK?['-',['Kapat ('+uykYaz().toLocaleLowerCase('tr')+')',()=>uykKoy(null)]]:[])])}
 {const _d=clDug;clDug=()=>{const [a,b]=_d();return [a,b+`<button type="button" class="sm ${UYK?'clac':''}" data-uyk="1" title="${uykYaz()}" aria-label="${uykYaz()}">${UYKIK}</button>`]};
- const _b=clBit;clBit=function(d){if(UYK?.son&&(d===DR||d===MC)){UYK=null;const s=clS(d);if(s)ilrKoy(clId(d),s,s);try{localStorage.removeItem(d.key)}catch(e){}clCiz();return toast('Parça bitti, çalma durdu')}return _b(d)}}
+ const _b=clBit;clBit=function(d){const z=(d===DR||d===MC)&&!UYK?.son&&clTek()!==2?d.dz:null;if(z&&z.n<z.L.length-1){try{localStorage.removeItem(d.key)}catch(e){}ilrKoy(clId(d),z.n+1,z.L.length);return dzGit(d,z.n+1)}if(UYK?.son&&(d===DR||d===MC)){UYK=null;const s=clS(d);if(s)ilrKoy(clId(d),s,s);try{localStorage.removeItem(d.key)}catch(e){}clCiz();return toast('Parça bitti, çalma durdu')}return _b(d)}}
 
 /* ---------- Dakikalı satırlar: "12:30 Ad", "[00:12.3]söz", YouTube dökümü (dakika bir satırda, yazı altında) ---------- */
 const ZRE=/^\s*(?:[-*•]\s*)?[[(]?((?:\d{1,2}:)?\d{1,3}:\d{2})(?:[.,]\d+)?[\])]?\s*[-–—:|]?\s*(.*)$/,zSn=t=>t.split(':').reduce((a,x)=>a*60+ +x,0);
