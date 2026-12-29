@@ -32,7 +32,8 @@ module.exports = {
     await o.e('return geriAl()'); iste(!await o.e("return S.items.has(a[0])", i.id), 'geri al');
   },
   async 'bağlantı: tarayıcıya kapalı Apple cevabı kapalı çerçeveden okunur, tek bölüm bağlantısı tek kayıt olur'(o) {
-    await kur(o, { betik: 1 }); const i = await ekle(o, 'https://podcasts.apple.com/us/podcast/x/id77?i=901'); iste(i.t === 'Vadi 2' && i.f.kanal === "Mantıku't-Tayr Dersleri" && i.f.sure === 10 && i.pb.tek && !await o.e('return !!document.querySelector("iframe[sandbox]")'), JSON.stringify(i));
+    // arka plandaki podcast tazelemesi de kendi çerçevesini açabilir: yalnız bu kaydın çerçevesine bakılır
+    await kur(o, { betik: 1 }); const i = await ekle(o, 'https://podcasts.apple.com/us/podcast/x/id77?i=901'); iste(i.t === 'Vadi 2' && i.f.kanal === "Mantıku't-Tayr Dersleri" && i.f.sure === 10 && i.pb.tek && !await o.e('return !!document.querySelector("iframe[srcdoc*=\\"id=77&\\"]")'), JSON.stringify(i));
   },
   async 'bağlantı: Spotify, Vimeo, archive.org ve tanınmayan site'(o) {
     await kur(o); let i = await ekle(o, 'https://open.spotify.com/show/abc'); iste(i.t === "Mantıku't-Tayr Dersleri" && i.kap === kap('spotify') && i.pb?.ap === '77' && await o.e('return (await podAl(a[0])).length', i.id) === 3, 'Spotify: ' + JSON.stringify(i));

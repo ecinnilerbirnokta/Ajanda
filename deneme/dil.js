@@ -86,6 +86,19 @@ module.exports = {
     await s.click('[data-dlr="din"]'); await s.click('[data-dgs="1"]'); await o.bekle(async () => (await s.textContent('#sesB .ssd')).includes('40'), 'iniş yüzdesi yok'); await o.bekle(() => s.evaluate(() => window.__cal === 2), 'iki cümle doğal sesle okunmadı'); await s.waitForSelector('#sesB', { state: 'detached' }); iste(await s.evaluate(() => !window.__soz.length) && (await s.textContent('.tams [data-dlsp]')).includes('Michael'), 'eski ses karıştı');
     bozuk = true; await o.kapat(); await o.ac(); await o.otur(); await ac(); await s.click('[data-dlr="din"]'); await o.bekle(() => s.evaluate(() => window.__soz.length === 2 && !window.__cal), 'eski sese dönülmedi');
   },
+  'dil: "Kısa kalıplar" tablosu PDF ve Word dosyasında her kelimenin cümlelerine eklenir': async o => {
+    const DIL = require('../lib/dil-oku.js'), n = (t, x, y, f = 'n') => [t, x, y, t.length * 5, 11, f];
+    const kelime = [n('Kelime Defteri 1', 60, 780), n('1. Grup: Ev', 60, 750), n('Kelime', 80, 720), n('Okunuş', 200, 720), n('Anlam', 320, 720), n('1', 60, 700), n('house', 80, 700), n('haus', 200, 700), n('ev', 320, 700), n('2', 60, 680), n('go', 80, 680), n('gou', 200, 680), n('gitmek', 320, 680)];
+    const bas = y => [n('Kelime', 80, y), n('İngilizce', 160, y), n('Türkçe', 340, y)], kalip = [n('Kısa kalıplar', 60, 650), ...bas(630), n('1', 60, 610), n('house', 80, 610), n('My', 160, 610), n('house', 175, 610, 'k'), n('is far', 205, 610), n('Evim uzak ama', 340, 610), n('güzel.', 340, 597), n('At the', 160, 579), n('house', 195, 579, 'k'), n('Evde.', 340, 579), n('2', 60, 561), n('go', 80, 561), n('She', 160, 561), n('went', 185, 561, 'k'), n('Gitti.', 340, 561)];
+    const s2 = [...bas(780), n('Let us', 160, 760), n('go', 195, 760, 'k'), n('Gidelim.', 340, 760), n('Örnek cümleler', 60, 730), n('İngilizce', 80, 700), n('Türkçe', 260, 700), n('Anlam', 420, 700), n('1', 60, 680), n('A big', 80, 680), n('house', 110, 680, 'k'), n('Büyük ev.', 260, 680)];
+    const bak = (D, ad) => { iste(D.length === 1 && D[0].G.length === 1 && D[0].G[0].W.length === 2, ad + ': grup yanlış ' + JSON.stringify(D)); const C = D[0].G[0].C.map(c => [DIL.sade(c[0]), c[1], c[3].join()].join('|')); iste(C.join(' / ') === 'My house is far|Evim uzak ama güzel.|0 / At the house|Evde.|0 / She went|Gitti.|1 / Let us go|Gidelim.|1 / A big house|Büyük ev.|0', ad + ': cümleler yanlış ' + C.join(' / ')) };
+    bak(DIL.kur(DIL.pdfParca([[...kelime, ...kalip], s2])).D, 'PDF');
+    // Word: kelime hücresi boş yahut altındakilerle birleşik olabilir
+    const T = R => '<table>' + R.map(r => '<tr>' + r.map(c => `<td><p>${c}</p></td>`).join('') + '</tr>').join('') + '</table>', kb = ['', 'Kelime', 'İngilizce', 'Türkçe'], html = '<p>Kelime Defteri 1</p><p>1. Grup: Ev</p>' + T([['', 'Kelime', 'Okunuş', 'Anlam'], ['1', 'house', 'haus', 'ev'], ['2', 'go', 'gou', 'gitmek']]) + '<p>Kısa kalıplar</p>'
+      + T([kb, ['1', 'house', 'My <b>house</b> is far', 'Evim uzak ama güzel.'], ['', '', 'At the <b>house</b>', 'Evde.'], ['2', 'go', 'She <b>went</b>', 'Gitti.'], ['Let us <b>go</b>', 'Gidelim.']]) + '<p>Örnek cümleler</p>' + T([['', 'İngilizce', 'Türkçe', 'Anlam'], ['1', 'A big <b>house</b>', 'Büyük ev.', '']]);
+    await o.koy(dosyalar()); await o.ac(); await o.p.addScriptTag({ path: require('path').join(__dirname, '../lib/dil-oku.js') });
+    bak(await o.p.evaluate(h => { const d = new DOMParser().parseFromString(h, 'text/html'); return KTP_DILOKU.kur(KTP_DILOKU.htmlParca(d.body)).D }, html), 'Word');
+  },
   'dil: okuma metni üstten alta sayfaya oturur, yazı sürgüsü elle ölçüye döndürür': async o => {
     await kur(o, 1); const s = o.p; await s.click('[data-dlk="d-fr-1"]'); await s.click('[data-dlt="o"]'); await s.click('[data-dloku="0"]'); await s.waitForSelector('.dlmet.sig');
     await s.evaluate(() => { document.querySelectorAll('.dlp1,.dlp2').forEach(p => p.append(' Une phrase assez longue pour remplir la page.'.repeat(9))) });
