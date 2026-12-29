@@ -61,5 +61,8 @@ module.exports = {
     iste(await ad('ob') === 'Osmanlı Tarihi' && await ad('podk-osmanli') === 'Osmanlı Tarihi', 'adlar paralel değil: ' + await ad('podk-osmanli')); iste(await ad('podk-edebiyat') === 'Edebiyat', 'karşılığı olmayanın adı değişti');
     iste((await serit('zz'))[0] === 'v1', 'video aynı adlı klasörde akmadı'); await o.e("await saveItem({...S.items.get('v1'),cat:'podk-osmanli'})"); iste((await serit('ob')).includes('v1') && !(await serit('zz')).includes('v1'), 'taşınan video yeni yerinde akmadı');
     await o.e("await klYaz({...S.cats.get('zz'),name:'Tezhip'});await adEsi('zz','Tezyinat')"); iste(await ad('vz') === 'Tezhip', 'aynı adlı klasörün adı değişmedi');
+    // sonradan açılan aynı adlı klasörler: video, müzik
+    await o.e("await klYaz({id:'yk',s:'kutuphane',name:'Yepyeni Konu',parent:null,o:9});await klYaz({id:'yv',s:'video',name:'Yepyeni konu',parent:null,o:9});await klYaz({id:'ym',s:'muzik',name:'Yepyeni Konu',parent:null,o:9});await saveItem({id:'v2',s:'video',cat:'yv',t:'Ders',f:{},c:1});await saveItem({id:'m2',s:'muzik',cat:'ym',t:'Ezgi',f:{},c:1});await saveItem({id:'k2',s:'kutuphane',cat:'yk',t:'Yeni kitap',f:{},c:1})");
+    iste((await serit('yk')).sort().join() === 'm2,v2', 'yeni klasörler bağlanmadı'); for (const [s, c] of [['video', 'yv'], ['muzik', 'ym']]) { await o.e('go(a[0],{cat:a[1]})', s, c); await o.p.waitForTimeout(200); iste(await o.p.locator('#main .ilg .okkray>.okkk[data-open="k2"]').count(), s + ': kitap görünmedi') }
   },
 };

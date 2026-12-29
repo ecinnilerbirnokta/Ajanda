@@ -3373,9 +3373,9 @@ async function klDuzBol(sec,son){const m0=meta('klyol'),C=cats(sec),alt=C.filter
     if(fk)for(const [n,re] of FLZ){let id=cats(sec).find(c=>!c.parent&&low(c.name)===low(n))?.id;if(!id){id='kf-'+low(n);e[id]=[fk.id,n];await klYaz({id,s:sec,name:n,parent:null,o:Date.now()})}
       for(const i of fl)if(re.test(low(i.t+' '+(i.f?.yazar||'')))){const k=ekKl(S.items.get(i.id));k.cat=id;if(k.ck)k.ck=k.ck.filter(q=>q!==id);await saveItem(k)}}}
   await yaz(son);render()}
-async function klDuzle(){if(dzIs||!S.ok||!db)return;const m=meta('klyol'),k=!m.v&&!(lyKok()&&!meta('latyun').v)&&items('kutuphane').length,v=!m.vd&&meta('kdo').v>=KDO_V&&meta('podek').mz/* önce Osmanlı müziği klasörü alt klasörleriyle Müzik'e geçsin */;if(!k&&!v)return;dzIs=true;GSUS++;
+async function klDuzle(){if(dzIs||!S.ok||!db)return;const m=meta('klyol'),k=!m.v&&!(lyKok()&&!meta('latyun').v)&&items('kutuphane').length,v=!m.vd&&meta('kdo').v>=KDO_V&&meta('podek').mz/* önce Osmanlı müziği klasörü alt klasörleriyle Müzik'e geçsin */;if(!k&&!v)return;dzIs=true;
   try{if(k)await klDuzBol('kutuphane',{v:1});if(v){await klDuzBol('video',{});await vdAdla();await klDuzBol('video',{vd:1})}}
-  catch(x){console.warn('klDuzle',x)}finally{GSUS--;dzIs=false}}
+  catch(x){console.warn('klDuzle',x)}finally{dzIs=false}}
 async function klyKoy(f){const m={...meta('klyol')},y={...(m.y||{})};delete m.id;f(y);await sessizMeta('klyol',{...m,y})}
 /* diskteki yola tam uyan kategori */
 const klTam=segs=>{let p=null;for(const n of segs){const c=kids('kutuphane',p).find(c=>c.name===n||safeName(c.name)===n);if(!c)return null;p=c.id}return p};
@@ -8310,7 +8310,8 @@ function ilgYol(k){const L=[],g=new Set();for(let c=S.cats.get(k);c&&!g.has(c.id
 function ilgDesc(k){const D=new Set([k]);for(let b=1;b;){b=0;for(const c of S.cats.values())if(!D.has(c.id)&&D.has(ilgUst(c))){D.add(c.id);b=1}}return D}
 /* klasörün kendi bağları: {K: bağlı klasörler, E: elle eklenen, W: adından bulunan kayıtlar} */
 function ilgBag(k){const c=ilgKl(k),bos={K:[],E:[],W:[]};if(!c||!ILGH[c.s])return bos;const o=ilgO(),ek=ilgCift(o.ek,k),cik=new Set(ilgCift(o.cik,k)),n=ilgSd(c.name),kit=c.s==='kutuphane',hs=ILGH[c.s],P=new Set(ilgPar(n).filter(x=>!ILGDUR.test(x))),G=(c.s==='muzik'?ILGG.filter(g=>g[0]==='müzik'):ilgKon(n)).filter(g=>!g[3]||!kit),T=ilgTok(n),ayni=new Set(),oto=[];
-  for(const x of cats(hs[0])){const m=ilgSd(x.name);if(m===n)ayni.add(x.id);if(m===n&&!/^çalişma|^genel/.test(n)||ilgPar(m).some(p=>P.has(p))||G.some(g=>g[1].test(m)))oto.push(x.id)}
+  for(const x of cats(hs[0])){const m=ilgSd(x.name);if(m===n)ayni.add(x.id);if(m===n||ilgPar(m).some(p=>P.has(p))||G.some(g=>g[1].test(m)))oto.push(x.id)}
+  /* aynı adlı klasör her bölümde bağlanır, sonradan açılanlar da (kullanıcı, 29 Aralık: "yeni eklenen klasörler de adları aynı ise otomatik bağlasın") */for(const s of hs.slice(1))for(const x of cats(s))if(ilgSd(x.name)===n){ayni.add(x.id);oto.push(x.id)}
   const K=[...new Set([...ek.filter(x=>hs.includes(S.cats.get(x)?.s)),...oto])].filter(x=>!cik.has(x)),E=ek.filter(x=>x.startsWith('i:')).map(x=>S.items.get(x.slice(2))).filter(Boolean),W=[],AD=new Set(),mz=G.some(g=>g[0]==='müzik');
   if(T.length||G.length)for(const s of hs)for(const i of items(s)){if(s==='muzik'&&kit&&!i.id.startsWith('pod-'))continue;const [a,b]=ilgMt(i),ad=T.some(t=>ilgUy(t,a));if(ad)AD.add(i.id);if(ad||(kit?G.some(g=>g[2]?.test(b))||mz&&s==='muzik':mz&&/\bmusiki|\bmüzik|\bmüziğ/.test(a)))W.push(i)}
   K.sort((a,b)=>ayni.has(b)-ayni.has(a));return {K,E,W:W.filter(i=>!cik.has('i:'+i.id)),cik,ayni,AD}}
