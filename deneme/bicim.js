@@ -1,7 +1,7 @@
 /* Düzenleme paneli her klasör ve kutuda aynı mı: yazının ve adın dokuz yeri, çerçeve, neye uygula, boşluğa tıklayınca kapanma */
 const { ornek, dosyalar, iste, bugun, V } = require('./ortak');
 const veri = () => { const O = ornek(40); for (const k of [0, 1, 2]) O.cats['c-gitgel' + k] = { s: 'gitgel', name: 'Tür ' + k, parent: null, o: k, _u: 1 }; for (let i = 0; i < 4; i++) { O.items['g' + i] = { s: 'gitgel', t: 'Mekan ' + i, cat: 'c-gitgel' + i % 2, f: { il: 'İstanbul' }, c: 1, u: 1, _u: 1 }; O.items['e' + i] = { s: 'eylem', t: 'İş ' + i, f: { tarih: bugun() }, c: 1, u: 1, _u: 1 } } return O };
-const kur = async (o, ek = {}) => { await o.koy(dosyalar(veri(), { [V + 'meta.json']: JSON.stringify({ altkl: { 'not|': { kut: 1 }, 'muzik|': { yuv: 0 } }, ...ek }) })); await o.ac(); await o.p.waitForSelector('.kapak .tile[data-tk]'); await o.p.waitForTimeout(1500) };
+const kur = async (o, ek = {}) => { await o.koy(dosyalar(veri(), { [V + 'meta.json']: JSON.stringify({ altkl: { 'not|': { kut: 1 }, 'muzik|': { yuv: 0 } }, ...ek }) })); await o.ac(); await o.p.waitForSelector('.kapak .tile[data-tk]'); await o.p.waitForTimeout(1500); await o.otur() /* bir kerelik işler sürerken geri alma adımı yazılmaz */ };
 /* [ad, bölüm, seçici, anahtar öneki, dataset adı, ad öğesi, dikey ölçülür] */
 const TUR = [['Kapak klasörü', 'home', '.kapak .tile[data-tk]', 't:', 'tk', 'b'], ['alt klasör kutusu', 'not', '#main .aklt', 'c:', 'akl', 'b'], ['küçük klasör düğmesi', 'muzik', '#main .aklc>.chip', 'c:', 'cat', '.cad'], ['yuvarlak', 'gitgel', '#main .kyt', 'c:', 'akl', 'b'],
   ['dil klasörü', 'dil', '#main [data-dlk]', '', 'bk', 'b'], ['sure', 'hafiz', '#main [data-bk^="hz:"]', '', 'bk', 'b'], ['Siteler satırı', 'site', '#main [data-bk^="sb:"]', '', 'bk', '.sbad']];
