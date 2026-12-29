@@ -20,7 +20,7 @@ module.exports = {
     L = await git(o, 'video', 'vp'); iste(L[0] === 'b1' && !L.includes('b4'), 'Platon: ' + L); es(await git(o, 'video', 'va'), 'b3', 'İbnü\'l-Arabi'); es(await git(o, 'video', 've'), '', 'Eşari şiir kitabını aldı');
     L = await git(o, 'muzik', null); es([...L].sort(), 'b5,b6', 'Müzik kökü'); iste((await git(o, 'muzik', 'mo'))[0] === 'b5' && (await git(o, 'muzik', 'mb'))[0] === 'b6', 'Müzik klasöründe sıra');
     es(await git(o, 'kutuphane', 'kg'), '', 'ilgisiz'); iste(!await o.p.locator('#main .ilg,#main .ilgin').count(), 'boş şerit'); es(await git(o, 'video', null), '', 'Video kökü'); iste(await o.e('return S.items.size') === n, 'kayıt kopyalandı');
-    await git(o, 'video', 'vp'); await o.p.click('#main .ilg [data-ilggit="ky"]'); iste(await o.e('return V.sec+V.cat') === 'kutuphaneky', 'klasöre git');
+    await git(o, 'video', 'vp'); await o.p.click('#main .ilg [data-ilggit="kf-platon"]'); iste(await o.e('return V.sec+V.cat') === 'kutuphanekf-platon', 'klasöre git');
   },
   async 'ilgili: bağ elle eklenir, kaldırılır, geri alınır, yeniden açılınca durur'(o) {
     await kur(o); const { p } = o; await git(o, 'kutuphane', 'kg');
