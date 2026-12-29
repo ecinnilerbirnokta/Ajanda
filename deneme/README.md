@@ -19,6 +19,7 @@ Elle: `cd deneme && npm install && npx playwright install chromium && node calis
 - `podcast.js`: Video/Podcast bölümündeki hazır diziler: dört klasör, bağlantılar, silinenin dönmemesi, kullanıcının kendi kaydının korunması
 - `baglanti.js`: "Bağlantıdan ekle": sitelerin taklit cevaplarıyla ad, kapak, bölümler; RSS'te yeni bölüm; çalarda kalınan yer
 - `kdo.js`: Klasik Düşünce Okulu ders dizileri: klasörler, silinenin dönmemesi, dizide ders ders ilerleme (taklit oynatıcıyla)
+- `ilgili.js`: Kütüphane, Video/Podcast ve Müzik arasındaki konu bağları: şeritler, elle ekleme, kaldırma, geri alma, kapatma
 - `kategori.js`: Latince ve Yunanca'nın iki kategoriye ayrılması, eski klasörden gelen yeni kitap
 - `okuma.js`: okurken alınan iktibas, not, yorum ve sorular Havuz'da toplanıyor mu: eski alıntıların taşınması, PDF ve metin dosyasında dört düğme, konu etiketi, yan panel
 
