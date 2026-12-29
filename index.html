@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-220">
+<meta name="ktp-surum" content="ktp-221">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -8220,13 +8220,18 @@ async function podKur(){if(podIs||!S.ok||!db)return;const ek=new Set(meta('podek
 /*POD-SON*/
 /*KDO-BAS*/
 /* KLASİK DÜŞÜNCE OKULU (kullanıcı, 28 Aralık: "klasik düşünce okulu kanalında da bazı videoları bu şekilde tasnif etmek istiyorum", "videolara"): kanalın oynatma listeleri kdo.json'da başlıklara ayrılmıştır, her ders dizisi Video bölümünde bir kayıttır. Video indirilmez.
-   Kaydın dz alanı {l: oynatma listesi, ters: YouTube'da sondan başa dizilmiş, n: listenin yalnız ilk dersten başlayan n dersi}. Bir kez eklenir, silinen dönmez (meta 'kdo' {v,ek}); listeye dizi eklenince KDO_V artar. */
-const KDO_V=1;let kdoIs=false;
+   Kaydın dz alanı {l: oynatma listesi, ters: YouTube'da sondan başa dizilmiş, n: listenin yalnız ilk dersten başlayan n dersi}. Bir kez eklenir, silinen dönmez (meta 'kdo' {v,ek}); listeye dizi eklenince KDO_V artar.
+   Sürüm 2 (kullanıcı, 29 Aralık: "felsefe altında platon hegel aristoteles gibi aynı konuları da sınıflandır. tüm videolar için"): a dizinin konu klasörü, e ayrıca göründüğü klasörler (ck), k ise sürüm 1'de konduğu başlıktır. Eklenmiş dizi yalnız hala o başlıkta duruyorsa taşınır; kullanıcının taşıdığına, adını değiştirdiği klasöre ve kayda dokunulmaz. */
+const KDO_V=2;let kdoIs=false;
 async function kdoKur(){if(kdoIs||!S.ok||!db||meta('kdo').v>=KDO_V)return;kdoIs=true;
   try{const r=await fetch('kdo.json');if(!r.ok)throw new Error(r.status);const D=await r.json(),ek=new Set(meta('kdo').ek||[]),kl=new Map(),LG=new Map((await logoLib().catch(()=>[])).flatMap(g=>g.L.map(q=>[q[0],q[2]])));let o=Date.now();
-    const ac=async(id,name,parent,o,lg)=>{const c={s:'video',name,parent,o,...(LG.get(lg)?{sv:LG.get(lg)}:{})};S.cats.set(id,{...c,id});await saveCat({id,...c});return id},kok=cats('video').find(c=>!c.parent&&araS(c.name)===araS('Klasik Düşünce Okulu'))?.id||await ac('kdok','Klasik Düşünce Okulu',null,o,'s-mk-kut-lamba'),klas=async k=>{if(kl.has(k))return kl.get(k);const n=D.k.findIndex(x=>x.id===k),x=D.k[n],ust=x.ust?await klas(x.ust):kok;let id=kids('video',ust).find(c=>araS(c.name)===araS(x.ad))?.id;if(!id)id=await ac('kdok-'+k,x.ad,ust,n,x.lg);kl.set(k,id);return id};
+    const ac=async(id,name,parent,o,lg)=>{const c={s:'video',name,parent,o,...(LG.get(lg)?{sv:LG.get(lg)}:{})};S.cats.set(id,{...c,id});await saveCat({id,...c});return id},kok=cats('video').find(c=>!c.parent&&araS(c.name)===araS('Klasik Düşünce Okulu'))?.id||await ac('kdok','Klasik Düşünce Okulu',null,o,'s-mk-kut-lamba'),klas=async k=>{if(kl.has(k))return kl.get(k);const n=D.k.findIndex(x=>x.id===k),x=D.k[n],ust=x.ust?await klas(x.ust):kok;let id=S.cats.has('kdok-'+k)?'kdok-'+k:kids('video',ust).find(c=>araS(c.name)===araS(x.ad))?.id;if(!id)id=await ac('kdok-'+k,x.ad,ust,n,x.lg);kl.set(k,id);return id},
+      yer=async x=>{const cat=await klas(x.a||x.k),ck=[];for(const e of x.e||[])ck.push(await klas(e));return {cat,...(ck.length?{ck}:{})}},
+      esk=k=>{if(S.cats.has('kdok-'+k))return 'kdok-'+k;const x=D.k.find(x=>x.id===k),u=x.ust?esk(x.ust):kok;return u&&kids('video',u).find(c=>araS(c.name)===araS(x.eski||x.ad))?.id};
+    if(meta('kdo').v===1){for(const x of D.k)if(x.eski){const c=S.cats.get(esk(x.id));if(c&&c.name===x.eski)await klYaz({...c,name:x.ad})}
+      for(const x of D.L){const i=S.items.get('kdo-'+x.l);if(!i||!(x.a||x.e||x.et))continue;const y=i.cat&&i.cat===esk(x.k)&&!i.ck?.length&&(x.a||x.e)?await yer(x):{},t=x.et&&i.t===x.et?{t:x.t}:{};if(y.cat||t.t)await saveItem({...i,...y,...t})}}
     for(const x of D.L){if(ek.has(x.l))continue;ek.add(x.l);const id='kdo-'+x.l;if(S.items.has(id)||S.cop.has(id))continue;
-      await saveItem({id,s:'video',cat:await klas(x.k),t:x.t,f:{kanal:'Klasik Düşünce Okulu',...(x.h?{hoca:x.h}:{}),ders:x.n+' ders'},links:[{l:'İzle',u:'https://www.youtube.com/watch?v='+x.v+'&list='+x.l}],dz:{l:x.l,...(x.ters?{ters:1}:{}),...(x.par?{n:x.n}:{})},done:false,c:o++})}
+      await saveItem({id,s:'video',...await yer(x),t:x.t,f:{kanal:'Klasik Düşünce Okulu',...(x.h?{hoca:x.h}:{}),ders:x.n+' ders'},links:[{l:'İzle',u:'https://www.youtube.com/watch?v='+x.v+'&list='+x.l}],dz:{l:x.l,...(x.ters?{ters:1}:{}),...(x.par?{n:x.n}:{})},done:false,c:o++})}
     const v={...meta('kdo'),v:KDO_V,ek:[...ek]};delete v.id;S.meta.set('kdo',{...v,id:'kdo'});await saveMeta('kdo',v);render()}catch(e){console.warn('kdoKur',e)}finally{setTimeout(()=>{kdoIs=false},60000)}}
 /*KDO-SON*/
 /*RESIM-BAS*/
