@@ -73,7 +73,7 @@ module.exports = {
   },
   'biçim: boşluğa tek tık paneli ve açık renk seçiciyi kapatır': async o => {
     await kur(o); for (const T of TUR) for (const renk of [0, 1]) {
-      await git(o, T[1], T[2]); await o.e('bicimAc([a[0]]);if(a[1]){document.querySelector(".bpan [data-bsek=cizgi]").click();document.querySelector(".bpan [data-bc=kb]").click()}', await anahtar(o, T), renk); await o.p.waitForTimeout(200);
+      await git(o, T[1], T[2]); await o.e('bicimAc([a[0]]);if(a[1]){document.querySelector(".bpan [data-bsek=cizgi]").click();document.querySelector(".bpan [data-brk=kb]").click()}', await anahtar(o, T), renk); await o.p.waitForTimeout(200);
       const N = await o.e('for(let y=innerHeight-30;y>70;y-=12)for(let x=6;x<innerWidth-30;x+=30){const t=document.elementFromPoint(x,y);if(t&&bosMu(t))return [x,y]}'); iste(N, T[0] + ': boş yer yok'); await o.p.mouse.click(...N); await o.p.waitForTimeout(150); iste(!await o.p.$('.bpan,.rks2'), T[0] + ': kapanmadı' + (renk ? ' (renk seçici açık)' : ''));
     }
   },

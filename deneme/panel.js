@@ -24,5 +24,25 @@ module.exports = {
       await git(o, sec); await o.e('secBasDuz()'); await p.locator(Q).nth(1).click({ modifiers: ['Control'] }); await p.waitForTimeout(250); h = await H(); iste(h.length === 1 && h[0].startsWith(n), sec + ': Ctrl+tık paneli değiştirmedi ' + h)
     }
     await git(o, 'not'); await bosDuz(o); await o.e('V.cat="c-not0";render()'); await p.waitForTimeout(250); iste((await H()).join() === 'c:c-not0-0,c:c-not0-1', 'alt klasöre girince eski hedefte kaldı ' + await H())
+  },
+  'panel: renk kutusuna gerçek tıkla seçilen çerçeve, dolgu ve yazı rengi her tür klasörde görünür': async o => {
+    await kur(o); const { p } = o; for (const sec of ['dil', 'not', 'gitgel', 'hafiz', 'home']) {
+      if (sec === 'home') { await o.e('bicimKapa();V.asec=new Set;V.xsec=new Set;S.meta.set("gorunum",{...gorM(),par:{}});go("home")'); await p.waitForSelector('.kapak .tile[data-tk]'); await o.otur() } else await git(o, sec);
+      await o.e('bicimAc(panHedef())'); const H = await o.e('return V.bHedef'); iste(H.length > 1, sec + ': hedef tek');
+      for (const [sek, key] of [['cizgi', 'kb'], ['dolgu', 'kk'], ['yazi', 'yr']]) {
+        await p.click(`.bpan [data-bsek=${sek}]`); await p.locator(`.bpan [data-bsay=${sek}] [data-brk=${key}]`).click({ timeout: 4000 }); const g = p.locator('.rks2 .rgrp[data-rg=hazir]'); if (!await g.evaluate(e => e.open)) await g.locator('summary').click(); await p.locator('.rks2 .rhaz [data-rk]').nth(70).click({ timeout: 4000 }); await p.waitForTimeout(200); await p.click('.rks2 [data-rkok]');
+        const D = await o.e('return a[0].map(k=>(gorM().par[k]||{})[a[1]]||"")', H, key), P = await o.e('return JSON.stringify(gorM().par)'); iste(D.every(x => /^#/.test(x) && x === D[0]) && !P.includes('undefined'), `${sec} ${key}: ` + P.slice(0, 300))
+      }
+    }
+  },
+  'panel: köşeli ve yuvarlak şekilde klasör yazısı şeklin içinde kalır, boy değişince de': async o => {
+    await kur(o); const { p } = o; for (const sec of ['home', 'dil', 'hafiz', 'not', 'film']) for (const sk of ['besgen', 'altigen', 'sekizgen', 'daire', 'oval']) {
+      await o.e('bicimKapa();V.asec=new Set;V.xsec=new Set;S.meta.set("gorunum",{...gorM(),par:{}});V.cat=null;V.dk="";V.surah=null;go(a[0])', sec); await p.waitForSelector(sec === 'home' ? '.kapak .tile[data-tk]' : Q); await p.waitForTimeout(150);
+      await o.e('await parYaz((a[0]==="home"?turHepsi("t:x"):panHedef()).slice(0,12),{sk:a[1],kb:"#1155cc",kw:4})', sec, sk); await p.waitForTimeout(350);
+      const olc = () => p.evaluate(sk => { const P = { besgen: [[50, 0], [100, 36], [81, 100], [19, 100], [0, 36]], altigen: [[25, 0], [75, 0], [100, 50], [75, 100], [25, 100], [0, 50]], sekizgen: [[30, 0], [70, 0], [100, 30], [100, 70], [70, 100], [30, 100], [0, 70], [0, 30]] }[sk], D = []; let n = 0;
+        for (const e of document.querySelectorAll('#main [data-ssk]')) { n++; const R = e.getBoundingClientRect(), ic = (x, y) => { if (P) { const u = (x - R.left) / R.width * 100, v = (y - R.top) / R.height * 100; return P.every(([a, b], i) => { const [c, d] = P[(i + 1) % P.length]; return (c - a) * (v - b) - (d - b) * (u - a) >= -60 }) } const rx = sk === 'daire' ? Math.min(R.width, R.height) / 2 : R.width / 2, ry = sk === 'daire' ? rx : R.height / 2; return ((x - R.left - R.width / 2) / rx) ** 2 + ((y - R.top - R.height / 2) / ry) ** 2 <= 1.04 };
+          const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const r = document.createRange(); if (!w.currentNode.data.trim()) continue; r.selectNodeContents(w.currentNode); for (const q of r.getClientRects()) if (q.width > 1 && ![[q.left, q.top + q.height * .2], [q.right, q.top + q.height * .2], [q.left, q.bottom - q.height * .2], [q.right, q.bottom - q.height * .2]].every(c => ic(...c))) { D.push(w.currentNode.data.trim()); break } } } return { n, D } }, sk);
+      const T = await olc(), g0 = p.viewportSize(); await p.setViewportSize({ width: 1000, height: 640 }); await p.waitForTimeout(350); const K = await olc(); await p.setViewportSize(g0); for (const [ad, t] of [['', T], [' dar', K]]) iste(t.n > 1 && !t.D.length, `${sec} ${sk}${ad}: ` + JSON.stringify(t).slice(0, 300))
+    }
   }
 };
