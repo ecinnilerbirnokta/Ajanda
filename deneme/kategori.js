@@ -64,6 +64,16 @@ module.exports = {
     await o.bekle(() => o.e("return S.cats.get('k0').parent==='k85'"), 'içine girmedi'); await p.waitForTimeout(300);
     iste((await o.liste('Konu 00')).join() === 'a.pdf' && !(await o.liste('Konu 85')).length, 'diskteki klasör taşındı'); iste(await o.e("return S.items.get('b0').f.yer==='Konu 00/a.pdf'&&meta('klyol').y['Konu 00']==='k0'"), 'dosya yolu bozuldu');
   },
+  async 'kategori: ad değişince diskteki klasöre dokunulmaz, eski klasöre konan kitap yerini bulur'(o) {
+    const cats = { a: { s: 'kutuphane', name: 'Aruz', parent: null, o: 1, _u: 1 }, b: { s: 'kutuphane', name: 'Belagat', parent: null, o: 2, _u: 1 } }, items = { k1: { s: 'kutuphane', t: 'Kitap', cat: 'a', f: { yer: 'Aruz/k1.pdf' }, c: 1, u: 1, _u: 1 } };
+    await o.koy(dosyalar({ items, cats }, { 'Aruz/k1.pdf': 'x', 'Aruz/Fars/k2.pdf': 'x' })); await o.ac(); await o.otur(); const { p } = o, es = ek => o.e("const f=y=>({name:y.split('/').pop(),webkitRelativePath:'kok/'+y,size:9});await syncRecs(items('kutuphane').map(i=>f(i.f.yer)).concat(a[0].map(f)),new Set(),true)", ek), nere = t => o.e("return items('kutuphane').find(i=>i.t===a[0])?.cat", t);
+    await o.e("dskOK=true;await klYaz({id:'c',s:'kutuphane',name:'Fars',parent:'a',o:3});go('kutuphane',{cat:null})"); await o.otur();
+    // önce üstün, sonra içindekinin adı pencereden değişir
+    for (const [id, eski, yeni] of [['a', 'Aruz', 'Vezin'], ['c', 'Fars', 'Fars Vezni']]) { await o.e("ktDuzDlg('kutuphane')"); const g = p.locator(`.ktr[data-kth="${id}"] input`).first(); await g.fill(yeni); await g.press('Enter'); await o.bekle(() => o.e('return S.cats.get(a[0]).name===a[1]', id, yeni), eski + ' adı değişmedi'); await p.waitForTimeout(400); await o.e('closeOv()') }
+    iste((await o.liste('Aruz')).join() === 'Fars,k1.pdf' && !(await o.liste('Vezin')).length, 'diskteki klasör taşındı'); iste(await o.e("return S.items.get('k1').f.yer==='Aruz/k1.pdf'"), 'dosya yolu bozuldu');
+    await o.e("await klTasi('c','b')"); const n = await o.e("return cats('kutuphane').length"); await es(['Aruz/y1.pdf', 'Aruz/Fars/y2.pdf']); await o.bekle(async () => await nere('y1') && await nere('y2'), 'yeni kitap girmedi');
+    iste(await nere('y1') === 'a' && await nere('y2') === 'c' && await o.e("return cats('kutuphane').length") === n, 'yeni kitap yanlış yerde yahut eski klasör yeniden açıldı');
+  },
   async 'kategori: iç içe koyma her bölümde'(o) {
     await o.koy(dosyalar({ items: {}, cats: {} })); await o.ac(); await o.otur(); const { p } = o, B = await o.e("return Object.keys(SM).filter(s=>ktDuzVar(s)&&!SM[s].hidden)"), kotu = [];
     for (const s of B) {
