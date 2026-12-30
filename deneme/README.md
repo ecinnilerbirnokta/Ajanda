@@ -26,6 +26,7 @@ Elle: `cd deneme && npm install && npx playwright install chromium && node calis
 - `ingokuma.js`: İngilizce okuma (İngilizce klasörünün içinde), dil klasörü, defter ve metni sürükleyip başka klasöre taşıma: haber ve yapıştırılan metin aynı düzende, kitap ve şiir sekmesi yok; tıklanan kelime, seçilen ibare ve cümle, tek kelime defteri, seviye; İlk adım ve YDS klasörleri, uygulamayla gelen YDS defterleri (`lib/yds-en.json`), YDS metninde işaretli kelime ve kalıplar (sitelerin taklit cevaplarıyla)
 - `farsca.js`: Farsça YDS: hoca notları ve sorular (cevap, açıklama, yanlışlarım), klasörün içindeki okuma metinleri, çekimli kelimenin aslını bulma, klasik kitap ve şiirin olmaması, seviye (sitelerin taklit cevaplarıyla)
 - `hizala.js`: Hizala komutu: her bölümde dağınık kutular aynı boya ve düzgün satırlara gelir, sıra korunur, bir adımda geri alınır; sağ tık, panel, kısayol
+- `panel.js`: düzenleme paneli hangi parçayı düzenliyor: toplu seçim, seçimsiz açma, panel açıkken seçim ve sayfa değişmesi, başlık şeridi
 - `masaustu.js`: Windows programının şifre penceresi ve güncellemesi (taklit güncelleyiciyle); Electron ister, kendiliğinden koşmaz, nasıl koşulacağı dosyanın başında
 
 Yeni bölüm yahut klasör çeşidi eklenince `bolum.js` onu listeden kendiliğinden bulur.
