@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-231">
+<meta name="ktp-surum" content="ktp-232">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -1833,12 +1833,14 @@ function logoOge(k,b,x,y){const v=logoVar(b),L=['-',[v?'Logoyu değiştir':'Logo
   if(svTemiz(b.sv)){L.push(['Logo rengi',()=>logoRenk(k,b,x,y,'lr')],[b.ld?'Dolgu rengini değiştir':'Logonun içini doldur',()=>logoRenk(k,b,x,y,'ld')]);if(b.ld)L.push(['Dolguyu kaldır',()=>kimKaydet(k,{ld:''})]);if(b.lr)L.push(['Logo rengini yazı rengine döndür',()=>kimKaydet(k,{lr:''})])}
   if(b.lp)L.push(['Logoyu ilk yerine koy',()=>kimKaydet(k,{lp:null})]);if(v)L.push(['Logoyu kaldır (klasör kalır)',()=>logoKaldir(k)]);L.push('-');return L}
 /* bölümün kendisi: başlık paneli; arka plan, logo ve yerleşim oradan. Başlığı olmayan bölümde görünüm penceresi */
-function secDuz(){const k=document.querySelector('#main h2[data-kimh]')?.dataset.bk;if(k)bicimAc([k]);else gorDlg('sec')}
+function secBasDuz(){const k=document.querySelector('#main h2[data-kimh]')?.dataset.bk;if(k)bicimAc([k]);else gorDlg('sec')}
+/* boş yere sağ tık > Düzenle: seçilenler, seçim yoksa sayfanın klasörleri (panHedef); başlık şeridi yalnız kendi menüsünden yahut paneldeki "Düzenlenen" listesinden */
+function secDuz(){const L=panHedef();if(L.length)bicimAc(L);else secBasDuz()}
 function kimMenu(k,x,y,ek){const b=kimBilgi(k);if(!b)return;const git=o=>o!=='-'&&o[0]!=='-';ek=(ek||[]);
   if(k==='go:site')ek=[['Sitelerde ara',()=>siteAra('')],...ek];
   if(k.startsWith('ct:'))return klasorMenu(k.slice(3),x,y,ek.filter(git));
   const ana=V.sec&&V.sec!=='home',E=ek.filter(o=>git(o)&&!o.sil),Sl=ek.filter(o=>o!=='-'&&o.sil),L=[];if(!ana)L.push(['Aç',()=>document.querySelector(`.kapak .tile[data-tk="${CSS.escape(k)}"] > button.g`)?.click()]);
-  L.push(['Düzenle',()=>ana?secDuz():parDlg('t:'+k)],['Adını değiştir',()=>ask('Yeni ad',b.ad,v=>{v=(v||'').trim();if(v&&v!==b.ad)kimKaydet(k,{ad:v})},'Kaydet')]);if(b.ad0&&b.ad!==b.ad0)L.push(['Eski adına döndür ('+b.ad0+')',()=>kimKaydet(k,{ad:''})]);
+  L.push(['Düzenle',()=>ana?secBasDuz():parDlg('t:'+k)],['Adını değiştir',()=>ask('Yeni ad',b.ad,v=>{v=(v||'').trim();if(v&&v!==b.ad)kimKaydet(k,{ad:v})},'Kaydet')]);if(b.ad0&&b.ad!==b.ad0)L.push(['Eski adına döndür ('+b.ad0+')',()=>kimKaydet(k,{ad:''})]);
   L.push('-',...yapEk(null));if(ana&&V.cat&&S.cats.get(V.cat)&&k.startsWith('go:'))L.push(['Bağlantıyı kopyala',()=>bagKop('#kat='+encodeURIComponent(V.cat))]);else L.push(['Bağlantıyı kopyala',()=>bagKop(k.startsWith('kp:')?'#kat='+encodeURIComponent(k.slice(3)):'#'+k.slice(3))]);const ke=klEkle();if(ke)L.push(['Klasör ekle',ke]);if(E.length)L.push(['Diğer işler',()=>digerAc(x,y,E)]);sagMenu(x,y,[...L,...(Sl.length?['-',...Sl]:[])])}
 /* SAĞ TIK (kullanıcı 24 Aralık: "düzenle sil başka ne olabilir sağ tıkta", "klasör ekle olabilir artı kalkar"): her yerde aynı sıra: Aç, Düzenle, Adını değiştir / Kes, Kopyala, Yapıştır, Çoğalt, Taşı / Sabitle, Bağlantıyı kopyala, Klasör ekle, Diğer işler / Sil. Biçim seçenekleri yalnız Düzenle panelinde. */
 const digerAc=(x,y,L)=>setTimeout(()=>sagMenu(x,y,L),0);
@@ -3480,7 +3482,7 @@ document.addEventListener('click',e=>{const r=e.target.closest?.('#main [data-ri
 /* listede satırın boş yerine tıklamak da kaydı açar (yalnız ada basmak gerekmesin; kartlarda zaten böyle) */
 document.addEventListener('click',e=>{const r=e.target.closest?.('#main ul.l>li[data-rid]');if(!r||e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||V.sel.size||e.target.closest('button,a,input,select,textarea,label,summary,[contenteditable]')||String(getSelection()).trim())return;r.querySelector('button[data-open],button[data-note]')?.click()});
 document.addEventListener('contextmenu',e=>{const r=e.target.closest?.('#main [data-rid]');if(!r||e.target.closest('input:not([type=checkbox]),textarea,select')||String(getSelection()).trim())return;const id=r.dataset.rid,i=S.items.get(id);if(!i)return;e.preventDefault();satirMenu(id,e.clientX,e.clientY)},true);
-function siteDuz(id){const e=document.querySelector(`#main [data-kssite="${CSS.escape(id)}"], #main [data-rid="${CSS.escape(id)}"]`),k=e?.closest('[data-bk^="sb:"]')?.dataset.bk||(bEl('bs:site')?'bs:site':'');if(!k)return siteLogoAl(id);V.bSite={id,key:k};bicimAc([k])}
+function siteDuz(id){const e=document.querySelector(`#main [data-kssite="${CSS.escape(id)}"], #main [data-rid="${CSS.escape(id)}"]`),k=e?.closest('[data-bk^="sb:"]')?.dataset.bk||(bEl('bs:site')?'bs:site':'');if(!k)return siteLogoAl(id);V.bSite={id,key:k};const H=secHepsi();bicimAc(H.length>1&&H.includes(k)?[k,...H]:[k])}
 function siteLogoAl(id){resimAl('Sitenin logosu',f=>logoDuzen(f,async fl=>{try{const r=await assets.upload(fl);await siteLogoKoy(id,r.id)}catch(e){toast('Logo kaydedilemedi')}}))}
 async function siteLogoKoy(id,lg){const i=S.items.get(id);if(!i)return;const eski=i.f?.logo||'';const yap=async v=>{const x=S.items.get(id);if(!x)return;const f={...x.f};if(v)f.logo=v;else delete f.logo;await saveItem({...x,f});render()};await yap(lg);if(!GSUS)geriEkle(lg?'Logo':'Logoyu kaldırma',()=>yap(eski));toast(lg?'Logo kaydedildi':'Kendi logosu kaldırıldı, sitenin simgesi gelir')}
 function satirMenu(id,x,y){const i=S.items.get(id);if(!i)return;
@@ -5347,7 +5349,7 @@ function bicimCiz(){const W=document.querySelector('.bpan');if(!W)return;const L
   const arc=(a,ik,t,o='')=>`<button type="button" class="btg" ${a} title="${h(t)}" aria-label="${h(t)}" ${o}>${ik}</button>`;
   W.querySelector('.bpi').innerHTML=`<div class="barac">${arc('data-ba="geri"',BIK.geri,'Geri al (Ctrl+Z)')}${ay}${arc('data-ba="kop"',BIK.kop,'Biçimi kopyala')}${arc('data-ba="yap"',BIK.yap,'Kopyalanan biçimi yapıştır',V.bKopya?'':'disabled')}${arc('data-ba="boya"',BIK.boya,'Biçim boyacısı: bu biçimi alır, sonra tıkladığınız kutuya yahut klasöre uygular (Esc vazgeçer)').replace('class="btg"',`class="btg ${V.boyaci?'on':''}"`)}${ay}${arc('data-ba="hep"',BIK.hep,kl?'Hepsine uygula: bu biçimi bütün klasörlere verir':'Hepsine uygula: bu biçimi aynı türden bütün kutulara verir')}${arc('data-ba="sil"',BIK.sil,'Varsayılana dön: bu öğenin elle verilmiş bütün biçimini kaldırır')}${ay}${arc('data-bkkay="1"',BIK.kay,'Biçimi kaydet: bu biçimi adıyla saklar')}${arc('data-bkkl="1"',BIK.lis+'<small>▾</small>','Kayıtlı biçimler: sakladığınız biçimlerden birini uygular').replace('class="btg"','class="btg bgen"')}</div>
    <div class="bek"><button type="button" class="btg" data-ba="logo" ${panLogo(L[0])?'':'disabled'} title="${panLogo(L[0])?'Logo ekle, değiştir, resmi logo yap, rengi, kaldır':'Logo klasör ve kategorilere eklenir'}">Logo<small>▾</small></button><button type="button" class="btg" data-ba="fon2" title="Arka fonla eşitle (bütünleştir): zemin saydam olur, arka fon görünür">Bütünleştir<small>▾</small></button><button type="button" class="btg" data-ba="arka" title="Arka plan fotoğrafı: seç, yerleştir, büyüt, kırp, kaldır">Arka plan<small>▾</small></button><button type="button" class="btg" data-ba="yer" ${panYer(L[0]).length?'':'disabled'} title="Yerleşim: diz, sıkılaştır, ızgara, liste, aynı boy, ilk boy, tüm sayfa">Yerleşim<small>▾</small></button><button type="button" class="btg" data-ba="hiza" ${hzMi()?'':'disabled'} title="Hizala: bu sayfanın kutularını aynı boya getirir, satır ve sütunlara dizer, aralarını eşitler; en az iki kutu seçiliyse yalnız onları (Ctrl+Shift+H)">Hizala</button></div>
-   ${L.every(krMi)&&V.krSec?.length?krSecHtml(L):''}
+   ${panGrupHtml(L)}${L.every(krMi)&&V.krSec?.length?krSecHtml(L):''}
    ${bHepsi(L).length>L.length&&!L.every(krMi)?`<label class="balt" title="Verdiğiniz her biçim nereye uygulansın">Uygula: <select data-bkap="1" aria-label="Neye uygulansın"><option value="">${L.length>1?'Seçilenler ('+L.length+')':'Yalnız bu'}</option><option value="hep" ${V.bKap==='hep'?'selected':''}>Hepsi (${bHepsi(L).length})</option></select></label>`:''}
    ${altKlas(L).length?`<label class="balt" title="Açıkken verdiğiniz her biçim (şekil, renk, yazı) bu klasörün içindeki bütün alt klasörlere de uygulanır"><input type="checkbox" data-balt="1" ${altAcik()?'checked':''}>İçindeki ${altKlas(L).length} alt klasöre de uygula</label>`:''}
    <div class="bsek ${SK.map(x=>x[1]).join('').length>35?'dar':''}" role="tablist">${SK.map(([id,ad,,t])=>`<button type="button" role="tab" data-bsek="${id}" class="${id===ac?'on':''}" aria-selected="${id===ac}" tabindex="${id===ac?0:-1}" title="${h(t||ad)}">${ad}</button>`).join('')}</div>
@@ -5421,7 +5423,7 @@ function panArka(x,y,L){const sec=V.sec&&V.sec!=='home'?V.sec:'',m=gorM(),oz=(m.
 /* "Uygula: Hepsi": ekrandaki aynı türden bütün klasör ve kutular */
 const bHepsi=L=>{const tr=k=>bkTur(k)||bTur(k),T=tr(L[0]);return L.every(k=>tr(k)===T)&&T!==L[0]&&!L[0].startsWith('us:')?[...new Set([...L,...turHepsi(L[0])])].filter(k=>k&&!k.endsWith(':+')):L},bKapL=L=>V.bKap==='hep'?bHepsi(L):L;
 function bicimBagla(W,L0,C){const L=L0,LA=()=>{const H=bKapL(L0);return altAcik()?[...H,...altKlas(H)]:H},yaz=(p,kip,ad)=>parYaz(LA(),p,kip,ad).then(()=>{});
-  W.querySelector('[data-bkap]')?.addEventListener('change',e=>{V.bKap=e.target.value});
+  W.querySelector('[data-bkap]')?.addEventListener('change',e=>{V.bKap=e.target.value});W.querySelector('[data-bgrup]')?.addEventListener('change',e=>{const g=panGrup()[+e.target.value];if(g){V.krSec=[];bicimAc(g[1])}});
   W.querySelector('[data-balt]')?.addEventListener('change',e=>yzYaz('altkl',e.target.checked?1:0));
   const TB=[...W.querySelectorAll('[data-bsek]')],sek=(b,odak)=>{olistKapa();yzYaz('bicimsek',b.dataset.bsek);TB.forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1});W.querySelectorAll('[data-bsay]').forEach(x=>x.classList.toggle('on',x.dataset.bsay===b.dataset.bsek));W.querySelector('.bsay').scrollTop=0;if(odak)b.focus()};
   TB.forEach((b,i)=>{b.onclick=()=>sek(b);b.onkeydown=e=>{const y=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(y){e.preventDefault();e.stopPropagation();sek(TB[(i+y+TB.length)%TB.length],1)}}});
@@ -6024,7 +6026,7 @@ const bkTur=k=>(/^(dl|hz|hp|sb|ok|kk|ar|al|ei|eg|bs|yl):/.exec(k)||[])[1];
 {const _h=xsecHedef;xsecHedef=function(t){return t.closest?.('#main [data-bk]')||_h(t)}}
 {const _b=xsecBoya;xsecBoya=function(){_b();document.querySelectorAll('#main [data-bk]').forEach(t=>t.classList.toggle('xsecili',V.xsec.has(t.dataset.bk)))}}
 {const _t=turHepsi;turHepsi=function(k){const T=bkTur(k);if(T)return [...document.querySelectorAll(`#main [data-bk^="${T}:"]`)].map(e=>e.dataset.bk);return _t(k)}}
-addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.shiftKey||e.key.toLowerCase()!=='a'||e.target.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('#ovr .pane,#ovr form'))return;const B=[...document.querySelectorAll('#main [data-bk]')].filter(x=>!/^(ar|al|ei|eg|bs):/.test(x.dataset.bk));if(!B.length||V.sec==='home'||V.sec==='eylem')return;if(document.querySelector('#main [data-rid]')&&V.sec!=='site')return;
+addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.shiftKey||e.key.toLowerCase()!=='a'||e.target.closest?.('input,textarea,select,[contenteditable]')||document.querySelector('#ovr .pane,#ovr form'))return;const B=[...document.querySelectorAll('#main [data-bk]')].filter(x=>!/^(ar|al|ei|eg|bs|ok|kk|yl):/.test(x.dataset.bk));if(!B.length||V.sec==='home'||V.sec==='eylem')return;if(document.querySelector('#main [data-rid]')&&V.sec!=='site')return;
   e.preventDefault();e.stopImmediatePropagation();V.xsec=new Set(B.map(x=>x.dataset.bk));xsecBoya();toast(V.xsec.size+' öğe seçildi; sağ tık > Düzenle hepsini birden biçimlendirir')},true);
 /* sağ tık: Düzenle (seçiliyse seçilenler) */
 document.addEventListener('contextmenu',e=>{const b=e.target.closest?.('#main [data-bk]');if(!b||e.target.closest('input,textarea,a[href^="http"],.amb,[data-kssite],.sbh,.eyi,.eygh,.kyt,h2[data-kimh]'))return;e.preventDefault();e.stopPropagation();const k=b.dataset.bk,H=secHepsi(),L=H.length>1&&H.includes(k)?H:[k];
@@ -6420,7 +6422,7 @@ function yaziEk(c){const o=[],p=(a,b)=>o.push([a,b]);if(!c)return o;
 /* CANLI ÖNİZLEME: kullanıcı istedi: "seçimin üstüne gelip 2 3 saniye durunca uygulamasını göreyim, tıklayınca sabitlemiş olayım". Biçim paneli, tema penceresi, renk seçici ve açılır listelerin hepsinde tek yoldan: seçenek önizleme kipinde tıklanmış gibi çalışır, hiçbir şey kaydedilmez, fare çekilince eski haline döner. Gecikme localStorage ktp.onzms (Kapalı = -1). */
 const ONZ_SEC='.anpal [data-anv],.zpal [data-zv],.bpan [data-bb],.bpan [data-bt],.bpan [data-b9],.olist .oi[data-ov],#tmPan [data-tmh],#tmPan [data-tmv],.rsecW [data-rk],'+
   /* pencere, menü ve şeritlerdeki öteki seçenekler: anahtarı data- alanlarından kendiliğinden kurulur */'.bpan [data-bx],.bpan [data-ba=yap],#tmPan :is([data-tmk],[data-tmbol],[data-tmsifir]),.addlg :is([data-adsec],[data-adt],#adRx,#adIlk),.gorp :is([data-gp],[data-gd],[data-gx],[data-gkw],[data-gcx],[data-gicw],[data-gyt],[data-gpc],[data-gr]),#sagMenu [data-onzm],.wdst [data-wst],.sntm [data-ntm],[data-nsp] [data-ngc]',
-  /* biçim olmayan listeler (neye uygula, önizleme süresi) üstünde durunca değişmez */ONZ_YOK='[data-bkap],[data-onzms],[data-arsc]';
+  /* biçim olmayan listeler (neye uygula, önizleme süresi) üstünde durunca değişmez */ONZ_YOK='[data-bkap],[data-bgrup],[data-onzms],[data-arsc]';
 function onzMs(){const v=localStorage.getItem('ktp.onzms');return v==null?600:+v}
 function onzAnahtar(el){const d=el.dataset,e=x=>CSS.escape(String(x));
   if(d.anv!=null)return `.anpal [data-anv="${e(d.anv)}"]`;
@@ -10098,6 +10100,21 @@ function kaUygula(){const L=document.querySelectorAll(KASEC),w=kkLs(kpwK(),0);do
     const ek=!c?'':(d?`aspect-ratio:1!important;height:auto!important;flex:0 0 auto!important;`:'')+(im&&boy&&!d&&!kart.closest('.oks')?`aspect-ratio:auto!important;height:${boy}px!important;flex:0 0 auto!important;`:''),y=(e._kab+(bi||ek?';'+ek+bi:'')).replace(/^;/,'');if(y!==s0)y?e.setAttribute('style',y):e.removeAttribute('style');e._kay=y})}
 CIZSONRA.push(kaUygula);
 const kaAc=()=>bicimAc(['ka:'+V.sec]);
+/* PANELİN HEDEFİ (kullanıcı, 30 Aralık: "klasörlerin çerçevesini düzenleyemiyorum, sadece en üstteki uzun şerit düzenleniyor", "toplu düzenleme"): panGrup sayfadaki düzenlenebilir parçaları verir, klasörler önce, başlık şeridi en sonda; panSecili seçili kutular; panel açıkken seçim değişirse panel yeni seçime geçer */
+function panGrup(){const G=[],M=document.getElementById('main'),ekle=(ad,L)=>{L=[...new Set(L)];if(L.length)G.push([ad+(L.length>1?' ('+L.length+')':''),L])},bk=q=>[...M.querySelectorAll(`[data-bk^="${q}"]`)].map(e=>e.dataset.bk);if(!M||!V.sec||V.sec==='home')return G;
+  ekle('Klasörler',aklKeys().map(x=>'c:'+x));{const D=bk('dl:'),K=D.filter(k=>k.startsWith('dl:k-'));if(K.length&&K.length<D.length){ekle('Klasör ve defterler',D);ekle('Yalnız klasörler',K)}else ekle(K.length?'Klasörler':'Kutular',D)}
+  ekle('Sureler',bk('hz:'));ekle('Sayfalar',bk('hp:'));ekle('Site klasörleri',bk('sb:'));ekle('Listeler',[...M.querySelectorAll('.eyc .eyl[data-eyl]')].map(e=>'ey:'+e.dataset.eyl));
+  if(M.querySelector('.grid .card[data-rid]')&&krTum('k'))ekle('Kartların hepsi',[krTum('k')]);if([...document.querySelectorAll(LSAT)].some(e=>!e.dataset.bk)&&krTum('l'))ekle('Satırların hepsi',[krTum('l')]);
+  if(document.querySelector(KASEC))ekle(V.sec==='film'?'Afişler':'Kapaklar',['ka:'+V.sec]);for(const k of new Set(bk('ok:')))ekle(bAd([k]),[k]);ekle('Klasör yolu',bk('yl:'));const b=M.querySelector('h2[data-kimh]')?.dataset.bk;if(b)ekle('Başlık şeridi',[b]);return G}
+function panSecili(){const A=new Set(aklKeys()),a=[...V.asec].filter(x=>A.has(x));if(a.length)return a.map(x=>'c:'+x);const x=secHepsi().filter(k=>bEl(k));if(x.length)return x;
+  const c=s=>[...V.sel].filter(i=>document.querySelector(s.replace('[data-rid]',`[data-rid="${CSS.escape(i)}"]`))),k=c('#main .grid .card[data-rid]'),l=k.length?k:c(LSAT);V.krSec=l;return l.length?krHedef(l,k.length?'k':'l'):[]}
+function panHedef(){const s=panSecili();if(s.length)return s;V.krSec=[];return panGrup()[0]?.[1]||[]}
+const panGrupHtml=L=>{const G=panGrup(),s=[...L].sort().join('|'),n=G.findIndex(g=>[...g[1]].sort().join('|')===s);if(!G.length||/^us:/.test(L[0])||G.length===1&&n===0)return '';return `<label class="balt" title="Panel sayfanın hangi parçasını düzenlesin">Düzenlenen: <select data-bgrup="1" aria-label="Sayfanın hangi parçası düzenlensin">${n<0?`<option value="-1" selected>${h(L.length>1?'Seçilenler ('+L.length+')':bAd(L))}</option>`:''}${G.map((g,i)=>`<option value="${i}" ${i===n?'selected':''}>${h(g[0])}</option>`).join('')}</select></label>`};
+const panImza=()=>[V.asec,V.xsec,V.ksec,V.sel].map(x=>[...(x||[])].join()).join('|'),panYeri=()=>[V.sec,V.cat,V.dk,V.dn,V.surah].join('|');
+{const _b=bicimAc;bicimAc=window.bicimAc=function(L){_b(L);V.bImza=panImza();V.bYeri=panYeri()}}
+{let z=0;const bak=()=>{clearTimeout(z);z=setTimeout(()=>{if(!V.bHedef||!document.querySelector('.bpan'))return;const i=panImza();if(i===V.bImza)return;V.bImza=i;const L=panSecili();if(L.length&&L.join()!==V.bHedef.join())bicimAc(L)},60)};for(const t of ['pointerup','keyup'])addEventListener(t,bak,true)}
+/* panel açıkken başka klasöre girilince eski sayfanın kutularında kalmasın */
+CIZSONRA.push(()=>{if(!V.bHedef||!document.querySelector('.bpan')||V.bYeri===panYeri())return;V.bYeri=panYeri();if(/^us:/.test(V.bHedef[0])||V.bHedef.some(k=>bEl(k)))return;const L=V.sec&&V.sec!=='home'?panHedef():['klasor'];L.length?bicimAc(L):bicimKapa()});
 {const _e=bEl;bEl=function(k){return kaMi(k)?(k==='ka:'+V.sec?document.querySelector(KASEC):null):_e(k)}}
 {const _a=bAd;bAd=function(L){return kaMi(L[0])?(SM[V.sec]?.n||'')+(V.sec==='film'?': afişler':': kapaklar'):_a(L)}}
 {const _t=turHepsi;turHepsi=function(k){return kaMi(k)?[k]:_t(k)}}
