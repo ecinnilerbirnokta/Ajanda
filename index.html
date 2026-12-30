@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-250">
+<meta name="ktp-surum" content="ktp-251">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -105,7 +105,7 @@ main{max-width:1240px;margin:0 auto;padding:18px 16px 80px}
 .sp{flex:1}
 .mut{color:var(--mut)}.sm-t{font-size:14px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin:16px 0 24px}
-.tile{display:block;text-align:start;padding:14px;border-radius:12px;background:var(--soft);border:1px solid #b3261e;min-height:92px}
+.tile{display:block;text-align:start;padding:14px;border-radius:12px;background:var(--soft);border:1px solid color-mix(in srgb,var(--line) 78%,var(--acc));min-height:92px}
 .tile b{display:block;font-family:Literata,serif;font-size:19px;font-weight:650}
 .tile span{color:var(--mut);font-size:14px}
 .hc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:18px;margin-top:22px;align-items:start}
@@ -4907,7 +4907,7 @@ function sfSonuc(){const m=meta('sefine');OV.innerHTML=`<div class="ov"><div cla
 /* ---------- Sefine sayfası ---------- */
 const sfDeger=(x,k)=>k==='tr'?[sfTr(x)]:k==='dosya'?[sfDosya(x)].filter(Boolean):k==='ky'?[...new Set([x.ky,x.f?.kitap,x.f?.mekan].filter(Boolean))]:k==='nus'?[x.nus].filter(Boolean):x[k]||[];
 const sfMetin=x=>[x.t,x.bas,x.oku,x.ter,x.aci,x.nus,sfKunye(x),x.web?.u,...SFE.flatMap(([k])=>x[k]||[])].filter(Boolean).join(' ');
-function sfUyar(x,haric){const F=V.fv;for(const k of ['tr','dosya','kn','mk','ks','dn','dl','ky','nus']){if(k===haric||!F[k])continue;const w=etAnah(k,F[k]);if(!sfDeger(x,k).some(v=>etAnah(k,v)===w))return false}
+function sfUyar(x,haric){const F=V.fv;for(const k of ['tr','dosya','kn','mk','ks','dn','dl','ky','nus']){if(k===haric||!F[k])continue;if(k==='dl'&&F[k]==='__yok__'){if((x.dl||[]).length)return false;continue}const w=etAnah(k,F[k]);if(!sfDeger(x,k).some(v=>etAnah(k,v)===w))return false}
   if(F.acik&&(sfTr(x)!=='soru'||x.cvp))return false;if(F.yz&&(F.yz==='1')!==!!x.yz)return false;if(F.eski&&!F.eski.has(low(sfDuz(x.t))))return false;return true}
 const sfMc=new WeakMap(),sfAra=x=>{let t=sfMc.get(x);if(t===undefined)sfMc.set(x,t=araS(sfMetin(x)));return t};
 function sfSuz(haric){const ks=araKos(V.q);return items('iktibas').filter(x=>sfUyar(x,haric)&&ks(sfAra(x)))}
@@ -4915,23 +4915,29 @@ const SFSR={yeni:'Yeniden eskiye',eski:'Eskiden yeniye',kunye:'Künyeye göre'},
 function sfDiz(L){const s=sfSira(),z=(a,b)=>(b.c||0)-(a.c||0);if(s==='kunye'){const m=new Map(L.map(x=>[x,sfKunye({...x,loc:'',f:{...x.f,sayfa:''}})]));return L.sort((a,b)=>(!m.get(a)-!m.get(b))||tr(m.get(a),m.get(b))||(parseInt(a.f?.sayfa)||0)-(parseInt(b.f?.sayfa)||0)||z(a,b))}return L.sort(s==='eski'?(a,b)=>z(b,a):z)}
 function sfMukler(){const m=new Map();for(const x of items('iktibas')){const k=low(sfDuz(x.t));m.set(k,(m.get(k)||0)+1)}return new Set([...m].filter(([,n])=>n>1).map(([k])=>k))}
 /* Her listenin künye gibi bir adı vardır: "Tasavvuf · İktibas · PDF · 42 kayıt" */
-function sfAd(n){const F=V.fv,L=[F.kn,F.ks,F.mk,F.dn,F.dl,F.ky&&short(S.items.get(F.ky)?.t||''),F.nus,F.acik?'Açık sorular':F.tr&&SFT[F.tr],F.dosya,F.yz==='1'?'YZ':F.yz?'YZ olmayanlar':'',F.eski&&'Aynı metinler',V.q&&'“'+V.q+'”'].filter(Boolean);return (L.length?L.join(' · '):SM.iktibas.n)+(n==null?'':' · '+n+' kayıt')}
+function sfAd(n){const F=V.fv,L=[F.kn,F.ks,F.mk,F.dn,F.dl==='__yok__'?'Dil etiketsiz':F.dl,F.ky&&short(S.items.get(F.ky)?.t||''),F.nus,F.acik?'Açık sorular':F.tr&&SFT[F.tr],F.dosya,F.yz==='1'?'YZ':F.yz?'YZ olmayanlar':'',F.eski&&'Aynı metinler',V.q&&'“'+V.q+'”'].filter(Boolean);return (L.length?L.join(' · '):SM.iktibas.n)+(n==null?'':' · '+n+' kayıt')}
+const SFDL_R={'türkçe':'#a84a2a','osmanlıca':'#a57a22','farsça':'#1f7a5a','arapça':'#176b73','ingilizce':'#294d80','fransızca':'#6c4d9c','almanca':'#4a5a68','italyanca':'#5a732e','rusça':'#8f2d3b','latince':'#8a5a32','yunanca':'#22668d','ibranice':'#3f5194'};
+const sfDilRenk=d=>SFDL_R[low(d||'')]||'#6b5a42';
+const sfDilRz=(x)=>(x.dl||[]).map(d=>`<button type="button" class="badge sfdl" style="--dlc:${sfDilRenk(d)}" data-sf="dilsz|${h(d)}" title="Dile göre süz: ${h(d)}">${h(d)}</button>`).join('');
 const sfEtk=(x,k,cl='')=>(x[k]||[]).map(t=>`<button class="tag sfe ${cl}" data-sf="et|${k}|${h(t)}" title="Bu etiketi taşıyan kayıtlar">${h(t)}</button>`).join('');
-const sfRz=x=>`<span class="badge sft-${sfTr(x)}">${SFT[sfTr(x)]}</span>${x.yz?`<span class="badge gr" title="${x.yz.ok?'Yapay zeka yazdı, siz benimsediniz':'Yapay zeka yazdı, siz henüz benimsemediniz'}${x.yz.m?' ('+h(x.yz.m)+')':''}">YZ${x.yz.ok?' · benimsendi':''}</span>`:''}${sfTr(x)==='soru'&&x.cvp?'<span class="badge ok">Cevaplandı</span>':''}`;
+const sfRz=x=>`<span class="badge sft-${sfTr(x)}">${SFT[sfTr(x)]}</span>${sfDilRz(x)}${x.yz?`<span class="badge gr" title="${x.yz.ok?'Yapay zeka yazdı, siz benimsediniz':'Yapay zeka yazdı, siz henüz benimsemediniz'}${x.yz.m?' ('+h(x.yz.m)+')':''}">YZ${x.yz.ok?' · benimsendi':''}</span>`:''}${sfTr(x)==='soru'&&x.cvp?'<span class="badge ok">Cevaplandı</span>':''}`;
 function sfGit(x){const k=S.items.get(x.f?.kitap);if(x.yt)return `<button class="lnk" data-yt="https://youtu.be/${h(x.yt)}?t=${x.ys|0}">▶ ${h(x.loc)}</button>`;
   if(k&&canRead(k)&&!(x.ay?.t==='ann'&&x.ay.k!==k.id)&&(x.ay?.t==='ann'||parseInt(x.f?.sayfa)))return `<button class="lnk" data-bngo="${h(k.id+'|'+(parseInt(x.f?.sayfa)||0)+(x.loc&&x.ay?'|'+x.ay.a:''))}" title="Kitapta yerine git">Yerine git</button>`;
   return safeUrl(x.web?.u)?`<a href="${h(safeUrl(x.web.u))}" target="_blank" rel="noopener">Aç ↗</a>`:''}
 function sfSatir(x,o={}){const cn=items('iktibas').filter(y=>y.ust===x.id).length+(x.bag||[]).length,u=S.items.get(x.ust);const al=sfTr(x)==='iktibas';
   return `<li class="sfr" ${o.sec?`data-rid="${h(x.id)}"`:''}>${o.sec?`<input type="checkbox" data-sel="${h(x.id)}" ${V.sel.has(x.id)?'checked':''} aria-label="Seç">`:''}<div class="sfg"><button class="lnk sfm" data-open="${h(x.id)}" dir="auto">${x.bas?`<b>${h(x.bas)}</b><br>`:''}${al?'“':''}${h(mdDuz(x.t))}${al?'”':''}</button>
    <div class="sm-t mut sfk">${sfRz(x)}<span>${h(o.kisa?sfYer(x):sfKunye(x))}</span>${u&&!o.kisa?`<span>${SFT[sfTr(u)]}: <button class="lnk" data-open="${h(u.id)}">${h(short(u.t).slice(0,50))}</button></span>`:''}${cn?`<span>${cn} bağlı kayıt</span>`:''}${sfGit(x)}<button class="lnk" data-sf="kop|${h(x.id)}">Kopyala</button></div>
-   ${o.kisa?'':`<div class="sfet">${sfEtk(x,'kn')}${sfEtk(x,'mk','e2')}${sfEtk(x,'ks','e2')}${sfEtk(x,'dn','e2')}${sfEtk(x,'dl','e2')}</div>`}</div></li>`}
+   ${o.kisa?'':`<div class="sfet">${sfEtk(x,'kn')}${sfEtk(x,'mk','e2')}${sfEtk(x,'ks','e2')}${sfEtk(x,'dn','e2')}</div>`}</div></li>`}
 const sfDort=(ky,ust,L)=>(L||Object.keys(SFT)).map(k=>`<button class="sm sfd-${k}" data-sf="yeni|${k}|${h(ky||'')}|${h(ust||'')}">${SFT[k]} ekle</button>`).join('');
 function renderSefine(){M.classList.remove('kut');const L=sfDiz(sfSuz()),F=V.fv,say=k=>{const m=new Map();for(const x of sfSuz(k))for(const v of sfDeger(x,k)){const a=etAnah(k,v);const o=m.get(a)||{v,n:0};o.n++;m.set(a,o)}return [...m.values()].sort((a,b)=>tr(a.v,b.v))};
-  const T=new Map(say('tr').map(o=>[o.v,o.n])),sel=(k,l)=>{const ad=v=>k==='ky'?short(S.items.get(v)?.t||''):v,O=say(k).filter(o=>ad(o.v)).sort((a,b)=>tr(ad(a.v),ad(b.v)));return O.length||F[k]?`<select data-fv="${k}" aria-label="${l}"><option value="">${l}: hepsi</option>${O.map(o=>`<option value="${h(o.v)}" ${F[k]&&etAnah(k,F[k])===etAnah(k,o.v)?'selected':''}>${h(ad(o.v))} (${o.n})</option>`).join('')}</select>`:''};
+  const T=new Map(say('tr').map(o=>[o.v,o.n])),DL=say('dl'),dlYok=sfSuz('dl').filter(x=>!(x.dl||[]).length).length,tumDlYok=items('iktibas').filter(x=>!(x.dl||[]).length).length;
+  const sel=(k,l)=>{const ad=v=>k==='ky'?short(S.items.get(v)?.t||''):v,O=say(k).filter(o=>ad(o.v)).sort((a,b)=>tr(ad(a.v),ad(b.v)));return O.length||F[k]?`<select data-fv="${k}" aria-label="${l}"><option value="">${l}: hepsi</option>${O.map(o=>`<option value="${h(o.v)}" ${F[k]&&etAnah(k,F[k])===etAnah(k,o.v)?'selected':''}>${h(ad(o.v))} (${o.n})</option>`).join('')}</select>`:''};
   const mk=sfMukler(),mn=items('iktibas').filter(x=>mk.has(low(sfDuz(x.t)))).length;if(F.eski&&!mn)delete F.eski;const sz=V.q||Object.values(F).some(Boolean),lim=V.sfn||100;
+  const dlSerit=items('iktibas').length?`<div class="row sfdlbar"><span class="mut sm-t">Dil:</span><button type="button" class="chip sm ${!F.dl?'on':''}" data-sf="dilsz|">Tümü</button>${DL.map(o=>`<button type="button" class="chip sm sfdlc ${F.dl&&etAnah('dl',F.dl)===etAnah('dl',o.v)?'on':''}" style="--dlc:${sfDilRenk(o.v)}" data-sf="dilsz|${h(o.v)}"><i class="sfdld"></i>${h(o.v)} <span class="sm-t">${o.n}</span></button>`).join('')}${dlYok||F.dl==='__yok__'?`<button type="button" class="chip sm ${F.dl==='__yok__'?'on':''}" data-sf="dilsz|__yok__">Etiketsiz <span class="sm-t">${dlYok}</span></button>`:''}${tumDlYok?`<button type="button" class="sm" data-sf="diltani" title="Dil etiketi olmayan kayıtların dilini metinden otomatik belirle">✨ Eksik dilleri tanı (${tumDlYok})</button>`:''}</div>`:'';
   M.innerHTML=`${banner()}<div class="row"><button class="sm geri" data-sf="geri" data-geri="1" title="Bir önceki adıma dön" aria-label="Geri">‹</button><h2 data-kimh="go:iktibas"><button class="lnk h2l" data-sf="temiz" title="Bütün kayıtlar">${kimIk(SM.iktibas)}${h(SM.iktibas.n)}</button></h2><span class="sp"></span>${secCopBtn(SM.iktibas)}<button id="exp">Çıktı al${V.sel.size?' ('+V.sel.size+' seçili)':''}</button>${sfDort()}</div>
   ${!sfHazir()&&S.ok?`<div class="box sfts"><b>İktibaslarınız, kitaplardaki alıntı ve yorumlarınız, kayıtlardaki notlarınız burada toplanacak.</b><p class="sm-t" style="margin:4px 0 8px">Taşımadan önce yedek alınır, hiçbir kaydınız silinmez.</p><button class="p sm" data-sf="tasipen">Sayıları gör ve taşı</button></div>`:''}
   <div class="row sfsz"><input id="q" type="search" placeholder="Metin, künye, etiket ara" value="${h(V.q)}">${Object.entries(SFT).map(([k,l])=>`<button class="chip ${F.tr===k?'on':''}" data-sf="tr|${k}" aria-pressed="${F.tr===k}">${l} <span class="sm-t">${T.get(k)||0}</span></button>`).join('')}${items('iktibas').some(x=>sfTr(x)==='soru')?`<button class="chip ${F.acik?'on':''}" data-sf="acik" aria-pressed="${!!F.acik}">Açık sorular</button>`:''}${mn?`<button class="chip ${F.eski?'on':''}" data-sf="muk" aria-pressed="${!!F.eski}" title="Metni birbirinin aynı olan kayıtlar">Aynı metinler <span class="sm-t">${mn}</span></button>`:''}</div>
+  ${dlSerit}
   <div class="row sfsz">${sel('ky','Kaynak')}${sel('kn','Konu')}${sel('mk','Mekan')}${sel('ks','Kişi')}${sel('dn','Dönem')}${sel('dl','Dil')}${sel('dosya','Dosya türü')}${sel('nus','Nüsha')}${items('iktibas').some(x=>x.yz)||F.yz?`<select data-fv="yz" aria-label="Yapay zeka"><option value="">YZ: hepsi</option><option value="1" ${F.yz==='1'?'selected':''}>Yalnız YZ</option><option value="0" ${F.yz==='0'?'selected':''}>YZ olmayanlar</option></select>`:''}</div>
   <div class="row sfad"><h3>${h(sfAd(L.length))}</h3><span class="sp"></span><select id="sfSr" aria-label="Sırala">${Object.entries(SFSR).map(([k,l])=>`<option value="${k}" ${sfSira()===k?'selected':''}>${l}</option>`).join('')}</select></div>
   ${etSayfa(L)}${szgHtml('iktibas')}${lvBar(SM.iktibas,L)}
@@ -4969,19 +4975,21 @@ function sfForm(x,o={}){const yeni=!x;x=x?sfKlon(x):sfYeni({tr:o.tr||'iktibas',t
   <details ${uc?'open':''}><summary>Okunuş ve tercüme (Farsça, Osmanlıca, Arapça metinler için)</summary><div class="fg"><label>Okunuş<textarea id="sf_oku" rows="3">${h(x.oku||'')}</textarea></label><label>Tercüme<textarea id="sf_ter" rows="3">${h(x.ter||'')}</textarea></label></div></details>
   <div class="fg" style="margin-top:10px"><label class="w">Kaynak: kitap, film, video, müzik, mekan<input id="sf_ky" list="dl_sfk" autocomplete="off" value="${h(kay?sfAdi(kay):'')}" placeholder="Adını yazıp listeden seçin" ${ayna?'disabled':''}></label><datalist id="dl_sfk">${items().filter(i=>SFKYS.includes(i.s)).map(i=>`<option value="${h(sfAdi(i))}">${h(SM[i.s]?.n||'Etkinlik')}</option>`).join('')}</datalist>
    <label>Sayfa, dakika yahut bölüm<input id="sf_yer" value="${h(x.loc||x.f?.sayfa||'')}" ${ayna?'disabled':''}></label><label>Nüsha numarası<input id="sf_nus" value="${h(x.nus||'')}" placeholder="Kat. 1261"></label>
-   ${SFE.map(([k,l])=>`<div class="sfei"><label for="sfe_${k}">${l}</label><div class="sfch" data-e="${k}"></div><input id="sfe_${k}" data-sfe="${k}" list="dl_sf${k}" autocomplete="off" placeholder="${{kn:'felsefe, tasavvuf',mk:'Şiraz, Üsküdar',ks:'Hafız',dn:'14. yüzyıl, h. 792',dl:'Boş bırakırsanız metinden tanınır'}[k]}"><datalist id="dl_sf${k}">${[...sfHavuz(k).values()].sort(tr).map(t=>`<option value="${h(t)}">`).join('')}</datalist></div>`).join('')}</div>
+   ${SFE.map(([k,l])=>`<div class="sfei"><label for="sfe_${k}">${l}${k==='dl'?' <small class="mut" id="sfDlOto"></small>':''}</label><div class="sfch" data-e="${k}"></div>${k==='dl'?`<div class="sfdlhz">${SFDLA.map(d=>`<button type="button" class="chip sm sfdlc" style="--dlc:${sfDilRenk(d)}" data-sf="diltog|${h(d)}"><i class="sfdld"></i>${h(d)}</button>`).join('')}</div>`:''}<input id="sfe_${k}" data-sfe="${k}" list="dl_sf${k}" autocomplete="off" placeholder="${{kn:'felsefe, tasavvuf',mk:'Şiraz, Üsküdar',ks:'Hafız',dn:'14. yüzyıl, h. 792',dl:'Yukarıdan seçin ya da başka dil yazın (boşsa metinden tanınır)'}[k]}"><datalist id="dl_sf${k}">${[...sfHavuz(k).values()].sort(tr).map(t=>`<option value="${h(t)}">`).join('')}</datalist></div>`).join('')}</div>
   <details ${x.web?.u||x.kz?'open':''}><summary>Web sitesi yahut elle künye</summary><div class="fg"><label class="w">Adres<input id="sf_u" inputmode="url" value="${h(x.web?.u||'')}" placeholder="https://"></label><label>Sayfanın başlığı<input id="sf_uad" value="${h(x.web?.ad||'')}"></label><label>Baktığınız tarih<input type="date" id="sf_utar" value="${h(x.web?.tar||today())}"></label><label class="w">Künyeyi kendim yazacağım<input id="sf_kz" value="${h(x.kz||'')}" placeholder="Yazar, eser, yayınevi, yıl"></label></div></details>
   <p id="sfUy" class="sm-t" role="alert"></p><div class="row" style="margin-top:12px">${yeni?'':'<button type="button" class="g" data-sf="sil" style="color:var(--acc)">Sil</button>'}<span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button class="p" type="submit">Kaydet</button></div></form></div>`;
-  SFE.forEach(([k])=>sfCip(k));sfTurYaz();$('#sfF').addEventListener('change',e=>{if(e.target.name==='sftr')sfTurYaz();if(e.target.id==='sf_ky')sfKayDeg()});$('#sfF').onsubmit=e=>{e.preventDefault();sfKaydet()};
+  const sfDlHint=()=>{const el=$('#sfDlOto');if(!el)return;const [d]=dilTani($('#sf_t')?.value||'');el.textContent=d&&!SFF?.et?.dl?.length?`(tahmin: ${d})`:''};
+  SFE.forEach(([k])=>sfCip(k));sfTurYaz();sfDlHint();$('#sfF').addEventListener('change',e=>{if(e.target.name==='sftr')sfTurYaz();if(e.target.id==='sf_ky')sfKayDeg()});$('#sfF').onsubmit=e=>{e.preventDefault();sfKaydet()};
   $('#sfF').addEventListener('keydown',e=>{const k=e.target.dataset?.sfe;if(k&&(e.key==='Enter'||e.key===',')){if(!e.target.value.trim()){if(e.key==='Enter')e.preventDefault();return}e.preventDefault();sfEtEkle(k)}});
-  $('#sfF').addEventListener('input',e=>{const k=e.target.dataset?.sfe;if(k&&e.inputType!=='insertText'&&!e.inputType?.startsWith('delete')&&!e.inputType?.includes('Composition')&&sfHavuz(k).has(sfAnah(e.target.value)))sfEtEkle(k);if(e.target.id==='sf_t'){SFF.tamam=false;$('#sfUy').textContent=''}});
+  $('#sfF').addEventListener('input',e=>{const k=e.target.dataset?.sfe;if(k&&e.inputType!=='insertText'&&!e.inputType?.startsWith('delete')&&!e.inputType?.includes('Composition')&&sfHavuz(k).has(sfAnah(e.target.value)))sfEtEkle(k);if(e.target.id==='sf_t'){SFF.tamam=false;$('#sfUy').textContent='';sfDlHint()}});
   $('#sfF').addEventListener('focusout',e=>{const k=e.target.dataset?.sfe;if(k&&e.target.value.trim()&&!e.relatedTarget?.closest?.('button'))sfEtEkle(k)});$('#sf_t').focus()}
 const sfAdi=i=>i.t+(i.s==='kutuphane'&&i.f?.yazar?' · '+i.f.yazar:i.s==='gitgel'&&i.f?.ilce?' · '+i.f.ilce:'');
 const sfBulAd=v=>{v=low(v).trim();if(!v)return null;const L=items().filter(i=>SFKYS.includes(i.s));return L.find(i=>low(sfAdi(i)).trim()===v)||L.find(i=>low(i.t).trim()===v)||null};
 const sfSec=()=>{const v=$('#sf_ky').value.trim(),k=S.items.get(SFF.kid);return k&&v===sfAdi(k).trim()?k:sfBulAd(v)};
 const sfTurS=()=>$('#sfF input[name=sftr]:checked')?.value||'iktibas';
 function sfTurYaz(){$('#sfUy').textContent='';const t=sfTurS();$('#sfTl').textContent={iktibas:'Asıl metin',not:'Not',yorum:'Yorumunuz',soru:'Sorunuz'}[t];$('#sfIp').textContent={iktibas:'Bir kaynaktan aldığınız metin',not:'Bir bilgi yahut başka bir alıntı',yorum:'Sizin görüşünüz, bir iktibasa yahut esere bağlanır',soru:'Cevabını aradığınız mesele'}[t]}
-function sfCip(k){const b=$(`.sfch[data-e="${k}"]`);if(b)b.innerHTML=SFF.et[k].map((t,j)=>`<span class="tag">${h(t)} <button type="button" data-sf="etx|${k}|${j}" aria-label="${h(t)} etiketini çıkar">×</button></span>`).join('')}
+function sfCip(k){const b=$(`.sfch[data-e="${k}"]`);if(b)b.innerHTML=SFF.et[k].map((t,j)=>`<span class="tag${k==='dl'?' sfdl':''}"${k==='dl'?` style="--dlc:${sfDilRenk(t)}"`:''}>${h(t)} <button type="button" data-sf="etx|${k}|${j}" aria-label="${h(t)} etiketini çıkar">×</button></span>`).join('');
+  if(k==='dl'){const S1=new Set((SFF?.et?.dl||[]).map(t=>etAnah('dl',t)));document.querySelectorAll('#sfF [data-sf^="diltog|"]').forEach(el=>el.classList.toggle('on',S1.has(etAnah('dl',el.dataset.sf.slice(7)))));const el=$('#sfDlOto');if(el&&SFF?.et?.dl?.length)el.textContent=''}}
 function sfEtEkle(k){const el=$('#sfe_'+k);SFF.et[k]=sfTekle([...SFF.et[k],...el.value.split(',')],k);el.value='';sfCip(k)}
 /* Kaynak değişince eski kaynağın kendiliğinden gelen etiketleri gider, yenisininki gelir; elle eklenenler kalır */
 function sfKayDeg(){const i=sfSec(),y=sfKaynakEt(i?.id),es=SFF.ot;for(const k of ['kn','mk','ks']){const g=new Set((es[k]||[]).map(sfAnah));SFF.et[k]=sfTekle([...SFF.et[k].filter(t=>!g.has(sfAnah(t))),...y[k]],k);sfCip(k)}SFF.ot=y}
@@ -5006,6 +5014,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest?.('[data-sf
   if(k==='acik'){V.fv.acik=!V.fv.acik;delete V.fv.tr;return render()}
   if(k==='muk'){if(V.fv.eski)delete V.fv.eski;else V.fv.eski=sfMukler();return render()}
   if(k==='et'){closeOv();return go('iktibas',{fv:{[a]:c}})}
+  if(k==='dilsz'){closeOv();const v=a||'';if(!v||V.fv.dl&&etAnah('dl',V.fv.dl)===etAnah('dl',v))delete V.fv.dl;else V.fv.dl=v;return V.sec==='iktibas'?render():go('iktibas',{fv:{dl:v}})}
+  if(k==='diltog'){if(!SFF)return;const ak=etAnah('dl',a),ix=SFF.et.dl.findIndex(t=>etAnah('dl',t)===ak);if(ix>=0)SFF.et.dl.splice(ix,1);else SFF.et.dl=sfTekle([...SFF.et.dl,a],'dl');return sfCip('dl')}
+  if(k==='diltani'){const esk=[],deg=[];for(const x of items('iktibas')){if((x.dl||[]).length)continue;const dl=sfDilOto(x);if(dl.length){esk.push(sfKlon(x));deg.push({...sfKlon(x),dl})}}if(!deg.length)return toast('Otomatik tanınabilen yeni dil bulunamadı');GSUS++;try{for(const x of deg)await saveItem(x)}finally{GSUS--}geriEkle('Toplu dil tanıma',async()=>{GSUS++;try{for(const x of esk)await saveItem(x)}finally{GSUS--}render()});render();return toastG(`${deg.length} kaydın dili otomatik tanındı`)}
   if(k==='temiz'){V.fv={};V.q='';V.sel=new Set();return render()}
   if(k==='geri'){if(V.q||Object.values(V.fv).some(Boolean)){V.fv={};V.q='';return render()}return go('home')}
   if(k==='daha'){V.sfn=(V.sfn||100)+200;return render()}
@@ -5426,7 +5437,7 @@ function bGeoBtn(L){const c=L.length,b=(k,t,ad='',kap)=>`<button type="button" c
 const cipMi=k=>k.startsWith('c:')&&!!bEl(k)?.matches('.chip');
 /* kategoriler her bölümde yuvarlak gösterilebilir (kullanıcı, 27 Aralık: "film kategorilerinin kutusu da düzenlenebilmeli yuvarlak vs bazı alternatifleri olmalı"); Kütüphane ve Gitgel'de baştan öyledir, ötekilerde yuv:1 seçilince */
 /* Müzik de baştan yuvarlaktır (kullanıcı, 28 Aralık: "görünümü düzenle genel temaya uydur"); küçük düğme seçeneği onda durur */
-const YUVK=['kutuphane','gitgel'],yuvMu=(k,d)=>YUVK.includes(k)||['muzik','resim','video'].includes(k)&&!d.kut&&!d.ks?d.yuv!==0:d.yuv===1,kyMi=k=>{if(!k.startsWith('c:'))return false;const e=bEl(k);return e?e.matches('.kyt'):yuvMu(V.sec,aklD())};
+const YUVK=['kutuphane','gitgel'],yuvMu=(k,d)=>YUVK.includes(k)||(!d.kut&&!d.ks)?d.yuv!==0:d.yuv===1,kyMi=k=>{if(!k.startsWith('c:'))return false;const e=bEl(k);return e?e.matches('.kyt'):yuvMu(V.sec,aklD())};
 /* klasör gibi kutular: adı ve altında sayısı yahut çubuğu olanlar. Liste ve şerit başlıkları (Eylem, Devam, sütun) hep üstte durduğundan onlarda yalnız sola, ortaya, sağa seçilir */
 const klasorMu=k=>/^(t|c|dl|hz|hp|sb|kr|ki):/.test(k)||k==='klasor';
 const altAcik=()=>yzKay('altkl')!==0;
@@ -6385,11 +6396,25 @@ async function kyKapakSec(id){const cat=S.cats.get(id);if(!cat)return;const alt=
     try{let im=i.img?.[0];if(!im){const bl=await (await fetch(COV.get(i.id))).blob();const r=await assets.upload(new File([bl],'kapak.'+(bl.type.includes('png')?'png':'jpg'),{type:bl.type||'image/jpeg'}));im=r.id}await kimKaydet('ct:'+id,{...LOGOSUZ,im});render();toast('"'+i.t+'" kapağı amblem oldu')}catch(x){toast('Kapak kaydedilemedi')}});
   addEventListener('keydown',function k(e){if(e.key==='Escape'){W.remove();removeEventListener('keydown',k,true)}},true)}
 /* TEMA SİSTEMİ (kullanıcı 22:20: "tiklerin renkleri bile başka başka, sayfa kaydırma aracının bile bir iki renk versiyonu olmalı, tüm uygulamaya bir sistemle yerleşsin, başka programlardan örnek al"; 22:21: "özel tasarla da her şey seçilebilsin, düzenleri kaydedip sonra tekrar kullanabilelim"): Windows/macOS vurgu rengi ve VS Code temaları gibi tek belirteç takımı (CSS değişkenleri). Tik, radyo, ilerleme çubuğu, seçim, odak halkası, kaydırma çubuğu hep buradan. meta 'tema' {a: etkin, k: [kayıtlı], b: {bölüm: vurgu}}. ⚙ > "Tema". */
-const TEMA0={acc:'#7a5a33',acc2:'#3f6f8f',sbr:'',sbz:'',sbk:'ince',sec:'',tik:'normal',odak:1};
-const TEMAH=[['Mürekkep',{acc:'#7a5a33',acc2:'#3f6f8f'}],['Zümrüt',{acc:'#2f7d5b',acc2:'#7a5a33'}],['Lacivert',{acc:'#2b4c7e',acc2:'#a0522d'}],['Bordo',{acc:'#8a2f3a',acc2:'#3f6f8f'}],['Hardal',{acc:'#a87a12',acc2:'#4a5d23'}],['Lavanta',{acc:'#6c5ca8',acc2:'#a85c7a'}],['Turkuaz',{acc:'#1f8a8a',acc2:'#b0602a'}],['Kömür',{acc:'#3a3a3a',acc2:'#7a7a7a',sbk:'uzerinde'}]];
+const TEMA0={acc:'#b88c3a',acc2:'#2f5d6b',band:'#171a22',bg:'#f2ede4',card:'#fbf8f2',soft:'#e7dfd1',line:'#d6cab5',ink:'#181a1f',mut:'#5d5a52',dark:0,sbr:'',sbz:'',sbk:'ince',sec:'',tik:'normal',odak:1};
+const TEMAH=[
+  ['Obsidyen & Altın',{acc:'#b88c3a',acc2:'#2f5d6b',band:'#171a22',bg:'#f2ede4',card:'#fbf8f2',soft:'#e7dfd1',line:'#d6cab5',ink:'#181a1f',mut:'#5d5a52',dark:0}],
+  ['Gece Obsidyen',{acc:'#d4a84f',acc2:'#5fa8b8',band:'#0c0f15',bg:'#131720',card:'#1b202c',soft:'#222836',line:'#2d3446',ink:'#ece6d8',mut:'#9da3b0',dark:1}],
+  ['Lacivert & Bakır',{acc:'#2b4c7e',acc2:'#b56235',band:'#1b2a44',bg:'#f1eee8',card:'#faf8f4',soft:'#e4dfd6',line:'#cfc8ba',ink:'#191d26',mut:'#596070',dark:0}],
+  ['Zümrüt Kütüphane',{acc:'#246b52',acc2:'#a67c37',band:'#18362c',bg:'#eff0ea',card:'#f9faf6',soft:'#e1e4db',line:'#c8cec0',ink:'#18201b',mut:'#526058',dark:0}],
+  ['Parşömen',{acc:'#7a5a33',acc2:'#3f6f8f',band:'#3e3626',bg:'#ece1cf',card:'#f8f2e7',soft:'#e4d7c2',line:'#d5c6ab',ink:'#1a1d14',mut:'#5e6352',dark:0}],
+  ['Bordo Cilt',{acc:'#8a2f3a',acc2:'#3f6f8f',band:'#441a21',bg:'#f2ebe6',card:'#fcf8f5',soft:'#e6dad3',line:'#d3c2b8',ink:'#211618',mut:'#685458',dark:0}],
+  ['Lavanta',{acc:'#6755a3',acc2:'#a85c7a',band:'#2c2445',bg:'#f1eff5',card:'#faf9fc',soft:'#e5e1ee',line:'#cfc9dc',ink:'#1d1a26',mut:'#605a70',dark:0}],
+  ['Turkuaz',{acc:'#1a7c7c',acc2:'#b5652a',band:'#14383b',bg:'#eef2f1',card:'#f8fbfa',soft:'#dee7e5',line:'#c4d3d0',ink:'#142021',mut:'#4e6365',dark:0}],
+  ['Kömür Minimal',{acc:'#3b3f47',acc2:'#8c6d3f',band:'#1f2126',bg:'#f1f1ef',card:'#fafafa',soft:'#e5e5e2',line:'#d2d2ce',ink:'#1a1b1e',mut:'#5c5e64',dark:0,sbk:'uzerinde'}]
+];
 const temaM=()=>meta('tema')||{};const temaA=()=>({...TEMA0,...(temaM().a||{})});
-function temaUygula(){const t=temaA(),b=(temaM().b||{})[V.sec||''],acc=b||t.acc,R=document.documentElement.style;
+function temaUygula(){const t=temaA(),b=(temaM().b||{})[V.sec||''],acc=b||t.acc,R=document.documentElement.style,gm=(typeof gorM==='function'?gorM():{})||{};
   R.setProperty('--acc',acc);R.setProperty('--acc2',t.acc2||acc);R.setProperty('--tm-sec',t.sec||hexA(acc,.28));R.setProperty('--tm-sbr',t.sbr||hexA(acc,.55));R.setProperty('--tm-sbz',t.sbz||'transparent');R.setProperty('--tm-tik',{kucuk:'13px',normal:'16px',buyuk:'20px'}[t.tik]||'16px');
+  if(!gm.band){if(t.band)R.setProperty('--band',t.band);else R.removeProperty('--band')}
+  if(!gm.kc){if(t.bg)R.setProperty('--bg',t.bg);else R.removeProperty('--bg')}
+  for(const k of ['card','soft','line','ink','mut']){if(t[k])R.setProperty('--'+k,t[k]);else R.removeProperty('--'+k)}
+  document.documentElement.dataset.theme=t.dark?'dark':'light';
   const c=document.documentElement.classList;for(const k of ['ince','normal','gizli','uzerinde'])c.toggle('sb-'+k,t.sbk===k);c.toggle('tm-odak',!!t.odak);c.toggle('tm-tikb',t.tik&&t.tik!=='normal')}
 async function temaYaz(p,ad){const m={...temaM()},eski=JSON.parse(JSON.stringify(m));Object.assign(m,p);S.meta.set('tema',m);temaUygula();temaPanTazele();try{geriEkle(ad||'Tema',async()=>{S.meta.set('tema',eski);temaUygula();temaPanTazele();await sessizMeta('tema',eski)})}catch{}clearTimeout(temaYaz.t);temaYaz.t=setTimeout(()=>sessizMeta('tema',temaM()),300)}
 const temaA2=p=>temaYaz({a:{...temaA(),...p}},'Tema');
@@ -6399,7 +6424,7 @@ function temaPan(){document.getElementById('tmPan')?.remove();const W=document.c
     if(d.tmx)return W.remove();
     if(d.tmh!=null){const [ad,p]=TEMAH[+d.tmh];return temaYaz({a:{...TEMA0,...p}},'Tema: '+ad)}
     if(d.tmk!=null){const k=temaM().k||[];return temaYaz({a:{...TEMA0,...k[+d.tmk].t}},'Tema: '+k[+d.tmk].ad)}
-    if(d.tmr){const t=temaA(),f=d.tmr;let son=null;return renkSec(b,t[f]||(f==='sbr'?t.acc:f==='sec'?t.acc:'#ffffff'),x=>{if(!V.onzMod)son=x;document.documentElement.style.setProperty(f==='acc'?'--acc':f==='acc2'?'--acc2':'--tm-'+f,x)},()=>{if(son)temaA2({[f]:son});else temaUygula()})}
+    if(d.tmr){const t=temaA(),f=d.tmr;let son=null;const cssV={acc:'--acc',acc2:'--acc2',band:'--band',bg:'--bg',card:'--card'}[f]||('--tm-'+f);return renkSec(b,t[f]||(f==='sbr'?t.acc:f==='sec'?t.acc:'#ffffff'),x=>{if(!V.onzMod)son=x;document.documentElement.style.setProperty(cssV,x)},()=>{if(son)temaA2({[f]:son});else temaUygula()})}
     if(d.tmv){const [f,v]=d.tmv.split('=');return temaA2({[f]:v==='1'?1:v==='0'?0:v})}
     if(d.tmkay)return ask('Bu temanın adı','Temam',ad=>{ad=(ad||'').trim();if(!ad)return;const k=(temaM().k||[]).filter(x=>x.ad!==ad);temaYaz({k:[...k,{ad,t:temaA()}]},'Tema kaydı');toast('"'+ad+'" kaydedildi; listede hazırların yanında durur')});
     if(d.tmsifir)return temaYaz({a:{...TEMA0},b:{}},'Tema varsayılan');
@@ -6409,12 +6434,12 @@ function temaPan(){document.getElementById('tmPan')?.remove();const W=document.c
     sagMenu(e.clientX,e.clientY,[['Uygula',()=>b.click()],['Adını değiştir',()=>ask('Temanın adı',k[i].ad,ad=>{ad=(ad||'').trim();if(!ad)return;k[i]={...k[i],ad};temaYaz({k},'Tema adı')})],['Şu anki ayarlarla güncelle',()=>{k[i]={...k[i],t:temaA()};temaYaz({k},'Tema güncelleme')}],'-',['Sil',()=>{k.splice(i,1);temaYaz({k},'Tema silme')}]])},true);
   {let x0,y0,l0,t0;W.addEventListener('pointerdown',e=>{if(!e.target.closest('.tmh')||e.target.closest('button'))return;const r=W.getBoundingClientRect();x0=e.clientX;y0=e.clientY;l0=r.left;t0=r.top;const mv=ev=>{W.style.left=(l0+ev.clientX-x0)+'px';W.style.top=(t0+ev.clientY-y0)+'px';W.style.right='auto'},up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)})}}
 function temaPanTazele(){const W=document.getElementById('tmPan');if(!W)return;const t=temaA(),M=temaM(),bol=(M.b||{})[V.sec],ad=V.sec&&V.sec!=='home'?(SM[V.sec]?.n||V.sec):'';
-  const sw=(c,c2)=>`<i style="background:linear-gradient(135deg,${c} 0 60%,${c2||c} 60%)"></i>`,ayni=p=>p.acc===t.acc&&(p.acc2||TEMA0.acc2)===t.acc2;
-  const sec=(f,v,ad)=>`<button type="button" class="tmc ${t[f]===v?'on':''}" data-tmv="${f}=${v}">${ad}</button>`,renk=(f,ad,bos)=>`<div class="tmr"><span>${ad}</span><button type="button" class="tmsw" data-tmr="${f}" title="Renk seçin"><i style="background:${t[f]||bos}"></i></button>${t[f]&&f!=='acc'&&f!=='acc2'?`<button type="button" class="tmc" data-tmv="${f}=">Vurgudan</button>`:''}</div>`;
-  W.innerHTML=`<div class="tmh"><b>Tema</b><span class="sp"></span><button type="button" data-tmx="1" aria-label="Kapat">✕</button></div>
-  <div class="tmg"><h4>Hazır temalar</h4><div class="tml">${TEMAH.map(([a,p],i)=>`<button type="button" class="tmt ${ayni({...TEMA0,...p})?'on':''}" data-tmh="${i}">${sw(p.acc,p.acc2)}<span>${a}</span></button>`).join('')}</div>
-  ${(M.k||[]).length?`<h4>Kaydettiklerim <small>(sağ tık: ad, güncelle, sil)</small></h4><div class="tml">${M.k.map((k,i)=>`<button type="button" class="tmt ${ayni(k.t)?'on':''}" data-tmk="${i}">${sw(k.t.acc,k.t.acc2)}<span>${h(k.ad)}</span></button>`).join('')}</div>`:''}</div>
-  <div class="tmg"><h4>Özel tasarla</h4>${renk('acc','Vurgu rengi (tikler, ilerleme, seçim)')}${renk('acc2','İkincil renk')}${renk('sec','Seçili yazı zemini',hexA(t.acc,.28))}
+  const sw=(p)=>`<i style="background:linear-gradient(135deg,${p.band||p.acc} 0 42%,${p.acc} 42% 74%,${p.bg||p.acc2||p.acc} 74%)"></i>`,ayni=p=>p.acc===t.acc&&(p.acc2||TEMA0.acc2)===t.acc2&&(p.band||TEMA0.band)===t.band&&!!p.dark===!!t.dark;
+  const sec=(f,v,ad)=>`<button type="button" class="tmc ${t[f]===v?'on':''}" data-tmv="${f}=${v}">${ad}</button>`,renk=(f,ad,bos)=>`<div class="tmr"><span>${ad}</span><button type="button" class="tmsw" data-tmr="${f}" title="Renk seçin"><i style="background:${t[f]||bos}"></i></button>${t[f]&&!['acc','acc2','band','bg','card'].includes(f)?`<button type="button" class="tmc" data-tmv="${f}=">Vurgudan</button>`:''}</div>`;
+  W.innerHTML=`<div class="tmh"><b>Tema ve renk paleti</b><span class="sp"></span><button type="button" data-tmx="1" aria-label="Kapat">✕</button></div>
+  <div class="tmg"><h4>Hazır renk paletleri</h4><div class="tml">${TEMAH.map(([a,p],i)=>`<button type="button" class="tmt ${ayni({...TEMA0,...p})?'on':''}" data-tmh="${i}">${sw(p)}<span>${a}</span></button>`).join('')}</div>
+  ${(M.k||[]).length?`<h4>Kaydettiklerim <small>(sağ tık: ad, güncelle, sil)</small></h4><div class="tml">${M.k.map((k,i)=>`<button type="button" class="tmt ${ayni(k.t)?'on':''}" data-tmk="${i}">${sw(k.t)}<span>${h(k.ad)}</span></button>`).join('')}</div>`:''}</div>
+  <div class="tmg"><h4>Özel tasarla</h4>${renk('band','Üst şerit')}${renk('bg','Sayfa zemini')}${renk('card','Kart ve kutu zemini')}${renk('acc','Vurgu rengi (tikler, ilerleme, seçim)')}${renk('acc2','İkincil renk')}${renk('sec','Seçili yazı zemini',hexA(t.acc,.28))}
    <div class="tmr"><span>Tik kutuları</span>${sec('tik','kucuk','Küçük')}${sec('tik','normal','Orta')}${sec('tik','buyuk','Büyük')}</div>
    <div class="tmr"><span>Kaydırma çubuğu</span>${sec('sbk','ince','İnce')}${sec('sbk','normal','Normal')}${sec('sbk','uzerinde','Üstüne gelince')}${sec('sbk','gizli','Gizli')}</div>
    ${renk('sbr','Kaydırma çubuğu rengi',hexA(t.acc,.55))}${renk('sbz','Kaydırma çubuğu zemini','transparent')}
@@ -10908,8 +10933,9 @@ CIZSONRA.unshift(()=>{if(bsCerIs||!S.ok||!db)return;const m=gorM();if(m.bsCerTem
   S.meta.set('gorunum',{...n,id:'gorunum'});Promise.resolve(saveMeta('gorunum',n)).finally(()=>{bsCerIs=false;if(deg)try{bkUygula()}catch(x){}})});
 /*ILGIAGI-SON*/
 /*MUFREDAT-BAS*/
-/* KİTAP BAZLI ÖZEL MEDYA BAĞLAMA (meta 'kayitbag': {ek:['idA|idB']}) VE MÜFREDAT (karma tematik çalışma planları, ktp-250) */
-const KB_TURLER=['kutuphane','video','film','muzik','resim','not','yazi','iktibas'];
+/* KİTAP BAZLI ÖZEL MEDYA BAĞLAMA (meta 'kayitbag': {ek:['idA|idB']}) VE ÖZGÜR MÜFREDAT (ktp-251) */
+const mufTumTurler=()=>{const H=new Set(['home','klasor','gun']);return SEC.filter(s=>!H.has(s.k)).map(s=>[s.k,s.n])};
+const mufTurAd=k=>SM[k]?.n||k;
 const kbO=()=>{const m=meta('kayitbag');return {ek:Array.isArray(m.ek)?m.ek:[]}};
 const kbKey=(a,b)=>a<b?a+'|'+b:b+'|'+a;
 function kbBul(id){
@@ -10929,11 +10955,11 @@ async function kbBagla(a,b,v,acikId){
   const k=kbKey(a,b);
   await kbYaz(v?'Kayıt bağlama':'Kayıt bağını kaldırma',n=>{n.ek=n.ek.filter(x=>x!==k);if(v)n.ek.push(k)},acikId);
 }
-const kbYtUrl=i=>[(i.f?.izle||''),...((i.links||[]).map(l=>l.u||''))].find(u=>safeUrl(u)&&ytId(u))||'';
+const kbYtUrl=i=>[(i?.f?.izle||''),...((i?.links||[]).map(l=>l.u||''))].find(u=>safeUrl(u)&&ytId(u))||'';
 function kbOner(id){
   const i=S.items.get(id);if(!i)return [];
   const varSet=new Set([id,...kbBul(id).map(x=>x.id)]);
-  const hedef=i.s==='kutuphane'?['video','film','muzik','resim']:['kutuphane','video','film','muzik'];
+  const hedef=i.s==='kutuphane'?['video','film','muzik','resim','site','not']:['kutuphane','video','film','muzik','not'];
   const kels=new Set([...klKelime(i.t),...klKelime(i.f?.yazar||i.f?.yonetmen||i.f?.kanal||''),...(i.cat&&S.cats.has(i.cat)?klKelime(S.cats.get(i.cat).name):[])]);
   const klSet=new Set([i.cat,...(i.ck||[])].filter(Boolean));
   for(const k of [...klSet])for(const b of klIlgiBul(k))klSet.add(b.id);
@@ -10951,35 +10977,35 @@ function kbOner(id){
 }
 function mufKaydinPlanlari(id){return items('mufredat').filter(m=>(m.ogeler||[]).some(o=>o.id===id)).sort((a,b)=>tr(a.t||'',b.t||''))}
 function kayitBagHtml(i){
-  if(!KB_TURLER.includes(i.s))return '';
+  if(['home','klasor','gun','mufredat'].includes(i.s))return '';
   const kit=i.s==='kutuphane',bag=kbBul(i.id),mufs=mufKaydinPlanlari(i.id);
-  const bas=kit?'İlgili video, podcast ve filmler':'İlgili kitap ve kayıtlar';
+  const bas=kit?'İlgili video, podcast ve kayıtlar':'İlgili kitap ve kayıtlar';
   return `<section class="kbbx" data-kbbx="${h(i.id)}">
     <div class="row"><h3 style="margin:0">${bas}${bag.length?` <small class="mut">(${bag.length})</small>`:''}</h3><span class="sp"></span>
       <button type="button" class="sm" data-kbsec="${h(i.id)}">＋ Arşivden seç</button>
       ${kit?`<button type="button" class="sm" data-kbyeni="${h(i.id)}" title="Yeni YouTube veya podcast bağlantısı ekleyip bu kitaba bağla">＋ Yeni video</button>`:''}
-      <button type="button" class="sm" data-mufek1="${h(i.id)}" title="Bu kaydı bir Müfredat çalışma planına ekle">＋ Müfredata ekle</button>
+      <button type="button" class="sm" data-mufek1="${h(i.id)}" title="Bu kaydı bir Müfredat listesine ekle">＋ Müfredata ekle</button>
     </div>
     ${bag.length?`<ul class="l kbl">${bag.map(x=>{const yt=kbYtUrl(x),alt=[x.f?.yazar||x.f?.hoca||x.f?.kanal||x.f?.yonetmen||x.f?.besteci,x.f?.yil].filter(Boolean).join(' · ');
-      return `<li><span class="badge gr">${h(SM[x.s]?.n||x.s)}</span><div style="flex:1;min-width:0"><button type="button" class="lnk" data-open="${h(x.id)}">${h(short(x.t))}</button>${alt?` <span class="mut sm-t">${h(alt)}</span>`:''}</div>${yt?`<button type="button" class="sm p" data-yt="${h(yt)}" title="Uygulama içinde izle">▶ İzle</button>`:''}<button type="button" class="sm g" data-kbdel="${h(i.id)}|${h(x.id)}" title="Bağı kaldır" aria-label="Bağı kaldır">×</button></li>`}).join('')}</ul>`:`<p class="mut sm-t" style="margin:6px 0 0">${kit?'Bu kitaba henüz video, podcast veya film bağlanmadı. Arşivinizden seçebilir yahut yeni bağlantı ekleyebilirsiniz.':'Bu kayda henüz kitap veya başka kayıt bağlanmadı.'}</p>`}
+      return `<li><span class="badge gr">${h(mufTurAd(x.s))}</span><div style="flex:1;min-width:0"><button type="button" class="lnk" data-open="${h(x.id)}">${h(short(x.t))}</button>${alt?` <span class="mut sm-t">${h(alt)}</span>`:''}</div>${yt?`<button type="button" class="sm p" data-yt="${h(yt)}" title="Uygulama içinde izle">▶ İzle</button>`:''}<button type="button" class="sm g" data-kbdel="${h(i.id)}|${h(x.id)}" title="Bağı kaldır" aria-label="Bağı kaldır">×</button></li>`}).join('')}</ul>`:`<p class="mut sm-t" style="margin:6px 0 0">${kit?'Bu kitaba henüz kayıt bağlanmadı. Arşivinizden istediğiniz kaydı seçebilir ya da yeni bağlantı ekleyebilirsiniz.':'Bu kayda henüz başka kayıt bağlanmadı.'}</p>`}
     ${mufs.length?`<div class="kbmuf"><span class="mut sm-t">Müfredatlar:</span>${mufs.map(m=>`<button type="button" class="chip sm" data-mufgit="${h(m.id)}">${h(m.t)} ›</button>`).join('')}</div>`:''}
   </section>`;
 }
 function kbSecDlg(id){
   const i=S.items.get(id);if(!i)return;
   const ilk=new Set(kbBul(id).map(x=>x.id)),sec=new Set(ilk);
-  let ara='',tur=i.s==='kutuphane'?'video':'kutuphane';
-  const turler=[['hepsi','Tümü'],['video','Video/Podcast'],['film','Film'],['muzik','Müzik'],['kutuphane','Kitap'],['resim','Resim'],['not','Not'],['yazi','Yazılarım']];
+  let ara='',tur=i.s==='kutuphane'?'video':'hepsi';
+  const turler=[['hepsi','Bütün bölümler'],...mufTumTurler().filter(([k])=>k!=='mufredat')];
   const ciz=odak=>{
     const onr=kbOner(id).filter(o=>!sec.has(o.i.id));
     const q=araS(ara).trim();
-    const kaynak=tur==='hepsi'?KB_TURLER.flatMap(s=>items(s)):items(tur);
-    const L=kaynak.filter(x=>x.id!==id&&(!q||araT(x).includes(q)||araS(x.t).includes(q))).sort((a,b)=>(sec.has(b.id)-sec.has(a.id))||tr(a.t||'',b.t||'')).slice(0,80);
+    const kaynak=tur==='hepsi'?turler.slice(1).flatMap(([s])=>items(s)):items(tur);
+    const L=kaynak.filter(x=>x.id!==id&&(!q||araT(x).includes(q)||araS(x.t).includes(q))).sort((a,b)=>(sec.has(b.id)-sec.has(a.id))||tr(a.t||'',b.t||'')).slice(0,160);
     const P=ekPen('kbSecP',`Kayıt bağla: ${h(short(i.t))}`,
       `<p class="mut sm-t">Seçilen kayıtlar bu sayfanın altında görünür; bağ öteki kaydın sayfasında da iki yönlü kurulur.</p>
-       ${onr.length?`<div class="klbon"><h4>Önerilenler</h4><div class="klbchip">${onr.map(o=>`<button type="button" class="chip sm" data-kbe="${h(o.i.id)}">＋ ${h(short(o.i.t))} <small class="mut">(${h(SM[o.i.s]?.n||'')})</small></button>`).join('')}</div></div>`:''}
+       ${onr.length?`<div class="klbon"><h4>Önerilenler</h4><div class="klbchip">${onr.map(o=>`<button type="button" class="chip sm" data-kbe="${h(o.i.id)}">＋ ${h(short(o.i.t))} <small class="mut">(${h(mufTurAd(o.i.s))})</small></button>`).join('')}</div></div>`:''}
        <div class="row" style="margin:8px 0"><input type="search" id="kbQ" placeholder="Başlık, yazar, kanal, yönetmen ara" value="${h(ara)}" style="flex:1;min-height:34px;padding:4px 9px"><select id="kbT" style="width:auto;min-height:34px;padding:3px 8px">${turler.map(([k,l])=>`<option value="${k}" ${tur===k?'selected':''}>${l}</option>`).join('')}</select></div>
-       <div class="klc">${L.map(x=>`<label><input type="checkbox" data-kbk="${h(x.id)}" ${sec.has(x.id)?'checked':''}> <span class="badge gr">${h(SM[x.s]?.n||'')}</span> <span>${h(short(x.t))}</span> <small class="mut">${h(x.f?.yazar||x.f?.kanal||x.f?.yonetmen||'')}</small></label>`).join('')||'<p class="mut sm-t">Eşleşen kayıt yok.</p>'}</div>
+       <div class="klc">${L.map(x=>`<label><input type="checkbox" data-kbk="${h(x.id)}" ${sec.has(x.id)?'checked':''}> <span class="badge gr">${h(mufTurAd(x.s))}</span> <span>${h(short(x.t))}</span> <small class="mut">${h(x.f?.yazar||x.f?.kanal||x.f?.yonetmen||'')}</small></label>`).join('')||'<p class="mut sm-t">Eşleşen kayıt yok.</p>'}</div>
        <div class="row" style="margin-top:12px"><span class="mut sm-t">${sec.size} kayıt bağlı</span><span class="sp"></span><button type="button" id="kbVaz">Vazgeç</button><button type="button" class="p" id="kbKay">Kaydet</button></div>`,620);
     if(odak){const qel=P.querySelector('#kbQ');qel.focus();qel.setSelectionRange(ara.length,ara.length)}
     P.querySelector('#kbQ').oninput=e=>{if(e.isComposing)return;ara=e.target.value;ciz(1)};
@@ -11015,19 +11041,17 @@ function kbYeniVideoDlg(bookId){
   };
 }
 
-/* MÜFREDAT: KARMA TEMATİK ÇALIŞMA PLANLARI */
-const MUF_TURLER=[['kutuphane','Kitap'],['video','Video/Podcast'],['film','Film'],['muzik','Müzik'],['resim','Resim'],['not','Not'],['yazi','Yazılarım'],['iktibas','Havuz']];
-const MUF_AD=Object.fromEntries(MUF_TURLER);
-function mufOgeTemiz(m){return (m.ogeler||[]).filter(o=>o&&S.items.has(o.id))}
-function mufIlerleme(m){const L=mufOgeTemiz(m),ok=L.filter(o=>o.ok||S.items.get(o.id)?.done).length;return {n:L.length,ok,yuz:L.length?Math.round(100*ok/L.length):0}}
+/* ÖZGÜR MÜFREDAT: KISITLAMA YOK — HER BÖLÜMDEN KAYIT, KLASÖR, SERBEST MADDE, LİNK VE ARA BAŞLIK */
+function mufOgeTemiz(m){return (m.ogeler||[]).filter(o=>{if(!o)return false;if(o.tip==='ser'||o.tip==='bas')return !!String(o.t||o.u||'').trim();if(o.tip==='kl')return !!o.catId&&S.cats.has(o.catId);return !!o.id&&S.items.has(o.id)})}
+function mufIlerleme(m){const L=mufOgeTemiz(m).filter(o=>o.tip!=='bas'),ok=L.filter(o=>o.ok||(o.id&&S.items.get(o.id)?.done)).length;return {n:L.length,ok,yuz:L.length?Math.round(100*ok/L.length):0}}
 function mufOner(m){
-  const varSet=new Set((m.ogeler||[]).map(o=>o.id));
+  const varSet=new Set((m.ogeler||[]).map(o=>o.id).filter(Boolean));
   const kels=new Set([...klKelime(m.t),...klKelime(m.f?.konu||''),...klKelime(m.note||'')]);
-  const klSet=new Set((m.kl||[]).filter(id=>S.cats.has(id)));
+  const klSet=new Set([...(m.kl||[]),...(m.ogeler||[]).filter(o=>o.tip==='kl').map(o=>o.catId)].filter(id=>S.cats.has(id)));
   for(const k of [...klSet]){for(const x of desc(k))klSet.add(x);for(const b of klIlgiBul(k))klSet.add(b.id)}
   for(const k of klSet)for(const w of klKelime(S.cats.get(k)?.name||''))kels.add(w);
   const O=[];
-  for(const [s] of MUF_TURLER)for(const i of items(s)){
+  for(const [s] of mufTumTurler()){if(s==='mufredat')continue;for(const i of items(s)){
     if(varSet.has(i.id))continue;
     let p=0,sb=[];
     if(i.cat&&klSet.has(i.cat)||(i.ck||[]).some(k=>klSet.has(k))){p+=3;sb.push('bağlı klasör')}
@@ -11035,7 +11059,7 @@ function mufOner(m){
     if(bEs){p+=bEs*4;sb.push('başlık eşleşti')}
     else if(kels.size){const tam=araT(i);let tEs=0;for(const w of kels)if(tam.includes(w))tEs++;if(tEs){p+=tEs*2;sb.push('içerik eşleşti')}}
     if(p>=2)O.push({i,p,sb:sb[0]||'konu'});
-  }
+  }}
   const sir=O.sort((a,b)=>b.p-a.p||tr(a.i.t||'',b.i.t||'')),out=[],turSay={};
   for(const x of sir){const c=turSay[x.i.s]||0;if(c>=5&&out.length>=10)continue;turSay[x.i.s]=c+1;out.push(x);if(out.length>=18)break}
   return out;
@@ -11046,17 +11070,30 @@ async function mufKaydet(m,ad='Müfredat'){
   if(eski&&!GSUS)geriEkle(ad,async()=>{await saveItem(eski);render()});
   render();
 }
+function mufSerbestCozer(raw){
+  const s=String(raw||'').trim();if(!s)return null;
+  if(/^#+\s+/.test(s))return {tip:'bas',t:s.replace(/^#+\s+/,'').trim()};
+  const pm=s.match(/^(.+?)\s*\|\s*(https?:\/\/\S+)$/i);
+  if(pm)return {tip:'ser',t:pm[1].trim(),u:pm[2].trim(),not:'',ok:false};
+  const um=s.match(/(https?:\/\/\S+)/i);
+  if(um){const u=um[1],ad=s.replace(u,'').trim()||u.replace(/^https?:\/\/(www\.)?/i,'').slice(0,60);return {tip:'ser',t:ad,u,not:'',ok:false}}
+  return {tip:'ser',t:s,u:'',not:'',ok:false};
+}
 function mufFormDlg(mev){
   const yeni=!mev,m=mev||null;
-  const P=ekPen('mufFP',yeni?'Yeni müfredat oluştur':'Müfredatı düzenle',
-    `<form id="mufF"><p class="mut sm-t">Bir konu etrafında mevcut kitap, video, podcast, film, müzik ve notlarınızı kopyalamadan sıralı bir çalışma planında toplayın.</p>
-     <div class="fg" style="margin:10px 0">
-       <label class="w">Müfredat adı<input id="mfT" required placeholder="ör. Antik'ten Günümüze Optik" value="${h(m?.t||'')}"></label>
-       <label class="w">Anahtar kelimeler (öneri için, virgülle)<input id="mfK" placeholder="ör. optik, ışık, İbnü'l-Heysem, görme" value="${h(m?.f?.konu||'')}"></label>
-       <label class="w">Aşamalar (virgülle, isteğe bağlı)<input id="mfA" placeholder="ör. 1. Antik Çağ, 2. İslam Bilimi, 3. Modern Dönem" value="${h((m?.asamalar||[]).join(', '))}"></label>
-       <label class="w">Açıklama / amaç<textarea id="mfN" placeholder="Bu çalışmada hangi sırayla ne hedefleniyor?" style="min-height:70px">${h(m?.note||'')}</textarea></label>
+  const P=ekPen('mufFP',yeni?'Yeni müfredat':'Müfredatı düzenle',
+    `<form id="mufF">
+     <div class="fg" style="margin:6px 0">
+       <label class="w">Ad<input id="mfT" required placeholder="Müfredat adı" value="${h(m?.t||'')}"></label>
+       <label class="w">Not (isteğe bağlı)<textarea id="mfN" placeholder="İsterseniz kısa bir not" style="min-height:60px">${h(m?.note||'')}</textarea></label>
      </div>
-     <div class="row"><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button class="p">${yeni?'Oluştur':'Kaydet'}</button></div></form>`,580);
+     <details ${(m?.f?.konu||(m?.asamalar||[]).length)?'open':''} style="margin:8px 0"><summary class="mut sm-t">İsteğe bağlı ayarlar (anahtar kelimeler, aşamalar)</summary>
+       <div class="fg" style="margin-top:8px">
+         <label class="w">Anahtar kelimeler<input id="mfK" placeholder="virgülle, isteğe bağlı" value="${h(m?.f?.konu||'')}"></label>
+         <label class="w">Aşamalar<input id="mfA" placeholder="virgülle, isteğe bağlı" value="${h((m?.asamalar||[]).join(', '))}"></label>
+       </div>
+     </details>
+     <div class="row" style="margin-top:10px"><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button class="p">${yeni?'Oluştur':'Kaydet'}</button></div></form>`,540);
   P.querySelector('#mfT').focus();
   P.querySelector('#mufF').onsubmit=async e=>{
     e.preventDefault();const t=P.querySelector('#mfT').value.trim();if(!t)return;
@@ -11065,7 +11102,7 @@ function mufFormDlg(mev){
     closeOv();
     if(yeni){
       const id=uid();
-      await saveItem({id,s:'mufredat',cat:null,t,note,f:{konu},asamalar,ogeler:[],kl:[],done:false,c:Date.now(),u:Date.now()});
+      await saveItem({id,s:'mufredat',cat:V.sec==='mufredat'?(V.cat||null):null,t,note,f:{konu},asamalar,ogeler:[],kl:[],done:false,c:Date.now(),u:Date.now()});
       go('mufredat',{muf:id});toastG('Müfredat oluşturuldu');
     }else{
       await mufKaydet({...m,t,note,f:{...(m.f||{}),konu},asamalar},'Müfredat düzenleme');toastG('Müfredat güncellendi');
@@ -11074,17 +11111,17 @@ function mufFormDlg(mev){
 }
 function mufMalzDlg(mufId){
   const m=S.items.get(mufId);if(!m)return;
-  const varSet=new Set((m.ogeler||[]).map(o=>o.id)),sec=new Set();
-  let ara='',tur='hepsi',asama=(m.asamalar||[])[0]||'';
+  const varSet=new Set((m.ogeler||[]).map(o=>o.id).filter(Boolean)),sec=new Set();
+  const turler=mufTumTurler();
+  let ara='',tur='hepsi',asama='';
   const ciz=odak=>{
-    const q=araS(ara).trim(),kaynak=tur==='hepsi'?MUF_TURLER.flatMap(([s])=>items(s)):items(tur);
-    const L=kaynak.filter(x=>!varSet.has(x.id)&&(!q||araT(x).includes(q)||araS(x.t).includes(q))).sort((a,b)=>(sec.has(b.id)-sec.has(a.id))||tr(a.t||'',b.t||'')).slice(0,90);
-    const P=ekPen('mufMP',`Malzeme ekle: ${h(m.t)}`,
-      `<p class="mut sm-t">Arşivinizdeki kitap, video, podcast, film, müzik, resim veya notları seçin; kayıtlar kopyalanmaz, yerlerinde kalır.</p>
-       <div class="row" style="margin:8px 0"><input type="search" id="mmQ" placeholder="Kitap, video, film, yazar, konu ara" value="${h(ara)}" style="flex:1;min-height:34px;padding:4px 9px"><select id="mmT" style="width:auto;min-height:34px;padding:3px 8px"><option value="hepsi" ${tur==='hepsi'?'selected':''}>Bütün türler</option>${MUF_TURLER.map(([k,l])=>`<option value="${k}" ${tur===k?'selected':''}>${l}</option>`).join('')}</select></div>
-       ${(m.asamalar||[]).length?`<div class="row" style="margin:0 0 8px"><label class="sm-t" style="display:flex;align-items:center;gap:8px">Eklenecek aşama: <select id="mmA" style="width:auto;min-height:30px;padding:2px 8px"><option value="">Genel</option>${m.asamalar.map(a=>`<option value="${h(a)}" ${asama===a?'selected':''}>${h(a)}</option>`).join('')}</select></label></div>`:''}
-       <div class="klc">${L.map(x=>`<label><input type="checkbox" data-mmk="${h(x.id)}" ${sec.has(x.id)?'checked':''}> <span class="badge gr">${h(MUF_AD[x.s]||x.s)}</span> <span>${h(short(x.t))}</span> <small class="mut">${h(x.f?.yazar||x.f?.kanal||x.f?.yonetmen||'')}</small></label>`).join('')||'<p class="mut sm-t">Eklenecek eşleşen kayıt yok.</p>'}</div>
-       <div class="row" style="margin-top:12px"><span class="mut sm-t">${sec.size} kayıt seçili</span><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button type="button" class="p" id="mmEk" ${sec.size?'':'disabled'}>Müfredata ekle</button></div>`,640);
+    const q=araS(ara).trim(),kaynak=tur==='hepsi'?turler.flatMap(([s])=>items(s)):items(tur);
+    const L=kaynak.filter(x=>x.id!==mufId&&!varSet.has(x.id)&&(!q||araT(x).includes(q)||araS(x.t).includes(q))).sort((a,b)=>(sec.has(b.id)-sec.has(a.id))||tr(a.t||'',b.t||'')).slice(0,200);
+    const P=ekPen('mufMP',`Arşivden ekle: ${h(m.t)}`,
+      `<div class="row" style="margin:6px 0"><input type="search" id="mmQ" placeholder="Tüm bölümlerde ara (kitap, video, film, not, site, dil...)" value="${h(ara)}" style="flex:1;min-height:34px;padding:4px 9px"><select id="mmT" style="width:auto;min-height:34px;padding:3px 8px"><option value="hepsi" ${tur==='hepsi'?'selected':''}>Bütün bölümler</option>${turler.map(([k,l])=>`<option value="${k}" ${tur===k?'selected':''}>${h(l)}</option>`).join('')}</select></div>
+       ${(m.asamalar||[]).length?`<div class="row" style="margin:0 0 8px"><label class="sm-t" style="display:flex;align-items:center;gap:8px">Aşama: <select id="mmA" style="width:auto;min-height:30px;padding:2px 8px"><option value="">Genel</option>${m.asamalar.map(a=>`<option value="${h(a)}" ${asama===a?'selected':''}>${h(a)}</option>`).join('')}</select></label></div>`:''}
+       <div class="klc">${L.map(x=>`<label><input type="checkbox" data-mmk="${h(x.id)}" ${sec.has(x.id)?'checked':''}> <span class="badge gr">${h(mufTurAd(x.s))}</span> <span>${h(short(x.t))}</span> <small class="mut">${h(x.f?.yazar||x.f?.kanal||x.f?.yonetmen||'')}</small></label>`).join('')||'<p class="mut sm-t">Eşleşen kayıt yok.</p>'}</div>
+       <div class="row" style="margin-top:12px"><span class="mut sm-t">${sec.size} kayıt seçili</span><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button type="button" class="p" id="mmEk" ${sec.size?'':'disabled'}>Müfredata ekle</button></div>`,660);
     if(odak){const qel=P.querySelector('#mmQ');qel.focus();qel.setSelectionRange(ara.length,ara.length)}
     P.querySelector('#mmQ').oninput=e=>{if(e.isComposing)return;ara=e.target.value;ciz(1)};
     P.querySelector('#mmT').onchange=e=>{tur=e.target.value;ciz()};
@@ -11092,37 +11129,57 @@ function mufMalzDlg(mufId){
     P.addEventListener('change',e=>{const k=e.target.dataset.mmk;if(k){e.target.checked?sec.add(k):sec.delete(k);ciz()}});
     P.querySelector('#mmEk').onclick=async()=>{
       const ek=[...sec].map(id=>({id,asama,not:'',ok:false}));closeOv();
-      if(ek.length){await mufKaydet({...m,ogeler:[...(m.ogeler||[]),...ek]},'Malzeme ekleme');toastG(ek.length+' kayıt müfredata eklendi')}
+      if(ek.length){await mufKaydet({...m,ogeler:[...(m.ogeler||[]),...ek]},'Malzeme ekleme');toastG(ek.length+' kayıt eklendi')}
     };
   };
   ciz();
 }
-function mufKlDlg(mufId){
+function mufKlDlg(mufId,listeye){
   const m=S.items.get(mufId);if(!m)return;
-  const sec=new Set((m.kl||[]).filter(id=>S.cats.has(id)));
+  const sec=new Set(listeye?(m.ogeler||[]).filter(o=>o.tip==='kl').map(o=>o.catId):(m.kl||[]).filter(id=>S.cats.has(id)));
   let ara='';
-  const bolumler=['kutuphane','video','film','muzik','resim','not','yazi','site'].filter(s=>cats(s).length);
+  const bolumler=mufTumTurler().map(([k])=>k).filter(s=>cats(s).length);
   const ciz=odak=>{
     const q=araS(ara).trim(),L=[];
-    for(const s of bolumler){const gez=(p,d)=>kids(s,p).forEach(x=>{if(!q||araS(x.name+' '+(SM[s]?.n||'')).includes(q))L.push([x,d,s]);gez(x.id,d+1)});gez(null,0)}
-    const P=ekPen('mufKP',`İlgili klasörleri bağla: ${h(m.t)}`,
-      `<p class="mut sm-t">Bağlanan klasörler bu müfredatın üstünde görünür ve içindeki eserler malzeme önerilerinde öne çıkar.</p>
-       <input type="search" id="mkQ" placeholder="Klasör ara" value="${h(ara)}" style="margin:8px 0;min-height:34px;padding:4px 9px">
-       <div class="klc">${L.map(([x,d,s],n)=>`${(!n||L[n-1][2]!==s)?`<b>${h(SM[s]?.n||s)}</b>`:''}<label style="padding-left:${q?4:d*16}px"><input type="checkbox" data-mkk="${h(x.id)}" ${sec.has(x.id)?'checked':''}> ${h(x.name)}</label>`).join('')||'<p class="mut sm-t">Klasör yok.</p>'}</div>
-       <div class="row" style="margin-top:12px"><span class="mut sm-t">${sec.size} klasör seçili</span><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button type="button" class="p" id="mkKay">Kaydet</button></div>`,580);
+    for(const s of bolumler){const gez=(p,d)=>kids(s,p).forEach(x=>{if(!q||araS(x.name+' '+mufTurAd(s)).includes(q))L.push([x,d,s]);gez(x.id,d+1)});gez(null,0)}
+    const P=ekPen('mufKP',listeye?`Listeye klasör ekle: ${h(m.t)}`:`İlgili klasörleri bağla: ${h(m.t)}`,
+      `<input type="search" id="mkQ" placeholder="Klasör ara" value="${h(ara)}" style="margin:6px 0;min-height:34px;padding:4px 9px">
+       <div class="klc">${L.map(([x,d,s],n)=>`${(!n||L[n-1][2]!==s)?`<b>${h(mufTurAd(s))}</b>`:''}<label style="padding-left:${q?4:d*16}px"><input type="checkbox" data-mkk="${h(x.id)}" ${sec.has(x.id)?'checked':''}> ${h(x.name)}</label>`).join('')||'<p class="mut sm-t">Klasör yok.</p>'}</div>
+       <div class="row" style="margin-top:12px"><span class="mut sm-t">${sec.size} klasör seçili</span><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button type="button" class="p" id="mkKay">${listeye?'Listeye ekle':'Kaydet'}</button></div>`,580);
     if(odak){const qel=P.querySelector('#mkQ');qel.focus();qel.setSelectionRange(ara.length,ara.length)}
     P.querySelector('#mkQ').oninput=e=>{if(e.isComposing)return;ara=e.target.value;ciz(1)};
     P.addEventListener('change',e=>{const k=e.target.dataset.mkk;if(k){e.target.checked?sec.add(k):sec.delete(k);ciz()}});
-    P.querySelector('#mkKay').onclick=async()=>{closeOv();await mufKaydet({...m,kl:[...sec]},'Müfredat klasör bağları');toastG('Bağlı klasörler güncellendi')};
+    P.querySelector('#mkKay').onclick=async()=>{closeOv();
+      if(listeye){const varK=new Set((m.ogeler||[]).filter(o=>o.tip==='kl').map(o=>o.catId));const og=(m.ogeler||[]).filter(o=>o.tip!=='kl'||sec.has(o.catId));for(const id of sec)if(!varK.has(id))og.push({tip:'kl',catId:id,not:'',ok:false});await mufKaydet({...m,ogeler:og},'Klasör ekleme');toastG('Klasörler güncellendi')}
+      else{await mufKaydet({...m,kl:[...sec]},'Müfredat klasör bağları');toastG('Bağlı klasörler güncellendi')}
+    };
   };
   ciz();
+}
+function mufOgeDuzDlg(mufId,ix){
+  const m=S.items.get(mufId);if(!m)return;const og=mufOgeTemiz(m).map(o=>({...o})),o=og[ix];if(!o)return;
+  const ser=o.tip==='ser'||o.tip==='bas';
+  const P=ekPen('mufODP',o.tip==='bas'?'Ara başlığı düzenle':'Öğe düzenle',
+    `<form id="mufODF"><div class="fg" style="margin:8px 0">
+      ${ser?`<label class="w">Başlık / metin<input id="modT" required value="${h(o.t||'')}"></label>`:''}
+      ${o.tip==='ser'?`<label class="w">Bağlantı (isteğe bağlı)<input id="modU" placeholder="https://..." value="${h(o.u||'')}"></label>`:''}
+      ${o.tip!=='bas'?`<label class="w">Kısa not<input id="modN" placeholder="İsteğe bağlı not" value="${h(o.not||'')}"></label>`:''}
+    </div><div class="row"><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button class="p">Kaydet</button></div></form>`,500);
+  (P.querySelector('#modT')||P.querySelector('#modN'))?.focus();
+  P.querySelector('#mufODF').onsubmit=async e=>{
+    e.preventDefault();
+    if(ser){const t=P.querySelector('#modT').value.trim();if(!t)return;o.t=t}
+    if(o.tip==='ser')o.u=P.querySelector('#modU').value.trim();
+    if(o.tip!=='bas')o.not=P.querySelector('#modN').value.trim();
+    closeOv();await mufKaydet({...m,ogeler:og},'Öğe düzenleme');
+  };
 }
 function mufEkle1Dlg(itemId){
   const it=S.items.get(itemId);if(!it)return;
   const L=items('mufredat').sort((a,b)=>tr(a.t||'',b.t||''));
   const P=ekPen('mufE1P',`Müfredata ekle: ${h(short(it.t))}`,
-    `${L.length?`<div class="klc">${L.map(m=>{const varM=(m.ogeler||[]).some(o=>o.id===itemId);return `<label><input type="checkbox" data-me1="${h(m.id)}" ${varM?'checked':''}> <span>${h(m.t)}</span> <small class="mut">(${mufOgeTemiz(m).length} kayıt)</small></label>`}).join('')}</div>`:'<p class="mut sm-t">Henüz bir müfredat yok; aşağıdan hemen oluşturup ekleyebilirsiniz.</p>'}
-     <form class="row" id="me1Yeni" style="margin-top:10px"><input id="me1Ad" placeholder="Yeni müfredat adı (ör. Optik)" style="flex:1;min-height:34px;padding:4px 9px"><button class="sm">Oluştur ve ekle</button></form>
+    `${L.length?`<div class="klc">${L.map(m=>{const varM=(m.ogeler||[]).some(o=>o.id===itemId);return `<label><input type="checkbox" data-me1="${h(m.id)}" ${varM?'checked':''}> <span>${h(m.t)}</span> <small class="mut">(${mufIlerleme(m).n} öğe)</small></label>`}).join('')}</div>`:'<p class="mut sm-t">Henüz bir müfredat yok; aşağıdan hemen oluşturup ekleyebilirsiniz.</p>'}
+     <form class="row" id="me1Yeni" style="margin-top:10px"><input id="me1Ad" placeholder="Yeni müfredat adı" style="flex:1;min-height:34px;padding:4px 9px"><button class="sm">Oluştur ve ekle</button></form>
      <div class="row" style="margin-top:12px"><span class="sp"></span><button type="button" id="me1K">Tamam</button></div>`,500);
   P.addEventListener('change',async e=>{
     const mid=e.target.dataset.me1;if(!mid)return;const m=S.items.get(mid);if(!m)return;
@@ -11136,20 +11193,26 @@ function mufEkle1Dlg(itemId){
   };
   P.querySelector('#me1K').onclick=()=>openItem(itemId);
 }
+let MUF_DRAG=-1;
 function renderMufredat(){
   const cur=V.muf&&S.items.get(V.muf)?.s==='mufredat'?S.items.get(V.muf):null;
   if(!cur){
     V.muf=null;const q=araS(V.mufq||'').trim();
-    const L=items('mufredat').filter(m=>!q||araS(m.t+' '+(m.note||'')+' '+(m.f?.konu||'')).includes(q)).sort((a,b)=>(b.u||0)-(a.u||0));
+    const path=V.cat&&S.cats.get(V.cat)?.s==='mufredat'?catPath(V.cat):[];if(V.cat&&!path.length)V.cat=null;
+    const alt=kids('mufredat',V.cat||null),altHtml=alt.length?altKlHtml(SM.mufredat,alt):'';
+    const dSet=V.cat?desc(V.cat):null;
+    const L=items('mufredat').filter(m=>(!dSet||dSet.has(m.cat))&&(!q||araS(m.t+' '+(m.note||'')+' '+(m.f?.konu||'')).includes(q))).sort((a,b)=>(b.u||0)-(a.u||0));
     M.innerHTML=`${banner()}
-      <div class="row"><button class="sm geri" data-geri="1" title="Bir önceki adıma dön" aria-label="Geri">‹</button><h2 data-kimh="go:mufredat">${kimIk(SM.mufredat)}${h(SM.mufredat.n)}</h2><span class="sp"></span><button type="button" class="p" data-mufyeni="1">＋ Yeni müfredat</button></div>
-      <p class="mut sm-t" style="margin:6px 0 10px">Mevcut kitap, video, podcast, film, müzik ve notlarınızı kopyalamadan konu bazlı çalışma planlarında toplayın.</p>
-      ${items('mufredat').length?`<div class="row" style="margin-bottom:12px"><input type="search" id="mufq" placeholder="Müfredat ara" value="${h(V.mufq||'')}" style="max-width:300px"></div>`:''}
-      ${L.length?`<div class="mufg">${L.map(m=>{const og=mufOgeTemiz(m),il=mufIlerleme(m),say={};og.forEach(o=>{const s=S.items.get(o.id)?.s;if(s)say[s]=(say[s]||0)+1});
-        const oz=Object.entries(say).map(([s,n])=>`${n} ${MUF_AD[s]||s}`).join(' · '),kls=(m.kl||[]).map(id=>S.cats.get(id)).filter(Boolean);
-        return `<article class="mufk" data-mufac="${h(m.id)}"><div class="row" style="align-items:flex-start"><b class="muft">${h(m.t)}</b><span class="sp"></span><button type="button" class="sm g" data-mufduz="${h(m.id)}" title="Düzenle">✎</button><button type="button" class="sm g" data-mufsil="${h(m.id)}" title="Sil">×</button></div>${m.note?`<p class="mut sm-t mufn">${h(m.note)}</p>`:''}<div class="mufbar"><i style="width:${il.yuz}%"></i></div><div class="row sm-t mut"><span>${il.ok}/${il.n} tamamlandı (${il.yuz}%)</span><span class="sp"></span><span>${h(oz||'Henüz malzeme yok')}</span></div>${kls.length?`<div class="mufkls">${kls.slice(0,4).map(c=>`<span class="badge gr">${h(c.name)}</span>`).join('')}</div>`:''}</article>`}).join('')}</div>`
-      :`<div class="empty">${q?'Aramaya uyan müfredat yok.':'Henüz bir müfredat yok. Örneğin <b>"Antik\'ten Günümüze Optik"</b> gibi bir konu açıp kitap, video ve filmlerinizi sıralı planda toplayabilirsiniz.'}<div style="margin-top:12px"><button type="button" class="p" data-mufyeni="1">＋ İlk müfredatı oluştur</button></div></div>`}`;
+      <div class="row"><button class="sm geri" data-geri="1" title="Bir önceki adıma dön" aria-label="Geri">‹</button><h2 data-kimh="go:mufredat">${kimIk(SM.mufredat)}${V.cat?`<button class="lnk h2l" data-cat="">${h(SM.mufredat.n)}</button>`:h(SM.mufredat.n)}</h2><span class="sp"></span><button type="button" class="sm" data-mufklek="1">＋ Klasör</button><button type="button" class="p sm" data-mufyeni="1">＋ Yeni müfredat</button></div>
+      ${path.length?`<div class="crumb">${path.map((c,k)=>`${k?'<span class="mut">›</span>':''}<button class="sm ${c.id===V.cat?'p':''}" data-cat="${h(c.id)}">${kimIk(c)}${h(c.name)}</button>`).join('')}</div>`:''}
+      ${altHtml}
+      <form class="row mufhz" id="mufHizOl"><input id="mufHizAd" placeholder="Yeni müfredat adı yaz, Enter'a bas..." autocomplete="off"><button class="p sm" type="submit">＋ Oluştur</button>${items('mufredat').length?`<input type="search" id="mufq" placeholder="Ara" value="${h(V.mufq||'')}" style="max-width:210px">`:''}</form>
+      ${L.length?`<div class="mufg">${L.map(m=>{const og=mufOgeTemiz(m),il=mufIlerleme(m),say={};og.forEach(o=>{if(o.tip==='bas')return;const ad=o.tip==='ser'?'Serbest':o.tip==='kl'?'Klasör':mufTurAd(S.items.get(o.id)?.s||'');if(ad)say[ad]=(say[ad]||0)+1});
+        const oz=Object.entries(say).map(([a,n])=>`${n} ${a}`).join(' · '),kls=(m.kl||[]).map(id=>S.cats.get(id)).filter(Boolean);
+        return `<article class="mufk" data-mufac="${h(m.id)}"><div class="row" style="align-items:flex-start"><b class="muft">${h(m.t)}</b><span class="sp"></span><button type="button" class="sm g" data-mufduz="${h(m.id)}" title="Düzenle">✎</button><button type="button" class="sm g" data-mufsil="${h(m.id)}" title="Sil">×</button></div>${m.note?`<p class="mut sm-t mufn">${h(m.note)}</p>`:''}${il.n?`<div class="mufbar"><i style="width:${il.yuz}%"></i></div>`:''}<div class="row sm-t mut"><span>${il.n?`${il.ok}/${il.n} (%${il.yuz})`:'Boş liste'}</span><span class="sp"></span><span>${h(oz)}</span></div>${kls.length?`<div class="mufkls">${kls.slice(0,4).map(c=>`<span class="badge gr">${h(c.name)}</span>`).join('')}</div>`:''}</article>`}).join('')}</div>`
+      :`<div class="empty">${q?'Aramaya uyan müfredat yok.':'Yukarıya bir ad yazıp Enter\'a basarak hemen başlayın; içine kitap, video, film, klasör, link veya kendi maddelerinizi özgürce ekleyebilirsiniz.'}</div>`}`;
     const qi=$('#mufq');if(qi)qi.oninput=e=>{if(e.isComposing)return;V.mufq=e.target.value;renderMufredat();const nq=$('#mufq');nq?.focus();nq?.setSelectionRange(V.mufq.length,V.mufq.length)};
+    const hf=$('#mufHizOl');if(hf)hf.onsubmit=async e=>{e.preventDefault();const t=$('#mufHizAd').value.trim();if(!t)return;const id=uid();await saveItem({id,s:'mufredat',cat:V.cat||null,t,note:'',f:{konu:''},asamalar:[],ogeler:[],kl:[],done:false,c:Date.now(),u:Date.now()});go('mufredat',{muf:id});toastG('Müfredat açıldı')};
     return;
   }
   const og=mufOgeTemiz(cur),il=mufIlerleme(cur),asamalar=cur.asamalar||[],kls=(cur.kl||[]).map(id=>S.cats.get(id)).filter(Boolean),onr=mufOner(cur);
@@ -11158,24 +11221,41 @@ function renderMufredat(){
   const dig=og.map((o,ix)=>[o,ix]).filter(([o])=>!o.asama||!asamalar.includes(o.asama));
   if(dig.length||!gruplar.length)gruplar.push([asamalar.length?'Diğer / Genel':'',dig]);
   const satir=([o,ix])=>{
+    if(o.tip==='bas')return `<li class="mufs mufbas" draggable="true" data-mufix="${ix}"><span class="mufdr" title="Sürükleyip sırala">⋮⋮</span><b style="flex:1">${h(o.t)}</b><button type="button" class="sm g" data-mufnot="${ix}" title="Düzenle">✎</button><button type="button" class="sm g" data-mufup="${ix}" ${ix?'':'disabled'}>↑</button><button type="button" class="sm g" data-mufdn="${ix}" ${ix<og.length-1?'':'disabled'}>↓</button><button type="button" class="sm g" data-mufcik="${ix}">×</button></li>`;
+    if(o.tip==='kl'){const c=S.cats.get(o.catId);const ok=!!o.ok;return `<li class="mufs ${ok?'ok':''}" draggable="true" data-mufix="${ix}"><span class="mufdr" title="Sürükleyip sırala">⋮⋮</span><input type="checkbox" data-mufok="${ix}" ${ok?'checked':''} aria-label="Tamamlandı"><span class="badge gr">Klasör · ${h(mufTurAd(c.s))}</span><div style="flex:1;min-width:0"><button type="button" class="lnk" data-klbgit="${h(c.id)}"><b>${h(c.name)}</b></button>${o.not?`<div class="mut sm-t mufsn">${h(o.not)}</div>`:''}</div><button type="button" class="sm g" data-mufnot="${ix}" title="Not">✎</button><button type="button" class="sm g" data-mufup="${ix}" ${ix?'':'disabled'}>↑</button><button type="button" class="sm g" data-mufdn="${ix}" ${ix<og.length-1?'':'disabled'}>↓</button><button type="button" class="sm g" data-mufcik="${ix}">×</button></li>`}
+    if(o.tip==='ser'){const ok=!!o.ok,su=safeUrl(o.u||''),yt=su&&ytId(su)?su:'';
+      return `<li class="mufs ${ok?'ok':''}" draggable="true" data-mufix="${ix}"><span class="mufdr" title="Sürükleyip sırala">⋮⋮</span><input type="checkbox" data-mufok="${ix}" ${ok?'checked':''} aria-label="Tamamlandı"><span class="badge gr">${yt?'Video':su?'Bağlantı':'Madde'}</span><div style="flex:1;min-width:0"><button type="button" class="lnk" data-mufnot="${ix}"><b>${h(o.t)}</b></button>${o.not?`<div class="mut sm-t mufsn">${h(o.not)}</div>`:''}</div>${yt?`<button type="button" class="sm p" data-yt="${h(yt)}">▶ İzle</button>`:su?`<a class="btn sm" href="${h(su)}" target="_blank" rel="noopener" style="min-height:28px;padding:2px 9px;font-size:13px">Aç ↗</a>`:''}<button type="button" class="sm g" data-mufnot="${ix}" title="Düzenle">✎</button><button type="button" class="sm g" data-mufup="${ix}" ${ix?'':'disabled'}>↑</button><button type="button" class="sm g" data-mufdn="${ix}" ${ix<og.length-1?'':'disabled'}>↓</button><button type="button" class="sm g" data-mufcik="${ix}">×</button></li>`}
     const it=S.items.get(o.id),ok=!!(o.ok||it.done),yt=kbYtUrl(it),alt=[it.f?.yazar||it.f?.hoca||it.f?.kanal||it.f?.yonetmen||it.f?.besteci,it.f?.yil].filter(Boolean).join(' · ');
-    return `<li class="mufs ${ok?'ok':''}" data-mufix="${ix}"><input type="checkbox" data-mufok="${ix}" ${ok?'checked':''} aria-label="Tamamlandı"><span class="mufno">${ix+1}.</span><span class="badge gr">${h(MUF_AD[it.s]||it.s)}</span><div style="flex:1;min-width:0"><button type="button" class="lnk" data-open="${h(it.id)}"><b>${h(short(it.t))}</b></button>${alt?` <span class="mut sm-t">${h(alt)}</span>`:''}${o.not?`<div class="mut sm-t mufsn">${h(o.not)}</div>`:''}</div>${yt?`<button type="button" class="sm p" data-yt="${h(yt)}">▶ İzle</button>`:it.s==='kutuphane'&&canRead(it)?`<button type="button" class="sm p" data-read="${h(it.id)}">Oku</button>`:''}${asamalar.length?`<select class="mufas" data-mufas="${ix}" aria-label="Aşama"><option value="">Genel</option>${asamalar.map(a=>`<option value="${h(a)}" ${o.asama===a?'selected':''}>${h(a)}</option>`).join('')}</select>`:''}<button type="button" class="sm g" data-mufnot="${ix}" title="Adım notu yaz">✎</button><button type="button" class="sm g" data-mufup="${ix}" ${ix?'':'disabled'} title="Yukarı taşı">↑</button><button type="button" class="sm g" data-mufdn="${ix}" ${ix<og.length-1?'':'disabled'} title="Aşağı taşı">↓</button><button type="button" class="sm g" data-mufcik="${ix}" title="Plan listesinden çıkar (orijinal kayıt silinmez)">×</button></li>`;
+    return `<li class="mufs ${ok?'ok':''}" draggable="true" data-mufix="${ix}"><span class="mufdr" title="Sürükleyip sırala">⋮⋮</span><input type="checkbox" data-mufok="${ix}" ${ok?'checked':''} aria-label="Tamamlandı"><span class="badge gr">${h(mufTurAd(it.s))}</span><div style="flex:1;min-width:0"><button type="button" class="lnk" data-open="${h(it.id)}"><b>${h(short(it.t))}</b></button>${alt?` <span class="mut sm-t">${h(alt)}</span>`:''}${o.not?`<div class="mut sm-t mufsn">${h(o.not)}</div>`:''}</div>${yt?`<button type="button" class="sm p" data-yt="${h(yt)}">▶ İzle</button>`:it.s==='kutuphane'&&canRead(it)?`<button type="button" class="sm p" data-read="${h(it.id)}">Oku</button>`:''}${asamalar.length?`<select class="mufas" data-mufas="${ix}" aria-label="Aşama"><option value="">Genel</option>${asamalar.map(a=>`<option value="${h(a)}" ${o.asama===a?'selected':''}>${h(a)}</option>`).join('')}</select>`:''}<button type="button" class="sm g" data-mufnot="${ix}" title="Not">✎</button><button type="button" class="sm g" data-mufup="${ix}" ${ix?'':'disabled'}>↑</button><button type="button" class="sm g" data-mufdn="${ix}" ${ix<og.length-1?'':'disabled'}>↓</button><button type="button" class="sm g" data-mufcik="${ix}" title="Listeden çıkar (orijinal kayıt silinmez)">×</button></li>`;
   };
   M.innerHTML=`${banner()}
     <div class="row"><button type="button" class="sm geri" data-mufdon="1" title="Tüm müfredatlar">‹ Müfredatlar</button><h2 data-kimh="go:mufredat">${h(cur.t)}</h2><span class="sp"></span>
-      <button type="button" class="sm p" data-mufmalz="${h(cur.id)}">＋ Malzeme ekle</button>
-      <button type="button" class="sm" data-mufasE="${h(cur.id)}">＋ Aşama ekle</button>
-      <button type="button" class="sm" data-mufkl="${h(cur.id)}">⇄ Klasör bağla</button>
+      <button type="button" class="sm p" data-mufmalz="${h(cur.id)}">＋ Arşivden seç</button>
+      <button type="button" class="sm" data-mufkll="${h(cur.id)}">＋ Klasör ekle</button>
+      <button type="button" class="sm" data-mufbas="${h(cur.id)}">＋ Ara başlık</button>
+      <button type="button" class="sm" data-mufkl="${h(cur.id)}" title="Üstte bağlı klasör kısayolu göster">⇄ Klasör bağla</button>
       <button type="button" class="sm" data-mufduz="${h(cur.id)}">Düzenle</button>
     </div>
     ${cur.note?`<p class="mut" style="margin:6px 0">${h(cur.note)}</p>`:''}
-    <div class="row" style="margin:8px 0;gap:10px"><div class="mufbar" style="flex:1;max-width:340px"><i style="width:${il.yuz}%"></i></div><span class="sm-t"><b>${il.ok}/${il.n}</b> tamamlandı (%${il.yuz})</span></div>
-    ${kls.length?`<div class="klbg"><span class="klbgt">Bağlı klasörler:</span>${kls.map(c=>`<span class="klbc"><button type="button" class="lnk" data-klbgit="${h(c.id)}">${h(c.name)} <small class="mut">(${h(SM[c.s]?.n||'')})</small></button></span>`).join('')}<button type="button" class="sm g" data-mufkl="${h(cur.id)}">Düzenle</button></div>`:''}
-    ${og.length?gruplar.map(([ad,L])=>`${ad?`<h3 class="mufgh">${h(ad)} <small class="mut">(${L.length})</small></h3>`:''}${L.length?`<ul class="l mufl">${L.map(satir).join('')}</ul>`:'<p class="mut sm-t">Bu aşamada henüz malzeme yok.</p>'}`).join(''):'<div class="empty">Bu müfredatta henüz malzeme yok. <b>"＋ Malzeme ekle"</b> ile arşivinizden kitap, video, film seçebilir veya aşağıdaki önerilerden tek tıkla ekleyebilirsiniz.</div>'}
-    <details class="mufon" ${onr.length&&og.length<6?'open':''}><summary><b>Arşivden önerilen malzemeler</b> <small class="mut">(${onr.length} öneri · kitap, video, film, müzik, not)</small></summary>
-      ${onr.length?`<ul class="l">${onr.map(o=>`<li><span class="badge gr">${h(MUF_AD[o.i.s]||o.i.s)}</span><div style="flex:1;min-width:0"><button type="button" class="lnk" data-open="${h(o.i.id)}">${h(short(o.i.t))}</button> <small class="mut">${h(o.sb)}</small></div><button type="button" class="sm" data-mufonek="${h(o.i.id)}">＋ Ekle</button></li>`).join('')}</ul>`:'<p class="mut sm-t">Konuyla eşleşen başka öneri bulunamadı; "Düzenle"den anahtar kelime veya "Klasör bağla" ile ilgili klasör ekleyebilirsiniz.</p>'}
-    </details>`;
+    ${il.n?`<div class="row" style="margin:6px 0;gap:10px"><div class="mufbar" style="flex:1;max-width:340px"><i style="width:${il.yuz}%"></i></div><span class="sm-t"><b>${il.ok}/${il.n}</b> (%${il.yuz})</span></div>`:''}
+    <form class="row mufhz" id="mufSerF"><input id="mufSerI" placeholder="İstediğini yazıp Enter'a bas (kitap/madde, YouTube/web linki, ya da # Ara başlık)..." autocomplete="off"><button class="p sm" type="submit">Ekle</button></form>
+    ${kls.length?`<div class="klbg"><span class="klbgt">Bağlı klasörler:</span>${kls.map(c=>`<span class="klbc"><button type="button" class="lnk" data-klbgit="${h(c.id)}">${h(c.name)} <small class="mut">(${h(mufTurAd(c.s))})</small></button></span>`).join('')}<button type="button" class="sm g" data-mufkl="${h(cur.id)}">Düzenle</button></div>`:''}
+    ${og.length?gruplar.map(([ad,L])=>`${ad?`<h3 class="mufgh">${h(ad)} <small class="mut">(${L.length})</small></h3>`:''}${L.length?`<ul class="l mufl">${L.map(satir).join('')}</ul>`:'<p class="mut sm-t">Henüz öğe yok.</p>'}`).join(''):'<div class="empty">Liste boş. Yukarıya istediğiniz maddeyi, linki yazın ya da <b>Arşivden seç</b> / <b>Klasör ekle</b> ile dilediğiniz şeyi ekleyin.</div>'}
+    ${onr.length?`<details class="mufon"><summary>İsteğe bağlı: Arşivden benzer kayıtlar <small class="mut">(${onr.length})</small></summary>
+      <ul class="l">${onr.map(o=>`<li><span class="badge gr">${h(mufTurAd(o.i.s))}</span><div style="flex:1;min-width:0"><button type="button" class="lnk" data-open="${h(o.i.id)}">${h(short(o.i.t))}</button></div><button type="button" class="sm" data-mufonek="${h(o.i.id)}">＋ Ekle</button></li>`).join('')}</ul>
+    </details>`:''}`;
+  const sf=$('#mufSerF');if(sf)sf.onsubmit=async e=>{e.preventDefault();const o=mufSerbestCozer($('#mufSerI').value);if(!o)return;await mufKaydet({...cur,ogeler:[...og,o]},'Öğe ekleme');const ni=$('#mufSerI');ni?.focus()};
 }
+addEventListener('dragstart',e=>{const li=e.target.closest?.('.mufl .mufs[data-mufix]');if(!li)return;MUF_DRAG=+li.dataset.mufix;li.classList.add('mufdrg');e.dataTransfer.effectAllowed='move'});
+addEventListener('dragover',e=>{if(MUF_DRAG<0)return;const li=e.target.closest?.('.mufl .mufs[data-mufix]');if(!li)return;e.preventDefault();document.querySelectorAll('.mufs.mufov').forEach(x=>x!==li&&x.classList.remove('mufov'));li.classList.add('mufov')});
+addEventListener('dragend',()=>{MUF_DRAG=-1;document.querySelectorAll('.mufs.mufdrg,.mufs.mufov').forEach(x=>x.classList.remove('mufdrg','mufov'))});
+addEventListener('drop',async e=>{
+  if(MUF_DRAG<0||V.sec!=='mufredat'||!V.muf)return;
+  const li=e.target.closest?.('.mufl .mufs[data-mufix]');if(!li)return;e.preventDefault();
+  const from=MUF_DRAG,to=+li.dataset.mufix;MUF_DRAG=-1;if(from===to)return;
+  const cur=S.items.get(V.muf);if(!cur)return;const og=mufOgeTemiz(cur).map(o=>({...o}));
+  const [it]=og.splice(from,1);og.splice(to,0,it);await mufKaydet({...cur,ogeler:og},'Sıralama');
+});
 addEventListener('click',async e=>{
   const t=e.target,q=s=>t.closest?.(s);
   const ks=q('[data-kbsec]');if(ks){e.preventDefault();return kbSecDlg(ks.dataset.kbsec)}
@@ -11184,20 +11264,23 @@ addEventListener('click',async e=>{
   const me1=q('[data-mufek1]');if(me1){e.preventDefault();return mufEkle1Dlg(me1.dataset.mufek1)}
   const mg=q('[data-mufgit]');if(mg){e.preventDefault();closeOv();return go('mufredat',{muf:mg.dataset.mufgit})}
   if(q('[data-mufyeni]')){e.preventDefault();return mufFormDlg(null)}
+  if(q('[data-mufklek]')){e.preventDefault();return ask('Yeni müfredat klasörü adı','',async ad=>{ad=(ad||'').trim();if(!ad)return;await ensureCat('mufredat',ad,V.cat||null);render();toastG('Klasör oluşturuldu')})}
   if(q('[data-mufdon]')){e.preventDefault();return go('mufredat',{muf:null})}
   const mdz=q('[data-mufduz]');if(mdz){e.preventDefault();e.stopPropagation();return mufFormDlg(S.items.get(mdz.dataset.mufduz))}
   const msl=q('[data-mufsil]');if(msl){e.preventDefault();e.stopPropagation();const it=S.items.get(msl.dataset.mufsil);if(!it)return;await copItem(it);if(V.muf===it.id)V.muf=null;render();return toastG(`"${it.t}" silindi`)}
   const mac=q('[data-mufac]');if(mac&&!q('button')){e.preventDefault();return go('mufredat',{muf:mac.dataset.mufac})}
   const mm=q('[data-mufmalz]');if(mm){e.preventDefault();return mufMalzDlg(mm.dataset.mufmalz)}
-  const mkl=q('[data-mufkl]');if(mkl){e.preventDefault();return mufKlDlg(mkl.dataset.mufkl)}
-  const mae=q('[data-mufasE]');if(mae){e.preventDefault();const cur=S.items.get(mae.dataset.mufasE);if(!cur)return;return ask('Yeni aşama adı (ör. 1. Antik Çağ)','',async ad=>{ad=(ad||'').trim();if(!ad)return;const A=[...(cur.asamalar||[])];if(!A.includes(ad))A.push(ad);await mufKaydet({...cur,asamalar:A},'Aşama ekleme')})}
+  const mkl=q('[data-mufkl]');if(mkl){e.preventDefault();return mufKlDlg(mkl.dataset.mufkl,0)}
+  const mkll=q('[data-mufkll]');if(mkll){e.preventDefault();return mufKlDlg(mkll.dataset.mufkll,1)}
+  const mbas=q('[data-mufbas]');if(mbas){e.preventDefault();const cur=S.items.get(mbas.dataset.mufbas);if(!cur)return;return ask('Ara başlık','',async ad=>{ad=(ad||'').trim();if(!ad)return;await mufKaydet({...cur,ogeler:[...mufOgeTemiz(cur),{tip:'bas',t:ad}]},'Ara başlık')})}
+  const mae=q('[data-mufasE]');if(mae){e.preventDefault();const cur=S.items.get(mae.dataset.mufasE);if(!cur)return;return ask('Yeni aşama adı','',async ad=>{ad=(ad||'').trim();if(!ad)return;const A=[...(cur.asamalar||[])];if(!A.includes(ad))A.push(ad);await mufKaydet({...cur,asamalar:A},'Aşama ekleme')})}
   if(V.sec==='mufredat'&&V.muf){
     const cur=S.items.get(V.muf);if(!cur)return;const og=mufOgeTemiz(cur).map(o=>({...o}));
-    const onek=q('[data-mufonek]');if(onek){e.preventDefault();og.push({id:onek.dataset.mufonek,asama:(cur.asamalar||[])[0]||'',not:'',ok:false});await mufKaydet({...cur,ogeler:og},'Öneriden ekleme');return toastG('Müfredata eklendi')}
+    const onek=q('[data-mufonek]');if(onek){e.preventDefault();og.push({id:onek.dataset.mufonek,asama:'',not:'',ok:false});await mufKaydet({...cur,ogeler:og},'Öneriden ekleme');return toastG('Müfredata eklendi')}
     const up=q('[data-mufup]');if(up){e.preventDefault();const ix=+up.dataset.mufup;if(ix>0){[og[ix-1],og[ix]]=[og[ix],og[ix-1]];return mufKaydet({...cur,ogeler:og},'Sıralama')}}
     const dn=q('[data-mufdn]');if(dn){e.preventDefault();const ix=+dn.dataset.mufdn;if(ix<og.length-1){[og[ix],og[ix+1]]=[og[ix+1],og[ix]];return mufKaydet({...cur,ogeler:og},'Sıralama')}}
-    const ck=q('[data-mufcik]');if(ck){e.preventDefault();const ix=+ck.dataset.mufcik;og.splice(ix,1);await mufKaydet({...cur,ogeler:og},'Müfredattan çıkarma');return toastG('Plandan çıkarıldı (orijinal kayıt duruyor)')}
-    const nt=q('[data-mufnot]');if(nt){e.preventDefault();const ix=+nt.dataset.mufnot;if(!og[ix])return;return ask('Bu adım için kısa not',og[ix].not||'',async v=>{og[ix].not=(v||'').trim();await mufKaydet({...cur,ogeler:og},'Adım notu')})}
+    const ck=q('[data-mufcik]');if(ck){e.preventDefault();const ix=+ck.dataset.mufcik;og.splice(ix,1);await mufKaydet({...cur,ogeler:og},'Müfredattan çıkarma');return toastG('Listeden çıkarıldı')}
+    const nt=q('[data-mufnot]');if(nt){e.preventDefault();return mufOgeDuzDlg(cur.id,+nt.dataset.mufnot)}
   }
 });
 addEventListener('change',async e=>{
@@ -12932,8 +13015,27 @@ html body #ayrP .ayrs{display:flex;width:100%;box-sizing:border-box;align-items:
 @media(max-width:800px){#klhrt .tamg{grid-template-columns:1fr;grid-template-rows:1.6fr 1fr}}
 .kbbx{margin-top:18px;padding:12px 14px;background:var(--soft);border:1px solid var(--line);border-radius:8px}.kbl{margin:8px 0 0}.kbmuf{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
 .mufg{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}.mufk{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:border-color .15s,box-shadow .15s}.mufk:hover{border-color:var(--band);box-shadow:0 4px 14px rgba(40,30,15,.1)}.muft{font:650 17px/1.3 Literata,Georgia,serif}.mufn{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.mufbar{height:6px;border-radius:4px;background:color-mix(in srgb,var(--ink) 12%,transparent);overflow:hidden}.mufbar i{display:block;height:100%;background:var(--ok);border-radius:4px;transition:width .25s}.mufkls{display:flex;flex-wrap:wrap;gap:5px}
-.mufgh{margin:16px 0 6px;font:650 16px/1.3 Literata,Georgia,serif;border-bottom:1px solid var(--line);padding-bottom:4px}.mufl .mufs{display:flex;align-items:center;gap:8px;padding:8px 4px}.mufs.ok b{text-decoration:line-through;opacity:.6}.mufno{min-width:22px;font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}.mufsn{margin-top:2px;font-style:italic}.mufas{width:auto!important;max-width:160px;min-height:28px!important;padding:2px 6px!important;font-size:12.5px!important}
+.mufgh{margin:16px 0 6px;font:650 16px/1.3 Literata,Georgia,serif;border-bottom:1px solid var(--line);padding-bottom:4px}.mufl .mufs{display:flex;align-items:center;gap:8px;padding:8px 6px;border-radius:6px;transition:background .12s}.mufs.ok b{text-decoration:line-through;opacity:.6}.mufs.mufbas{margin-top:10px;padding:8px 10px;background:var(--soft);border-left:3px solid var(--acc);font:650 15px/1.3 Literata,Georgia,serif}.mufs.mufdrg{opacity:.4}.mufs.mufov{outline:2px dashed var(--acc);background:color-mix(in srgb,var(--acc) 10%,transparent)}.mufdr{cursor:grab;opacity:.45;font-size:13px;letter-spacing:-2px;user-select:none;padding:0 2px}.mufs:hover .mufdr{opacity:.9}.mufhz{margin:8px 0 12px;gap:8px}.mufhz input:first-child{flex:1;min-width:220px;min-height:36px;padding:5px 11px}.mufsn{margin-top:2px;font-style:italic}.mufas{width:auto!important;max-width:160px;min-height:28px!important;padding:2px 6px!important;font-size:12.5px!important}
 .mufon{margin-top:20px;padding:10px 14px;background:var(--soft);border:1px solid var(--line);border-radius:8px}.mufon>summary{cursor:pointer}.mufon ul.l{margin-top:8px}
+/* Havuz dil etiketi sistemi & genel şık tasarım (ktp-251) */
+.sfdl{background:color-mix(in srgb,var(--dlc,#6b5a42) 16%,var(--card))!important;color:var(--dlc,#6b5a42)!important;border:1px solid color-mix(in srgb,var(--dlc,#6b5a42) 45%,transparent)!important;font-weight:600;min-height:0!important;padding:1px 8px!important;border-radius:999px!important;font-size:12px!important;line-height:1.45;cursor:pointer}
+:root[data-theme=dark] .sfdl{background:color-mix(in srgb,var(--dlc,#c8a055) 26%,var(--card))!important;color:color-mix(in srgb,var(--dlc,#c8a055) 45%,#fff)!important}
+.sfdl:hover{filter:brightness(.94)}
+.sfdlbar{margin:6px 0 8px;gap:6px;align-items:center}
+.sfdlc{display:inline-flex!important;align-items:center;gap:5px;border-radius:999px!important}
+.sfdlc .sfdld{width:8px;height:8px;border-radius:50%;background:var(--dlc,#6b5a42);display:inline-block;flex:none}
+.sfdlc.on{background:var(--dlc,var(--band))!important;color:#fff!important;border-color:var(--dlc,var(--band))!important}.sfdlc.on .sfdld{background:#fff}
+.sfdlhz{display:flex;flex-wrap:wrap;gap:5px;margin:4px 0 6px}
+.sfdlhz .chip{min-height:26px;padding:2px 9px;font-size:12.5px}
+header.top{border-bottom:1px solid color-mix(in srgb,var(--acc) 36%,transparent);box-shadow:0 2px 12px rgba(0,0,0,.16)}
+header.top input{border-radius:999px;padding:7px 14px}
+.box,.card,.pane,.mufk{border-radius:10px;box-shadow:0 2px 10px rgba(20,16,10,.05);transition:border-color .16s,box-shadow .16s,transform .16s}
+.card:hover,.mufk:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));box-shadow:0 6px 18px rgba(20,16,10,.1)}
+.kyuv .kyt .kyr{box-shadow:0 3px 10px rgba(20,16,10,.09);transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+.kyuv .kyt:hover .kyr{transform:translateY(-2px);box-shadow:0 7px 18px color-mix(in srgb,var(--acc) 26%,rgba(0,0,0,.14))}
+.chip{border-radius:999px;transition:background .14s,border-color .14s,color .14s}
+button.p,a.btn{box-shadow:0 1px 4px rgba(0,0,0,.14);transition:filter .14s,transform .12s}
+button.p:hover,a.btn:hover{filter:brightness(1.08)}
 </style>
 </body>
 </html>

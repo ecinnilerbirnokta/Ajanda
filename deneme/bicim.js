@@ -142,7 +142,7 @@ module.exports = {
     }
   },
   'biçim: kategoriler her bölümde düğme, yuvarlak, kutu, liste olur; yuvarlakta şekil ve renk uygulanır, geri alınır': async o => {
-    await kur(o, { gitgel: { kh: 1, stl: 1, ts: 1 }, altkl: { 'muzik|': { yuv: 0 } } }); const { p } = o; for (const sec of ['film', 'muzik', 'not']) {
+    await kur(o, { gitgel: { kh: 1, stl: 1, ts: 1 }, altkl: { 'muzik|': { yuv: 0 }, 'film|': { yuv: 0 }, 'not|': { yuv: 0 } } }); const { p } = o; for (const sec of ['film', 'muzik', 'not']) {
       await o.e('go(a[0]);V.cat=null;render()', sec); const K = q => `#main ${q}[data-${q === '.chip' ? 'cat' : 'akl'}="c-${sec}0"]`; await p.waitForSelector(K('.chip')); await p.waitForTimeout(300);
       await p.locator(K('.chip')).first().click({ button: 'right' }); await p.locator('#sagMenu button', { hasText: /^Düzenle/ }).first().click(); await p.click('.bpan [data-bsek=sekil]');
       const sec2 = async (q, S) => { await p.click(`.bpan [data-akg=${q}]`); await p.mouse.move(400, 800); if (S) await p.waitForSelector(S); await p.waitForTimeout(250); iste(await p.locator(`.bpan [data-akg=${q}].on`).count() === 1, sec + ' ' + q + ': düğme seçili değil') };
