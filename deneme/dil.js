@@ -135,7 +135,7 @@ module.exports = {
     let Y = await yer(); const ilk = sat(Y); iste(ilk === '7,3' || ilk === '6,4', 'ilk dizi ' + ilk); const n = +ilk[0], ad = L[n - 1], son = await R('fayds'), a = await R(ad);
     await sur(ad, son.x + son.width + 12 - a.x, son.y - a.y); let Z = await yer(); iste(sat(Z) === `${n - 1},${11 - n}`, 'boş yere bırakılan kutu oraya oturmadı ' + sat(Z)); iste(Y.every((y, i) => L[i] === ad || y.join() === Z[i].join()), 'öteki kutular oynadı');
     await o.yaz(); await o.ac(); await o.e('go("dil")'); await s.waitForSelector('.dlkt1'); iste((await yer()).join() === Z.join(), 'yer yenilenince bozuldu');
-    const e = await R('en'), d = await R('de'); await sur('en', d.x - e.x, 0); const e2 = await R('en'), d2 = await R('de'); iste(Math.abs(e2.x - d.x) < 2 && Math.abs(d2.x - e.x) < 2, 'yer değişmedi');
+    const e = await R('en'), d = await R('de'); await sur('en', d.x - e.x + 65, 0); const e2 = await R('en'), d2 = await R('de'); iste(Math.abs(e2.x - d.x) < 2 && Math.abs(d2.x - e.x) < 2, 'yer değişmedi');
     await o.e('await geriAl()'); await o.bekle(async () => (await yer()).join() === Z.join(), 'geri alınmadı');
     await sur('fr', 60, 420); const f = await R('fr'); iste(f.y > son.y + son.height, 'aşağıdaki boş yer kabul edilmedi'); iste(!await cak(), 'kutular üst üste bindi');
     const r = await R('de'); await s.mouse.move(r.x + r.width - 1, r.y + 40); await s.waitForSelector('#okTut'); await s.mouse.down(); await s.mouse.move(r.x + r.width + 70, r.y + 40, { steps: 5 }); await s.mouse.up(); await o.bekle(async () => (await R('de')).width > r.width + 50, 'kutu boyutlanmadı'); iste(!await cak(), 'boyutlanınca üst üste bindi');
