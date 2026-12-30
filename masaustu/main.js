@@ -1,6 +1,6 @@
 // Ajanda Masaüstü: Ajanda'yı bilgisayarın ana ekranı yapan küçük Windows programı.
 // Açılışta tam ekran ve pasif gelir, şifreyle aktif olur; "Pasif" deyince tıklanmayan bir fon olup öteki pencerelerin altında durur.
-const { app, BrowserWindow, ipcMain, dialog, Tray, Menu, globalShortcut, screen, nativeImage, shell } = require('electron');
+const { app, BrowserWindow, ipcMain, dialog, Tray, Menu, globalShortcut, Notification, screen, nativeImage, shell } = require('electron');
 const path = require('path'), fs = require('fs'), fsp = fs.promises, crypto = require('crypto');
 
 const ADRES = process.env.AJANDA_ADRES || 'https://ecinnilerbirnokta.github.io/Ajanda/';
@@ -21,12 +21,30 @@ app.commandLine.appendSwitch('disable-features', 'CalculateNativeWinOcclusion');
 const AYAR = () => path.join(app.getPath('userData'), 'ayar.json');
 const AD = () => (cfg && cfg.ad) || 'Analecta';
 let cfg = {};
+let deneme = 0, bekle = 0; // yanlış şifre sayısı, kilidin biteceği an
 let ayarVar = false; // ayar dosyası bu çalışmada okundu yahut yazıldı
 try { cfg = JSON.parse(fs.readFileSync(AYAR(), 'utf8')); ayarVar = true } catch { cfg = {} }
-// Şifresini unutan kullanıcı ayar.json'u siler. Program kapanmamışsa (pencere kapanınca arkada çalışır) eski şifre bellekte kalıyor,
-// yeni şifre ekranı gelmiyor, ilk kayıtta da dosyaya geri yazılıyordu. Dosya silindiyse bellekteki şifre de bırakılır; klasör seçimi kalır.
-const silindiMi = () => { if (ayarVar && !fs.existsSync(AYAR())) { ayarVar = false; delete cfg.sifre; return true } return false };
-const kaydet = () => { silindiMi(); try { fs.mkdirSync(path.dirname(AYAR()), { recursive: true }); fs.writeFileSync(AYAR(), JSON.stringify(cfg, null, 2)); ayarVar = true } catch (e) { console.error(e) } };
+// Dosyadaki şifre esastır. Program pencere kapanınca da arkada çalışır; kullanıcı o sırada ayar.json'u silerse yahut değiştirirse
+// (şifresini unutan siler) bellekteki eski şifre bırakılır, dosyadaki geçerli olur; klasör seçimi kalır. Değiştiyse true döner.
+// Dosya okunamıyorsa (o an başka program tutuyordur, bozuktur) bellekteki şifreye dokunulmaz.
+function sifreTazele() {
+  let s, var_ = true;
+  try { s = JSON.parse(fs.readFileSync(AYAR(), 'utf8')).sifre } catch (e) { if (e.code !== 'ENOENT' || !ayarVar) return false; var_ = false }
+  ayarVar = var_;
+  if (JSON.stringify(s) === JSON.stringify(cfg.sifre)) return false;
+  if (s) cfg.sifre = s; else delete cfg.sifre;
+  deneme = 0; bekle = 0; return true;
+}
+// Önce yanına yazılır, sonra adı değiştirilir: bilgisayar yazarken kapanırsa dosya yarım kalıp şifre ve klasör kaybolmasın
+function yaz() {
+  const f = AYAR(), t = f + '.yeni', v = JSON.stringify(cfg, null, 2);
+  try {
+    fs.mkdirSync(path.dirname(f), { recursive: true });
+    try { const d = fs.openSync(t, 'w'); try { fs.writeSync(d, v); fs.fsyncSync(d) } finally { fs.closeSync(d) } fs.renameSync(t, f) } catch { fs.writeFileSync(f, v) }
+    ayarVar = true; return true;
+  } catch (e) { console.error(e); return false }
+}
+const kaydet = () => { sifreTazele(); return yaz() };
 const ozet = (pw, salt) => crypto.scryptSync(String(pw), Buffer.from(salt, 'hex'), 32).toString('hex');
 
 /* ---------- Klasör erişimi (yalnızca seçilen e-Kütüphane klasörünün içi) ---------- */
@@ -282,10 +300,10 @@ function aktif() {
 
 /* ---------- Şifre penceresi ---------- */
 function kilitAc() {
-  const silindi = silindiMi();
-  if (kilit && !kilit.isDestroyed()) { if (silindi) kilit.reload(); kilit.show(); kilit.focus(); return }
+  const degisti = sifreTazele();
+  if (kilit && !kilit.isDestroyed()) { if (degisti) kilit.reload(); kilit.show(); kilit.focus(); return }
   kilit = new BrowserWindow({
-    width: 380, height: 270, frame: false, resizable: false, alwaysOnTop: true, skipTaskbar: false, show: false, center: true, backgroundColor: '#f8f2e7', icon: IKON, title: AD(),
+    width: 400, height: 330, frame: false, resizable: false, alwaysOnTop: true, skipTaskbar: false, show: false, center: true, backgroundColor: '#f8f2e7', icon: IKON, title: AD(),
     webPreferences: { preload: path.join(__dirname, 'kilit-preload.js'), contextIsolation: true, sandbox: true },
   });
   kilit.setMenu(null);
@@ -294,21 +312,31 @@ function kilitAc() {
   kilit.on('closed', () => { kilit = null; if (mod === 'pasif' && win) { win.setIgnoreMouseEvents(true, { forward: true }); if (hazirGuncelleme) setTimeout(kurVeYenidenAc, 1500) } });
 }
 const kilitten = e => kilit && e.sender === kilit.webContents;
-ipcMain.handle('kilit-durum', e => kilitten(e) ? { yeni: !cfg.sifre, klasor: !!cfg.kok, ad: AD() } : null);
-let deneme = 0, bekle = 0;
+const HAK = 5, SURESI = 30; // bu kadar yanlıştan sonra bu kadar saniye beklenir
+const kalan = () => Math.max(0, Math.ceil((bekle - Date.now()) / 1000));
+ipcMain.handle('kilit-durum', e => { if (!kilitten(e)) return null; sifreTazele(); return { yeni: !cfg.sifre, ad: AD(), bekle: kalan(), surum: app.getVersion(), guncelleme: hazirGuncelleme } });
 ipcMain.handle('kilit-dene', async (e, pw) => {
   if (!kilitten(e)) return { ok: false };
-  if (silindiMi() || !cfg.sifre) { kilit.reload(); return { ok: false } } // dosya silinmiş: yeni şifre ekranına geç
-  if (Date.now() < bekle) return { ok: false, msg: 'Biraz bekleyip tekrar deneyin.' };
-  const ok = crypto.timingSafeEqual(Buffer.from(ozet(pw, cfg.sifre.salt), 'hex'), Buffer.from(cfg.sifre.hash, 'hex'));
-  if (!ok) { deneme++; if (deneme >= 5) { bekle = Date.now() + 30000; deneme = 0 } return { ok: false, msg: 'Şifre yanlış.' } }
+  sifreTazele();
+  if (!cfg.sifre) { kilit.reload(); return { ok: false } } // dosya silinmiş: yeni şifre ekranına geç
+  if (kalan()) return { ok: false, bekle: kalan() };
+  let ok = false; try { ok = crypto.timingSafeEqual(Buffer.from(ozet(pw, cfg.sifre.salt), 'hex'), Buffer.from(cfg.sifre.hash, 'hex')) } catch (x) { console.error(x) }
+  if (!ok) {
+    if (++deneme >= HAK) { deneme = 0; bekle = Date.now() + SURESI * 1000; return { ok: false, bekle: SURESI } }
+    return { ok: false, msg: 'Şifre yanlış. ' + (HAK - deneme) + ' deneme hakkınız kaldı.' };
+  }
   deneme = 0; await acildi(); return { ok: true };
 });
 ipcMain.handle('kilit-kur', async (e, pw) => {
-  if (!kilitten(e) || cfg.sifre || String(pw || '').length < 4) return { ok: false, msg: 'Şifre en az 4 karakter olmalı.' };
-  const salt = crypto.randomBytes(16).toString('hex'); cfg.sifre = { salt, hash: ozet(pw, salt) }; kaydet();
+  if (!kilitten(e)) return { ok: false };
+  sifreTazele();
+  if (cfg.sifre) { kilit.reload(); return { ok: false } } // bu arada şifre konmuş: giriş ekranına geç
+  if (String(pw || '').length < 4) return { ok: false, msg: 'Şifre en az 4 karakter olmalı.' };
+  const salt = crypto.randomBytes(16).toString('hex'); cfg.sifre = { salt, hash: ozet(pw, salt) };
+  if (!yaz()) { delete cfg.sifre; return { ok: false, msg: 'Şifre kaydedilemedi. Biraz sonra yeniden deneyin.' } }
   await acildi(); return { ok: true };
 });
+ipcMain.on('kilit-guncelle', e => { if (kilitten(e)) simdiGuncelle() });
 ipcMain.on('kilit-kapat', e => { if (kilitten(e)) kilit.close() });
 async function acildi() {
   if (kilit && !kilit.isDestroyed()) kilit.close();
@@ -322,13 +350,13 @@ function trayMenu() {
   tray.setToolTip((mod === 'aktif' ? AD() + ' (aktif)' : AD() + ' (pasif) · açmak için tıklayın yahut Ctrl+Alt+A') + ' · sürüm ' + app.getVersion());
   tray.setContextMenu(Menu.buildFromTemplate([
     mod === 'aktif' ? { label: 'Pasif yap', click: pasif } : { label: 'Aktif et (şifre)', click: kilitAc },
-    { label: 'Kütüphane klasörünü değiştir…', click: async () => { if (mod !== 'aktif') return kilitAc(); const n = await klasorSec(); if (n && win) win.webContents.reload() } },
+    { label: 'Kütüphane klasörünü değiştir', click: async () => { if (mod !== 'aktif') return kilitAc(); const n = await klasorSec(); if (n && win) win.webContents.reload() } },
     { label: 'Sayfayı yenile', click: () => win?.webContents.reload() },
     { type: 'separator' },
     { label: 'Sürüm ' + app.getVersion() + (hazirGuncelleme ? ' (yenisi indi)' : ''), enabled: false },
     ...(acilisSatiri() ? [{ label: acilisSatiri(), enabled: false }] : []),
     ...(gDurum ? [{ label: gDurum, enabled: false }] : []),
-    { label: 'Güncellemeyi denetle', click: () => gBak() },
+    { label: 'Şimdi güncelle', click: () => simdiGuncelle() },
     { label: 'Kapat (' + AD() + ')', click: () => { app.isQuitting = true; app.quit() } },
   ]));
 }
@@ -387,12 +415,26 @@ function baslangic() {
 // Yeni sürüm arka planda iner; Ajanda pasifken sessizce kurulur ve şifre sormadan pasif açılır. Şifre ve ayarlar korunur.
 let hazirGuncelleme = false, guncelleyici = null;
 const BAYRAK = () => path.join(app.getPath('userData'), 'guncellendi');
-function kurVeYenidenAc() {
-  if (!guncelleyici || mod !== 'pasif' || (kilit && !kilit.isDestroyed())) return;
-  try { if (require('electron').powerMonitor.getSystemIdleTime() < 600) return } catch { }
+// Bilgisayar 3 dakikadır kullanılmıyorken yahut Windows ekranı kilitliyken kurulur. Eskiden 10 dakika bekleniyordu; dizüstü çoğu
+// zaman daha önce uykuya geçtiği için inen sürüm günlerce kurulmadan kalabiliyordu. "Şimdi güncelle" (hemen) hiç beklemez.
+let istendi = false, ekranKilitli = false;
+function kurVeYenidenAc(hemen) {
+  if (!guncelleyici || !hazirGuncelleme) return;
+  if (hemen !== true) {
+    if (mod !== 'pasif' || (kilit && !kilit.isDestroyed())) return;
+    try { if (!ekranKilitli && require('electron').powerMonitor.getSystemIdleTime() < 180) return } catch { }
+  }
   try { fs.writeFileSync(BAYRAK(), '1') } catch { }
   app.isQuitting = true; guncelleyici.quitAndInstall(true, true);
 }
+function bildir(t) { try { new Notification({ title: AD(), body: t, icon: IKON }).show() } catch (e) { console.error(e) } }
+function simdiGuncelle() {
+  if (hazirGuncelleme) return kurVeYenidenAc(true);
+  if (!guncelleyici) return bildir('Program yeni açıldı. Güncelleme için 10 saniye sonra yeniden deneyin.');
+  if (istendi) return bildir('Güncelleme sürüyor.');
+  istendi = true; gBak();
+}
+const istekBitti = t => { if (istendi) { istendi = false; bildir(t) } };
 let gDurum = '', gBak = () => { };
 const saat = () => new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
 function gYaz(t) { gDurum = t; trayMenu() }
@@ -403,15 +445,16 @@ function guncelle() {
     guncelleyici = autoUpdater; autoUpdater.autoDownload = true;
     // Programdan çıkınca kurulum YAPILMAZ: çıkıştan hemen sonra program yeniden açılınca kurulum onu kapatıyordu (kullanıcı: "şifreyi bile giremiyorum, kapatıyor kendini"). Kurulum yalnız bilgisayar boştayken yapılır ve program kendiliğinden yeniden açılır.
     autoUpdater.autoInstallOnAppQuit = false;
-    autoUpdater.on('checking-for-update', () => gYaz('Güncelleme denetleniyor…'));
-    autoUpdater.on('update-not-available', () => gYaz('Güncel (' + saat() + ' denetlendi)'));
-    autoUpdater.on('update-available', i => gYaz('Yeni sürüm ' + (i && i.version || '') + ' iniyor…'));
+    autoUpdater.on('checking-for-update', () => gYaz('Güncelleme denetleniyor'));
+    autoUpdater.on('update-not-available', () => { gYaz('Güncel (' + saat() + ' denetlendi)'); istekBitti('Program güncel. Sürüm ' + app.getVersion()) });
+    autoUpdater.on('update-available', i => { gYaz('Yeni sürüm ' + (i && i.version || '') + ' iniyor'); if (istendi) bildir('Yeni sürüm iniyor. İnince program kapanıp kendiliğinden yeniden açılacak.') });
     autoUpdater.on('download-progress', p => { const y = Math.floor(p.percent || 0); if (y % 10 === 0) gYaz('Yeni sürüm iniyor: %' + y) });
-    autoUpdater.on('error', e => { console.error('güncelleme:', e && e.message); gYaz('Güncelleme hatası (' + saat() + '): ' + String(e && e.message || e).split('\n')[0].slice(0, 70)) });
-    autoUpdater.on('update-downloaded', i => { hazirGuncelleme = true; gYaz('Yeni sürüm ' + (i && i.version || '') + ' indi; bilgisayar boşta kalınca kurulacak'); kurVeYenidenAc() });
+    autoUpdater.on('error', e => { console.error('güncelleme:', e && e.message); gYaz('Güncelleme hatası (' + saat() + '): ' + String(e && e.message || e).split('\n')[0].slice(0, 70)); istekBitti('Güncelleme yapılamadı. İnternet bağlantınızı denetleyip yeniden deneyin.') });
+    autoUpdater.on('update-downloaded', i => { hazirGuncelleme = true; gYaz('Yeni sürüm ' + (i && i.version || '') + ' indi; bilgisayar boşta kalınca kurulacak'); kilit?.webContents.send('guncelleme'); kurVeYenidenAc(istendi) });
+    const pm = require('electron').powerMonitor; pm.on('lock-screen', () => { ekranKilitli = true; kurVeYenidenAc() }); pm.on('unlock-screen', () => { ekranKilitli = false });
     // Yeni sürüm en geç 10 dakika içinde fark edilsin (önceden 2 saatte bir bakılıyordu)
     gBak = () => { if (!hazirGuncelleme) autoUpdater.checkForUpdates().catch(() => { }) };
-    // İnen sürüm, bilgisayar 10 dakikadır kullanılmıyorken kurulur (yahut bilgisayar kapanırken)
+    // İnen sürüm, bilgisayar kullanılmıyorken kurulur
     setInterval(() => { if (hazirGuncelleme) kurVeYenidenAc() }, 60 * 1000);
     setTimeout(gBak, 15 * 1000); setInterval(gBak, 10 * 60 * 1000);
   } catch (e) { console.error(e) }

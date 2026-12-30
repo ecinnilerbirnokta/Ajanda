@@ -1,6 +1,7 @@
 name: Ajanda Masaüstü
 on:
   push:
+    branches: [main] # dallar yayımlanmaz; yoksa her iş kullanıcının programını iki kez günceller
     paths: ['masaustu/**', '.github/workflows/masaustu.yml']
   workflow_dispatch:
 permissions:
