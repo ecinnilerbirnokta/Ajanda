@@ -2,29 +2,41 @@
 <html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
 <title>Analecta</title>
 <style>
-html,body{margin:0;height:100%;background:#f8f2e7;color:#1d1d1b;font:14px/1.5 system-ui,'Segoe UI',sans-serif;-webkit-user-select:none;user-select:none}
+html,body{margin:0;overflow:hidden;height:100%;background:#f8f2e7;color:#1d1d1b;font:14px/1.5 system-ui,'Segoe UI',sans-serif;-webkit-user-select:none;user-select:none}
 .bar{background:#4b5a2a;color:#fff;padding:10px 14px;font:600 17px Georgia,serif;-webkit-app-region:drag;display:flex;align-items:center}
 .bar span{flex:1}.bar button{-webkit-app-region:no-drag;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:3px;cursor:pointer;padding:0 8px;font-size:15px}
 form{padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 input{font:15px system-ui;padding:7px 9px;border:1px solid #c9b48a;border-radius:3px;background:#fff}
 .row{display:flex;gap:8px;align-items:center}.sp{flex:1}
-.ok{background:#4b5a2a;color:#fff;border:0;border-radius:3px;padding:7px 16px;font:14px system-ui;cursor:pointer}
-.msg{color:#a3261e;min-height:20px;font-size:13px}.mut{color:#6b6253;font-size:12.5px}
+.ok{white-space:nowrap;background:#4b5a2a;color:#fff;border:0;border-radius:3px;padding:7px 16px;font:14px system-ui;cursor:pointer}
+.ok:disabled{background:#8d8a78;cursor:default}
+.msg{color:#a3261e;min-height:40px;font-size:13px}.gos{display:flex;gap:6px;align-items:center;font-size:13px}.gos input{margin:0}.gun{background:none;border:0;padding:0;color:#2f5d8a;text-decoration:underline;font:12.5px system-ui;cursor:pointer}.mut{color:#6b6253;font-size:12.5px}
 </style></head><body>
 <div class="bar"><span id="ad">Analecta</span><button id="x" title="Kapat (pasif kalır)">×</button></div>
 <form id="f">
   <div id="t">Şifrenizi girin</div>
   <input id="p1" type="password" autocomplete="off" autofocus>
   <input id="p2" type="password" autocomplete="off" placeholder="Şifreyi tekrar yazın" hidden>
-  <div class="msg" id="m"></div>
+  <label class="gos"><input id="g" type="checkbox"> Şifreyi göster</label>
+  <div class="msg" id="m" role="alert"></div>
   <div class="row"><span class="mut" id="h">Ctrl+Alt+A ile her zaman açılır.</span><span class="sp"></span><button class="ok" id="b">Aç</button></div>
+  <div class="row"><span class="mut" id="s"></span><button class="gun" id="k" type="button" hidden>Yeni sürüm hazır, şimdi kur</button></div>
 </form>
 <script>
-let yeni=false;const $=i=>document.getElementById(i);
-kilit.durum().then(d=>{if(!d)return;if(d.ad){$('ad').textContent=d.ad;document.title=d.ad}yeni=d.yeni;if(yeni){$('t').textContent=(d.ad||'Analecta')+' için bir şifre belirleyin (en az 4 karakter)';$('p2').hidden=false;$('b').textContent='Kaydet ve aç';$('h').textContent='Şifre bu bilgisayarda saklanır; unutmayın.'}$('p1').focus()});
+let yeni=false,say=0,caps=false,hata='';const $=i=>document.getElementById(i);
+// Tek uyarı satırı: önce kilit süresi, sonra hata, yanında Caps Lock
+let bitis=0;const kalan=()=>Math.max(0,Math.ceil((bitis-Date.now())/1000));
+function yazdir(){const n=kalan();$('m').textContent=n?'5 kez yanlış girildi. '+n+' saniye sonra yeniden deneyebilirsiniz.':[hata,caps?'Caps Lock açık.':''].filter(Boolean).join(' ')}
+function kilitle(sn){bitis=Date.now()+sn*1000;hata='';$('p1').value='';$('p1').disabled=$('b').disabled=true;clearInterval(say);yazdir();
+  say=setInterval(()=>{if(!kalan()){clearInterval(say);$('p1').disabled=$('b').disabled=false;hata='Şimdi yeniden deneyebilirsiniz.';$('p1').focus()}yazdir()},250)}
+kilit.durum().then(d=>{if(!d)return;if(d.ad){$('ad').textContent=d.ad;document.title=d.ad}$('s').textContent='Sürüm '+d.surum;$('k').hidden=!d.guncelleme;yeni=d.yeni;if(yeni){$('t').textContent=(d.ad||'Analecta')+' için bir şifre belirleyin (en az 4 karakter)';$('p2').hidden=false;$('b').textContent='Kaydet ve aç';$('h').textContent='Şifre bu bilgisayarda saklanır; unutmayın.'}else if(d.bekle)kilitle(d.bekle);$('p1').focus()});
+kilit.guncellemeGelince(()=>{$('k').hidden=false});$('k').onclick=()=>kilit.guncelle();
+$('g').onchange=()=>{$('p1').type=$('p2').type=$('g').checked?'text':'password';$('p1').focus()};
 $('x').onclick=()=>kilit.kapat();
 addEventListener('keydown',e=>{if(e.key==='Escape')kilit.kapat()});
-$('f').onsubmit=async e=>{e.preventDefault();const a=$('p1').value;$('m').textContent='';
-  if(yeni){if(a.length<4){$('m').textContent='Şifre en az 4 karakter olmalı.';return}if(a!==$('p2').value){$('m').textContent='İki şifre aynı değil.';return}const r=await kilit.kur(a);if(!r.ok)$('m').textContent=r.msg||'Kaydedilemedi.';return}
-  const r=await kilit.dene(a);if(!r.ok){$('m').textContent=r.msg||'Şifre yanlış.';$('p1').select()}};
+for(const o of ['keydown','keyup','mousedown'])addEventListener(o,e=>{const c=!!e.getModifierState?.('CapsLock');if(c!==caps){caps=c;yazdir()}});
+const de=t=>{hata=t||'';yazdir()};
+$('f').onsubmit=async e=>{e.preventDefault();if(kalan())return;const a=$('p1').value;de('');if(!a)return de('Şifreyi yazın.');
+  if(yeni){if(a.length<4)return de('Şifre en az 4 karakter olmalı.');if(a!==$('p2').value)return de('İki şifre aynı değil.');const r=await kilit.kur(a);if(!r.ok)de(r.msg);return}
+  const r=await kilit.dene(a);if(r.ok)return;if(r.bekle)return kilitle(r.bekle);de(r.msg);$('p1').select()};
 </script></body></html>
