@@ -303,7 +303,7 @@ function kilitAc() {
   const degisti = sifreTazele();
   if (kilit && !kilit.isDestroyed()) { if (degisti) kilit.reload(); kilit.show(); kilit.focus(); return }
   kilit = new BrowserWindow({
-    width: 400, height: 330, frame: false, resizable: false, alwaysOnTop: true, skipTaskbar: false, show: false, center: true, backgroundColor: '#f8f2e7', icon: IKON, title: AD(),
+    width: 420, height: 345, frame: false, resizable: false, alwaysOnTop: true, skipTaskbar: false, show: false, center: true, backgroundColor: '#f8f2e7', icon: IKON, title: AD(),
     webPreferences: { preload: path.join(__dirname, 'kilit-preload.js'), contextIsolation: true, sandbox: true },
   });
   kilit.setMenu(null);
