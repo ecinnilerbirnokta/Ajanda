@@ -55,6 +55,25 @@ module.exports = {
     // içeriden başlığa bırakınca yeniden ana klasör
     await o.e("V.cat='k4';render()"); await o.otur(); const b = await p.locator('#main h2 [data-drop=""]').boundingBox(); await sur('k1', b); await p.mouse.up(); await o.bekle(async () => await ust('k1') === null && await ust('k2') === 'k4', 'üste çıkmadı');
   },
+  async 'kategori: iç içe koyma diskteki klasöre dokunmaz, uzaktaki klasöre sayfa kayar'(o) {
+    const cats = {}, items = {}; for (let i = 0; i < 90; i++) cats['k' + i] = { s: 'kutuphane', name: 'Konu ' + String(i).padStart(2, '0'), parent: null, o: i, _u: 1 }; items.b0 = { s: 'kutuphane', t: 'Kitap', cat: 'k0', f: { yer: 'Konu 00/a.pdf' }, c: 1, u: 1, _u: 1 };
+    await o.koy(dosyalar({ items, cats }, { 'Konu 00/a.pdf': 'x' })); await o.ac(); const { p } = o; await o.e("dskOK=true;V.sec='kutuphane';V.cat=null;render()"); await o.otur();
+    const kutu = id => p.locator(`#main .kyt[data-akl="${id}"] .kyr`).boundingBox(), a = await kutu('k0'); await p.mouse.move(a.x + a.width / 2, a.y + a.height / 2); await p.mouse.down(); await p.mouse.move(a.x + a.width / 2, 835, { steps: 8 });
+    // fare ekranın altında durur, sayfa kayar
+    let h; await o.bekle(async () => { h = await kutu('k85'); return h.y > 100 && h.y + h.height < 800 }, 'sayfa kaymadı', 15000); await p.mouse.move(h.x + h.width / 2, h.y + h.height / 2, { steps: 3 }); h = await kutu('k85'); await p.mouse.move(h.x + h.width / 2, h.y + h.height / 2, { steps: 3 }); await p.mouse.up();
+    await o.bekle(() => o.e("return S.cats.get('k0').parent==='k85'"), 'içine girmedi'); await p.waitForTimeout(300);
+    iste((await o.liste('Konu 00')).join() === 'a.pdf' && !(await o.liste('Konu 85')).length, 'diskteki klasör taşındı'); iste(await o.e("return S.items.get('b0').f.yer==='Konu 00/a.pdf'&&meta('klyol').y['Konu 00']==='k0'"), 'dosya yolu bozuldu');
+  },
+  async 'kategori: iç içe koyma her bölümde'(o) {
+    await o.koy(dosyalar({ items: {}, cats: {} })); await o.ac(); await o.otur(); const { p } = o, B = await o.e("return Object.keys(SM).filter(s=>ktDuzVar(s)&&!SM[s].hidden)"), kotu = [];
+    for (const s of B) {
+      await o.e("for(const [i,n] of [['1','Aaa'],['2','Aab'],['3','Aac']])await klYaz({id:a[0]+i,s:a[0],name:n,parent:null,o:-9+ +i});go(a[0],{cat:null})", s); await p.waitForTimeout(500); await o.otur();
+      const q = i => p.locator(`#main :is([data-akl="${s + i}"],.chip[data-cat="${s + i}"],.sbsatir>.sbh[data-cat="${s + i}"])`).first(); if (!await q(1).count()) { kotu.push(s + ' (kutu yok)'); continue }
+      await q(1).scrollIntoViewIfNeeded(); const a = await q(1).boundingBox(), b = await q(2).boundingBox(); await p.mouse.move(a.x + a.width / 2, a.y + a.height / 2); await p.mouse.down(); await p.mouse.move(b.x + b.width / 2, b.y + b.height / 2, { steps: 10 }); const c = await q(2).boundingBox(); await p.mouse.move(c.x + c.width / 2, c.y + c.height / 2, { steps: 2 }); await p.mouse.up();
+      if (!await o.bekle(() => o.e("return S.cats.get(a[0]+1).parent===a[0]+2", s), '', 2500).catch(() => 0)) kotu.push(s);
+    }
+    iste(!kotu.length, 'girmedi: ' + kotu + ' / ' + B);
+  },
   async 'kategori: video klasörleri Kütüphane ile aynı adda, konan video o kitapların altında akar'(o) {
     const cats = { ob: { s: 'kutuphane', name: 'Osmanlı', parent: 'ta', o: 1 }, ta: { s: 'kutuphane', name: 'Tarih', parent: null, o: 1 }, zz: { s: 'kutuphane', name: 'Tezyinat', parent: null, o: 1 }, vz: { s: 'video', name: 'Tezyinat', parent: null, o: 1 } }, items = { k1: { s: 'kutuphane', cat: 'ob', t: 'Kitap', f: {}, c: 1 }, v1: { s: 'video', cat: 'vz', t: 'Bambaşka bir ad', f: {}, c: 1 } };
     await o.koy(dosyalar({ items, cats })); await o.ac(); await o.otur(); const ad = id => o.e('return S.cats.get(a[0])?.name', id), serit = async c => { await o.e("go('kutuphane',{cat:a[0]})", c); await o.p.waitForTimeout(200); return o.e("return [...document.querySelectorAll('#main .ilg .okkray>.okkk')].map(x=>x.dataset.open)") };
