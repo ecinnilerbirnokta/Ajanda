@@ -43,7 +43,9 @@ module.exports = {
     await o.e('V.asec=new Set(aklKeys().slice(0,3));await hizala()'); const T1 = await o.e('return kln(aklTp())'), K = Object.keys(T0), kim = (await o.e('return aklKeys()')).slice(0, 3);
     iste(K.filter(k => !kim.includes(k)).every(k => JSON.stringify(T0[k]) === JSON.stringify(T1[k])), 'seçilmeyen kutu oynadı'); iste(new Set(kim.map(k => T1[k].w + '|' + T1[k].h)).size === 1, 'seçilenler eşitlenmedi'); iste(!(await olc(o, '#main .aklt')).c, 'seçilenler ötekilerin üstüne bindi');
     await o.e('V.asec=new Set();await hizala()'); iste(await sira() === s0, 'sıra bozuldu: ' + s0 + ' > ' + await sira());
-    await git(o, 'home', '.kapak .tile[data-tk]'); await o.e('kpSerbesteGec();await new Promise(r=>setTimeout(r,300));' + DAG.tt + ';await hizala()'); await p.waitForTimeout(400);
+    /* Kapak: satırdaki kutular aşağı yukarı kaymış ve boyları farklıyken de satır sırası korunur */
+    await git(o, 'home', '.kapak .tile[data-tk]'); const dz = 'const T=kpTp();return kpKs().sort((a,b)=>Math.abs(T[a].y-T[b].y)>3?T[a].y-T[b].y:T[a].x-T[b].x).join()'; await o.e('kpSerbesteGec();await new Promise(r=>setTimeout(r,300))'); const k0 = await o.e(dz);
+    await o.e('const t=araTT(),T=kln(t.T);t.ks.forEach((k,i)=>{const r=T[k];r.w=+(r.w*[.72,.95,.6,.85][i%4]).toFixed(2);r.h=+(r.h*[.7,.9,.55][i%3]).toFixed(2);r.x+=(i%3)*1.2;r.y+=(i%4)*1.1});await t.yaz(T);await hizala()'); iste(await o.e(dz) === k0, 'Kapak: sıra bozuldu ' + k0 + ' > ' + await o.e(dz)); await p.waitForTimeout(400);
     iste(await o.e('const E=kpEsO(),T=kpTp();return kpKs().every(k=>{const r=T[k],x=r.x*E[0],y=r.y*E[1],w=r.w*E[0],h=r.h*E[1];return x>=-1&&x+w<=E[2]+2&&y+h<=E[3]+2&&!E[4].some(q=>x<q.x+q.w-2&&x+w>q.x+2&&y<q.y+q.h-2&&y+h>q.y+2)})'), 'Kapak: klasör takvimin üstüne bindi yahut taştı');
   },
   'hizala: sağ tık, düzenleme paneli ve kısayol her bölümde var': async o => {
