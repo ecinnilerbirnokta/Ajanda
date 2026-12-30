@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-248">
+<meta name="ktp-surum" content="ktp-249">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -1897,21 +1897,32 @@ const ktDuzVar=s=>!!SM[s]&&!['home','eylem','iktibas','hafiz','dil','ara','risal
 async function klBirlestir(a,b){const A=S.cats.get(a),B=S.cats.get(b);if(!A||!B||a===b||A.s!==B.s||desc(a).has(b))return;
   for(const i of items(A.s).filter(i=>i.cat===a||i.ck?.includes(a))){const c=ekKl(i),T=[...new Set([c.cat,...(c.ck||[])].filter(Boolean).map(k=>k===a?b:k))];c.cat=T[0]||null;if(c.ck||T.length>1)c.ck=T.slice(1);await saveItem(c)}
   for(const k of kids(A.s,a))await klYaz({...k,parent:b});await copAt(A.name,(SM[A.s]?.n||'')+' kategorisi',[['cats',S.cats.get(a)]]);if(V.cat===a)V.cat=b;return 1}
-function ktDuzDlg(sec){const s=SM[sec];if(!s)return;const kit=sec==='kutuphane';let sur=null;
+function ktDuzDlg(sec){const s=SM[sec];if(!s)return;const kit=sec==='kutuphane';let sur=null,ara='',secili=new Set();
   const agac=()=>{const O=[],gez=(p,d)=>kids(sec,p).forEach(c=>{O.push([c,d]);gez(c.id,d+1)});gez(null,0);return O};
-  const ciz=odak=>{const O=agac(),E=OV.querySelector('.ktdz'),y0=E?.scrollTop||0;
-    OV.innerHTML=`<div class="ov" data-close="1"><div class="pane" id="ktD" style="max-width:640px"><div class="row"><h3>Kategorileri düzenle: ${h(s.n)}</h3><span class="sp"></span><button type="button" class="sm g" data-close="1" aria-label="Kapat">✕</button></div>
+  const ciz=odak=>{const O=agac(),E=OV.querySelector('.ktdz'),y0=E?.scrollTop||0,q=araS(ara).trim();
+    const goster=new Set();if(q){for(const [c] of O)if(araS(c.name).includes(q)){goster.add(c.id);for(let p=c.parent;p&&S.cats.has(p);p=S.cats.get(p).parent)goster.add(p)}}
+    const L=q?O.filter(([c])=>goster.has(c.id)):O;secili=new Set([...secili].filter(id=>S.cats.has(id)));
+    const secAdet=secili.size,kokAday=O.filter(([c])=>!secili.has(c.id)&&![...secili].some(id=>desc(id).has(c.id)));
+    OV.innerHTML=`<div class="ov" data-close="1"><div class="pane" id="ktD" style="max-width:700px"><div class="row"><h3>Kategorileri düzenle: ${h(s.n)}</h3><span class="sp"></span>${O.length>=2?`<button type="button" class="sm" id="ktBasB" title="Düz klasörleri ilgili ana başlıklar altında toplama önerisi">Başlıklara yerleştir</button><button type="button" class="sm" id="ktHrtB" title="Klasörler arası ilgi haritasını aç">İlgi haritası</button>`:''}<button type="button" class="sm g" data-close="1" aria-label="Kapat">✕</button></div>
      <p class="mut sm-t">Adını yazarak değiştirin. Satırı başka bir satırın üstüne sürüklerseniz onun altına girer; üstteki şeride bırakırsanız bağımsız olur.</p>
+     <div class="row" style="margin:6px 0"><input type="search" id="ktAra" placeholder="Klasör ara (${O.length})" aria-label="Klasör ara" value="${h(ara)}" style="flex:1;min-height:34px;padding:4px 9px">${secAdet?`<span class="sm-t"><b>${secAdet}</b> seçili</span><select id="ktTopHedef" aria-label="Toplu taşıma hedefi" style="width:auto;max-width:210px;min-height:34px;padding:3px 8px"><option value="">Ana sayfa (bağımsız)</option>${kokAday.map(([o,d])=>`<option value="${h(o.id)}">${'— '.repeat(d)}${h(o.name)}</option>`).join('')}</select><button type="button" class="sm p" id="ktTopTasi">Taşı</button><button type="button" class="sm g" id="ktTopSif">Temizle</button>`:''}</div>
      <div class="ktbas" data-kth="">Bağımsız kategori yapmak için buraya bırakın</div>
-     <div class="ktdz">${O.map(([c,d])=>{const y=desc(c.id),Y=O.filter(([o])=>!y.has(o.id)),n=items(sec).filter(i=>kd(i,y)).length;return `<div class="ktr" data-kth="${h(c.id)}" style="padding-left:${4+d*22}px"><span class="kttut" draggable="true" title="Sürükleyin" aria-hidden="true">⠿</span><input data-kta="${h(c.id)}" value="${h(c.name)}" aria-label="Kategori adı"><small>${n}</small><select data-kty="${h(c.id)}" aria-label="${h(c.name)} kategorisinin yeri"><option value="t:" ${c.parent?'':'selected'}>Bağımsız</option><optgroup label="Şunun altında">${Y.map(([o])=>`<option value="t:${h(o.id)}" ${c.parent===o.id?'selected':''}>${h(o.name)} altında</option>`).join('')}</optgroup>${kit?'':`<optgroup label="Birleştir">${Y.map(([o])=>`<option value="b:${h(o.id)}">${h(o.name)} ile birleştir</option>`).join('')}</optgroup>`}</select><button type="button" class="sm g" data-kts="${h(c.id)}">Sil</button></div>`}).join('')||'<p class="mut">Henüz kategori yok.</p>'}</div>
+     <div class="ktdz">${L.map(([c,d])=>{const y=desc(c.id),Y=O.filter(([o])=>!y.has(o.id)),n=items(sec).filter(i=>kd(i,y)).length,bn=typeof klIlgiBul==='function'?klIlgiBul(c.id).length:0;return `<div class="ktr ${secili.has(c.id)?'ktsec':''}" data-kth="${h(c.id)}" style="padding-left:${4+d*22}px"><button type="button" class="ktsb" data-ktsec="${h(c.id)}" aria-pressed="${secili.has(c.id)}" title="Toplu taşımak için seç">${secili.has(c.id)?'☑':'☐'}</button><span class="kttut" draggable="true" title="Sürükleyin" aria-hidden="true">⠿</span><input data-kta="${h(c.id)}" value="${h(c.name)}" aria-label="Kategori adı"><small>${n}</small><button type="button" class="sm g ktilgb ${bn?'on':''}" data-ktilg="${h(c.id)}" title="Başka klasörlerle ilgi bağı kur">${bn?'⇄ '+bn:'⇄'}</button><select data-kty="${h(c.id)}" aria-label="${h(c.name)} kategorisinin yeri"><option value="t:" ${c.parent?'':'selected'}>Bağımsız</option><optgroup label="Şunun altında">${Y.map(([o])=>`<option value="t:${h(o.id)}" ${c.parent===o.id?'selected':''}>${h(o.name)} altında</option>`).join('')}</optgroup>${kit?'':`<optgroup label="Birleştir">${Y.map(([o])=>`<option value="b:${h(o.id)}">${h(o.name)} ile birleştir</option>`).join('')}</optgroup>`}</select><button type="button" class="sm g" data-kts="${h(c.id)}">Sil</button></div>`}).join('')||`<p class="mut">${q?'Aramaya uyan klasör yok.':'Henüz kategori yok.'}</p>`}</div>
      <form class="row" id="ktY"><input id="ktYa" placeholder="Yeni kategori adı" aria-label="Yeni kategori adı" style="flex:1"><button class="p">Ekle</button></form></div></div>`;
-    const D=$('#ktD');D.querySelector('.ktdz').scrollTop=y0;if(odak)$('#ktYa').focus();
+    const D=$('#ktD');D.querySelector('.ktdz').scrollTop=y0;if(odak===1)$('#ktYa').focus();else if(odak===2){const a=$('#ktAra');a.focus();a.setSelectionRange(ara.length,ara.length)}
     const yer=async(id,to)=>{await klTasi(id,to||null);ciz()};
+    $('#ktAra').oninput=e=>{if(e.isComposing)return;ara=e.target.value;ciz(2)};
+    $('#ktBasB')&&($('#ktBasB').onclick=()=>{closeOv();klBasDlg(sec)});
+    $('#ktHrtB')&&($('#ktHrtB').onclick=()=>{closeOv();klHaritaAc(sec,'')});
+    $('#ktTopSif')&&($('#ktTopSif').onclick=()=>{secili.clear();ciz()});
+    $('#ktTopTasi')&&($('#ktTopTasi').onclick=async()=>{const to=$('#ktTopHedef').value||null,ids=[...secili];secili.clear();await klIceKoy(ids,to);ciz()});
     D.addEventListener('change',async e=>{const t=e.target,a=t.dataset.kta,y=t.dataset.kty;
       if(a){const c=S.cats.get(a),v=t.value.trim();if(!c||!v||v===c.name)return void(t.value=c?.name||'');if(kids(sec,c.parent).some(k=>k.id!==a&&low(k.name)===low(v))){toast('Orada "'+v+'" adlı bir kategori var');t.value=c.name;return}
         const od=kit?dskAday(a):0;await kayitli('Ad değiştirme',async()=>{await klYaz({...c,name:v});await adEsi(a,c.name)});if(kit)await dskCatYer(a,od);render();toast('Ad kaydedildi')}
       else if(y){const id=t.value.slice(2);if(t.value[0]==='t')await yer(y,id);else{const A=S.cats.get(y).name,B=S.cats.get(id).name;await kayitli('Kategori birleştirme',()=>klBirlestir(y,id));render();ciz();toast('"'+A+'", "'+B+'" ile birleşti')}}});
-    D.addEventListener('click',async e=>{const id=e.target.dataset.kts;if(!id)return;const c=S.cats.get(id),A=desc(id);await kayitli('Kategori silme',()=>copAt(c.name,(s.n||'')+' kategorisi',[...A].map(k=>['cats',S.cats.get(k)]).filter(x=>x[1])));if(A.has(V.cat))V.cat=c.parent||null;render();ciz();toastG('"'+c.name+'" silindi; kayıtları duruyor')});
+    D.addEventListener('click',async e=>{const sb=e.target.closest?.('[data-ktsec]');if(sb){const id=sb.dataset.ktsec;secili.has(id)?secili.delete(id):secili.add(id);return ciz()}
+      const ib=e.target.closest?.('[data-ktilg]');if(ib){closeOv();return klIlgiDlg(ib.dataset.ktilg)}
+      const id=e.target.dataset.kts;if(!id)return;const c=S.cats.get(id),A=desc(id);await kayitli('Kategori silme',()=>copAt(c.name,(s.n||'')+' kategorisi',[...A].map(k=>['cats',S.cats.get(k)]).filter(x=>x[1])));if(A.has(V.cat))V.cat=c.parent||null;render();ciz();toastG('"'+c.name+'" silindi; kayıtları duruyor')});
     D.addEventListener('dragstart',e=>{const r=e.target.closest?.('.kttut')?.parentElement;if(!r)return;sur=r.dataset.kth;e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain','');D.classList.add('sur')});
     D.addEventListener('dragover',e=>{const t=e.target.closest?.('[data-kth]');D.querySelectorAll('.dropon').forEach(x=>x!==t&&x.classList.remove('dropon'));if(!sur||!t||t.dataset.kth&&desc(sur).has(t.dataset.kth))return;e.preventDefault();t.classList.add('dropon')});
     D.addEventListener('drop',async e=>{const t=e.target.closest?.('[data-kth]'),id=sur;sur=null;if(!t||!id)return;e.preventDefault();e.stopPropagation();await yer(id,t.dataset.kth)});
@@ -10591,6 +10602,307 @@ const hzMi=()=>V.sec==='home'||!V.sec?kpTileKeys().length>1:KUTUD.some(x=>!x.boy
 const hzOge=(()=>{const f=()=>hizala();f.kt='Ctrl Shift H';return ['Hizala',f]})(),hzEk=L=>{if(hzMi()&&!L.some(o=>o[0]==='Hizala')){const n=L.findIndex(o=>o[0]==='Düzenle');L.splice(n+1,0,hzOge)}return L};
 {const _b=bolumEk;bolumEk=function(L,x,y){return hzEk(_b(L,x,y))}}
 addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||!e.shiftKey||e.altKey||e.code!=='KeyH'||OV.innerHTML||TAMS||RD||e.target.closest?.('textarea,[contenteditable],input:not([type=range]):not([type=checkbox])')&&!e.target.closest('.bpan'))return;e.preventDefault();e.stopImmediatePropagation();document.getElementById('sagMenu')?.remove();hizala()},true);
+/*ILGIAGI-BAS*/
+/* AKILLI KLASÖR BAŞLIKLANDIRMA, KLASÖRLER ARASI İLGİ BAĞLARI VE GÖRSEL İLGİ HARİTASI (ktp-249) */
+const KLBAS_K=[
+  ['Aruz ve Belagat',/\b(aruz\w*|belagat\w*|vezin\w*|kafiye\w*|bedi|beyan|meani|poetika\w*|retorik\w*)\b/],
+  ['Felsefe',/\b(felsef\w*|filozof\w*|platon|eflatun|aristo\w*|hegel|wittgenstein|kant|spinoza|nietzsche|heidegger|descartes|mantik|epistemoloj\w*|ontoloj\w*|ahlak|etik|metafizik|hermeneutik|fenomenoloj\w*|varolus\w*|dusunce\w*|sokrates|farabi|ibn.?sina|ibn.?rusd)\b/],
+  ['Fars Dili ve Edebiyatı',/\b(fars\w*|iran\w*|hafiz|sadi|firdevsi|nizami|attar|hayyam|hidayet|sehname|rubai\w*|mesnevi|gulistan|bostan|sebki|hint.?uslub\w*)\b/],
+  ['Türk Dili ve Edebiyatı',/\b(tanzimat|tezkire\w*|divan|klasik turk|turk dili|turk edebiyat\w*|turk siir\w*|turk nesr\w*|halk edebiyat\w*|cagdas turk|osmanli edebiyat\w*|turkce)\b/],
+  ['Arap Dili ve Edebiyatı',/\b(arap(?!\s*(?:musiki|muzi))|nahiv|sarf|muallakat|cahiliye|nakd\w*)\b/],
+  ['Antik Yunan ve Latin',/\b(yunan\w*|latin\w*|klasik filoloj\w*|homeros|ilyada|odysseia|roma\b|antik\b|mitoloj\w*)\b/],
+  ['Tasavvuf ve İslam Bilimleri',/\b(tasavvuf\w*|sufi\w*|kelam\w*|fikih|hadis|tefsir|kuran|islam\w*|mevlev\w*|ibn.?l.?arabi|gazz?ali|esari|safii|hucviri|serrac|kelabazi|dinler|din\b)\b/],
+  ['Tarih',/\b(tarih\w*|osmanli(?!\s*(?:musiki|muzi|resim|edebiyat))|selcuklu|bizans|avrupa\b|hint\b|cografya\w*|seyahatname\w*|kronik\w*|medeniyet\w*|uygarlik\w*|biyografi\w*)\b/],
+  ['Edebiyat Kuramı ve Dünya Edebiyatı',/\b(edebiyat kuram\w*|dunya edebiyat\w*|distopya\w*|utopya\w*|roman\w*|oyku\w*|elestiri\w*|karsilastirmali|ceviri\w*|anlati\w*|edebiyat\b)\b/],
+  ['Sanat ve Müzik',/\b(sanat\w*|muzik\w*|musiki\w*|resim\w*|minyatur\w*|tezhip\w*|hat\b|yazma\w*|kodikoloj\w*|paleograf\w*|mimari\w*|sinema\w*|tiyatro\w*|fotograf\w*|estetik\w*|gorsel\w*)\b/],
+  ['Bilim ve Başvuru',/\b(bilim\w*|astronomi\w*|matematik\w*|fizik\w*|tip\b|sozluk\w*|ansiklopedi\w*|basvuru\w*|bibliyografya\w*|katalog\w*|dergi\w*|arsiv\w*|dilbilim\w*)\b/]
+];
+const klBasGrup=ad=>{const s=araS(ad||'').replace(/[^\p{L}\p{N}\s]+/gu,' ').trim();for(const [g,re] of KLBAS_K)if(re.test(s))return g;return ''};
+function klBasOner(sec){
+  const kok=kids(sec,null).filter(c=>!yzSabit(c)),kokAd=new Map(kok.map(c=>[araS(c.name),c]));
+  const eskiE=meta('klyol').e||{},atanan=new Map();
+  for(const c of kok){
+    let hedef='';
+    const eu=eskiE[c.id]?.[0],ep=eu&&S.cats.get(eu);
+    if(ep&&ep.s===sec&&!ep.parent&&ep.id!==c.id&&!desc(c.id).has(ep.id))hedef=ep.name;
+    if(!hedef){const g=klBasGrup(c.name);if(g&&araS(g)!==araS(c.name))hedef=g}
+    if(hedef){const hedefC=kokAd.get(araS(hedef));if(hedefC&&(hedefC.id===c.id||desc(c.id).has(hedefC.id)))continue;atanan.set(c.id,hedefC?hedefC.name:hedef)}
+  }
+  const say=new Map();for(const [,g] of atanan)say.set(g,(say.get(g)||0)+1);
+  for(const [id,g] of [...atanan])if(!kokAd.has(araS(g))&&(say.get(g)||0)<2)atanan.delete(id);
+  const gruplar=new Map();for(const [id,g] of atanan){if(!gruplar.has(g))gruplar.set(g,[]);gruplar.get(g).push(S.cats.get(id))}
+  return {kok,gruplar,atanan,kokAd};
+}
+function klBasDlg(sec){
+  const s=SM[sec];if(!s)return;const kit=sec==='kutuphane';
+  const ilk=klBasOner(sec);const plan=new Map(ilk.atanan),acik=new Set(ilk.atanan.keys()),ozel=[];
+  const basliklar=()=>{const B=new Set([...ilk.kok.map(c=>c.name),...KLBAS_K.map(x=>x[0]),...ozel,...plan.values()]);return [...B].sort(tr)};
+  const ciz=()=>{
+    const B=basliklar(),gr=new Map(),bosta=[];
+    for(const c of ilk.kok){const g=plan.get(c.id)||'';if(g&&araS(g)!==araS(c.name)){if(!gr.has(g))gr.set(g,[]);gr.get(g).push(c)}else bosta.push(c)}
+    const secilen=[...acik].filter(id=>plan.get(id)&&araS(plan.get(id))!==araS(S.cats.get(id)?.name));
+    const hedefSay=new Set(secilen.map(id=>plan.get(id))).size;
+    const kokAd=new Map(kids(sec,null).map(c=>[araS(c.name),c]));
+    const opt=(c,cur)=>`<option value="">Bağımsız kalsın</option>`+B.filter(b=>araS(b)!==araS(c.name)).map(b=>`<option value="${h(b)}" ${b===cur?'selected':''}>${h(b)}${kokAd.has(araS(b))?'':' (yeni)'}</option>`).join('');
+    const satir=c=>{const g=plan.get(c.id)||'',on=acik.has(c.id)&&!!g,n=items(sec).filter(i=>kd(i,desc(c.id))).length;
+      return `<div class="klbs" data-klbid="${h(c.id)}"><label><input type="checkbox" data-klbck="${h(c.id)}" ${on?'checked':''} ${g?'':'disabled'}> <span>${h(c.name)}</span> <small class="mut">${n}</small></label><select data-klbsel="${h(c.id)}" aria-label="${h(c.name)} başlığı">${opt(c,g)}</select></div>`};
+    const P=ekPen('klBasP',`Başlıklara yerleştir: ${h(s.n)}`,
+      `<p class="mut sm-t">Düz duran klasörler ilgili ana başlıklar altında toplanır. <b>Diskteki dosyalara dokunulmaz</b> ve tek Ctrl+Z ile tamamen geri alınır.</p>
+       <form class="row" id="klBasYeniF" style="margin:6px 0 10px"><input id="klBasYeniA" placeholder="Yeni ana başlık adı ekle (isteğe bağlı)" aria-label="Yeni ana başlık adı" style="flex:1;min-height:34px;padding:4px 9px"><button class="sm">Başlık ekle</button></form>
+       <div class="klbl">
+         ${[...gr.entries()].sort((a,b)=>tr(a[0],b[0])).map(([g,L])=>`<section class="klbgrup"><div class="klbgh"><b>${h(g)}</b>${kokAd.has(araS(g))?'<span class="badge gr">mevcut klasör</span>':'<span class="badge bl">yeni başlık</span>'}<span class="sp"></span><small class="mut">${L.length} klasör</small></div>${L.sort((a,b)=>tr(a.name,b.name)).map(satir).join('')}</section>`).join('')||'<p class="mut sm-t">Kendiliğinden eşleşen klasör yok; aşağıdan istediğiniz klasöre başlık seçebilirsiniz.</p>'}
+         ${bosta.length?`<details class="klbdet" ${gr.size?'':'open'}><summary>Diğer kök klasörler (${bosta.length})</summary>${bosta.sort((a,b)=>tr(a.name,b.name)).map(satir).join('')}</details>`:''}
+       </div>
+       <div class="row" style="margin-top:12px"><span class="mut sm-t" id="klBasOz">${secilen.length?`${secilen.length} klasör, ${hedefSay} başlık altına yerleştirilecek`:'Seçili taşıma yok'}</span><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button type="button" class="p" id="klBasUyg" ${secilen.length?'':'disabled'}>Uygula</button></div>`,700);
+    P.querySelector('#klBasYeniF').onsubmit=e=>{e.preventDefault();const v=P.querySelector('#klBasYeniA').value.trim();if(!v)return;if(!ozel.some(x=>araS(x)===araS(v)))ozel.push(v);ciz();toast('"'+v+'" başlık listesine eklendi')};
+    P.addEventListener('change',e=>{
+      const ck=e.target.dataset.klbck,sl=e.target.dataset.klbsel;
+      if(ck){e.target.checked?acik.add(ck):acik.delete(ck);ciz()}
+      else if(sl){const v=e.target.value;if(v){plan.set(sl,v);acik.add(sl)}else{plan.delete(sl);acik.delete(sl)}ciz()}
+    });
+    P.querySelector('#klBasUyg').onclick=async()=>{
+      const isler=[...acik].map(id=>[id,plan.get(id)]).filter(([id,g])=>g&&S.cats.has(id)&&araS(g)!==araS(S.cats.get(id).name));
+      if(!isler.length)return;const btn=P.querySelector('#klBasUyg');btn.disabled=true;btn.textContent='Yerleştiriliyor…';
+      const yeniBas=[],tasinan=[];
+      for(const [id,g] of isler){
+        let hedef=kids(sec,null).find(c=>araS(c.name)===araS(g));
+        if(!hedef){const hid=uid(),hc={id:hid,s:sec,name:g,parent:null,o:Date.now()};await klYaz(hc);yeniBas.push(hid);hedef=hc}
+        if(hedef.id===id||desc(id).has(hedef.id))continue;
+        const eski=S.cats.get(id).parent||null;
+        if(await klTasi(id,hedef.id,1))tasinan.push([id,eski]);
+      }
+      closeOv();
+      if(tasinan.length){
+        geriEkle('Başlıklara yerleştirme',async()=>{
+          for(const [id,eski] of tasinan)if(S.cats.has(id))await klTasi(id,eski,1);
+          for(const hid of yeniBas){const c=S.cats.get(hid);if(c&&!kids(sec,hid).length&&!items(sec).some(i=>i.cat===hid||i.ck?.includes(hid))){S.cats.delete(hid);await db.collection('cats').doc(hid).delete()}}
+          render();
+        });
+        render();toastG(`${tasinan.length} klasör başlıklara yerleştirildi`);
+      }else toast('Taşınacak uygun klasör bulunamadı');
+    };
+  };
+  ciz();
+}
+
+/* KLASÖRLER ARASI İKİ YÖNLÜ İLGİ BAĞLARI (meta 'klilgi': {ek: ['idA|idB']}) */
+const klIlgiO=()=>{const m=meta('klilgi');return {ek:Array.isArray(m.ek)?m.ek:[]}};
+const klIlgiKey=(a,b)=>a<b?a+'|'+b:b+'|'+a;
+function klIlgiBul(id){
+  if(!id)return [];const sec=S.cats.get(id)?.s,R=[];
+  for(const x of klIlgiO().ek){const [a,b]=x.split('|');const o=a===id?b:b===id?a:'';if(!o||!S.cats.has(o))continue;R.push(S.cats.get(o))}
+  return R.sort((a,b)=>((a.s===sec?0:1)-(b.s===sec?0:1))||tr(a.name,b.name));
+}
+async function klIlgiYaz(ad,fn){
+  const an=JSON.parse(JSON.stringify(klIlgiO())),n={ek:[...klIlgiO().ek]};fn(n);
+  n.ek=[...new Set(n.ek)].filter(x=>{const [a,b]=x.split('|');return a&&b&&a!==b&&S.cats.has(a)&&S.cats.has(b)});
+  const yz=async v=>{S.meta.set('klilgi',{...v,id:'klilgi'});await saveMeta('klilgi',{...v});render()};
+  await yz(n);if(!GSUS)geriEkle(ad,()=>yz(an));
+}
+async function klIlgiDeg(a,b,v){
+  if(!a||!b||a===b||!S.cats.has(a)||!S.cats.has(b))return;
+  const k=klIlgiKey(a,b);
+  await klIlgiYaz(v?'Klasör ilgi bağı':'İlgi bağını kaldırma',n=>{n.ek=n.ek.filter(x=>x!==k);if(v)n.ek.push(k)});
+}
+const KLDUR=new Set(['ve','ile','dili','edebiyati','tarihi','genel','diger','calisma','notlari','kitap','kitaplar','ders','dersleri','bolum','klasor','konu','metin','metinleri','inceleme','arastirma','kurami','siiri','nesri']);
+const klKelime=ad=>araS(ad||'').replace(/[^\p{L}\p{N}\s]+/gu,' ').split(/\s+/).filter(w=>w.length>=4&&!KLDUR.has(w));
+function klIlgiOner(id){
+  const c=S.cats.get(id);if(!c)return [];
+  const bagli=new Set([id,...klIlgiBul(id).map(x=>x.id)]);
+  const g0=klBasGrup(c.name),w0=new Set(klKelime(c.name)),d0=desc(id),it0=items(c.s).filter(i=>kd(i,d0));
+  const yz0=new Set(it0.map(i=>araS(i.f?.yazar||'')).filter(x=>x.length>3));
+  const ck0=new Set(it0.flatMap(i=>[i.cat,...(i.ck||[])].filter(Boolean)));
+  const O=[];
+  for(const x of S.cats.values()){
+    if(bagli.has(x.id)||!ktDuzVar(x.s))continue;
+    let p=0,sb=[];
+    if(g0&&klBasGrup(x.name)===g0){p+=3;sb.push('ortak konu')}
+    const wx=klKelime(x.name);if(wx.some(w=>w0.has(w))){p+=2;sb.push('ad benzerliği')}
+    if(x.s===c.s&&ck0.has(x.id)){p+=4;sb.push('ortak kitap')}
+    if(x.s===c.s&&yz0.size){const dx=desc(x.id);if(items(x.s).some(i=>kd(i,dx)&&yz0.has(araS(i.f?.yazar||'')))){p+=3;sb.push('ortak yazar')}}
+    if(x.s!==c.s&&araS(x.name)===araS(c.name)){p+=3;sb.push('aynı ad ('+SM[x.s]?.n+')')}
+    if(c.parent&&x.parent===c.parent){p+=1;if(!sb.length)sb.push('aynı başlık')}
+    if(p>=2)O.push({c:x,p,sb:sb[0]||'ilgili'});
+  }
+  return O.sort((a,b)=>b.p-a.p||((a.c.s===c.s?0:1)-(b.c.s===c.s?0:1))||tr(a.c.name,b.c.name)).slice(0,8);
+}
+function klIlgiDlg(id){
+  const c=S.cats.get(id);if(!c)return;
+  const ilk=new Set(klIlgiBul(id).map(x=>x.id)),sec=new Set(ilk);
+  let ara='',bol='hepsi';
+  const bolumler=[c.s,...Object.keys(SM).filter(k=>k!==c.s&&ktDuzVar(k)&&cats(k).length)];
+  const ciz=odak=>{
+    const onr=klIlgiOner(id).filter(o=>!sec.has(o.c.id));
+    const q=araS(ara).trim(),L=[];
+    for(const s of bolumler){
+      if(bol!=='hepsi'&&bol!==s)continue;
+      const gez=(p,d)=>kids(s,p).forEach(x=>{if(x.id!==id&&(!q||araS(x.name+' '+(SM[s]?.n||'')).includes(q)))L.push([x,d,s]);gez(x.id,d+1)});
+      gez(null,0);
+    }
+    const bagliL=[...sec].map(x=>S.cats.get(x)).filter(Boolean).sort((a,b)=>tr(a.name,b.name));
+    const P=ekPen('klIlgiP',`Klasör ilgi bağları: ${h(c.name)}`,
+      `<p class="mut sm-t">Bağlanan klasörler iki yönde de <b>İlgili klasörler</b> şeridinde ve <b>İlgi haritası</b>nda görünür. Kitap ve dosyalara dokunulmaz.</p>
+       ${bagliL.length?`<div class="klbchip">${bagliL.map(x=>`<span class="klbc">${h(x.name)}${x.s!==c.s?` <small>(${h(SM[x.s]?.n||'')})</small>`:''}<button type="button" data-klix="${h(x.id)}" aria-label="Kaldır">×</button></span>`).join('')}</div>`:''}
+       ${onr.length?`<div class="klbon"><h4>Önerilen ilgili klasörler</h4><div class="klbchip">${onr.map(o=>`<button type="button" class="chip sm" data-klie="${h(o.c.id)}" title="${h(o.sb)}">＋ ${h(o.c.name)} <small class="mut">${h(o.sb)}</small></button>`).join('')}</div></div>`:''}
+       <div class="row" style="margin:10px 0 6px"><input type="search" id="klIq" placeholder="Klasör ara" aria-label="Klasör ara" value="${h(ara)}" style="flex:1;min-height:34px;padding:4px 9px"><select id="klIb" aria-label="Bölüm" style="width:auto;max-width:190px;min-height:34px;padding:3px 8px"><option value="hepsi" ${bol==='hepsi'?'selected':''}>Bütün bölümler</option>${bolumler.map(k=>`<option value="${h(k)}" ${bol===k?'selected':''}>${h(SM[k]?.n||k)}</option>`).join('')}</select></div>
+       <div class="klc">${L.map(([x,d,s],n)=>`${(!n||L[n-1][2]!==s)?`<b>${h(SM[s]?.n||s)}</b>`:''}<label style="padding-left:${q?4:d*16}px"><input type="checkbox" data-klik="${h(x.id)}" ${sec.has(x.id)?'checked':''}> ${h(x.name)}</label>`).join('')||'<span class="mut sm-t">Eşleşen klasör yok.</span>'}</div>
+       <div class="row" style="margin-top:12px"><button type="button" class="sm" id="klIhB">Haritada aç</button><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button type="button" class="p" id="klItm">Kaydet</button></div>`,600);
+    if(odak){const qel=P.querySelector('#klIq');qel.focus();qel.setSelectionRange(ara.length,ara.length)}
+    P.querySelector('#klIq').oninput=e=>{if(e.isComposing)return;ara=e.target.value;ciz(1)};
+    P.querySelector('#klIb').onchange=e=>{bol=e.target.value;ciz()};
+    P.addEventListener('change',e=>{const k=e.target.dataset.klik;if(k){e.target.checked?sec.add(k):sec.delete(k);ciz()}});
+    P.addEventListener('click',e=>{
+      const x=e.target.closest?.('[data-klix]');if(x){sec.delete(x.dataset.klix);return ciz()}
+      const ek=e.target.closest?.('[data-klie]');if(ek){sec.add(ek.dataset.klie);return ciz()}
+    });
+    P.querySelector('#klIhB').onclick=()=>{closeOv();klHaritaAc(c.s,id)};
+    P.querySelector('#klItm').onclick=async()=>{
+      const deg=[...new Set([...ilk,...sec])].filter(x=>ilk.has(x)!==sec.has(x));
+      closeOv();
+      if(deg.length)await klIlgiYaz('Klasör ilgi bağları',n=>{for(const x of deg){const k=klIlgiKey(id,x);n.ek=n.ek.filter(q=>q!==k);if(sec.has(x))n.ek.push(k)}});
+    };
+  };
+  ciz();
+}
+
+/* OBSIDIAN TARZI GÖRSEL KLASÖR İLGİ HARİTASI */
+const KLH_RENK=['#4b5a2a','#8a4b2a','#2f6f8f','#7a3f78','#b0832a','#3f7f78','#9a342a','#54627b'];
+let KLH=null;
+function klHaritaAg(sec,diger,oto){
+  const D=new Map(),E=new Map(),renk=new Map();
+  const kokId=c=>{let x=c,g=0;while(x.parent&&S.cats.has(x.parent)&&g++<12)x=S.cats.get(x.parent);return x.id};
+  const renkAl=c=>{if(c.s!==sec)return '#54627b';const k=kokId(c);if(!renk.has(k))renk.set(k,KLH_RENK[renk.size%KLH_RENK.length]);return renk.get(k)};
+  const ekleD=c=>{if(!c||D.has(c.id))return D.get(c?.id);const n=items(c.s).filter(i=>kd(i,desc(c.id))).length;const d={k:c.id,c,ad:c.name,s:c.s,say:n,r:renkAl(c),n:new Map()};D.set(c.id,d);return d};
+  const ekleE=(a,b,tur,etiket)=>{if(!a||!b||a===b)return;const k=(a.k<b.k?a.k+'|'+b.k:b.k+'|'+a.k)+'|'+tur;if(E.has(k))return;E.set(k,{a,b,tur,s:etiket||''});a.n.set(b.k,b);b.n.set(a.k,a)};
+  for(const c of cats(sec))ekleD(c);
+  for(const c of cats(sec))if(c.parent&&D.has(c.parent))ekleE(D.get(c.parent),D.get(c.id),'ust','alt başlık');
+  for(const x of klIlgiO().ek){
+    const [a,b]=x.split('|'),ca=S.cats.get(a),cb=S.cats.get(b);if(!ca||!cb)continue;
+    if(ca.s!==sec&&cb.s!==sec)continue;
+    if(!diger&&(ca.s!==sec||cb.s!==sec))continue;
+    ekleE(ekleD(ca),ekleD(cb),'ilgi','ilgi bağı');
+  }
+  if(oto){
+    const C=[...cats(sec)];
+    for(let i=0;i<C.length;i++){
+      const gi=klBasGrup(C[i].name);if(!gi)continue;
+      for(let j=i+1;j<C.length;j++){if(klBasGrup(C[j].name)===gi&&C[i].parent!==C[j].id&&C[j].parent!==C[i].id)ekleE(D.get(C[i].id),D.get(C[j].id),'oto',gi)}
+    }
+    if(diger&&ILGH[sec])for(const c of C){const b=ilgBag(c.id);for(const x of b.K){const cx=S.cats.get(x);if(cx)ekleE(D.get(c.id),ekleD(cx),'oto',SM[cx.s]?.n||'konu bağı')}}
+  }
+  return {D,E:[...E.values()]};
+}
+function klHaritaAc(sec,odakId){
+  sec=sec||V.sec||'kutuphane';if(!SM[sec])sec='kutuphane';
+  const G=tamSayfa('klhrt',`Klasör ilgi haritası: ${h(SM[sec].n)}`,
+    `<input id="klhq" type="search" list="dl_klh" placeholder="Klasör ara" autocomplete="off" aria-label="Haritada klasör ara"><datalist id="dl_klh"></datalist>
+     <button type="button" class="sm" data-klh="bag" aria-pressed="false" title="İki klasöre sırayla tıklayıp doğrudan ilgi bağı kurun veya kaldırın">⇄ Bağ kur</button>
+     <button type="button" class="sm" data-klh="oto" aria-pressed="false" title="Ortak konulu klasörler arasında öneri çizgilerini göster">Konu çizgileri</button>
+     <button type="button" class="sm" data-klh="dig" aria-pressed="true" title="Diğer bölümlerdeki bağlı klasörleri de göster">Diğer bölümler</button>
+     ${cats(sec).length>=2?'<button type="button" class="sm" data-klh="bas" title="Düz klasörleri başlıklar altında topla">Başlıklara yerleştir</button>':''}
+     <span class="sp"></span>
+     <button type="button" class="sm" data-klh="-" aria-label="Uzaklaştır">−</button>
+     <button type="button" class="sm" data-klh="+" aria-label="Yaklaştır">+</button>
+     <button type="button" class="sm" data-klh="sig">Sığdır</button>`,()=>{KLH=null});
+  KLH={sec,secili:odakId&&S.cats.has(odakId)?odakId:'',diger:true,oto:false,bagMod:false,z:{x:0,y:0,k:1},D:new Map(),E:[],N:[]};
+  G.innerHTML='<svg class="hrs klhs" role="img" aria-label="Klasörler arası ilgi haritası"></svg><aside class="hry klhy"></aside>';
+  const S1=G.querySelector('svg');
+  const don=()=>{const z=KLH.z;$('#klhrt .hrg')?.setAttribute('transform',`translate(${z.x} ${z.y}) scale(${z.k})`)};
+  const yak=(f,x,y)=>{const b=S1.getBoundingClientRect(),z=KLH.z,k=Math.max(.12,Math.min(5,z.k*f));x??=b.width/2;y??=b.height/2;z.x=x-(x-z.x)*k/z.k;z.y=y-(y-z.y)*k/z.k;z.k=k;don()};
+  const sig=()=>{const N=KLH.N,b=S1.getBoundingClientRect();if(!N.length||!b.width)return;const X=N.map(d=>d.x),Y=N.map(d=>d.y),x0=Math.min(...X)-95,x1=Math.max(...X)+95,y0=Math.min(...Y)-45,y1=Math.max(...Y)+55,k=Math.min(1.5,b.width/(x1-x0),b.height/(y1-y0));KLH.z={k,x:b.width/2-(x0+x1)/2*k,y:b.height/2-(y0+y1)/2*k};don()};
+  const oyn=d=>{const g=$('#klhrt .hrg');if(!g)return;KLH.E.forEach((e,n)=>{if(d&&e.a!==d&&e.b!==d)return;const l=g.firstChild.children[n];if(l){l.setAttribute('x1',e.a.x);l.setAttribute('y1',e.a.y);l.setAttribute('x2',e.b.x);l.setAttribute('y2',e.b.y)}});(d?[d]:KLH.N).forEach(x=>{const el=g.children[KLH.N.indexOf(x)+1];if(el)el.setAttribute('transform',`translate(${x.x.toFixed(1)} ${x.y.toFixed(1)})`)})};
+  const yan=()=>{
+    const Y=$('#klhrt .klhy'),d=KLH.D.get(KLH.secili),g=$('#klhrt .hrg');
+    g?.classList.toggle('odk',!!d);
+    if(g){KLH.N.forEach((x,n)=>g.children[n+1]?.classList.toggle('yk',!!d&&(x===d||d.n.has(x.k))));KLH.E.forEach((e,n)=>g.firstChild.children[n]?.classList.toggle('yk',!!d&&(e.a===d||e.b===d)))}
+    if(!KLH.N.length){Y.innerHTML='<p>Bu bölümde henüz klasör yok.</p>';return}
+    if(!d){const bgSay=KLH.E.filter(e=>e.tur==='ilgi').length,usSay=KLH.E.filter(e=>e.tur==='ust').length;
+      Y.innerHTML=`<p><b>${KLH.N.length}</b> klasör · <b>${usSay}</b> alt başlık · <b>${bgSay}</b> ilgi bağı</p>
+       <p class="mut sm-t">Bir klasöre tıklayınca bağlı klasörler ve akıllı öneriler burada görünür. Çift tıklayınca doğrudan o klasöre gider.</p>
+       <div class="klhleg"><span><i style="background:#8c7b60"></i> Üst–alt başlık</span><span><i style="border-top:2px dashed #c84b31;background:none;height:0"></i> İlgi bağı</span>${KLH.oto?'<span><i style="background:#2f6f8f"></i> Ortak konu</span>':''}</div>`;return}
+    const c=d.c,bag=klIlgiBul(c.id),onr=klIlgiOner(c.id).slice(0,5),ust=c.parent?S.cats.get(c.parent):null,alt=kids(c.s,c.id);
+    Y.innerHTML=`<div class="sm-t mut">${h(SM[c.s]?.n||c.s)} · ${d.say} kayıt</div><h3 dir="auto">${h(c.name)}</h3>
+      ${ust?`<div class="sm-t mut">Üst başlık: <button type="button" class="lnk" data-klhs="${h(ust.id)}">${h(ust.name)}</button></div>`:''}
+      <div class="row" style="margin:8px 0"><button type="button" class="sm p" data-klhgit="${h(c.id)}">Klasöre git</button><button type="button" class="sm" data-klhduz="${h(c.id)}">Bağları düzenle</button></div>
+      ${KLH.bagMod?'<p class="sm-t" style="color:var(--acc)"><b>Bağ kurma açık:</b> Haritada başka bir klasöre tıklayın.</p>':''}
+      <h4>İlgi bağları (${bag.length})</h4>
+      ${bag.length?`<ul class="l">${bag.map(x=>`<li><button type="button" class="lnk" data-klhs="${h(x.id)}" style="flex:1">${h(x.name)}${x.s!==c.s?` <small class="mut">(${h(SM[x.s]?.n||'')})</small>`:''}</button><button type="button" class="sm g" data-klhdel="${h(x.id)}" title="Bağı kaldır">×</button></li>`).join('')}</ul>`:'<p class="mut sm-t">Henüz klasör ilgi bağı yok.</p>'}
+      ${onr.length?`<h4>Önerilen ilgili klasörler</h4><ul class="l">${onr.map(o=>`<li><span style="flex:1"><button type="button" class="lnk" data-klhs="${h(o.c.id)}">${h(o.c.name)}</button> <small class="mut">${h(o.sb)}</small></span><button type="button" class="sm" data-klhek="${h(o.c.id)}">＋ Bağla</button></li>`).join('')}</ul>`:''}
+      ${alt.length?`<h4>Alt klasörler (${alt.length})</h4><div class="klbchip">${alt.map(x=>`<button type="button" class="chip sm" data-klhs="${h(x.id)}">${h(x.name)}</button>`).join('')}</div>`:''}`;
+  };
+  const ciz=(yerle=1)=>{
+    const pos=new Map(KLH.N.map(d=>[d.k,[d.x,d.y]]));
+    const A=klHaritaAg(KLH.sec,KLH.diger,KLH.oto);
+    const N=[...A.D.values()],E=A.E;N.forEach(d=>d.c0=0);E.forEach(e=>{e.a.c0++;e.b.c0++});N.forEach(d=>d.c=Math.max(1,d.c0));
+    if(yerle||!pos.size)hrYer(N,E);else for(const d of N){const p=pos.get(d.k);if(p){d.x=p[0];d.y=p[1]}else{d.x=0;d.y=0}}
+    KLH.D=A.D;KLH.N=N;KLH.E=E;
+    $('#dl_klh').innerHTML=N.map(d=>`<option value="${h(d.ad)}">${h(SM[d.s]?.n||'')}</option>`).join('');
+    S1.innerHTML=N.length?`<g class="hrg"><g>${E.map((e,n)=>`<line data-e="${n}" class="klhe-${e.tur}"><title>${h(e.s)}</title></line>`).join('')}</g>${N.map(d=>{const r=7+Math.min(14,Math.sqrt(d.say)*1.7);return `<g data-d="${h(d.k)}" tabindex="0" role="button" class="et${d.k===KLH.secili?' mrk':''}"><circle r="${r.toFixed(1)}" fill="${d.r}"/><title>${h(d.ad+' ('+d.say+' kayıt)')}</title><text y="${(r+13).toFixed(1)}" text-anchor="middle">${h(d.ad.length>28?d.ad.slice(0,26)+'…':d.ad)}</text></g>`}).join('')}</g>`:'';
+    oyn();if(yerle)sig();else don();yan();
+  };
+  const ara=()=>{const q=araS($('#klhq').value).trim();if(!q)return;const x=KLH.N.find(d=>araS(d.ad)===q)||KLH.N.find(d=>araS(d.ad).includes(q));if(!x)return toast('Haritada böyle bir klasör yok');KLH.secili=x.k;yan()};
+  $('#klhq').onchange=ara;$('#klhq').onkeydown=e=>{if(e.key==='Enter')ara()};
+  G.parentElement.addEventListener('click',async e=>{
+    const b=e.target.closest?.('[data-klh],[data-klhs],[data-klhgit],[data-klhduz],[data-klhek],[data-klhdel]');if(!b)return;const d=b.dataset;
+    if(d.klh==='sig')sig();
+    else if(d.klh==='+'||d.klh==='-')yak(d.klh==='+'?1.3:1/1.3);
+    else if(d.klh==='oto'){KLH.oto=!KLH.oto;b.setAttribute('aria-pressed',KLH.oto);b.classList.toggle('p',KLH.oto);ciz(0)}
+    else if(d.klh==='dig'){KLH.diger=!KLH.diger;b.setAttribute('aria-pressed',KLH.diger);b.classList.toggle('p',KLH.diger);ciz(1)}
+    else if(d.klh==='bag'){KLH.bagMod=!KLH.bagMod;b.setAttribute('aria-pressed',KLH.bagMod);b.classList.toggle('p',KLH.bagMod);yan();if(KLH.bagMod)toast('İki klasöre sırayla tıklayıp bağ kurun')}
+    else if(d.klh==='bas'){tamsKapa();klBasDlg(KLH.sec)}
+    else if(d.klhs){KLH.secili=d.klhs;yan()}
+    else if(d.klhgit){tamsKapa();klGit(d.klhgit)}
+    else if(d.klhduz){tamsKapa();klIlgiDlg(d.klhduz)}
+    else if(d.klhek&&KLH.secili){await klIlgiDeg(KLH.secili,d.klhek,1);ciz(0);toastG('Klasörler bağlandı')}
+    else if(d.klhdel&&KLH.secili){await klIlgiDeg(KLH.secili,d.klhdel,0);ciz(0);toastG('Bağ kaldırıldı')}
+  });
+  S1.addEventListener('wheel',e=>{e.preventDefault();const b=S1.getBoundingClientRect();yak(Math.exp(-e.deltaY*.0015),e.clientX-b.left,e.clientY-b.top)},{passive:false});
+  S1.addEventListener('pointerdown',e=>{if(e.button)return;const g=e.target.closest('[data-d]'),d=g&&KLH.D.get(g.dataset.d),x0=e.clientX,y0=e.clientY,z=KLH.z,a={x:d?d.x:z.x,y:d?d.y:z.y};let oy=0;try{S1.setPointerCapture(e.pointerId)}catch(x){}
+    const mv=v=>{const dx=v.clientX-x0,dy=v.clientY-y0;if(!oy&&Math.hypot(dx,dy)<4)return;oy=1;if(d){d.x=a.x+dx/z.k;d.y=a.y+dy/z.k;oyn(d)}else{z.x=a.x+dx;z.y=a.y+dy;don()}};
+    const up=async()=>{S1.removeEventListener('pointermove',mv);S1.removeEventListener('pointerup',up);if(!oy){
+      if(KLH.bagMod&&d&&KLH.secili&&KLH.secili!==d.k){const varM=klIlgiBul(KLH.secili).some(x=>x.id===d.k);await klIlgiDeg(KLH.secili,d.k,!varM);ciz(0);toastG(varM?'Bağ kaldırıldı':'Klasörler bağlandı');return}
+      KLH.secili=d?d.k:'';yan()}};
+    S1.addEventListener('pointermove',mv);S1.addEventListener('pointerup',up)});
+  S1.addEventListener('dblclick',e=>{const g=e.target.closest('[data-d]');if(g){tamsKapa();klGit(g.dataset.d)}});
+  ciz(1);
+}
+
+/* SAYFA ÜSTÜ DÜĞMELER, İLGİLİ KLASÖRLER ŞERİDİ VE SAĞ TIK MENÜ BAĞLANTILARI */
+CIZSONRA.push(()=>{
+  if(!S.ok||!ktDuzVar(V.sec)||V.tab==='rev')return;
+  const mn=document.getElementById('main'),cr=mn?.querySelector('.crumb');if(!cr)return;
+  if(!cr.querySelector('[data-klhrt]')&&cats(V.sec).length>=2){
+    const sp=cr.querySelector('.sp');
+    const basBtn=!V.cat&&(V.sec==='kutuphane'||kids(V.sec,null).length>=4)?`<button type="button" class="sm" data-klbas="1" title="Klasörleri ilgili ana başlıklar altında toplama önerisi">Başlıklara yerleştir</button>`:'';
+    const bgBtn=V.cat&&!klIlgiBul(V.cat).length?`<button type="button" class="sm" data-klbgd="${h(V.cat)}" title="Başka klasörlerle ilgi bağı kur">⇄ İlgi ekle</button>`:'';
+    const hrBtn=`<button type="button" class="sm" data-klhrt="${h(V.cat||'')}" title="Klasörler arası görsel ilgi haritası">İlgi haritası</button>`;
+    if(sp)sp.insertAdjacentHTML('beforebegin',basBtn+bgBtn+hrBtn);
+  }
+  if(V.cat&&S.cats.has(V.cat)&&!mn.querySelector('.klbg')){
+    const bag=klIlgiBul(V.cat);
+    if(bag.length){
+      const sec=V.sec;
+      cr.insertAdjacentHTML('afterend',`<div class="klbg" role="region" aria-label="İlgili klasörler"><span class="klbgt">İlgili klasörler:</span>${bag.map(x=>{const n=items(x.s).filter(i=>kd(i,desc(x.id))).length;return `<span class="klbc"><button type="button" class="lnk" data-klbgit="${h(x.id)}" title="${h((SM[x.s]?.n||'')+' › '+catPath(x.id).map(q=>q.name).join(' › '))}">${h(x.name)}${x.s!==sec?` <small class="mut">(${h(SM[x.s]?.n||'')})</small>`:''}${n?` <small class="mut">${n}</small>`:''}</button><button type="button" class="klbx" data-klbdel="${h(x.id)}" aria-label="Bağı kaldır" title="İlgi bağını kaldır">×</button></span>`}).join('')}<button type="button" class="sm g" data-klbgd="${h(V.cat)}" title="Başka klasör bağla">＋ İlgi ekle</button></div>`);
+    }
+  }
+});
+addEventListener('click',async e=>{
+  const t=e.target,q=s=>t.closest?.(s);if(!q('#main'))return;
+  const g=q('[data-klbgit]');if(g){e.preventDefault();e.stopImmediatePropagation();return klGit(g.dataset.klbgit)}
+  const d=q('[data-klbdel]');if(d&&V.cat){e.preventDefault();e.stopImmediatePropagation();await klIlgiDeg(V.cat,d.dataset.klbdel,0);return toastG('İlgi bağı kaldırıldı')}
+  const b=q('[data-klbgd]');if(b){e.preventDefault();e.stopImmediatePropagation();return klIlgiDlg(b.dataset.klbgd)}
+  const bs=q('[data-klbas]');if(bs){e.preventDefault();e.stopImmediatePropagation();return klBasDlg(V.sec)}
+  const hr=q('[data-klhrt]');if(hr){e.preventDefault();e.stopImmediatePropagation();return klHaritaAc(V.sec,hr.dataset.klhrt||'')}
+},true);
+{const _b=bolumEk;bolumEk=function(L,x,y){const R=_b(L,x,y);if(ktDuzVar(V.sec)&&cats(V.sec).length>=2){const n=R.findIndex(o=>o[0]==='Kategorileri düzenle'),ek=[['Başlıklara yerleştir',()=>klBasDlg(V.sec)],['Klasör ilgi haritası',()=>klHaritaAc(V.sec,V.cat||'')]];if(n>=0)R.splice(n+1,0,...ek);else R.push(...ek)}return R}}
+{const _km=kimMenu;kimMenu=function(k,x,y,ek){const cid=k.startsWith('ct:')?k.slice(3):'';if(cid&&S.cats.has(cid)&&ktDuzVar(S.cats.get(cid).s)){ek=[...(ek||[]),['Klasör ilgi bağları',()=>setTimeout(()=>klIlgiDlg(cid),0)],['İlgi haritasında göster',()=>setTimeout(()=>klHaritaAc(S.cats.get(cid).s,cid),0)]]}return _km(k,x,y,ek)}}
+/* BÖLÜM BAŞLIĞI ÇERÇEVESİNİ TEMİZLE (kullanıcı, 30 Aralık: "dil defteri yazan alanda bi çerçeve var... bu kategori çerçevesini kaldır"): bir kez, bütün bs:* bölüm başlıklarındaki kayıtlı çerçeve/gölge silinir; kullanıcı sonradan isterse panelden yine verebilir */
+let bsCerIs=false;
+CIZSONRA.unshift(()=>{if(bsCerIs||!S.ok||!db)return;const m=gorM();if(m.bsCerTemiz)return;bsCerIs=true;
+  const n=kln(m);delete n.id;n.bsCerTemiz=1;let deg=0;
+  if(n.par)for(const [k,v] of Object.entries(n.par)){if(!k.startsWith('bs:')||!v)continue;for(const a of ['kb','kw','kt','ic','icw','sk','gl'])if(a in v){delete v[a];deg=1}if(!Object.keys(v).length)delete n.par[k]}
+  S.meta.set('gorunum',{...n,id:'gorunum'});Promise.resolve(saveMeta('gorunum',n)).finally(()=>{bsCerIs=false;if(deg)try{bkUygula()}catch(x){}})});
+/*ILGIAGI-SON*/
 /*EK-SON*/
 /* İKİ PARMAKLA YAKINLAŞTIRMA (kullanıcı, 24 Aralık: "parmaklar yaklaşınca küçült açınca büyült, sayfanın istediğim noktasından"): dokunmatik yüzeyde hareket Ctrl'li tekerlek olayı olarak gelir. Bölümlerde ana alan (EZ, ktp.ez), PDF, kitap metni, yazı sayfası, resim ve pencereler kendi ölçeğiyle büyür. Hareket sürerken yalnız transform, bitince gerçek ölçek. */
 var EZ=1;const EZMN=.4,EZMX=4;
@@ -12307,6 +12619,14 @@ html body #ayrP .ayrs{display:flex;width:100%;box-sizing:border-box;align-items:
 .ozl{display:grid;grid-template-columns:max-content 1fr;gap:7px 18px;margin:14px 0 4px;font-size:14.5px}.ozl dt{opacity:.72}.ozl dd{margin:0;overflow-wrap:anywhere}
 #main .ambw .amb.imlec:not(.secili){box-shadow:none;outline:1px solid color-mix(in srgb,var(--acc,#8a5a2b) 55%,transparent);outline-offset:-1px}
 [data-bc~="--g-lg"] :is(.kyi,.gtr,.kplogo,.kssv) svg{color:var(--g-lg)!important}.bpan .pm{width:100%}.bpan .pm .sur{flex:1;width:auto}
+</style>
+<style>/* Akıllı başlıklandırma, klasörler arası ilgi ağı ve harita (ktp-249) */
+.ktsb{border:0!important;background:transparent!important;min-height:0!important;padding:0 4px!important;font-size:15px;line-height:1;opacity:.7;cursor:pointer}.ktsb:hover,.ktsb[aria-pressed=true]{opacity:1;color:var(--acc,#b3261e)}.ktr.ktsec{background:color-mix(in srgb,var(--acc,#b3261e) 10%,transparent);border-radius:4px}
+.ktilgb{min-height:24px!important;padding:1px 6px!important;font-size:12px!important;opacity:.65;white-space:nowrap}.ktilgb.on,.ktilgb:hover{opacity:1;color:var(--acc,#b3261e)}
+.klbl{max-height:56vh;overflow:auto;display:flex;flex-direction:column;gap:10px;padding-right:2px}.klbgrup{border:1px solid var(--line);border-radius:6px;padding:8px 10px;background:var(--card)}.klbgh{display:flex;align-items:center;gap:8px;margin-bottom:6px;padding-bottom:4px;border-bottom:1px solid var(--line)}.klbs{display:flex;align-items:center;gap:8px;padding:4px 0}.klbs label{flex:1;display:flex;align-items:center;gap:7px;cursor:pointer;min-width:0}.klbs label input{width:17px;height:17px;margin:0;flex:none}.klbs select{width:auto;max-width:230px;min-height:30px;padding:2px 7px;font-size:13px}.klbdet{border:1px dashed var(--line);border-radius:6px;padding:6px 10px}.klbdet summary{cursor:pointer;font-size:13.5px;color:var(--mut)}
+.klbg{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:4px 0 10px;padding:6px 10px;background:var(--soft);border:1px solid var(--line);border-radius:6px}.klbgt{font-size:12.5px;font-weight:600;color:var(--mut);margin-right:2px}.klbchip{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.klbc{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;background:var(--card);border:1px solid var(--line);border-radius:14px;font-size:13px}.klbc .lnk{padding:0;min-height:0;font-size:13px}.klbc .klbx,.klbc button[data-klix]{border:0!important;background:transparent!important;min-height:0!important;padding:0 3px!important;font-size:14px;line-height:1;opacity:.55;cursor:pointer}.klbc .klbx:hover,.klbc button[data-klix]:hover{opacity:1;color:var(--acc,#b3261e)}.klbon h4{margin:10px 0 4px;font-size:13px;color:var(--mut)}
+#klhrt .tamg{display:grid;grid-template-columns:minmax(0,1fr) 310px}.klhs line.klhe-ust{stroke:#8c7b60;stroke-width:1.4}.klhs line.klhe-ilgi{stroke:#c84b31;stroke-width:2;stroke-dasharray:6 3}.klhs line.klhe-oto{stroke:#2f6f8f;stroke-width:1.1;stroke-opacity:.55}.klhleg{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;font-size:12.5px;color:var(--mut)}.klhleg span{display:inline-flex;align-items:center;gap:5px}.klhleg i{display:inline-block;width:18px;height:2px}.klhy h4{margin:14px 0 6px;font-size:13.5px;color:var(--mut)}
+@media(max-width:800px){#klhrt .tamg{grid-template-columns:1fr;grid-template-rows:1.6fr 1fr}}
 </style>
 </body>
 </html>
