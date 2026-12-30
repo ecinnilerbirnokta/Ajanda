@@ -44,5 +44,24 @@ module.exports = {
           const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (w.nextNode()) { const r = document.createRange(); if (!w.currentNode.data.trim()) continue; r.selectNodeContents(w.currentNode); for (const q of r.getClientRects()) if (q.width > 1 && ![[q.left, q.top + q.height * .2], [q.right, q.top + q.height * .2], [q.left, q.bottom - q.height * .2], [q.right, q.bottom - q.height * .2]].every(c => ic(...c))) { D.push(w.currentNode.data.trim()); break } } } return { n, D } }, sk);
       const T = await olc(), g0 = p.viewportSize(); await p.setViewportSize({ width: 1000, height: 640 }); await p.waitForTimeout(350); const K = await olc(); await p.setViewportSize(g0); for (const [ad, t] of [['', T], [' dar', K]]) iste(t.n > 1 && !t.D.length, `${sec} ${sk}${ad}: ` + JSON.stringify(t).slice(0, 300))
     }
+  },
+  'panel: Ad sekmesindeki yatıklık, açı, boy ve efekt topluca uygulanır, ad kutunun dışına taşmaz': async o => {
+    await kur(o); const { p } = o, A = '.tile>button.g>b,.dlu b,.row>b,.fl.ck b,.cad,.kyb>b';
+    for (const sec of ['home', 'dil', 'not', 'film', 'gitgel', 'hafiz']) {
+      if (sec === 'home') { await o.e('S.meta.set("gorunum",{...gorM(),par:{}});go("home")'); await p.waitForSelector('.kapak .tile[data-tk]'); await o.otur() } else await git(o, sec);
+      await o.e('bicimAc(panHedef())'); await p.click('.bpan [data-bsek=bas]'); for (const [k, v] of [['as', '12'], ['aa', '-20'], ['ab', '120']]) { await p.fill(`.bpan [data-bsay=bas] [data-dk=${k}] input[type=text]`, v); await p.keyboard.press('Enter'); await p.waitForTimeout(120) }
+      await p.$eval('.bpan [data-bs=ae]', e => { e.value = 'golge'; e.dispatchEvent(new Event('change', { bubbles: true })) }); await p.waitForTimeout(450);
+      const H = await o.e('return V.bHedef.map(k=>gorM().par[k]||{})'); iste(H.length > 1 && H.every(c => c.as === 12 && c.aa === -20 && c.ab === 120 && c.ae === 'golge'), sec + ': kayıt ' + JSON.stringify(H.slice(0, 2)));
+      const R = await p.evaluate(([Q, A]) => [...document.querySelectorAll(Q)].map(e => { const b = e.querySelector(A), c = getComputedStyle(b), r = b.getBoundingClientRect(), k = e.getBoundingClientRect(); return { ad: b.textContent.slice(0, 20), t: c.transform !== 'none' && c.textShadow !== 'none', ic: e.matches('.kyt') || r.left >= k.left - 3 && r.right <= k.right + 3 && r.top >= k.top - 3 && r.bottom <= k.bottom + 3 } }).filter(x => !x.t || !x.ic), ['.kapak .tile[data-tk],' + Q.replace('#main .sbsatir,', ''), A]);
+      iste(!R.length, sec + ': ' + JSON.stringify(R.slice(0, 4)))
+    }
+  },
+  'panel: boy değişince yazı ve logo birlikte oranlanır, logo ortada durur, hiçbir şey kesilmez': async o => {
+    const O = veri(); for (const id in O.cats) if (/^c-(not|film)\d/.test(id)) O.cats[id].sm = '🕌'; await o.koy(dosyalar(O)); await o.ac(); const { p } = o; await p.waitForSelector('.kapak .tile[data-tk]'); await p.waitForTimeout(1500); await o.otur();
+    for (const sec of ['dil', 'hafiz', 'not', 'film']) {
+      await git(o, sec); if (sec === 'dil') await o.e('await kimKaydet("dk:fa",{sm:"🕌"});render()'); const Y = await o.e('const L=(V.sec==="film"?["c:c-film0","c:c-film1"]:panHedef()).slice(0,4),B=[[130,80],[300,200],[150,210],[230,90]];for(const [i,k] of L.entries()){await bGeoYaz([k],"gw",B[i][0],true);await bGeoYaz([k],"gh",B[i][1],true)}return L.map(k=>k.slice(k.indexOf(":")+1))'); await p.waitForTimeout(500);
+      const R = await p.evaluate(Y => Y.map(id => { const e = document.querySelector(`#main [data-akl="${id}"]>.tile,#main .chip[data-cat="${id}"],#main [data-dlk="${id}"],#main [data-surah="${id}"]`), k = e.getBoundingClientRect(), D = [], w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); while (w.nextNode()) { if (!w.currentNode.data.trim()) continue; const r = document.createRange(); r.selectNodeContents(w.currentNode); for (const q of r.getClientRects()) if (q.width > 1 && (q.left < k.left - 1 || q.right > k.right + 1 || q.top < k.top - 3 || q.bottom > k.bottom + 3)) D.push(w.currentNode.data.trim()) } const L = e.querySelector('.kplogo,.ksem,.ksim')?.getBoundingClientRect(); return { id, D, z: +getComputedStyle(e.querySelector('b,.cad')).fontSize.slice(0, -2) * (e.querySelector('b,.cad').currentCSSZoom || 1), or: L ? Math.abs((L.left + L.right - k.left - k.right) / 2) : 0 } }), Y);
+      iste(R.length > 1 && R.every(x => !x.D.length && x.or < 4) && R[1].z > R[0].z, sec + ': ' + JSON.stringify(R))
+    }
   }
 };
