@@ -1,5 +1,5 @@
 /* Kütüphane hizmet işçisi: uygulama dosyalarını çevrimdışı saklar, _blob/<id> resimlerini sayfadan ister. */
-const SURUM = 'ktp-239';
+const SURUM = 'ktp-241';
 const KABUK = ['./', 'index.html', 'shell.js', 'lib/anthropic.js', 'lib/logolar.js', 'lib/ingilizce-sik.txt', 'lib/farsca-sik.txt', 'lib/yds-en.json', 'lib/yds-en-okuma.json', 'manifest.webmanifest?v=2', 'icon-192.png', 'icon-512.png'];
 const RESIM = 'resim-1'; // galerinin resimleri: bir kez iner, sürüm değişince silinmez (yalnız ktp-<no> önbellekleri silinir; doğal sesin modeli de böylece kalır)
 /* Sürüm asla geriye gitmez (kullanıcı: "bir anda eski haline döndü"): sunucunun ara belleği bir süre eski sw.js verirse daha eski sürüm kurulmaz; dosyalar sürüme özel adresle alınır ve index.html'in sürümü denetlenir. */
