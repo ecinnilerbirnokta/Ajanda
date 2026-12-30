@@ -23,6 +23,7 @@ Elle: `cd deneme && npm install && npx playwright install chromium && node calis
 - `ilgili.js`: Kütüphane, Video/Podcast ve Müzik arasındaki konu bağları: şeritler, elle ekleme, kaldırma, geri alma, kapatma
 - `devam.js`: Devam edenler: her bölümden yarım kalanlar, kaldığı yer, oradan sürme, kaldırma, üst şerit düğmesi, kapak şeridi
 - `okuma.js`: okurken alınan iktibas, not, yorum ve sorular Havuz'da toplanıyor mu: eski alıntıların taşınması, PDF ve metin dosyasında dört düğme, konu etiketi, yan panel
+- `hizala.js`: Hizala komutu: her bölümde dağınık kutular aynı boya ve düzgün satırlara gelir, sıra korunur, bir adımda geri alınır; sağ tık, panel, kısayol
 - `masaustu.js`: Windows programının şifre penceresi ve güncellemesi (taklit güncelleyiciyle); Electron ister, kendiliğinden koşmaz, nasıl koşulacağı dosyanın başında
 
 Yeni bölüm yahut klasör çeşidi eklenince `bolum.js` onu listeden kendiliğinden bulur.
