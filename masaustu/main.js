@@ -127,6 +127,14 @@ ipcMain.handle('sayfaPdf', async (e, u) => {
     return new Uint8Array(await w.webContents.printToPDF({ printBackground: true, pageSize: 'A4' }));
   } catch { return null } finally { w.webContents.session.off('will-download', indirme); w.destroy() }
 });
+// İngilizce okuma: sayfanın yahut yazı akışının kendisi (metni uygulama ayıklar)
+ipcMain.handle('sayfa', async (e, u) => {
+  if (e.sender !== win?.webContents) return null;
+  try { if (!/^https?:$/.test(new URL(String(u)).protocol)) return null } catch { return null }
+  const r = await getir(String(u), 4000000, /html|xml|rss|atom/i); if (!r) return null;
+  const k = (r.ct.match(/charset=["']?([\w-]+)/i) || [])[1] || 'utf-8'; let t; try { t = new TextDecoder(k).decode(r.buf) } catch { t = r.buf.toString('utf8') }
+  return { t, u: r.url };
+});
 ipcMain.handle('onizle', async (e, u) => {
   if (e.sender !== win?.webContents) return null;
   let url; try { url = new URL(String(u)); if (!/^https?:$/.test(url.protocol)) return null } catch { return null }
