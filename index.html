@@ -11006,11 +11006,11 @@ function kbSecDlg(id){
        ${onr.length?`<div class="klbon"><h4>Önerilenler</h4><div class="klbchip">${onr.map(o=>`<button type="button" class="chip sm" data-kbe="${h(o.i.id)}">＋ ${h(short(o.i.t))} <small class="mut">(${h(mufTurAd(o.i.s))})</small></button>`).join('')}</div></div>`:''}
        <div class="row" style="margin:8px 0"><input type="search" id="kbQ" placeholder="Başlık, yazar, kanal, yönetmen ara" value="${h(ara)}" style="flex:1;min-height:34px;padding:4px 9px"><select id="kbT" style="width:auto;min-height:34px;padding:3px 8px">${turler.map(([k,l])=>`<option value="${k}" ${tur===k?'selected':''}>${l}</option>`).join('')}</select></div>
        <div class="klc">${L.map(x=>`<label><input type="checkbox" data-kbk="${h(x.id)}" ${sec.has(x.id)?'checked':''}> <span class="badge gr">${h(mufTurAd(x.s))}</span> <span>${h(short(x.t))}</span> <small class="mut">${h(x.f?.yazar||x.f?.kanal||x.f?.yonetmen||'')}</small></label>`).join('')||'<p class="mut sm-t">Eşleşen kayıt yok.</p>'}</div>
-       <div class="row" style="margin-top:12px"><span class="mut sm-t">${sec.size} kayıt bağlı</span><span class="sp"></span><button type="button" id="kbVaz">Vazgeç</button><button type="button" class="p" id="kbKay">Kaydet</button></div>`,620);
+       <div class="row" style="margin-top:12px"><span class="mut sm-t" id="kbSay">${sec.size} kayıt bağlı</span><span class="sp"></span><button type="button" id="kbVaz">Vazgeç</button><button type="button" class="p" id="kbKay">Kaydet</button></div>`,620);
     if(odak){const qel=P.querySelector('#kbQ');qel.focus();qel.setSelectionRange(ara.length,ara.length)}
     P.querySelector('#kbQ').oninput=e=>{if(e.isComposing)return;ara=e.target.value;ciz(1)};
     P.querySelector('#kbT').onchange=e=>{tur=e.target.value;ciz()};
-    P.addEventListener('change',e=>{const k=e.target.dataset.kbk;if(k){e.target.checked?sec.add(k):sec.delete(k);ciz()}});
+    P.addEventListener('change',e=>{const k=e.target.dataset.kbk;if(k){e.target.checked?sec.add(k):sec.delete(k);const s=P.querySelector('#kbSay');if(s)s.textContent=sec.size+' kayıt bağlı'}});
     P.addEventListener('click',e=>{const ek=e.target.closest?.('[data-kbe]');if(ek){sec.add(ek.dataset.kbe);ciz()}});
     P.querySelector('#kbVaz').onclick=()=>openItem(id);
     P.querySelector('#kbKay').onclick=async()=>{
@@ -11121,12 +11121,12 @@ function mufMalzDlg(mufId){
       `<div class="row" style="margin:6px 0"><input type="search" id="mmQ" placeholder="Tüm bölümlerde ara (kitap, video, film, not, site, dil...)" value="${h(ara)}" style="flex:1;min-height:34px;padding:4px 9px"><select id="mmT" style="width:auto;min-height:34px;padding:3px 8px"><option value="hepsi" ${tur==='hepsi'?'selected':''}>Bütün bölümler</option>${turler.map(([k,l])=>`<option value="${k}" ${tur===k?'selected':''}>${h(l)}</option>`).join('')}</select></div>
        ${(m.asamalar||[]).length?`<div class="row" style="margin:0 0 8px"><label class="sm-t" style="display:flex;align-items:center;gap:8px">Aşama: <select id="mmA" style="width:auto;min-height:30px;padding:2px 8px"><option value="">Genel</option>${m.asamalar.map(a=>`<option value="${h(a)}" ${asama===a?'selected':''}>${h(a)}</option>`).join('')}</select></label></div>`:''}
        <div class="klc">${L.map(x=>`<label><input type="checkbox" data-mmk="${h(x.id)}" ${sec.has(x.id)?'checked':''}> <span class="badge gr">${h(mufTurAd(x.s))}</span> <span>${h(short(x.t))}</span> <small class="mut">${h(x.f?.yazar||x.f?.kanal||x.f?.yonetmen||'')}</small></label>`).join('')||'<p class="mut sm-t">Eşleşen kayıt yok.</p>'}</div>
-       <div class="row" style="margin-top:12px"><span class="mut sm-t">${sec.size} kayıt seçili</span><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button type="button" class="p" id="mmEk" ${sec.size?'':'disabled'}>Müfredata ekle</button></div>`,660);
+       <div class="row" style="margin-top:12px"><span class="mut sm-t" id="mmSay">${sec.size} kayıt seçili</span><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button type="button" class="p" id="mmEk" ${sec.size?'':'disabled'}>Müfredata ekle</button></div>`,660);
     if(odak){const qel=P.querySelector('#mmQ');qel.focus();qel.setSelectionRange(ara.length,ara.length)}
     P.querySelector('#mmQ').oninput=e=>{if(e.isComposing)return;ara=e.target.value;ciz(1)};
     P.querySelector('#mmT').onchange=e=>{tur=e.target.value;ciz()};
     P.querySelector('#mmA')&&(P.querySelector('#mmA').onchange=e=>{asama=e.target.value});
-    P.addEventListener('change',e=>{const k=e.target.dataset.mmk;if(k){e.target.checked?sec.add(k):sec.delete(k);ciz()}});
+    P.addEventListener('change',e=>{const k=e.target.dataset.mmk;if(k){e.target.checked?sec.add(k):sec.delete(k);const s=P.querySelector('#mmSay'),b=P.querySelector('#mmEk');if(s)s.textContent=sec.size+' kayıt seçili';if(b)b.disabled=!sec.size}});
     P.querySelector('#mmEk').onclick=async()=>{
       const ek=[...sec].map(id=>({id,asama,not:'',ok:false}));closeOv();
       if(ek.length){await mufKaydet({...m,ogeler:[...(m.ogeler||[]),...ek]},'Malzeme ekleme');toastG(ek.length+' kayıt eklendi')}
@@ -11145,10 +11145,10 @@ function mufKlDlg(mufId,listeye){
     const P=ekPen('mufKP',listeye?`Listeye klasör ekle: ${h(m.t)}`:`İlgili klasörleri bağla: ${h(m.t)}`,
       `<input type="search" id="mkQ" placeholder="Klasör ara" value="${h(ara)}" style="margin:6px 0;min-height:34px;padding:4px 9px">
        <div class="klc">${L.map(([x,d,s],n)=>`${(!n||L[n-1][2]!==s)?`<b>${h(mufTurAd(s))}</b>`:''}<label style="padding-left:${q?4:d*16}px"><input type="checkbox" data-mkk="${h(x.id)}" ${sec.has(x.id)?'checked':''}> ${h(x.name)}</label>`).join('')||'<p class="mut sm-t">Klasör yok.</p>'}</div>
-       <div class="row" style="margin-top:12px"><span class="mut sm-t">${sec.size} klasör seçili</span><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button type="button" class="p" id="mkKay">${listeye?'Listeye ekle':'Kaydet'}</button></div>`,580);
+       <div class="row" style="margin-top:12px"><span class="mut sm-t" id="mkSay">${sec.size} klasör seçili</span><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button type="button" class="p" id="mkKay">${listeye?'Listeye ekle':'Kaydet'}</button></div>`,580);
     if(odak){const qel=P.querySelector('#mkQ');qel.focus();qel.setSelectionRange(ara.length,ara.length)}
     P.querySelector('#mkQ').oninput=e=>{if(e.isComposing)return;ara=e.target.value;ciz(1)};
-    P.addEventListener('change',e=>{const k=e.target.dataset.mkk;if(k){e.target.checked?sec.add(k):sec.delete(k);ciz()}});
+    P.addEventListener('change',e=>{const k=e.target.dataset.mkk;if(k){e.target.checked?sec.add(k):sec.delete(k);const s=P.querySelector('#mkSay');if(s)s.textContent=sec.size+' klasör seçili'}});
     P.querySelector('#mkKay').onclick=async()=>{closeOv();
       if(listeye){const varK=new Set((m.ogeler||[]).filter(o=>o.tip==='kl').map(o=>o.catId));const og=(m.ogeler||[]).filter(o=>o.tip!=='kl'||sec.has(o.catId));for(const id of sec)if(!varK.has(id))og.push({tip:'kl',catId:id,not:'',ok:false});await mufKaydet({...m,ogeler:og},'Klasör ekleme');toastG('Klasörler güncellendi')}
       else{await mufKaydet({...m,kl:[...sec]},'Müfredat klasör bağları');toastG('Bağlı klasörler güncellendi')}

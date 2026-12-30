@@ -36,8 +36,9 @@ module.exports = {
     await p.fill('#mufSerI', 'Optik Dersi | https://www.youtube.com/watch?v=abcdefghijk'); await p.press('#mufSerI', 'Enter'); await o.otur();
     iste(await p.locator('#main .mufs.mufbas').count() === 1, 'serbest ara başlık eklenmedi');
     iste(await p.locator('#main .mufs [data-yt]').count() === 1, 'serbest YouTube linki izle düğmesi vermedi');
-    // Arşivden tüm bölümlerden (Site dahil) kayıt ekleme
+    // Arşivden tüm bölümlerden (Site dahil) arama yaparak kayıt ekleme
     await p.click('#main [data-mufmalz]'); await p.waitForSelector('#mufMP');
+    await p.fill('#mmQ', 'Optik');
     await p.check('#mufMP [data-mmk="b1"]');
     await p.check('#mufMP [data-mmk="s1"]');
     await p.click('#mmEk'); await o.otur();
