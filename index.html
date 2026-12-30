@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-247">
+<meta name="ktp-surum" content="ktp-248">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -1355,6 +1355,12 @@ body.snsu{display:flex;flex-direction:column;height:100vh;margin:0;gap:0;padding
 /*DIL*/
 .dlbas h2{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.dlbas #dlq{width:200px;margin:0}
 .dlkt{display:grid;gap:10px;margin:14px 0}.dlkt1,.dlkt3{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}.dlkt2{grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}
+/* alt klasör oku (altCiz): sayının yanında (köşe boyutlandırma tutamağınındır) */
+.altk{font:400 calc(12px*var(--tz,1))/1.4 Inter,system-ui,sans-serif;font-style:normal;color:inherit;letter-spacing:0;position:absolute!important;right:16px;bottom:6px;width:auto!important;z-index:5;margin:0!important}
+.altok{display:inline-block;font-style:normal;cursor:pointer;opacity:.75;padding:1px 6px;border-radius:3px}.altok::before{content:'▾'}.altok:hover{opacity:1;background:rgba(127,110,80,.22)}
+.kyb>.altk{right:0;bottom:0}:is(.kyb,.dlb):has(>.altk){position:relative}
+:is(.chip,.sbh)>.altk,.altk.ici{position:static!important;display:inline-flex;margin-inline-start:2px!important;flex:0 0 auto}
+.altm{max-height:min(70vh,560px);overflow:auto;min-width:200px;max-width:min(360px,94vw)}.altm .altr{display:flex;align-items:center}.altm .altr>button[data-altg]{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.altm .altr>button.altac{flex:0 0 26px;width:26px!important;padding:0!important;text-align:center!important}.altm .altr>i{flex:0 0 26px}.altm .altr>button[data-altg]{padding-inline-start:4px!important;text-align:start!important}
 .dlb{display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;gap:9px;text-align:start;padding:14px 15px;min-height:96px;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;transition:border-color .15s,box-shadow .15s}.dlb:hover{border-color:var(--ok);box-shadow:0 3px 12px rgba(60,45,20,.13)}
 .dlb b{font:650 17px/1.25 Literata,Georgia,serif;overflow-wrap:anywhere}.dls{min-height:117px}.dlb.bos b{font-weight:500}.dlu{display:flex;align-items:baseline;gap:3px;justify-content:space-between}.dln{font-style:normal;font-size:30px;line-height:1}.dls:not(.dlyk) b{font-weight:500;font-size:15px}.dls .dln{font-weight:650}.dlz{font-size:13px;color:var(--mut)}.dlg small{font-size:12.5px;color:var(--mut)}
 .dlr{display:grid;grid-template-columns:52px 1fr;align-items:center;gap:8px;font-size:12.5px;min-height:18px}
@@ -11640,6 +11646,38 @@ function ydPuan(){const o=YDO,A=o.L.map((_,n)=>ydCev(n)).filter(Boolean),e=docum
 document.addEventListener('click',async e=>{const t=e.target.closest?.('[data-ydac],[data-ydyan],[data-ydsec],[data-ydsif]');if(!t)return;const d=t.dataset;if(d.ydac)return ydAc(...d.ydac.split('|'));if(d.ydyan)return ydYan(d.ydyan);const o=YDO;if(!o)return;
   if(d.ydsif){if(!Object.keys(ydQ(o.f)).some(k=>k.startsWith(o.x.no+'|')))return;await dlPY(o.f,m=>{for(const k in m.q||{})if(k.startsWith(o.x.no+'|'))delete m.q[k]},'Soruları sıfırlama');if(YDO===o){o.L.forEach((_,n)=>ydSoru(n));ydPuan()}return}
   const [n,k]=d.ydsec.split('|').map(Number),[no,D,i]=o.L[n];if(ydCev(n))return;const v=[k,k===D.S[i].d?1:0];o.C[n]=v;await dlPY(o.f,m=>{(m.q=m.q||{})[no+'|'+i]=v});if(YDO===o){ydSoru(n);ydPuan()}});
+/* ALT KLASÖR OKU (kullanıcı, 30 Aralık: "tıklayınca listede içerik klasörü görünsün, ben klasöre girmeden alt klasörlere gidebileyim listeden", "her klasör alt klasörünü listelesin kapağında"; adlar kutuda sürekli durmaz: "devamlı görünmücek"). Anahtarlar: go:<bölüm>, kp:<Kapak klasörü>, c:<kategori>, dl:<dil klasörü>. Bütün bölümler aynı iki işlevden (altCoc, altGit) okur. */
+const altPar=k=>/^t:/.test(k)?k.slice(2):/^dl:k-/.test(k)?'dl:'+k.slice(5):k;
+function altCoc(k){k=String(k||'');const i=k.indexOf(':'),t=k.slice(0,i),id=k.slice(i+1),C=L=>L.map(c=>({k:'c:'+c.id,ad:c.name}));
+  if(t==='dl'||k==='go:dil'){const M=dlKM();return dlAltK(t==='dl'?id:'',M).map(x=>({k:'dl:'+x.id,ad:x.ad}))}
+  if(t==='c'||t==='kp'){const c=S.cats.get(id);return c?C(kids(c.s,id)):[]}
+  if(t!=='go'||['eylem','hafiz'].includes(id))return [];if(id==='risale'){const r=S.cats.get(risId());return r?C(kids('yazi',r.id)):[]}
+  return SM[id]?C(kids(id,null).filter(c=>id!=='yazi'||yzKimin(c.id)==='yazi')):[]}
+function altGit(k){const id=k.slice(k.indexOf(':')+1);if(k.startsWith('dl:')){if(V.sec!=='dil')go('dil');dlGit(id)}else klGit(id)}
+/* imlecin altındaki klasör kutusunun anahtarı */
+function altKey(e){const t=e?.closest?.('#main .kapak .tile[data-tk]');if(t)return t.dataset.tk;const l=e?.closest?.('#main [data-dlk]');if(l)return /^k-/.test(l.dataset.dlk)?'dl:'+l.dataset.dlk.slice(2):'';const c=e?.closest?.('#main [data-akl],#main [data-cat]'),id=c?.dataset.akl||c?.dataset.cat;return id&&S.cats.has(id)?'c:'+id:''}
+/* oklar, şekle sığdırma ölçülmeden önce konur */
+function altCiz(){const M=document.getElementById('main');if(!M)return;
+  for(const e of M.querySelectorAll('.kapak .tile[data-tk]>button.g,.dlkt>[data-dlk^="k-"],.akl .aklt .tile>button.g,.kyt[data-akl]>.kyb,.chip[data-akl],.sbh[data-cat]')){if(e.closest('#okGolge'))continue;const k=altKey(e);let a=e.querySelector('.altk');if(!k||!altCoc(k).length){a?.remove();continue}
+    const sy=!e.matches('.chip,.sbh')&&e.querySelector(':scope>span:last-of-type:not(.kyr),:scope>.dlz,:scope>small'),y=sy||e;if(!a){a=document.createElement('em');a.className='altk'}
+    if(a.dataset.k!==k){a.dataset.k=k;a.innerHTML=`<em class="altok" data-altok="${h(k)}" title="Alt klasörleri listele" aria-label="Alt klasörleri listele"></em>`}a.classList.toggle('ici',!!sy);if(a.parentElement!==y)y.append(a)}}
+{const _u=ssUygula;ssUygula=function(y){if(!y)try{altCiz()}catch(x){console.error(x)}return _u(y)}}
+/* oka tıklayınca liste. Sürükleme ve Ctrl ile seçme kutunun kendisine kalır */
+{let bas=null;addEventListener('pointerdown',e=>{bas=e.target.closest?.('.altk [data-altok]')?[e.clientX,e.clientY]:null},true);
+addEventListener('click',e=>{const x=e.target.closest?.('#main .altk [data-altok]');if(!x||e.ctrlKey||e.metaKey||e.shiftKey||document.querySelector('.bpan')||bas&&Math.hypot(e.clientX-bas[0],e.clientY-bas[1])>6)return;e.preventDefault();e.stopImmediatePropagation();
+  const R=x.getBoundingClientRect();altMenu(x.dataset.altok,R.left,R.bottom+3)},true)}
+/* ağaç listesi: az klasör varsa hepsi açık gelir, çoksa ▸ ile açılır */
+function altMenu(k,x,y){document.getElementById('sagMenu')?.remove();const say=(q,d=0)=>d>8?0:altCoc(q).reduce((a,c)=>a+1+say(c.k,d+1),0),hep=say(k)<=30,AC=new Set(),m=document.createElement('div');m.id='sagMenu';m.className='sagm altm';m.setAttribute('role','tree');m.setAttribute('aria-label','Alt klasörler');
+  const dal=(q,d)=>d>8?'':altCoc(q).map(c=>{const v=altCoc(c.k).length,a=v&&(hep!==AC.has(c.k));return `<div class="altr" style="padding-inline-start:${d*18}px">${v?`<button type="button" class="altac" data-altac="${h(c.k)}" aria-label="${a?'Kapat':'Aç'}">${a?'▾':'▸'}</button>`:'<i></i>'}<button type="button" data-altg="${h(c.k)}" role="treeitem"${v?` aria-expanded="${!!a}"`:''}>${h(c.ad)}</button></div>`+(a?dal(c.k,d+1):'')}).join(''),
+    ciz=()=>{m.innerHTML=dal(k,0);m.style.left=Math.max(4,Math.min(x,innerWidth-m.offsetWidth-6))+'px';m.style.top=Math.max(4,Math.min(y,innerHeight-m.offsetHeight-6))+'px'};
+  document.body.append(m);ciz();const kapa=()=>{m.remove();document.removeEventListener('pointerdown',dis,true);removeEventListener('keydown',tus,true);removeEventListener('scroll',kay,true)},dis=e=>{if(!m.contains(e.target))kapa()},kay=e=>{if(e.target!==m)kapa()},
+    cevir=q=>{AC.has(q)?AC.delete(q):AC.add(q);ciz();m.querySelector(`[data-altg="${CSS.escape(q)}"]`)?.focus()},
+    tus=e=>{if(!m.isConnected)return kapa();const B=[...m.querySelectorAll('[data-altg]')],i=B.indexOf(document.activeElement),b=B[i];if(e.key==='Escape')kapa();else if(e.key==='ArrowDown')B[(i+1)%B.length].focus();else if(e.key==='ArrowUp')B[(i<1?B.length:i)-1].focus();else if(b&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){if(b.getAttribute('aria-expanded')===String(e.key==='ArrowLeft'))cevir(b.dataset.altg)}else return;e.preventDefault();e.stopImmediatePropagation()};
+  m.onclick=e=>{const a=e.target.closest('[data-altac]'),g=e.target.closest('[data-altg]');if(a)return cevir(a.dataset.altac);if(g){kapa();altGit(g.dataset.altg)}};
+  setTimeout(()=>{if(!m.isConnected)return;document.addEventListener('pointerdown',dis,true);addEventListener('keydown',tus,true);addEventListener('scroll',kay,true);m.querySelector('[data-altg]')?.focus({preventScroll:true})},0)}
+/* sağ tık: alt klasörü olan her klasörde "İçindekiler", menüyü hangi bölüm kurarsa kursun */
+{let H='';addEventListener('contextmenu',e=>{H=altKey(e.target);setTimeout(()=>H='',0)},true);
+const _s=sagMenu;sagMenu=function(x,y,L){if(MENTOP)return _s(x,y,L);const k=H;if(k&&Array.isArray(L)&&L.length&&altCoc(k).length&&!L.some(q=>q[0]==='İçindekiler')){const i=/^Aç( |$)/.test(L[0][0])?1:0;L=[...L.slice(0,i),['İçindekiler',()=>setTimeout(()=>altMenu(k,x,y),0)],...L.slice(i)]}return _s(x,y,L)}}
 /*EK17-SON*/
 /* ===== ktp-167 (kullanıcı, 24 Aralık, önerilen 1, 2, 3 ve 6): çerçeveyle seçme, dışarıdan yapıştırma ve bırakma, PDF'te sayfa seçme ===== */
 /* ÇERÇEVEYLE SEÇME: boş yerden basıp sürükleyince içine giren kayıt, klasör, kutu ve işler seçilir; Ctrl yahut Shift ile öncekilere eklenir */

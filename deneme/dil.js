@@ -153,7 +153,7 @@ module.exports = {
     await s.click('[data-dlsp]'); await s.uncheck('[data-dlay="kyt"]'); await s.locator('#dlSP .p').click(); await s.click('.dlkh .dlh'); await o.bekle(() => s.evaluate(() => __soz.at(-1)?.[2] === 'maison'), 'kayıt kapatılamadı'); iste(await s.evaluate(() => __cal.length) === 4, 'kapalıyken kayıt çaldı');
   },
   'kapak: dar pencerede de elle yerleşim durur, kutu sürüklenir': async o => {
-    await kur(o, 1); const s = o.p; await s.setViewportSize({ width: 900, height: 620 }); await o.e('go("home")'); await s.waitForSelector('.kapak.serbest'); const b = s.locator('.kapak [data-tk="go:film"], .kapak [data-kpt="go:film"] .tile').first(), r = await b.boundingBox();
+    await kur(o, 1); const s = o.p; await s.setViewportSize({ width: 900, height: 620 }); await o.e('go("home")'); await s.waitForSelector('.kapak.serbest'); await o.otur(); const b = s.locator('.kapak [data-tk="go:film"], .kapak [data-kpt="go:film"] .tile').first(), r = await b.boundingBox();
     await s.mouse.move(r.x + r.width / 2, r.y + r.height / 2); await s.mouse.down(); await s.mouse.move(r.x + r.width / 2 + 70, r.y + r.height / 2 + 40, { steps: 8 }); await s.mouse.up(); await s.waitForTimeout(300); const q = await s.locator('.kpt[data-kpt="go:film"]').boundingBox(); iste(Math.abs(q.x - r.x - 70) < 14 && Math.abs(q.y - r.y - 40) < 14, 'kutu bırakılan yere oturmadı ' + [r.x, r.y, q.x, q.y].map(Math.round));
   },
   'dil: klasöre hazır konan defter açılışta kurulur, kaldırılan geri gelmez': async o => {
