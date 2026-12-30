@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-236">
+<meta name="ktp-surum" content="ktp-237">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -11202,7 +11202,7 @@ async function dlTara(){if(DLTR||KAY||!S.ok||!window.KTP?.ROOT.ok||document.getE
   const Z=Y.filter(([f,no])=>!dlD(f)[no]);if(!Z.length||KAY)return 0;await dlMY(m=>{for(const [f,no,d] of Z)(m.D[f]=m.D[f]||{})[no]={...dlOz(d),...(d.ad?{ad:d.ad}:{})}});if(V.sec==='dil'||V.sec==='home')render();toast(Z.length+' dil defteri kuruldu');return Z.length}catch(e){console.warn('dil',e);return 0}finally{DLTR=0}}
 /* YDS defterleri uygulamayla gelir (lib/yds-en.json, liste ve cümleler bizim yazdığımız): bölüm ilk açılınca bir kez kurulur; silinen yahut değiştirilen defter geri gelmez.
    Dosyaya defter eklenince YDSN bir artar: numarası daha önce kurulanlardan (m.ydn) büyük olanlar kurulur. İlk kurulumda 9 defter vardı */
-const YDSN=2;
+const YDSN=3;
 let DLYK=0;async function dlYdsKur(){if(DLYK||(meta('dil').yds||0)>=YDSN||KAY||!S.ok||!window.KTP?.ROOT.ok)return;DLYK=1;try{const r=await fetch('lib/yds-en.json');if(!r.ok)throw new Error(r.status);const L=(await r.json()).filter(d=>d.no>(meta('dil').ydn||(meta('dil').yds?9:0))&&!dlD('enyds')[d.no]);for(const d of L)await put('dil','enyds-'+d.no,d);await dlMY(m=>{m.yds=YDSN;m.ydn=Math.max(m.ydn||9,...L.map(d=>d.no));const D=m.D.enyds=m.D.enyds||{};for(const d of L)D[d.no]={...dlOz(d),ad:d.ad}});if(V.sec==='dil'&&!TAMS&&!DRAG)render()}catch(e){console.warn('yds',e);setTimeout(()=>{DLYK=0},6e4);return}DLYK=0}
 const dlOz=d=>({g:d.G.length,w:d.G.reduce((a,g)=>a+g.W.length,0),c:d.G.reduce((a,g)=>a+g.C.length,0),o:d.O.length});
 {let n=0;const bak=()=>{if(S.ok&&window.KTP?.ROOT.ok)return setTimeout(dlTara,1500);if(n++<900)setTimeout(bak,1000)};setTimeout(bak,1000)}addEventListener('hashchange',()=>{if(location.hash==='#dil')dlTara()});
