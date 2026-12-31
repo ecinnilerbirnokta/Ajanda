@@ -186,4 +186,32 @@ module.exports = {
     `);
     iste(stilOk, 'yeni eklenen klasör veya PDF kutusu aktif yuvarlak (daire) klasör stilini devralmadı');
   },
+  async 'ktp-257: 530+ dolgusuz çizgi logo galerisi hem Düzenle paletinde hem Yazı araçlarında çalışır ve kaydedilir'(o) {
+    await o.koy(dosyalar()); await o.ac(); await o.otur(); const { p } = o;
+    // 1) Düzenle / Logo galerisinde 500+ dolgusuz çizgi logo ve yeni kategoriler (Kara taşıtları, Uzay, Kırtasiye, Mutfak, Doğa)
+    await o.e('kimSimge("go:kutuphane")');
+    await p.waitForSelector('.lgpane2 .lggrid button[data-lgs]');
+    const adet = await o.e('return window.KTP_LOGO.reduce((s,g)=>s+g.L.length,0)');
+    iste(adet >= 500, 'logo koleksiyonu 500+ değil: ' + adet);
+    await p.fill('#ksAra', 'otomobil');
+    await p.waitForSelector('.lgpane2 .lggrid button[title*="Otomobil"]');
+    await p.click('.lgpane2 .lggrid button[title*="Otomobil"]');
+    await o.otur();
+    iste(await o.e('return (kimBilgi("go:kutuphane")?.sv||"").includes("<svg")'), 'klasöre çizgi logo uygulanmadı');
+    // 2) Yazı araç çubuğunda (.zer) Logo düğmesi ve metin içine çizgi logo ekleme + kaydetme
+    await o.e('await saveItem({id:"nLg1",s:"not",cat:null,t:"Logo Notu",note:"",f:{},c:1,u:1});go("not",{note:"nLg1"});V.nedit=1;render()');
+    await o.otur();
+    await p.waitForSelector('#main .zer [data-z7="lg"]');
+    await p.locator('#main .zic').first().click();
+    await p.click('#main .zer [data-z7="lg"]');
+    await p.waitForSelector('.lgpane2 #ksAra');
+    await p.fill('#ksAra', 'roket');
+    await p.waitForSelector('.lgpane2 .lggrid button[title*="Roket"]');
+    await p.click('.lgpane2 .lggrid button[title*="Roket"]');
+    await o.bekle(() => o.e("return !!document.querySelector('#main .zic .zlg[data-lg=s-uz-roket] svg')"), 'yazıya dolgusuz çizgi logo (Roket) eklenmedi');
+    const ser = await o.e('return zSerial(document.querySelector("#main .zic"))');
+    iste(ser.includes('{lg:s-uz-roket'), 'yazı içi logo metin olarak serileşmedi: ' + ser);
+    const mdHtml = await o.e('return md("Test {lg:s-uz-roket|s:2} son")');
+    iste(mdHtml.includes('data-lg="s-uz-roket"') && mdHtml.includes('<svg'), 'okuma görünümünde (md) çizgi logo çizilmedi');
+  },
 };
