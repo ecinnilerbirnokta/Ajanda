@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-257">
+<meta name="ktp-surum" content="ktp-258">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -1068,6 +1068,26 @@ body.fon-ki:is(.fon-silik,.fon-gizli) main::before{opacity:0}
 .lgem-g{margin:6px 0 10px}
 .lgem-g>b{display:block;margin-bottom:4px}
 .lgpane2 .lggrid button svg{width:34px;height:34px;stroke:currentColor}
+
+[style*="--g-lgd"] :is(.kyi,.gtr,.kplogo,.kssv) svg :is(path,circle,ellipse,rect,polygon){fill:var(--g-lgd)!important;fill-opacity:.34!important}
+.bpal-sw{display:grid;grid-template-columns:repeat(9,1fr);gap:3px;width:100%;margin:2px 0 4px}
+.bpal-c{width:100%;aspect-ratio:1/1;min-height:0!important;padding:0!important;border-radius:50%!important;border:1px solid rgba(0,0,0,.22)!important;cursor:pointer;display:grid;place-items:center;font-size:11px;line-height:1;transition:transform .1s}
+.bpal-c:hover{transform:scale(1.14);z-index:2}
+.bpal-c.on{outline:2px solid #a8782a;outline-offset:1px}
+.bpal-c.bpal-say{background:repeating-conic-gradient(#ddd 0 25%,#fff 0 50%) 0 0/8px 8px!important;color:#555!important}
+.bpal-st{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:100%;margin:2px 0 5px;max-height:126px;overflow:auto;padding-right:2px}
+.bpal-sb{display:flex;flex-direction:column;align-items:center;gap:2px;padding:3px 2px!important;min-height:0!important;border:1px solid #d5c9b0!important;border-radius:4px!important;background:#fff!important;cursor:pointer;color:#2b261d!important}
+.bpal-sb i{display:block;width:28px;height:28px;border-radius:5px;box-sizing:border-box;flex:none}
+.bpal-sb i.yuv{border-radius:50%}
+.bpal-sb span{font-size:9.5px;line-height:1.15;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bpal-sb:hover,.bpal-sb.on{border-color:#a8782a!important;background:#fff6df!important}
+.bpal-ds{display:grid;grid-template-columns:repeat(5,1fr);gap:3px;width:100%;margin:2px 0 5px;max-height:112px;overflow:auto;padding-right:2px}
+.bpal-db{display:flex;flex-direction:column;align-items:center;gap:2px;padding:2px!important;min-height:0!important;border:1px solid #d5c9b0!important;border-radius:4px!important;background:#fff!important;cursor:pointer;color:#2b261d!important}
+.bpal-db i{display:block;width:100%;height:24px;border-radius:3px;border:1px solid rgba(0,0,0,.1);box-sizing:border-box}
+.bpal-db span{font-size:9px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.bpal-db:hover,.bpal-db.on{border-color:#a8782a!important;background:#fff6df!important}
+.bpal-top{display:flex;gap:4px;width:100%;margin:4px 0 2px}
+.bpal-top .btg{flex:1;height:24px!important;font-size:10.5px!important;border-color:#c6b696!important;background:#f7f0e2!important}
 /*KTP254-CSS-SON*/
 /*BICIMCSS-SON*/</style>
 </head>
@@ -2461,7 +2481,19 @@ const DESEN=[
  ['yildiz','Geometrik',48,48,.16,c=>`<g fill="none" stroke="${c}" stroke-width="1.3"><path d="M24 6 L29 19 L42 24 L29 29 L24 42 L19 29 L6 24 L19 19Z"/><rect x="13" y="13" width="22" height="22" transform="rotate(45 24 24)"/><path d="M0 0 L6 6 M48 0 L42 6 M0 48 L6 42 M48 48 L42 42"/></g>`],
  ['cini','Çini',48,48,.18,c=>`<g fill="none" stroke="${c}" stroke-width="1.3"><circle cx="0" cy="0" r="24"/><circle cx="48" cy="0" r="24"/><circle cx="0" cy="48" r="24"/><circle cx="48" cy="48" r="24"/><circle cx="24" cy="24" r="24"/></g><circle cx="24" cy="24" r="3" fill="${c}"/>`],
  ['damask','Damask',48,72,.16,c=>`<g fill="none" stroke="${c}" stroke-width="1.3"><path d="M24 0 C40 12 40 24 24 36 C8 48 8 60 24 72"/><path d="M24 0 C8 12 8 24 24 36 C40 48 40 60 24 72"/></g><g fill="${c}"><path d="M24 12 c5 6 5 12 0 18 c-5 -6 -5 -12 0 -18Z"/><circle cx="0" cy="36" r="3"/><circle cx="48" cy="36" r="3"/><path d="M24 44 c4 4 4 10 0 14 c-4 -4 -4 -10 0 -14Z" opacity=".7"/></g>`],
- ['kagit','Kağıt dokusu',180,180,.08,c=>`<filter id="kd"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter><rect width="180" height="180" filter="url(#kd)" fill="${c}"/>`]];
+ ['kagit','Kağıt dokusu',180,180,.08,c=>`<filter id="kd"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="3" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter><rect width="180" height="180" filter="url(#kd)" fill="${c}"/>`],
+ ['tezhip','Tezhip',48,48,.22,c=>`<g fill="none" stroke="${c}" stroke-width="1.2"><circle cx="24" cy="24" r="14"/><path d="M24 2 L28 14 L40 10 L32 20 L46 24 L32 28 L40 38 L28 34 L24 46 L20 34 L8 38 L16 28 L2 24 L16 20 L8 10 L20 14Z"/><circle cx="0" cy="0" r="7"/><circle cx="48" cy="0" r="7"/><circle cx="0" cy="48" r="7"/><circle cx="48" cy="48" r="7"/></g><circle cx="24" cy="24" r="2.6" fill="${c}"/>`],
+ ['mermer','Mermer',120,120,.14,c=>`<g fill="none" stroke="${c}" stroke-linecap="round"><path d="M-10 28 C22 18 44 48 82 32 S118 8 132 24" stroke-width="1.6" opacity=".65"/><path d="M-6 36 C28 24 48 56 88 38" stroke-width=".8" opacity=".45"/><path d="M-10 88 C18 70 52 106 90 82 S118 68 134 86" stroke-width="1.3" opacity=".55"/><path d="M24 -6 C42 24 20 56 54 88 S88 106 98 126" stroke-width=".9" opacity=".38"/></g>`],
+ ['petek','Bal peteği',28,48,.18,c=>`<g fill="none" stroke="${c}" stroke-width="1.25"><path d="M14 0 L28 8 L28 24 L14 32 L0 24 L0 8 Z"/><path d="M14 32 L14 48 M0 24 L-14 32 M28 24 L42 32"/></g>`],
+ ['dalga','Dalga',40,20,.2,c=>`<g fill="none" stroke="${c}" stroke-width="1.25"><path d="M0 20 A20 20 0 0 1 40 20"/><path d="M6 20 A14 14 0 0 1 34 20" opacity=".75"/><path d="M12 20 A8 8 0 0 1 28 20" opacity=".55"/><path d="M-20 10 A20 20 0 0 1 20 10"/><path d="M20 10 A20 20 0 0 1 60 10"/></g>`],
+ ['terrazzo','Terrazzo',64,64,.22,c=>`<g fill="${c}"><polygon points="8,10 18,6 15,17" opacity=".75"/><polygon points="36,8 48,12 42,21 33,16" opacity=".55"/><polygon points="52,32 61,28 59,40 50,38" opacity=".8"/><polygon points="18,36 28,31 32,43 21,45" opacity=".45"/><polygon points="6,52 14,48 16,58 7,59" opacity=".7"/><polygon points="38,50 47,47 45,58" opacity=".6"/><circle cx="27" cy="18" r="2.2" opacity=".65"/><circle cx="52" cy="14" r="1.8" opacity=".5"/><circle cx="28" cy="56" r="2.4" opacity=".5"/></g>`],
+ ['baklava','Baklava',28,36,.18,c=>`<g fill="none" stroke="${c}" stroke-width="1.2"><polygon points="14,2 26,18 14,34 2,18"/><path d="M0 0 L14 18 L28 0 M0 36 L14 18 L28 36" opacity=".45"/></g><circle cx="14" cy="18" r="2" fill="${c}" opacity=".7"/>`],
+ ['halka','Halkalar',44,44,.18,c=>`<g fill="none" stroke="${c}" stroke-width="1.15"><circle cx="22" cy="22" r="18"/><circle cx="22" cy="22" r="12" opacity=".7"/><circle cx="22" cy="22" r="6" opacity=".5"/><circle cx="0" cy="0" r="10" opacity=".45"/><circle cx="44" cy="0" r="10" opacity=".45"/><circle cx="0" cy="44" r="10" opacity=".45"/><circle cx="44" cy="44" r="10" opacity=".45"/></g>`],
+ ['yaprak','Botanik',44,44,.18,c=>`<g fill="none" stroke="${c}" stroke-width="1.2" stroke-linecap="round"><path d="M8 36 C8 20 20 8 36 8 C36 24 24 36 8 36 Z"/><path d="M8 36 L34 10" opacity=".65"/><path d="M18 26 L16 18 M24 20 L31 22" opacity=".55"/></g>`],
+ ['yildizli','Yıldızlı',48,48,.16,c=>`<g fill="${c}"><path d="M14 6 L15.5 11.5 L21 13 L15.5 14.5 L14 20 L12.5 14.5 L7 13 L12.5 11.5 Z"/><path d="M36 28 L37 31.5 L40.5 32.5 L37 33.5 L36 37 L35 33.5 L31.5 32.5 L35 31.5 Z" opacity=".8"/><circle cx="38" cy="11" r="1.4" opacity=".65"/><circle cx="11" cy="37" r="1.6" opacity=".65"/><circle cx="25" cy="24" r="1.1" opacity=".5"/></g>`],
+ ['keten','Keten',14,14,.14,c=>`<g stroke="${c}" stroke-width=".9" opacity=".65"><path d="M0 3.5H14M0 10.5H14"/><path d="M3.5 0V14M10.5 0V14" opacity=".7"/></g>`],
+ ['isik','Güneş ışını',48,48,.16,c=>`<g stroke="${c}" stroke-width="1.1" fill="none" opacity=".75"><circle cx="24" cy="24" r="5"/><path d="M24 2V12M24 36V46M2 24H12M36 24H46M8.5 8.5L15.5 15.5M32.5 32.5L39.5 39.5M39.5 8.5L32.5 15.5M15.5 32.5L8.5 39.5"/></g>`],
+ ['mozaik','Mozaik',32,32,.2,c=>`<g fill="none" stroke="${c}" stroke-width="1.1"><rect x="2" y="2" width="12" height="12" rx="2"/><rect x="18" y="18" width="12" height="12" rx="2"/><rect x="18" y="2" width="12" height="12" rx="2" fill="${c}" fill-opacity=".22"/><rect x="2" y="18" width="12" height="12" rx="2" fill="${c}" fill-opacity=".22"/></g>`]];
 function desenUrl(id,renk,yog,olc){const d=DESEN.find(x=>x[0]===id);if(!d)return null;const [, , w,h,cov,f]=d;const sv=`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><g opacity="${Math.max(.05,Math.min(1,(yog??35)/100))}">${f(renk||'#3e3626')}</g></svg>`;const z=(olc||100)/100;return {url:`url("data:image/svg+xml,${encodeURIComponent(sv)}")`,size:`${Math.round(w*z)}px ${Math.round(h*z)}px`,cov:cov*Math.max(.05,Math.min(1,(yog??35)/100))}}
 function gorApply(){{const m=gorM();if(m.tablo&&m.all?.kk==='#f6ecd4'&&!m.tv2){const n=JSON.parse(JSON.stringify(m));n.all={...n.all,kk:TABLO.kk,ko:TABLO.ko,kb:TABLO.kb,kw:TABLO.kw};n.tv2=1;S.meta.set('gorunum',n);saveMeta('gorunum',n)}}
   const c=fonCfg(gorCfg(V.sec)),kpy=fonYer(c,'ki'),apy=fonYer(c,'ai'),r=document.documentElement.style,b=document.body.style,mn=document.getElementById('main');
@@ -2780,7 +2812,7 @@ function cerCiz(sk,B){B=B.filter(b=>b[1]>0&&b[2]);if(!B.length||!SKP[sk])return 
   for(const [a,w,c,t] of B)if(t==='double'&&w>=3){bant(a,w/3,c);bant(a+w*2/3,w/3,c)}else bant(a,w,c,t);
   return "url('data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100%' height='100%' preserveAspectRatio='${q?'none':'xMidYMid meet'}'>${m}${g}</svg>`).replace(/[()']/g,x=>({'(':'%28',')':'%29',"'":'%27'})[x])+"')"}
 const cerRenk=x=>/^#|^rgb/.test(x||'')?x:'#b3261e';
-const KL_STIL_ANA=['sk','kk','ko','kb','kw','kt','rd','gl','yf','yr','bf','br','yk','yi','bk','bi','yb','ya','yd','ba','bd','ic','icw','kd','kdr','kdo','kds','kg','am','is','op','yu','yl','boy','bl','blw','lc','lcw','uk','uko','ur','uf','uB','uI','ab','as','aa','al','ae','aec','yh','yut','yuc','ye','yec','ys2','yc','ykw','ysc'];
+const KL_STIL_ANA=['sk','kk','ko','kb','kw','kt','rd','gl','yf','yr','bf','br','yk','yi','bk','bi','yb','ya','yd','ba','bd','ic','icw','kd','kdr','kdo','kds','kg','am','is','op','yu','yl','boy','bl','blw','lc','lcw','uk','uko','ur','uf','uB','uI','ab','as','aa','al','ae','aec','yh','yut','yuc','ye','yec','ys2','yc','ykw','ysc','lgr','lgb','lgd'];
 function klOrtakStil(tur,k,cat){
   const P=gorM().par||{};
   let havuz=[];
@@ -2804,14 +2836,14 @@ function klYeniStilUygula(pk,tur,cat){
 }
 function parStil(k){const P=gorM().par||{},c=(P[k]&&Object.keys(P[k]).length)?P[k]:((k==='t:app:pdf'||k==='t:app:ses')&&!(k in P)?klOrtakStil('kapak',k):{}),A=gorM().all||{},cl=[],st=[];const v=(n,x)=>st.push(`${n}:${x}`);
   /* kullanıcı istedi: kutu biçimi (şekil, iç çerçeve) her kutuda; genel ayar ⚙ > Görünüm, tek tek ⋯ > Düzenle */
-  const sk=(c.sk==='_'?'':c.sk)??A.sk??'',ic=c.ic??A.ic,icw=c.icw??A.icw??0;if(sk){cl.push('ps-sk-'+sk);if(SKP[sk]){cl.push('ps-skp');const w=c.kw??A.kw??1,z=cerCiz(sk,[[0,w,cerRenk(c.kb||A.kb),c.kt||A.kt],[w+3,ic?icw:0,ic]]);v('--sk',SKP[sk]);v('--skb',(z?z+' 0 0/100% 100% no-repeat,':'')+(c.kg?c.kg+',':'')+'var(--card,#f8f2e7)');v('--skw','50%')}}
+  const sk=(c.sk==='_'?'':c.sk)??A.sk??'',ic=c.ic??A.ic,icw=c.icw??A.icw??0;if(sk){cl.push('ps-sk-'+sk);if(SKP[sk]){cl.push('ps-skp');const w=c.kw??A.kw??1,z=cerCiz(sk,[[0,w,cerRenk(c.kb||A.kb),c.kt||A.kt],[w+3,ic?icw:0,ic]]);v('--sk',SKP[sk]);const _pd=c.kd?desenUrl(c.kd,c.kdr||kdrVars(k,c),c.kdo,c.kds):null,_pds=_pd?`url('${_pd.url.slice(5,-2).replace(/[()']/g,x=>({'(':'%28',')':'%29',"'":'%27'})[x])}') 0 0/${_pd.size} repeat,`:'';v('--skb',(z?z+' 0 0/100% 100% no-repeat,':'')+_pds+(c.kg?c.kg+' 0 0/100% 100% no-repeat,':'')+'var(--card,#f8f2e7)');v('--skw','50%')}}
   if(ic&&icw&&!SKP[sk]){cl.push('ps-ic');v('--p-ic',ic);v('--p-icw',icw+'px')}
   if(c.kk){cl.push('ps-kk');v('--card',hexA(c.kk,(c.ko??100)/100));if(lum(c.kk)<.5){cl.push('ps-koyu');for(const [a,x] of [['ink',c.yr||'#f4efe6'],['mut','#ddd5c6'],['line','rgba(255,255,255,.28)']]){v('--'+a,x);v('--kd-'+a,x)}}else{for(const [a,x] of [['ink',c.yr||'#1d1d1b'],['mut','#6b6458'],['line','rgba(0,0,0,.14)']]){v('--'+a,x);v('--kd-'+a,x)}}}
   if(c.bl){cl.push('ps-bl');v('--p-bl',(c.blw??1)===0?'transparent':c.bl);v('--p-blw',(c.blw??1)+'px')}
   if(c.lc){cl.push('ps-lc');v('--p-lc',c.lc==='yok'||c.lcw===0?'transparent':c.lc);v('--p-lcw',(c.lcw||1)+'px')}
   if(c.kb||c.kw!=null){cl.push('ps-cer');v('--cer',c.kw===0?'0 solid transparent':`${c.kw??1}px ${c.kt||'solid'} ${c.kb||'#b3261e'}`)}
   if(c.rd!=null){cl.push('ps-rd');v('--p-rd',c.rd+'px')}if(c.gl){cl.push('ps-gl');v('--p-gl',['','0 1px 4px rgba(0,0,0,.18)','0 4px 14px rgba(0,0,0,.22)','0 10px 30px rgba(0,0,0,.32)'][c.gl]||'none')}if(c.kg){cl.push('ps-kg');v('--p-kg',c.kg)}if(c.ya){cl.push('ps-ya');v('--p-ya',c.ya);v('--p-yai',c.ya==='center'?'center':c.ya==='end'?'flex-end':'flex-start')}if(c.yd){cl.push('ps-yd','ps-yd-'+c.yd);v('--p-yda',YDF[c.yd].replace('flex-',''))}if(c.ba){cl.push('ps-ba');v('--p-ba',c.ba);v('--p-bai',c.ba==='center'?'center':c.ba==='end'?'flex-end':'flex-start')}if(c.bd){cl.push('ps-bd');v('--p-bd',{ust:'0 auto',orta:'auto',alt:'auto 0'}[c.bd])}if(c.yu)cl.push('ps-yu');if(c.yl!=null&&c.yl!==0){cl.push('ps-yl');v('--p-yl',(c.yl/100)+'em')}if(c.op){cl.push('ps-op');v('--p-op',c.op/100)}
-  if(c.boy)v('min-height',c.boy+'px!important');
+  if(c.lgd)v('--g-lgd',c.lgd);if(c.boy)v('min-height',c.boy+'px!important');
   for(const [a,x] of yaziEk(c))v(a,x);
   const d=k==='takvim'?'d':'';
   const ukS=c.uko===0?'transparent':c.uk?hexA(c.uk,(c.uko??100)/100):'';if(ukS&&!d){cl.push('ps-bz');if(c.uko===0)cl.push('ps-ukf');v('--p-uk',ukS);if(!c.br){cl.push('ps-br');v('--p-br',lum(c.uk&&(c.uko??100)>=50?c.uk:/^#[0-9a-f]{6}$/i.test(FONE)?FONE:'#ece1cf')<.5?'#f4efe6':'#1d1d1b')}}
@@ -5524,7 +5556,7 @@ function bicimCiz(){const W=document.querySelector('.bpan');if(!W)return;const L
   const {v:kd}=ort('kd'),{v:kg}=ort('kg');
   const krD=L.every(k=>/^k[rit]:/.test(k)&&krBic(k).sk==='daire'),yuvD=yuv||krD,lgE=L.map(k=>/^kr:/.test(k)?document.querySelector('#main .grid .card[data-rid] '+LGSVG):bEl(k)?.querySelector?.(LGSVG)).find(Boolean),dolgu=rb('kk',tk?'Günler':yuvD?'İç rengi':'Renk',{ek:'ko'})+dk('ko','Saydamlık',{min:0,max:100,u:'%',def:100})+(lgE?rb('lgr',lgE.matches('i')?'Harf rengi':'Logo rengi',{def:rgbHx(getComputedStyle(lgE).color),t:'Yuvarlağın içindeki çizimin yahut harfin rengi'}):'')+(yuvD?dk('lgb','Logo boyu',{min:20,max:100,step:2,u:'%',def:62}):'')
     +sat2('Gradyan',`<button type="button" class="bsw bgsw" data-bgr="1" title="Gradyan seç: iki yahut daha çok renk, açı"><i style="background:${h(kg||'repeating-linear-gradient(45deg,#ddd 0 4px,#fff 4px 8px)')}"></i></button>${kg?geri('kg'):''}`)
-    +sel('kd','Desen',[['','Desen yok'],...DESEN.map(([i,a])=>[i,a])])+(kd?rb('kdr','Desen rengi',{def:kdrVars(L[0],C[0])})+dk('kdo','Yoğunluk',{min:5,max:100,step:5,u:'%',def:35})+dk('kds','Ölçek',{min:40,max:300,step:10,u:'%',def:100}):'')
+    +(lgE?rb('lgd','Simge içi',{def:temaA().acc||'#b88c3a',t:'Çizgi simgenin kendi iç dolgusu (dolgusuz çizgiyi boyar)'}):'')+bDolguOneriHtml(L,C,kd,yuvD)+sel('kd','Desen',[['','Desen yok'],...DESEN.map(([i,a])=>[i,a])])+(kd?rb('kdr','Desen rengi',{def:kdrVars(L[0],C[0])})+dk('kdo','Yoğunluk',{min:5,max:100,step:5,u:'%',def:35})+dk('kds','Ölçek',{min:40,max:300,step:10,u:'%',def:100}):'')
     +(Q=>Q.length<2?cub(`<button type="button" class="btg ${L.every(k=>feAcik(k))?'on':''}" data-ba="fone" title="Zemini saydam olur, arka fon görünür; neye uygulanacağını sorar (yalnız bu, seçilenler, hepsi)">Arka fonla eşitle</button>`):alt('Arka fonla eşitle')+cub([['tam','Tamamı'],...Q].map(([p,n])=>`<button type="button" class="btg ${L.every(k=>feAcik(k,p))?'on':''}" data-ba="fone" data-fp="${p}" title="Arka fonla eşitle: ${h(n)}. Neye uygulanacağını sorar (yalnız bu, seçilenler, hepsi)">${h(n)}</button>`).join('')))(fePar(L[0]));
   const cz=(x,st,t)=>[x,`<i class="bcz" style="border-top:${st}"></i>`,t];
   const cizgi=(yuvD?alt('Dış çember'):'')+rb('kb','Renk',{ek:'kw',t:'Çerçeve rengi'})+dk('kw','Kalınlık',{min:0,max:10,u:'px',def:1})+sat2('Tür',`<span class="bgrp"><button type="button" class="btg ${C.every(c=>c.kw===0)?'on':''}" data-bb="kw" data-v="0" title="Çerçeve yok" aria-pressed="${C.every(c=>c.kw===0)}">Yok</button>${dug('kt',[cz('','2px solid','Düz'),cz('dashed','2px dashed','Kesik'),cz('dotted','2px dotted','Noktalı'),cz('double','4px double','Çift')])}</span>`,1)
@@ -5649,6 +5681,7 @@ function bicimBagla(W,L0,C){const L=L0,LA=()=>{const H=bKapL(L0);return altAcik(
   W.querySelector('[data-arsc]')?.addEventListener('change',e=>araKapsam(!!e.target.value).then(bicimTazele));W.querySelector('[data-arelle]')?.addEventListener('click',()=>V.sec==='home'||!V.sec?kpSik():aklSik());
   W.querySelectorAll('[data-akg]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.akg!==aklSu())aklGor(b.dataset.akg)}));W.querySelector('[data-krkim]')?.addEventListener('change',e=>{const v=e.target.value;bicimAc(v==='i'?(V.krSec||[]).map(x=>L[0][0]+'i:'+x):[v])});
   W.querySelectorAll('[data-bh]').forEach(b=>b.onclick=()=>(L[0].startsWith('c:')?aklHizala:kpHizala)(L.map(k=>k.slice(2)),b.dataset.bh));
+  bDolguOneriBagla(W,L0,C,LA,yaz);
   W.querySelectorAll('[data-ba]').forEach(b=>b.onclick=()=>{const a=b.dataset.ba,P=gorM().par||{};
     if(a==='kop'){V.bKopya=JSON.parse(JSON.stringify(P[L[0]]||{}));toast('Biçim kopyalandı; başka bir öğeyi seçip Yapıştır\'a basın');bicimTazele()}
     else if(a==='yap'){if(V.bKopya)yaz(V.bKopya,'yerine','Biçimi yapıştırma').then(bicimTazele)}
@@ -6229,7 +6262,7 @@ function genelStil(k,c0){const c=c0||(gorM().par||{})[k];if(!c)return '';const s
   return st.join(';')}
 /* kategori yuvarlağı: çerçeve ve gölge .kyr'de (kySekil), zemin .kyi'de, yazı ve ad en dışta */
 function kyDis(id,c0){const c=c0||(gorM().par||{})['c:'+id];if(!c)return '';const o=[];if(c.is)o.push('--kyb:'+c.is+'px');if(c.op)o.push('opacity:'+c.op/100);if(c.gl&&/clip-path/.test(kySk(c)[1]))o.push('filter:drop-shadow('+GOLGE[c.gl].replace(/px rgba/,'px rgba')+')');
-  if(c.yf)o.push('--g-yf:'+c.yf);if(c.yr)o.push('--g-yr:'+c.yr);if(c.yk)o.push('--g-yk:1');if(c.yi)o.push('--g-yi:1');if(c.yb&&c.yb!==100)o.push('--g-z:'+c.yb/100);
+  if(c.yf)o.push('--g-yf:'+c.yf);if(c.yr)o.push('--g-yr:'+c.yr);if(c.yk)o.push('--g-yk:1');if(c.yi)o.push('--g-yi:1');if(c.yb&&c.yb!==100)o.push('--g-z:'+c.yb/100);if(c.lgd)o.push('--g-lgd:'+c.lgd);
   for(const [a,x] of [...yaziEk(c).filter(x=>!/^(--kyb|--sim)$/.test(x[0])),...basStil(c)])o.push(a+':'+x);return o.join(';').replace(/"/g,"'")}
 function kyIc(id,c0){const c=c0||(gorM().par||{})['c:'+id];if(!c)return '';const o=dolguStil('c:'+id,c).map(([a,x])=>a+':'+x);if(c.ic&&c.icw)o.push(`--g-ic:inset 0 0 0 ${c.icw}px ${c.ic}`);if(c.kk&&lum(c.kk)<.5&&c.ko!==0)o.push('color:'+(c.yr||'#f4efe6'));return o.join(';').replace(/"/g,"'")}
 function bkUygula(){for(const [sel,kf,af] of BKDES)document.querySelectorAll('#main '+sel).forEach(e=>{const k=kf(e);if(!k)return;if(e.dataset.bk!==k){e.dataset.bk=k;e.dataset.bkad=af(e)}if(e.dataset.bkst0==null)e.dataset.bkst0=e.getAttribute('style')||'';const g=genelStil(k),yeni=e.dataset.bkst0+(g?';'+g:'');if((e.getAttribute('style')||'')!==yeni)e.setAttribute('style',yeni)});try{xsecBoya()}catch(x){}}
@@ -12924,6 +12957,111 @@ window.yaziLogoEkle=yaziLogoEkle;
 }
 /*KTP257-SON*/
 
+/*KTP258-BAS*/
+/* Yuvarlak simge ve klasörler için akıllı renk önerileri, 24 görsel desen önizlemesi, 12 hazır stil ve tekli/toplu uyumlu dağıtım */
+const RENK_ONERI=[
+  ['Fildişi','#fbf6ec'],['Parşömen','#efe2c6'],['Kehribar','#f2d49b'],['Pudra','#f2d4d2'],
+  ['Adaçayı','#d4e2d2'],['İznik','#cbe4e4'],['Lavanta','#ded8ee'],['Gök','#d2e0f0'],
+  ['Zümrüt','#1f5a46'],['Safir','#1e3a5f'],['Bordo','#6b2230'],['Obsidyen','#1b202c'],
+  ['Bakır','#8c4a27'],['Kömür','#2c3038']
+];
+const YUV_STIL=[
+  ['tezhip','Altın Tezhip',{kk:'#f5e7c6',ko:100,kg:'linear-gradient(140deg, #fbf4e2 0%, #ead29c 100%)',kd:'tezhip',kdr:'#8c5e1a',kdo:32,kds:80,kb:'#b88c3a',kw:2,ic:'#d8b15a',icw:1,lgr:'#4a3110',lgd:''}],
+  ['obsidyen','Gece Obsidyen',{kk:'#1a2030',ko:100,kg:'linear-gradient(145deg, #252d42 0%, #111520 100%)',kd:'yildizli',kdr:'#e2bd6b',kdo:45,kds:90,kb:'#c9a048',kw:2,ic:'#5a4b28',icw:1,lgr:'#f2d488',lgd:''}],
+  ['zumrut','Zümrüt Çini',{kk:'#1c4d3e',ko:100,kg:'linear-gradient(140deg, #276954 0%, #13362b 100%)',kd:'cini',kdr:'#b8d9c4',kdo:32,kds:75,kb:'#b89242',kw:2,ic:'',icw:0,lgr:'#f5efe2',lgd:''}],
+  ['bordo','Bordo Kadife',{kk:'#5e1f2c',ko:100,kg:'linear-gradient(140deg, #7c2b3c 0%, #42141e 100%)',kd:'damask',kdr:'#f0cfa8',kdo:30,kds:75,kb:'#c89d58',kw:2,ic:'',icw:0,lgr:'#fbf0dc',lgd:''}],
+  ['iznik','İznik Turkuaz',{kk:'#1b6b70',ko:100,kg:'linear-gradient(140deg, #25898f 0%, #144d52 100%)',kd:'yildiz',kdr:'#d6f3f3',kdo:32,kds:80,kb:'#e5d5b0',kw:2,ic:'',icw:0,lgr:'#ffffff',lgd:''}],
+  ['mermer','Krem Mermer',{kk:'#faf6ee',ko:100,kg:'linear-gradient(145deg, #ffffff 0%, #efe7d8 100%)',kd:'mermer',kdr:'#8a7456',kdo:42,kds:90,kb:'#b69c74',kw:1,ic:'',icw:0,lgr:'#3c3226',lgd:''}],
+  ['safir','Safir Dalga',{kk:'#1d3557',ko:100,kg:'linear-gradient(145deg, #2a4d7c 0%, #14243d 100%)',kd:'dalga',kdr:'#b8d4f4',kdo:34,kds:80,kb:'#7ca4d4',kw:2,ic:'',icw:0,lgr:'#eef5ff',lgd:''}],
+  ['botanik','Pudra Botanik',{kk:'#f5e2de',ko:100,kg:'linear-gradient(140deg, #fcf0ed 0%, #ebc8c2 100%)',kd:'yaprak',kdr:'#9c4f5a',kdo:30,kds:80,kb:'#b56b72',kw:1,ic:'',icw:0,lgr:'#5c2832',lgd:''}],
+  ['keten','Adaçayı Keten',{kk:'#dbe6d8',ko:100,kg:'linear-gradient(145deg, #ebf2e9 0%, #c6d7c1 100%)',kd:'keten',kdr:'#4a6948',kdo:36,kds:100,kb:'#5a7856',kw:1,ic:'',icw:0,lgr:'#273e25',lgd:''}],
+  ['petek','Kehribar Petek',{kk:'#f0d49a',ko:100,kg:'linear-gradient(140deg, #fae8be 0%, #dfb260 100%)',kd:'petek',kdr:'#8a5216',kdo:34,kds:85,kb:'#9e6020',kw:2,ic:'',icw:0,lgr:'#4a2c0c',lgd:''}],
+  ['ebru','Lavanta Ebru',{kk:'#e2dcf2',ko:100,kg:'linear-gradient(140deg, #f2effa 0%, #ccc1e8 100%)',kd:'ebru',kdr:'#5b4494',kdo:32,kds:70,kb:'#7b66b0',kw:1,ic:'',icw:0,lgr:'#332459',lgd:''}],
+  ['cam','Cam / Saydam',{kk:'#ffffff',ko:42,kg:'',kd:'',kdr:'',kdo:'',kds:'',kb:'#c8b99c',kw:1,ic:'',icw:0,lgr:'',lgd:''}]
+];
+const UYUMLU_DAGIT=[
+  ['#efe2c6','#8c5e1a','#4a3110'],['#d4e2d2','#4a6948','#263e24'],['#cbe4e4','#1f6e72','#154448'],
+  ['#f2d4d2','#9a4c56','#5a242c'],['#ded8ee','#5e4896','#312258'],['#d2e0f0','#2b5486','#1a3558'],
+  ['#f2d49b','#8c5618','#4c2d0a'],['#e5dcd0','#6d5c48','#382f25']
+];
+window.YUV_STIL=YUV_STIL;
+
+function bDolguOneriHtml(L,C,kd,yuvD){
+  const c0=C[0]||{},t=typeof temaA==='function'?temaA():{};
+  const temalar=[t.acc,t.acc2,t.card,t.soft].filter(x=>/^#[0-9a-f]{6}$/i.test(x||''));
+  const rListe=[];const gor=new Set();
+  for(const x of temalar){const lx=x.toLowerCase();if(!gor.has(lx)){gor.add(lx);rListe.push(['Tema',lx])}}
+  for(const [ad,hx] of RENK_ONERI){const lx=hx.toLowerCase();if(!gor.has(lx)){gor.add(lx);rListe.push([ad,lx])}}
+  const aktifR=(c0.kk||'').toLowerCase(),baseR=c0.kk||'#f5ecda',dR=c0.kdr||kdrVars(L[0],c0);
+  const hepSay=bHepsi(L).length;
+  const renkHtml='<span class="bhl tam">Renk önerileri</span><div class="bpal-sw">'+rListe.map(([ad,hx])=>'<button type="button" class="bpal-c '+(aktifR===hx?'on':'')+'" data-brko="'+hx+'" style="background:'+hx+'" title="'+h(ad)+' ('+hx+')" aria-label="'+h(ad)+'"></button>').join('')+'<button type="button" class="bpal-c bpal-say '+(c0.ko===0?'on':'')+'" data-brko="saydam" title="Saydam (içi boş)" aria-label="Saydam">∅</button></div>';
+  const stilHtml='<span class="bhl tam">Hazır '+(yuvD?'yuvarlak ':'')+'stiller (renk + desen)</span><div class="bpal-st">'+YUV_STIL.map(([id,ad,p])=>{
+    const u=p.kd?desenUrl(p.kd,p.kdr||'#3e3626',Math.max(p.kdo||35,38),55):null;
+    const bg=[u?u.url.replace(/"/g,"'")+' 0 0/'+u.size+' repeat':'',p.kg?p.kg+' 0 0/100% 100% no-repeat':''].filter(Boolean).join(',');
+    const on=c0.kk===p.kk&&(c0.kd||'')===(p.kd||'');
+    return '<button type="button" class="bpal-sb '+(on?'on':'')+'" data-bstil="'+id+'" title="'+h(ad)+': tek tıkla renk, desen ve çerçeve uygular"><i class="'+(yuvD?'yuv':'')+'" style="background-color:'+p.kk+';'+(bg?'background-image:'+bg+';':'')+'border:'+Math.max(1,p.kw||1)+'px solid '+(p.kb||'#9a8a6e')+'"></i><span>'+h(ad)+'</span></button>';
+  }).join('')+'</div>';
+  const dsnHtml='<span class="bhl tam">Desen önerileri ('+DESEN.length+')</span><div class="bpal-ds"><button type="button" class="bpal-db '+(!kd?'on':'')+'" data-bdsn="" title="Desen yok"><i style="background:'+h(baseR)+';display:grid;place-items:center;font-size:12px;color:#666">×</i><span>Yok</span></button>'+DESEN.map(([id,ad])=>{
+    const u=desenUrl(id,dR,Math.max(c0.kdo??38,40),55);
+    return '<button type="button" class="bpal-db '+(kd===id?'on':'')+'" data-bdsn="'+id+'" title="'+h(ad)+'"><i style="background:'+h(baseR)+' '+u.url.replace(/"/g,"'")+' 0 0/'+u.size+'"></i><span>'+h(ad)+'</span></button>';
+  }).join('')+'</div>';
+  const topluHtml=hepSay>1?'<div class="bpal-top"><button type="button" class="btg" data-btop="hep" title="Şu anki dolgu ve deseni bu sayfadaki tüm öğelere ('+hepSay+') uygula">Tümüne uygula ('+hepSay+')</button><button type="button" class="btg" data-btop="dagit" title="Tüm öğelere birbiriyle uyumlu pastel renkler ve mevcut deseni toplu dağıt">🎨 Uyumlu dağıt</button></div>':'';
+  return renkHtml+stilHtml+dsnHtml+topluHtml;
+}
+
+function bDolguOneriBagla(W,L0,C,LA,yaz){
+  W.querySelectorAll('[data-brko]').forEach(b=>b.onclick=()=>{
+    const v=b.dataset.brko;
+    if(v==='saydam')return yaz({kk:'',ko:0,kg:''},'','Saydam dolgu').then(bicimTazele);
+    const kdr=lum(v)<.5?'#f4efe6':'#3e3626';
+    const p={kk:v,ko:100,kg:''};
+    if((C[0]||{}).kd)p.kdr=kdr;
+    yaz(p,'','Dolgu rengi').then(bicimTazele);
+  });
+  W.querySelectorAll('[data-bstil]').forEach(b=>b.onclick=()=>{
+    const st=YUV_STIL.find(x=>x[0]===b.dataset.bstil);if(!st)return;
+    yaz(st[2],'','Stil: '+st[1]).then(bicimTazele);
+  });
+  W.querySelectorAll('[data-bdsn]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.bdsn;
+    if(!id)return yaz({kd:'',kdr:'',kdo:'',kds:''},'','Desen kaldır').then(bicimTazele);
+    const c0=C[0]||{},p={kd:id};
+    if(!c0.kdr)p.kdr=kdrVars(L0[0],c0);
+    if(!c0.kdo)p.kdo=35;
+    if(!c0.kds)p.kds=85;
+    yaz(p,'','Desen: '+id).then(bicimTazele);
+  });
+  W.querySelectorAll('[data-btop]').forEach(b=>b.onclick=async()=>{
+    const kip=b.dataset.btop,H=bHepsi(L0);if(!H.length)return;
+    const tum=altAcik()?[...new Set([...H,...altKlas(H)])]:H;
+    if(kip==='hep'){
+      const P=gorM().par||{},src=P[L0[0]]||{};
+      const parca={};
+      for(const k of ['kk','ko','kg','kd','kdr','kdo','kds','kb','kw','kt','ic','icw','lgr','lgd','lgb'])parca[k]=src[k]??'';
+      await parYaz(tum,parca,'','Toplu dolgu ve desen');
+      toast('Dolgu ve desen '+tum.length+' öğeye uygulandı');
+      bicimTazele();
+    }else if(kip==='dagit'){
+      const m=JSON.parse(JSON.stringify(gorM()));m.par=m.par||{};
+      const eski=tum.map(k=>m.par[k]?JSON.parse(JSON.stringify(m.par[k])):null);
+      const src=(m.par[L0[0]]||{});
+      tum.forEach((k,i)=>{
+        const [bg,bd,lg]=UYUMLU_DAGIT[i%UYUMLU_DAGIT.length];
+        const t=m.par[k]={...(m.par[k]||{}),kk:bg,ko:100,kb:bd,kw:Math.max(1,(m.par[k]?.kw??1)),lgr:lg};
+        delete t.kg;
+        if(src.kd){t.kd=src.kd;t.kdr=bd;t.kdo=src.kdo||30;t.kds=src.kds||85}
+      });
+      bicimYaz(tum,m);
+      geriEkle('Uyumlu renk dağıtımı',async()=>{const n=JSON.parse(JSON.stringify(gorM()));n.par=n.par||{};tum.forEach((k,i)=>{if(eski[i])n.par[k]=eski[i];else delete n.par[k]});bicimYaz(tum,n);await saveMeta('gorunum',n);bicimTazele()});
+      await saveMeta('gorunum',m);
+      toast(tum.length+' öğeye uyumlu renk paleti dağıtıldı');
+      bicimTazele();
+    }
+  });
+}
+/*KTP258-SON*/
+
+
 /*EK-SON*/
 /* İKİ PARMAKLA YAKINLAŞTIRMA (kullanıcı, 24 Aralık: "parmaklar yaklaşınca küçült açınca büyült, sayfanın istediğim noktasından"): dokunmatik yüzeyde hareket Ctrl'li tekerlek olayı olarak gelir. Bölümlerde ana alan (EZ, ktp.ez), PDF, kitap metni, yazı sayfası, resim ve pencereler kendi ölçeğiyle büyür. Hareket sürerken yalnız transform, bitince gerçek ölçek. */
 var EZ=1;const EZMN=.4,EZMX=4;
@@ -14721,7 +14859,7 @@ button.p:hover,a.btn:hover{filter:brightness(1.08)}
 .card .im,.kcard .kcov.kbig,.okk .okkcov,.kll .kcov{background:var(--soft,#e7dfd1)}
 .card .im img,.kcard .kcov.kbig img,.okk .okkcov img,.kll .kcov img{object-fit:contain!important;width:100%;height:100%}
 .kyr.vdys{background:var(--card)!important;border:1.5px solid var(--line)!important}
-.kyr.vdys .kyi{background:transparent!important}
+.kyr.vdys .kyi:not([style*="background"]){background:transparent!important}
 .okkray{will-change:transform}
 .sfr,.mufk{contain:layout style}
 /* Devam edenler & Yaklaşan etkinlikler uyumlu, sistemli ve ayarlanabilir görünüm */

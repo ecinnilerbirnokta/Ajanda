@@ -214,4 +214,44 @@ module.exports = {
     const mdHtml = await o.e('return md("Test {lg:s-uz-roket|s:2} son")');
     iste(mdHtml.includes('data-lg="s-uz-roket"') && mdHtml.includes('<svg'), 'okuma görünümünde (md) çizgi logo çizilmedi');
   },
+  async 'ktp-258: yuvarlak simgeler için renk/desen önerileri, 24 desen, 12 hazır stil ve tekli/toplu uygulama çalışır'(o) {
+    await o.koy(dosyalar({
+      cats: {
+        c1: { s: 'kutuphane', name: 'Tarih', parent: null, o: 1, _u: 1 },
+        c2: { s: 'kutuphane', name: 'Felsefe', parent: null, o: 2, _u: 1 },
+        c3: { s: 'kutuphane', name: 'Edebiyat', parent: null, o: 3, _u: 1 }
+      }
+    }));
+    await o.ac(); await o.otur(); const { p } = o;
+    await o.e('go("kutuphane")'); await o.otur();
+    await p.waitForSelector('#main .kyt[data-akl="c1"]');
+    // 1) Tek tek yuvarlak simgeye hazır stil (Altın Tezhip) uygula -> yalnızca c1 değişir
+    await o.e('bicimAc(["c:c1"])');
+    await p.waitForSelector('.bpan .bpal-st [data-bstil="tezhip"]');
+    iste(await o.e('return DESEN.length >= 24 && YUV_STIL.length >= 12'), '24+ desen ve 12+ hazır stil bulunamadı');
+    await p.click('.bpan .bpal-st [data-bstil="tezhip"]');
+    await o.otur();
+    const tek = await o.e('const P=gorM().par||{};return {c1:P["c:c1"],c2:P["c:c2"],bg:document.querySelector("#main .kyt[data-akl=c1] .kyi")?.getAttribute("style")||""}');
+    iste(tek.c1?.kd === 'tezhip' && tek.c1?.kk === '#f5e7c6' && !tek.c2, 'tekli hazır stil yalnızca c1e uygulanmadı: ' + JSON.stringify(tek));
+    iste(tek.bg.includes('background-image') && tek.bg.includes('linear-gradient'), 'yuvarlak içine desen + gradyan çizilmedi: ' + tek.bg);
+    // 2) Desen önerilerinden görsel tıklama (petek)
+    await p.click('.bpan .bpal-ds [data-bdsn="petek"]');
+    await o.otur();
+    iste(await o.e('return gorM().par?.["c:c1"]?.kd === "petek"'), 'görsel desen önerisi seçilemedi');
+    // 3) Toplu uygula -> c1, c2, c3 hepsi aynı dolgu + deseni alır
+    await p.click('.bpan .bpal-top [data-btop="hep"]');
+    await o.otur();
+    const hep = await o.e('const P=gorM().par||{};return ["c:c1","c:c2","c:c3"].every(k=>P[k]?.kd==="petek"&&P[k]?.kk==="#f5e7c6")');
+    iste(hep, 'toplu uygulama tüm yuvarlaklara yansımadı');
+    // 4) Uyumlu renk dağıt -> her yuvarlak uyumlu ayrı renk alır, deseni korur
+    await p.click('.bpan .bpal-top [data-btop="dagit"]');
+    await o.otur();
+    const dag = await o.e('const P=gorM().par||{};return {r1:P["c:c1"]?.kk,r2:P["c:c2"]?.kk,r3:P["c:c3"]?.kk,kd2:P["c:c2"]?.kd}');
+    iste(dag.r1 && dag.r2 && dag.r3 && dag.r1 !== dag.r2 && dag.r2 !== dag.r3 && dag.kd2 === 'petek', 'uyumlu renk dağıtımı çalışmadı: ' + JSON.stringify(dag));
+    // 5) Kapak yuvarlak kutusunda da desen (--skb) render edilir
+    await o.e('bicimKapa();go("home");parYaz(["t:go:kutuphane"],{sk:"daire",kk:"#f5e7c6",kd:"tezhip",kdr:"#8c5e1a",kdo:35,kds:80})');
+    await o.otur();
+    const kst = await o.e('return parStil("t:go:kutuphane").st');
+    iste(kst.includes('--skb:') && kst.includes('data:image/svg+xml') && kst.includes('repeat'), 'kapak yuvarlak kutusunda desen --skb içine işlenmedi');
+  },
 };
