@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-253">
+<meta name="ktp-surum" content="ktp-254">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -943,6 +943,49 @@ body.fon-ki:is(.fon-silik,.fon-gizli) main::before{opacity:0}
 .ukfh.ukfh.ukfh.ukfh.ukfh{background:linear-gradient(var(--sbg),var(--sbg)) 0 var(--sh,0px)/100% 100% no-repeat transparent!important}
 .etk2>.etsek{flex-wrap:nowrap!important}.etk2>.etsek>button:not(.katok){flex:1 1 auto;min-width:min-content;overflow-wrap:normal;word-break:normal;white-space:normal;line-height:1.2}
 .fepar{flex-wrap:wrap}.fepar small{opacity:.65;font-size:11.5px;align-self:center}
+/*KTP254-CSS*/
+/* Çizim / Paint Stüdyosu */
+#cizimSt .tamg{display:flex;flex-direction:column;gap:8px;padding:10px 14px;overflow:hidden;background:var(--bg,#f4eee2);color:var(--ink,#1d1d1b)}
+.czbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 10px;background:var(--card,#fffdf8);border:1px solid var(--line,#d8cab0);border-radius:10px}
+.czbar .czgrp{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.czbar .czay{width:1px;height:22px;background:var(--line,#d8cab0);margin:0 3px}
+.czbar button[data-czt]{min-height:30px;padding:0 9px;font-size:13px;border-radius:7px;border:1px solid transparent;background:transparent;color:var(--ink,#1d1d1b);cursor:pointer}
+.czbar button[data-czt]:hover{background:var(--soft,#efe6d4)}
+.czbar button[data-czt].on{background:var(--acc,#9a5a36);color:#fff;border-color:var(--acc,#9a5a36)}
+.czsw{width:20px;height:20px;min-height:0!important;padding:0!important;border-radius:50%!important;border:2px solid #fff!important;box-shadow:0 0 0 1px rgba(0,0,0,.25);cursor:pointer}
+.czsw.on{box-shadow:0 0 0 2px var(--acc,#9a5a36),0 0 0 4px #fff}
+.czalan{flex:1 1 0;min-height:0;display:flex;align-items:center;justify-content:center;overflow:auto;background:var(--soft,#e7dfd1);border:1px solid var(--line,#d8cab0);border-radius:10px;padding:12px}
+.cztuval{position:relative;display:inline-block;box-shadow:0 10px 30px rgba(0,0,0,.18);border-radius:6px;overflow:hidden;background:#fff;line-height:0;max-width:100%}
+.cztuval canvas{display:block;max-width:100%;max-height:calc(100vh - 230px);height:auto;touch-action:none;cursor:crosshair}
+.cztuval canvas.czon{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.czalt{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:7px 10px;background:var(--card,#fffdf8);border:1px solid var(--line,#d8cab0);border-radius:10px}
+/* Slash (/) Komut Menüsü */
+#slMenu{position:fixed;z-index:100080;width:278px;max-height:320px;overflow-y:auto;background:var(--card,#fffdf8);color:var(--ink,#1d1d1b);border:1px solid var(--line,#d8cab0);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:5px;font:13.5px/1.35 Inter,system-ui,sans-serif}
+#slMenu .slbas{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--mut,#6c6458);padding:4px 8px 3px}
+#slMenu button{display:flex;align-items:center;gap:9px;width:100%;text-align:left;min-height:0;padding:6px 8px;border:0;border-radius:7px;background:transparent;color:var(--ink,#1d1d1b);cursor:pointer}
+#slMenu button:hover,#slMenu button.on{background:var(--soft,#efe6d4)}
+#slMenu button .slik{width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px;background:var(--soft,#efe6d4);font-size:13px;font-weight:700;flex:none}
+#slMenu button.on .slik{background:var(--acc,#9a5a36);color:#fff}
+#slMenu button .sltx{display:flex;flex-direction:column;min-width:0}
+#slMenu button .sltx b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#slMenu button .sltx small{font-size:11.5px;color:var(--mut,#6c6458);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Medya Merkezi (YouTube & Spotify) */
+#medHub .tamg{display:grid;grid-template-columns:minmax(290px,380px) 1fr;gap:14px;padding:14px;overflow:auto;background:var(--bg,#f4eee2);color:var(--ink,#1d1d1b)}
+@media(max-width:860px){#medHub .tamg{grid-template-columns:1fr}}
+.mhsol,.mhsag{background:var(--card,#fffdf8);border:1px solid var(--line,#d8cab0);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.mhplat{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mhplat button{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border-radius:10px;font-weight:600;border:1px solid var(--line,#d8cab0);background:var(--soft,#efe6d4);color:var(--ink,#1d1d1b);cursor:pointer}
+.mhplat button:hover{border-color:var(--acc,#9a5a36)}
+.mhplat button.mhyt{border-color:#c62828}
+.mhplat button.mhsp{border-color:#1db954}
+.mhframe{width:100%;min-height:360px;flex:1 1 auto;border:1px solid var(--line,#d8cab0);border-radius:10px;overflow:hidden;background:#111418;display:flex;align-items:center;justify-content:center;color:#d6d0c4}
+.mhframe iframe{width:100%;height:100%;min-height:380px;border:0;display:block}
+.mhlist{display:flex;flex-direction:column;gap:5px;max-height:46vh;overflow-y:auto}
+.mhrow{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid var(--line,#d8cab0);border-radius:8px;background:var(--bg,#f8f4ec)}
+.mhrow .mht{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;font-weight:500}
+.spw{width:100%;max-width:780px;margin:auto;padding:18px;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;height:100%}
+.spw iframe{width:100%;height:352px;max-height:70vh;border:0;border-radius:12px;background:#121212}
+/*KTP254-CSS-SON*/
 /*BICIMCSS-SON*/</style>
 </head>
 <body>
@@ -951,7 +994,7 @@ body.fon-ki:is(.fon-silik,.fon-gizli) main::before{opacity:0}
 <div class="hr2" hidden></div>
 </div></header>
 <main id="main"><p class="mut">Açılıyor</p></main>
-<aside id="arcRay" class="arcray" aria-label="Araçlar"><button type="button" id="pdfStBtn" title="Kotasız PDF Stüdyosu (birleştir, böl, döndür, sıkıştır, filigran, görsel, metin)" aria-label="PDF Stüdyosu"><span>PDF</span></button><button type="button" id="sesKyBtn" title="Yerel Ses Kaydedici ve zaman damgalı notlar" aria-label="Ses Kaydedici"><span>🎙</span></button><button type="button" id="tmHizBtn" title="Tema, renk paleti, yazı tipi ve boyutu" aria-label="Tema ve yazı tipi"><span>🎨</span></button></aside>
+<aside id="arcRay" class="arcray" aria-label="Araçlar"><button type="button" id="pdfStBtn" title="Kotasız PDF Stüdyosu (birleştir, böl, döndür, sıkıştır, filigran, görsel, metin)" aria-label="PDF Stüdyosu"><span>PDF</span></button><button type="button" id="sesKyBtn" title="Yerel Ses Kaydedici ve zaman damgalı notlar" aria-label="Ses Kaydedici"><span>🎙</span></button><button type="button" id="cizimStBtn" title="Hızlı Çizim / Paint Stüdyosu (çizim, ok/metin, ekran görüntüsü işaretleme)" aria-label="Çizim Stüdyosu"><span>🖌</span></button><button type="button" id="medyaStBtn" title="YouTube ve Spotify Medya Merkezi (program içinde tam kalite oynatıcı)" aria-label="YouTube ve Spotify"><span>▶</span></button><button type="button" id="tmHizBtn" title="Tema, renk paleti, yazı tipi ve boyutu" aria-label="Tema ve yazı tipi"><span>🎨</span></button></aside>
 <div id="ovr"></div>
 <style>/* İki sekmeli Yaklaşan etkinlikler / Takvim kutusu (ktp-72) */
 .kapak .etk2{display:flex!important;flex-direction:column;min-height:0;overflow:hidden!important}
@@ -8053,7 +8096,7 @@ function izsDlg(k){const L=[...izsL(k),'','','','',''].slice(0,5),P=ekPen('izsP'
   P.addEventListener('click',e=>{const n=e.target.dataset.yuk;if(!n)return;const X=I(),t=X[n].value;X[n].value=X[n-1].value;X[n-1].value=t});
   P.querySelector('form').onsubmit=async e=>{e.preventDefault();const V_=I().map(x=>x.value.trim().toLowerCase()).map(v=>v&&izSite(/^https?:/.test(v)?v:'https://'+v)),T=[...new Set(V_.filter(Boolean))];if(T.some(a=>!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(a)))return toast('Site adresini mubi.com gibi yazın');const v={...meta('izsite'),[k]:T};delete v.id;await kayitli('Öncelikli siteler',async()=>{S.meta.set('izsite',{...v,id:'izsite'});await saveMeta('izsite',v)});closeOv();render();toast('Siteler kaydedildi')}}
 document.addEventListener('click',e=>{const b=e.target.closest?.('[data-izbul],[data-izsd]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();b.dataset.izsd?izsDlg(b.dataset.izsd):izBul(b.dataset.izbul)},true);
-const izAc=(id,u)=>ytId(u)?ytOpen(u,id):window.open(u,'_blank','noopener');
+let izAc=(id,u)=>ytId(u)?ytOpen(u,id):window.open(u,'_blank','noopener');
 const izW=i=>{const b=izB(i);return b?`<div class="izw">${b}</div>`:""};
 /* kapağı olmayan YouTube kaydında videonun kendi kapağı */
 /* hazır tabloların görseli: rg varsa uygulamayla gelir (resim/<ad>.jpg büyüğü, resim/k/<ad>.jpg küçüğü); rw varsa açıldıkça Wikimedia'daki kaynağından gelir (rwg özgün genişliği). Kullanıcı kendi resmini eklerse o görünür */
@@ -11914,6 +11957,367 @@ window.pdfStudyoAc=pdfStudyoAc;window.sesKayitAc=sesKayitAc;
   });
 }
 /*KTP253-SON*/
+/*KTP254-BAS*/
+/* 1) HIZLI ÇİZİM / PAINT STÜDYOSU (%100 yerel HTML5 Canvas + ekran görüntüsü işaretleme)
+   2) NOTION / WORD / EXCEL "/" SLASH KOMUT MENÜSÜ (.zic zengin metin editörlerinde)
+   3) TAM KALİTE YOUTUBE & SPOTIFY DESTEĞİ (Web gömülü oynatıcı + Masaüstü kalıcı oturum penceresi) */
+let CIZST=null;
+function paintAc(opt={}){
+  const G=tamSayfa('cizimSt','Çizim / Paint Stüdyosu','<span class="badge ok" style="margin-left:6px">%100 Yerel</span><span class="sp"></span><button type="button" class="sm" data-cz="geri" title="Geri al (Ctrl+Z)">↶ Geri</button><button type="button" class="sm" data-cz="ileri" title="İleri al (Ctrl+Y)">↷ İleri</button><button type="button" class="sm" data-cz="temizle" title="Tuvali temizle">Temizle</button>',()=>{
+    if(CIZST?.kh)document.removeEventListener('keydown',CIZST.kh,true);
+    if(CIZST?.ph)document.removeEventListener('paste',CIZST.ph,true);
+    CIZST=null;
+  });
+  const RENK=['#1d1d1b','#a3121f','#1e6091','#2d6a4f','#d97706','#7b2cbf','#e11d48','#0f766e','#ffffff','#ffd400'];
+  const ARAC=[['kalem','✏ Kalem'],['fosfor','🖍 Fosfor'],['cizgi','╱ Çizgi'],['ok','↗ Ok'],['kutu','▭ Kutu'],['daire','◯ Daire'],['metin','T Metin'],['silgi','⌫ Silgi']];
+  const W=1200,H=720;
+  G.innerHTML=`
+    <div class="czbar">
+      <div class="czgrp">${ARAC.map(([k,n])=>`<button type="button" data-czt="${k}" class="${k==='kalem'?'on':''}">${n}</button>`).join('')}</div>
+      <i class="czay"></i>
+      <div class="czgrp">${RENK.map((c,i)=>`<button type="button" class="czsw ${i===0?'on':''}" data-czr="${c}" style="background:${c}" title="${c}" aria-label="Renk ${c}"></button>`).join('')}<input type="color" id="czRenk" value="#1d1d1b" title="Özel renk" style="width:26px;height:24px;padding:0;border:1px solid var(--line,#d8cab0);border-radius:5px;cursor:pointer"></div>
+      <i class="czay"></i>
+      <label class="czgrp sm-t" style="margin:0">Boyut <input type="range" id="czBoy" min="1" max="36" value="4" style="width:82px;margin:0"><span id="czBoyO">4</span></label>
+      <i class="czay"></i>
+      <select id="czFon" title="Kağıt türü" style="min-height:28px;padding:2px 7px;font-size:12.5px">
+        <option value="beyaz">Beyaz kağıt</option>
+        <option value="parsomen">Parşömen</option>
+        <option value="kareli">Kareli defter</option>
+        <option value="cizgili">Çizgili defter</option>
+        <option value="koyu">Koyu tahta</option>
+      </select>
+      <label class="btn sm" style="margin:0;cursor:pointer">🖼 Görsel aç<input type="file" id="czYukle" accept="image/*" hidden></label>
+      <span class="mut sm-t">Ctrl+V ile ekran görüntüsü yapıştırabilirsiniz</span>
+    </div>
+    <div class="czalan"><div class="cztuval"><canvas id="czAna" width="${W}" height="${H}"></canvas><canvas id="czOn" class="czon" width="${W}" height="${H}"></canvas></div></div>
+    <div class="czalt">
+      <input id="czAd" value="${h(opt.ad||'Çizim · '+fmtD(today()))}" placeholder="Çizim başlığı" style="flex:1;min-width:160px;min-height:34px;padding:4px 9px">
+      ${opt.onEkle?'<button type="button" class="p sm" data-cz="ekle">Yazıya ekle</button>':''}
+      <button type="button" class="${opt.onEkle?'sm':'p sm'}" data-cz="not">Notlara kaydet</button>
+      <button type="button" class="sm" data-cz="resim">Resimlere kaydet</button>
+      <button type="button" class="sm" data-cz="kopya">Panoya kopyala</button>
+      <button type="button" class="sm" data-cz="indir">PNG indir</button>
+    </div>`;
+  const cv=G.querySelector('#czAna'),on=G.querySelector('#czOn'),ctx=cv.getContext('2d'),octx=on.getContext('2d');
+  const st={arac:'kalem',renk:'#1d1d1b',boy:4,fon:'beyaz',ciz:false,x0:0,y0:0,hist:[],hi:-1};
+  const fonCiz=(tur)=>{
+    ctx.save();ctx.globalCompositeOperation='source-over';ctx.globalAlpha=1;
+    ctx.fillStyle=tur==='parsomen'?'#fbf6ea':tur==='koyu'?'#1b1f27':'#ffffff';
+    ctx.fillRect(0,0,W,H);
+    if(tur==='kareli'||tur==='cizgili'){
+      ctx.strokeStyle='rgba(120,130,145,.22)';ctx.lineWidth=1;
+      for(let y=32;y<H;y+=32){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
+      if(tur==='kareli')for(let x=32;x<W;x+=32){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke()}
+    }
+    ctx.restore();
+  };
+  const snap=()=>{
+    st.hist=st.hist.slice(0,st.hi+1);
+    st.hist.push(ctx.getImageData(0,0,W,H));
+    if(st.hist.length>25)st.hist.shift();
+    st.hi=st.hist.length-1;
+  };
+  const geri=()=>{if(st.hi>0){st.hi--;ctx.putImageData(st.hist[st.hi],0,0)}};
+  const ileri=()=>{if(st.hi<st.hist.length-1){st.hi++;ctx.putImageData(st.hist[st.hi],0,0)}};
+  const pt=e=>{const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*(W/r.width),(e.clientY-r.top)*(H/r.height)]};
+  const okCiz=(c,x0,y0,x1,y1,w)=>{
+    const ang=Math.atan2(y1-y0,x1-x0),hl=Math.max(12,w*3.2);
+    c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke();
+    c.beginPath();c.moveTo(x1,y1);c.lineTo(x1-hl*Math.cos(ang-Math.PI/6),y1-hl*Math.sin(ang-Math.PI/6));
+    c.lineTo(x1-hl*Math.cos(ang+Math.PI/6),y1-hl*Math.sin(ang+Math.PI/6));c.closePath();c.fillStyle=c.strokeStyle;c.fill();
+  };
+  const sekil=(c,arac,x0,y0,x1,y1)=>{
+    c.save();c.strokeStyle=st.renk;c.lineWidth=st.boy;c.lineCap='round';c.lineJoin='round';
+    if(arac==='cizgi'){c.beginPath();c.moveTo(x0,y0);c.lineTo(x1,y1);c.stroke()}
+    else if(arac==='ok')okCiz(c,x0,y0,x1,y1,st.boy);
+    else if(arac==='kutu'){c.strokeRect(Math.min(x0,x1),Math.min(y0,y1),Math.abs(x1-x0),Math.abs(y1-y0))}
+    else if(arac==='daire'){c.beginPath();c.ellipse((x0+x1)/2,(y0+y1)/2,Math.abs(x1-x0)/2,Math.abs(y1-y0)/2,0,0,Math.PI*2);c.stroke()}
+    c.restore();
+  };
+  const resimBas=img=>{
+    const sc=Math.min(W/img.width,H/img.height,1),dw=img.width*sc,dh=img.height*sc;
+    ctx.drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);snap();toastG('Görsel tuvale yerleştirildi');
+  };
+  fonCiz('beyaz');snap();
+  cv.addEventListener('pointerdown',e=>{
+    const [x,y]=pt(e);
+    if(st.arac==='metin'){
+      ask('Tuvale yazılacak metin','',v=>{v=(v||'').trim();if(!v)return;ctx.save();ctx.fillStyle=st.renk;ctx.font=`600 ${Math.max(16,st.boy*4)}px Inter, "Segoe UI", sans-serif`;ctx.textBaseline='top';ctx.fillText(v,x,y);ctx.restore();snap()},'Ekle');
+      return;
+    }
+    st.ciz=true;st.x0=x;st.y0=y;cv.setPointerCapture?.(e.pointerId);
+    if(st.arac==='kalem'||st.arac==='fosfor'||st.arac==='silgi'){
+      ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.lineWidth=st.arac==='fosfor'?Math.max(14,st.boy*3):st.arac==='silgi'?Math.max(12,st.boy*3):st.boy;
+      ctx.strokeStyle=st.arac==='silgi'?(st.fon==='parsomen'?'#fbf6ea':st.fon==='koyu'?'#1b1f27':'#ffffff'):st.renk;
+      ctx.globalAlpha=st.arac==='fosfor'?0.28:1;
+      ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+0.1,y+0.1);ctx.stroke();ctx.restore();
+    }
+  });
+  cv.addEventListener('pointermove',e=>{
+    if(!st.ciz)return;
+    const [x,y]=pt(e);
+    if(st.arac==='kalem'||st.arac==='fosfor'||st.arac==='silgi'){
+      ctx.save();ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.lineWidth=st.arac==='fosfor'?Math.max(14,st.boy*3):st.arac==='silgi'?Math.max(12,st.boy*3):st.boy;
+      ctx.strokeStyle=st.arac==='silgi'?(st.fon==='parsomen'?'#fbf6ea':st.fon==='koyu'?'#1b1f27':'#ffffff'):st.renk;
+      ctx.globalAlpha=st.arac==='fosfor'?0.28:1;
+      ctx.beginPath();ctx.moveTo(st.x0,st.y0);ctx.lineTo(x,y);ctx.stroke();ctx.restore();
+      st.x0=x;st.y0=y;
+    }else{
+      octx.clearRect(0,0,W,H);sekil(octx,st.arac,st.x0,st.y0,x,y);
+    }
+  });
+  const bitir=e=>{
+    if(!st.ciz)return;st.ciz=false;
+    if(!['kalem','fosfor','silgi'].includes(st.arac)){
+      const [x,y]=pt(e);octx.clearRect(0,0,W,H);sekil(ctx,st.arac,st.x0,st.y0,x,y);
+    }
+    snap();
+  };
+  cv.addEventListener('pointerup',bitir);cv.addEventListener('pointercancel',()=>{st.ciz=false;octx.clearRect(0,0,W,H)});
+  const blobAl=()=>new Promise(res=>cv.toBlob(res,'image/png'));
+  const yukleAl=async ad=>{
+    const bl=await blobAl();
+    if(assets){const r=await assets.upload(new File([bl],safeName(ad)+'.png',{type:'image/png'}));return {id:r.id,bl}}
+    const du=cv.toDataURL('image/png');return {du,bl};
+  };
+  G.addEventListener('click',async e=>{
+    const t=e.target.closest?.('[data-czt]');if(t){st.arac=t.dataset.czt;G.querySelectorAll('[data-czt]').forEach(x=>x.classList.toggle('on',x===t));return}
+    const r=e.target.closest?.('[data-czr]');if(r){st.renk=r.dataset.czr;G.querySelector('#czRenk').value=st.renk;G.querySelectorAll('[data-czr]').forEach(x=>x.classList.toggle('on',x===r));return}
+    const b=e.target.closest?.('[data-cz]');if(!b)return;const k=b.dataset.cz;
+    if(k==='geri')return geri();
+    if(k==='ileri')return ileri();
+    if(k==='temizle'){fonCiz(st.fon);snap();return toast('Tuval temizlendi')}
+    const ad=G.querySelector('#czAd')?.value.trim()||'Çizim · '+fmtD(today());
+    if(k==='indir'){const bl=await blobAl();await saveFile(safeName(ad)+'.png',bl);return toastG('PNG indirildi')}
+    if(k==='kopya'){
+      try{const bl=await blobAl();await navigator.clipboard.write([new ClipboardItem({'image/png':bl})]);toastG('Çizim panoya kopyalandı')}
+      catch(err){toast('Pano erişimi yok; PNG indir düğmesini kullanabilirsiniz')}
+      return;
+    }
+    if(k==='ekle'&&opt.onEkle){
+      const res=await yukleAl(ad);tamsKapa();opt.onEkle(res);return;
+    }
+    if(k==='not'||k==='resim'){
+      const res=await yukleAl(ad);
+      const id=uid();
+      const it=k==='not'
+        ?{id,s:'not',cat:null,t:ad,note:res.id?`{!${res.id}|w:85}`:'',img:res.id?[res.id]:[],f:{},c:Date.now(),u:Date.now()}
+        :{id,s:'resim',cat:null,t:ad,img:res.id?[res.id]:[],f:{tur:'Çizim'},note:'',c:Date.now(),u:Date.now()};
+      await saveItem(it);render();toastG(k==='not'?'Çizim Notlara kaydedildi':'Çizim Resimlere kaydedildi');
+    }
+  });
+  G.querySelector('#czRenk').oninput=e=>{st.renk=e.target.value;G.querySelectorAll('[data-czr]').forEach(x=>x.classList.remove('on'))};
+  G.querySelector('#czBoy').oninput=e=>{st.boy=+e.target.value;G.querySelector('#czBoyO').textContent=st.boy};
+  G.querySelector('#czFon').onchange=e=>{st.fon=e.target.value;fonCiz(st.fon);snap()};
+  G.querySelector('#czYukle').onchange=e=>{const f=e.target.files?.[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{resimBas(im);URL.revokeObjectURL(u)};im.src=u};
+  const kh=e=>{if(!CIZST||e.target.closest?.('input,textarea,select'))return;if((e.ctrlKey||e.metaKey)&&!e.altKey){const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();e.shiftKey?ileri():geri()}else if(k==='y'){e.preventDefault();ileri()}}};
+  const ph=e=>{if(!CIZST)return;const it=[...(e.clipboardData?.items||[])].find(x=>x.type?.startsWith('image/'));if(!it)return;const f=it.getAsFile();if(!f)return;e.preventDefault();const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{resimBas(im);URL.revokeObjectURL(u)};im.src=u};
+  document.addEventListener('keydown',kh,true);document.addEventListener('paste',ph,true);
+  CIZST={G,st,cv,ctx,snap,geri,ileri,kh,ph};
+}
+window.paintAc=paintAc;
+
+/* ---- 2) Notion / Word / Excel "/" Slash Komut Menüsü (.zic içinde) ---- */
+{
+  let SLM=null;
+  const slKomutlar=()=>[
+    {k:'baslik1',ik:'H1',ad:'Başlık 1',alt:'Büyük bölüm başlığı',ara:'baslik h1 buyuk',fn:ic=>zKomut(ic,'blok',1)},
+    {k:'baslik2',ik:'H2',ad:'Başlık 2',alt:'Alt başlık',ara:'baslik h2 alt',fn:ic=>zKomut(ic,'blok',2)},
+    {k:'baslik3',ik:'H3',ad:'Başlık 3',alt:'Küçük başlık',ara:'baslik h3 kucuk',fn:ic=>zKomut(ic,'blok',3)},
+    {k:'kutu',ik:'☐',ad:'Yapılacak listesi',alt:'İşaretlenebilir görev satırı',ara:'yapilacak todo kutu gorev liste',fn:ic=>zKomut(ic,'kutu')},
+    {k:'liste',ik:'•',ad:'Madde listesi',alt:'Noktalı madde satırı',ara:'madde liste bullet',fn:ic=>zKomut(ic,'liste')},
+    {k:'tablo',ik:'⊞',ad:'Tablo ekle (3×3)',alt:'Düzenlenebilir satır ve sütunlar',ara:'tablo table cizelge',fn:ic=>tabKoy(ic,3,3)},
+    {k:'hesap',ik:'∑',ad:'Hesap tablosu (TOPLA)',alt:'Excel formüllü hazır tablo',ara:'hesap excel formul topla tablo',fn:ic=>{
+      const html=tabHtmlE({bas:true,w:[],n:3,r:[['Kalem','Adet','Tutar'],['Örnek 1','1','100'],['Örnek 2','1','250'],['Toplam','','']]});
+      const T=zBlokKoy(ic,html);
+      const td=T.rows[3]?.cells[2];
+      if(td){td.innerHTML=fxCip('TOPLA(C2:C3)','');fxHesap(T)}
+      zImlec(T.rows[1].cells[0],1);zDeg(ic);
+    }},
+    {k:'grafik',ik:'📊',ad:'Grafik ekle',alt:'Üstteki tablodan canlı SVG grafik',ara:'grafik chart sutun pasta',fn:ic=>gfEkle(ic)},
+    {k:'alinti',ik:'❝',ad:'Alıntı / Not kutusu',alt:'Vurgulu alıntı satırı',ara:'alinti quote not kutu',fn:ic=>{zEkleH(ic,'> ');zDeg(ic)}},
+    {k:'tarih',ik:'📅',ad:'Bugünün tarihi',alt:fmtD(today()),ara:'tarih bugun gun date',fn:ic=>{zEkleH(ic,fmtD(today())+' ');zDeg(ic)}},
+    {k:'icin',ik:'≡',ad:'İçindekiler',alt:'Başlıklardan otomatik liste',ara:'icindekiler toc basliklar',fn:ic=>zKomut(ic,'icin')},
+    {k:'sayfa',ik:'⤓',ad:'Sayfa sonu',alt:'Çıktıda yeni sayfaya geç',ara:'sayfa sonu pagebreak',fn:ic=>{zBlokKoy(ic,'<div data-ps="1" contenteditable="false"></div>');zDeg(ic)}},
+    {k:'cizim',ik:'🖌',ad:'Çizim ekle (Paint)',alt:'Çizim stüdyosunda çizip buraya ekle',ara:'cizim paint resim eskiz',fn:ic=>{
+      paintAc({onEkle:res=>{
+        if(res.id)zEkleH(ic,grCip(res.id,'w:75')+'\u200b');
+        else toast('Çizim hazırlandı');
+      }});
+    }},
+    {k:'ses',ik:'🎙',ad:'Ses kaydı aç',alt:'Yerel mikrofon kaydedici',ara:'ses mikrofon kayit',fn:()=>sesKayitAc()},
+    {k:'pdf',ik:'PDF',ad:'PDF Stüdyosu aç',alt:'Birleştir, böl, döndür, metin çıkar',ara:'pdf studyo',fn:()=>pdfStudyoAc()}
+  ];
+  function slKapa(){if(!SLM)return;SLM.el.remove();SLM=null}
+  function slOku(ic){
+    const s=getSelection();if(!s.rangeCount||!s.isCollapsed)return null;
+    const r=s.getRangeAt(0);if(!ic.contains(r.startContainer)||r.startContainer.nodeType!==3)return null;
+    if(r.startContainer.parentElement?.closest?.('td,a'))return null;
+    const pre=r.startContainer.nodeValue.slice(0,r.startOffset);
+    const m=pre.match(/(^|\s)\/([^\s/]{0,20})$/);
+    if(!m)return null;
+    return {node:r.startContainer,start:r.startOffset-m[2].length-1,end:r.startOffset,q:m[2]};
+  }
+  function slUygula(it){
+    if(!SLM)return;
+    const {ic,node,start,end}=SLM;slKapa();
+    try{
+      if(node&&ic.contains(node)){
+        const r=document.createRange();r.setStart(node,Math.max(0,start));r.setEnd(node,Math.min(node.nodeValue.length,end));
+        r.deleteContents();const s=getSelection();s.removeAllRanges();s.addRange(r);zSonR=r.cloneRange();zSonIc=ic;
+      }
+    }catch(e){}
+    it.fn(ic);
+  }
+  function slCiz(ic,info){
+    const q=araS(info.q),L=slKomutlar().filter(x=>!q||araS(x.ad+' '+x.alt+' '+x.ara).includes(q));
+    if(!L.length){slKapa();return}
+    let el=SLM?.el;
+    if(!el){
+      el=document.createElement('div');el.id='slMenu';el.setAttribute('role','listbox');
+      el.addEventListener('pointerdown',e=>e.preventDefault());
+      el.addEventListener('click',e=>{const b=e.target.closest('[data-slk]');if(!b||!SLM)return;const it=SLM.L[+b.dataset.slk];if(it)slUygula(it)});
+      document.body.append(el);
+    }
+    const sec=SLM&&SLM.ic===ic?Math.min(SLM.sec,L.length-1):0;
+    SLM={el,ic,L,sec,...info};
+    el.innerHTML=`<div class="slbas">Hızlı ekle ${info.q?'· /'+h(info.q):'(/)'}</div>`+L.map((x,n)=>`<button type="button" data-slk="${n}" class="${n===sec?'on':''}" role="option"><span class="slik">${h(x.ik)}</span><span class="sltx"><b>${h(x.ad)}</b><small>${h(x.alt)}</small></span></button>`).join('');
+    const q2=zYeri(ic),w=el.offsetWidth||278,hh=el.offsetHeight||240;
+    el.style.left=Math.max(8,Math.min(innerWidth-w-8,q2.left))+'px';
+    el.style.top=Math.max(8,(q2.bottom+6+hh<innerHeight?q2.bottom+6:q2.top-hh-6))+'px';
+  }
+  document.addEventListener('input',e=>{
+    const ic=e.target?.closest?.('.zic[contenteditable]');
+    if(!ic||FXE){slKapa();return}
+    const info=slOku(ic);if(info)slCiz(ic,info);else slKapa();
+  });
+  document.addEventListener('keydown',e=>{
+    if(!SLM)return;
+    if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();return slKapa()}
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){
+      e.preventDefault();e.stopImmediatePropagation();
+      SLM.sec=(SLM.sec+(e.key==='ArrowDown'?1:-1)+SLM.L.length)%SLM.L.length;
+      SLM.el.querySelectorAll('[data-slk]').forEach((b,n)=>b.classList.toggle('on',n===SLM.sec));
+      SLM.el.querySelector('.on')?.scrollIntoView({block:'nearest'});
+      return;
+    }
+    if(e.key==='Enter'&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey){
+      e.preventDefault();e.stopImmediatePropagation();
+      const it=SLM.L[SLM.sec];if(it)slUygula(it);
+    }
+  },true);
+  document.addEventListener('pointerdown',e=>{if(SLM&&!e.target.closest?.('#slMenu'))slKapa()},true);
+  addEventListener('hashchange',slKapa);
+}
+
+/* ---- 3) Tam Kalite YouTube & Spotify Desteği (Web + Masaüstü) ---- */
+function spotInfo(u){
+  try{
+    const x=new URL(String(u||'').trim());
+    if(!/(^|\.)spotify\.com$/i.test(x.hostname))return null;
+    const m=x.pathname.match(/^\/(?:intl-[a-z-]+\/)?(track|album|playlist|episode|show|artist)\/([A-Za-z0-9]+)/i);
+    if(!m)return null;
+    return {tur:m[1].toLowerCase(),id:m[2],url:x.href,embed:`https://open.spotify.com/embed/${m[1].toLowerCase()}/${m[2]}?utm_source=generator&theme=0`};
+  }catch(e){return null}
+}
+function medyaDisAc(u,ad=''){
+  const A=window.ajandaMasaustu;
+  if(A?.medyaAc)return A.medyaAc(u,ad);
+  window.open(u,'_blank','noopener');
+}
+function spotOpen(url,itemId){
+  const sp=spotInfo(url);if(!sp){medyaDisAc(url,'Spotify');return}
+  if(DR)drClose();
+  const it=itemId&&S.items.has(itemId)?S.items.get(itemId):null;
+  const el=document.createElement('div');el.id='drd';el.dataset.k='sp';
+  const desk=!!window.ajandaMasaustu?.medyaAc;
+  el.innerHTML=`<div class="rb"><button class="sm geri" data-dr="geri" title="Geri (Esc)" aria-label="Geri">‹</button><b class="rt">${h(it?short(it.t):'Spotify')}</b><span class="sp"></span>${desk?`<button type="button" class="sm p" data-mfull="${h(sp.url)}">Tam Kalite Spotify (Masaüstü)</button>`:''}<a class="btn sm" href="${h(sp.url)}" target="_blank" rel="noopener">Spotify'da aç</a><button class="sm" data-dr="x" aria-label="Kapat" title="Kapat">×</button></div><div class="drw"><div class="drm"><div class="spw"><iframe src="${h(sp.embed)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify oynatıcı"></iframe><p class="mut sm-t" style="margin:0;text-align:center">${desk?'Tam albüm ve Premium kalitesi için yukarıdaki "Tam Kalite Spotify (Masaüstü)" düğmesini kullanabilirsiniz.':'Spotify oynatıcı uygulama içinde açıldı. Tam oturum için "Spotify\'da aç" bağlantısını kullanabilirsiniz.'}</p></div></div><div class="drs" hidden></div></div>`;
+  document.body.append(el);
+  DR={el,box:el.querySelector('.drm'),i:it||{id:'sp-'+sp.id,t:'Spotify'},kind:'sp',urls:[],ann:{p:{}},key:'kutuphane.sp.'+sp.id,item:it?it.id:null,back:null,fs:18,mode:'krem'};
+  DR.kh=e=>{if(!DR||document.documentElement.classList.contains('ustac'))return;if(e.key==='Escape'){drBack();e.stopPropagation();e.preventDefault()}};
+  document.addEventListener('keydown',DR.kh,true);DR.pd=()=>{};document.addEventListener('pointerdown',DR.pd,true);
+  el.addEventListener('click',drClick);
+}
+{
+  const _iz=izAc;
+  izAc=(id,u)=>spotInfo(u)?spotOpen(u,id):_iz(id,u);
+}
+{
+  const _yt=ytOpen;
+  ytOpen=async function(url,itemId){
+    const r=await _yt(url,itemId);
+    if(DR?.kind==='yt'&&window.ajandaMasaustu?.medyaAc){
+      const rb=DR.el.querySelector('.rb .ytx');
+      if(rb&&!DR.el.querySelector('[data-mfull]'))rb.insertAdjacentHTML('beforebegin',`<button type="button" class="sm" data-mfull="${h(rb.href)}" title="Oturum açık tam kalite YouTube penceresi">Tam Kalite YouTube</button>`);
+    }
+    return r;
+  };
+}
+function medyaMerkezAc(){
+  const G=tamSayfa('medHub','YouTube & Spotify Medya Merkezi','<span class="badge ok" style="margin-left:6px">Uygulama İçi Oynatıcı</span>');
+  const desk=!!window.ajandaMasaustu?.medyaAc;
+  let ara='',aktifUrl='',aktifTur='';
+  const liste=()=>{
+    const q=araS(ara).trim();
+    return [...items('video'),...items('muzik')].filter(i=>{
+      const u=izlU(i);if(!u)return false;
+      if(!q)return true;
+      return araS([i.t,i.f?.kanal,i.f?.besteci,i.f?.icraci,i.f?.hoca].filter(Boolean).join(' ')).includes(q);
+    }).sort((a,b)=>(b.u||b.c||0)-(a.u||a.c||0)).slice(0,40);
+  };
+  const oynatHtml=()=>{
+    if(!aktifUrl)return '<div style="padding:24px;text-align:center;max-width:420px"><p style="margin:0 0 8px;font-size:16px;font-weight:600">YouTube veya Spotify bağlantısı yapıştırın</p><p class="sm-t" style="opacity:.75;margin:0">Sağdaki oynatıcıda doğrudan açılır; isterseniz tek tıkla kütüphanenize kaydedebilirsiniz.</p></div>';
+    const y=ytId(aktifUrl);
+    if(y)return `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(y.id)}?rel=0&autoplay=1" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="YouTube oynatıcı"></iframe>`;
+    const sp=spotInfo(aktifUrl);
+    if(sp)return `<iframe src="${h(sp.embed)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" title="Spotify oynatıcı"></iframe>`;
+    return `<div style="padding:24px;text-align:center"><p>Bu bağlantı gömülü oynatıcıya uygun değil.</p><button type="button" class="p sm" data-mfull="${h(aktifUrl)}">Pencerede aç</button></div>`;
+  };
+  const ciz=()=>{
+    const L=liste();
+    G.innerHTML=`
+      <div class="mhsol">
+        <div class="mhplat">
+          <button type="button" class="mhyt" data-mh="yt">▶ YouTube Aç</button>
+          <button type="button" class="mhsp" data-mh="sp">♫ Spotify Aç</button>
+        </div>
+        <small class="mut">${desk?'Masaüstü modunda YouTube ve Spotify oturumunuz saklanır, tam kalite pencere olarak açılır.':'Bağlantı yapıştırarak uygulama içinde doğrudan çalabilirsiniz.'}</small>
+        <form id="mhForm" class="row" style="gap:6px"><input id="mhUrl" type="url" value="${h(aktifUrl)}" placeholder="YouTube veya Spotify bağlantısı..." style="flex:1;min-height:34px;padding:4px 9px"><button type="submit" class="p sm">Oynat</button></form>
+        <div class="row" style="gap:6px"><input id="mhAra" type="search" value="${h(ara)}" placeholder="Kayıtlı video ve müziklerde ara..." style="flex:1;min-height:32px;padding:3px 9px"><button type="button" class="sm" data-mh="ekle" title="Bağlantıyı arşive kaydet">＋ Arşive ekle</button></div>
+        <div class="mhlist">${L.length?L.map(i=>{const u=izlU(i),isSp=!!spotInfo(u);return `<div class="mhrow"><span class="badge">${isSp?'Spotify':i.s==='muzik'?'Müzik':'Video'}</span><span class="mht" title="${h(i.t)}">${h(short(i.t))}</span><button type="button" class="sm p" data-mhoyn="${h(u)}" data-mhid="${h(i.id)}">▶</button></div>`}).join(''):'<p class="mut sm-t">Bağlantılı video veya müzik kaydı bulunamadı.</p>'}</div>
+      </div>
+      <div class="mhsag">
+        <div class="row"><b style="font-size:15px">${aktifTur==='sp'?'Spotify Oynatıcı':aktifTur==='yt'?'YouTube Oynatıcı':'Medya Sahnesi'}</b><span class="sp"></span>${aktifUrl?`<button type="button" class="sm" data-mfull="${h(aktifUrl)}">${desk?'Tam Kalite Pencere':'Dışarıda Aç'}</button>`:''}</div>
+        <div class="mhframe">${oynatHtml()}</div>
+      </div>`;
+    G.querySelector('#mhForm').onsubmit=e=>{
+      e.preventDefault();const u=G.querySelector('#mhUrl').value.trim();if(!u)return;
+      aktifUrl=u;aktifTur=spotInfo(u)?'sp':ytId(u)?'yt':'';ciz();
+    };
+    const ar=G.querySelector('#mhAra');
+    ar.oninput=e=>{ara=e.target.value;const pos=ar.selectionStart;ciz();const n=G.querySelector('#mhAra');if(n){n.focus();n.setSelectionRange(pos,pos)}};
+  };
+  G.addEventListener('click',e=>{
+    const o=e.target.closest?.('[data-mhoyn]');
+    if(o){aktifUrl=o.dataset.mhoyn;aktifTur=spotInfo(aktifUrl)?'sp':ytId(aktifUrl)?'yt':'';return ciz()}
+    const b=e.target.closest?.('[data-mh]');if(!b)return;
+    const k=b.dataset.mh;
+    if(k==='yt')return medyaDisAc('https://www.youtube.com','YouTube');
+    if(k==='sp')return medyaDisAc('https://open.spotify.com','Spotify');
+    if(k==='ekle'){const u=G.querySelector('#mhUrl')?.value.trim()||aktifUrl;tamsKapa();return ytDlg(spotInfo(u)?'muzik':'video',u)}
+  });
+  ciz();
+}
+window.medyaMerkezAc=medyaMerkezAc;window.spotOpen=spotOpen;window.spotInfo=spotInfo;
+document.addEventListener('click',e=>{
+  const q=s=>e.target.closest?.(s);
+  if(q('#cizimStBtn')){e.preventDefault();return paintAc()}
+  if(q('#medyaStBtn')){e.preventDefault();return medyaMerkezAc()}
+  const mf=q('[data-mfull]');if(mf){e.preventDefault();return medyaDisAc(mf.dataset.mfull,mf.textContent.trim())}
+});
+/*KTP254-SON*/
 /*EK-SON*/
 /* İKİ PARMAKLA YAKINLAŞTIRMA (kullanıcı, 24 Aralık: "parmaklar yaklaşınca küçült açınca büyült, sayfanın istediğim noktasından"): dokunmatik yüzeyde hareket Ctrl'li tekerlek olayı olarak gelir. Bölümlerde ana alan (EZ, ktp.ez), PDF, kitap metni, yazı sayfası, resim ve pencereler kendi ölçeğiyle büyür. Hareket sürerken yalnız transform, bitince gerçek ölçek. */
 var EZ=1;const EZMN=.4,EZMX=4;
@@ -13253,7 +13657,9 @@ function ayListe(){const A=window.KTPA||{},b=A.bilgi?.()||{},kk=(k)=>kkLs(k,1)!=
     ['Yapay zeka anahtarları','Claude, Gemini, GPT',{fn:()=>aiKeys()},'yz api']]],
    ['Araçlar',[
     ['Kotasız PDF Stüdyosu','Birleştir, böl, sayfa döndür/sil, sıkıştır, görsel↔PDF, filigran, metin çıkar — %100 yerel',{fn:()=>pdfStudyoAc()},'pdf ilovepdf acrobat birleştir böl sıkıştır filigran'],
-    ['Yerel Ses Kaydedici','Mikrofon kaydı, ses yükleme ve tıklanabilir zaman damgalı notlar',{fn:()=>sesKayitAc()},'ses kayıt mikrofon sesli not podcast']]],
+    ['Yerel Ses Kaydedici','Mikrofon kaydı, ses yükleme ve tıklanabilir zaman damgalı notlar',{fn:()=>sesKayitAc()},'ses kayıt mikrofon sesli not podcast'],
+    ['Çizim / Paint Stüdyosu','Serbest çizim, şekil, ok, metin, ekran görüntüsü işaretleme — %100 yerel',{fn:()=>paintAc()},'paint çizim resim eskiz boya'],
+    ['YouTube & Spotify Medya Merkezi','YouTube ve Spotify oynatıcı, kayıtlı video ve müziklere hızlı erişim',{fn:()=>medyaMerkezAc()},'youtube spotify müzik video dinle izle']]],
    ['Klavye',[['Klavye kısayolları','Bütün kısayolların listesi',{fn:()=>kisaDlg(),kal:1,d:'?'},'tuş'],['Hızlı geçiş','Kayıt, bölüm ve komut arar',{fn:()=>hizliAc(),d:'Ctrl K'},'ara palet']]],
    ['Uygulama',[
     ['Yenile',b.bekliyor?'Yeni sürüm hazır, basınca gelir':'Sayfayı baştan açar, kayıtlar durur',{fn:A.yenile||(()=>location.reload()),d:b.surum||''},'sürüm güncelle ktp'],

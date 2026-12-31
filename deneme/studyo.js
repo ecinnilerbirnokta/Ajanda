@@ -127,4 +127,33 @@ module.exports = {
     await o.e("go('video')"); await o.otur();
     iste(await o.e("return SM.video.flt.join(',') === 'dil,konu,hoca,kanal'"), 'Video/Podcast filtreleri eksik');
   },
+  async 'ktp-254: Paint çizim stüdyosu, / slash komut menüsü ve Spotify/YouTube medya merkezi'(o) {
+    await o.koy(dosyalar()); await o.ac(); await o.otur(); const { p } = o;
+    // 1) Sağ araç şeridinde Çizim ve Medya düğmeleri mevcut ve Çizim Stüdyosu çalışır
+    iste(await p.locator('#arcRay #cizimStBtn').count() === 1 && await p.locator('#arcRay #medyaStBtn').count() === 1, 'sağ araç şeridinde Çizim/Medya düğmeleri eksik');
+    await p.click('#cizimStBtn'); await p.waitForSelector('#cizimSt #czAna');
+    await p.fill('#czAd', 'Optik Şema');
+    await p.click('#cizimSt [data-cz="not"]');
+    await o.bekle(() => o.e('return items("not").some(i=>i.t==="Optik Şema")'), 'çizim Notlara kaydedilmedi');
+    await p.click('#cizimSt [data-tamk]');
+    // 2) Not editöründe "/" yazınca slash komut menüsü açılır ve Hesap tablosu TOPLA formülüyle eklenir
+    await o.e('await saveItem({id:"nSl1",s:"not",cat:null,t:"Slash Notu",note:"",f:{},c:1,u:1});go("not",{note:"nSl1"});V.nedit=1;render()');
+    await o.otur();
+    await p.waitForSelector('#main .zic');
+    const ic = p.locator('#main .zic').first();
+    await ic.click();
+    await p.keyboard.type('/hesap');
+    await p.waitForSelector('#slMenu');
+    await p.keyboard.press('Enter');
+    await o.bekle(() => o.e('return document.querySelector("#main .zic table [data-fx]")?.textContent?.trim() === "350"'), 'slash /hesap tablosu TOPLA formülü 350 hesaplamadı');
+    // 3) Medya Merkezi açılır ve Spotify bağlantısı uygulama içi oynatıcıyı yükler
+    await p.click('#medyaStBtn'); await p.waitForSelector('#medHub');
+    await p.fill('#mhUrl', 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT');
+    await p.click('#mhForm button[type="submit"]');
+    await p.waitForSelector('#medHub .mhframe iframe[src*="open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT"]');
+    await p.click('#medHub [data-tamk]');
+    // Doğrudan izAc ile Spotify bağlantısı uygulama içi oynatıcıda açılır
+    await o.e('izAc(null, "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT")');
+    await p.waitForSelector('#drd[data-k="sp"] iframe[src*="open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT"]');
+  },
 };
