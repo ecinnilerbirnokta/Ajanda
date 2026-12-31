@@ -158,6 +158,7 @@ module.exports = {
   },
   async 'ktp-255: ana sayfada klasör görünümlü programlar, koyu temada tam kontrast, iLovePDF/Acrobat imza ve katmanlı Paint'(o) {
     await o.koy(dosyalar()); await o.ac(); await o.otur(); const { p } = o;
+    if (await p.locator('#tsorKapa').count()) await p.click('#tsorKapa');
     // 1) Ana sayfada (Kapak) 4 program klasör görünümünde yer alır
     for (const k of ['app:pdf', 'app:paint', 'app:ses', 'app:medya']) {
       iste(await p.locator(`.kapak .tile[data-tk="${k}"]`).count() === 1, 'Kapak klasör program kutusu eksik: ' + k);

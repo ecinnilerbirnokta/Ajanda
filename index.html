@@ -1829,10 +1829,10 @@ const RISALE_AD='Bir Garip Tasavvuf Risalesi',risId=()=>cats('yazi').find(c=>/ga
    Hazır bölümler yalnız Kapak'tan kalkar (meta kapak.gz). Kullanıcının açtığı klasör Yazılarım'da bir alt başlıktır (cats s:'yazi', kp:1);
    silinince kp:2 olur: sayfaları yerinde kalır, Yazılarım'da alt başlık olarak görünür, buradan geri getirilir. */
 const KP_APPS=[
-  {k:'app:pdf',n:'PDF Stüdyosu',alt:'iLovePDF · 9 araç',fn:()=>pdfStudyoAc()},
-  {k:'app:paint',n:'Çizim Stüdyosu',alt:'Katmanlı Paint',fn:()=>paintAc()},
-  {k:'app:ses',n:'Ses Kaydedici',alt:()=>{const n=items('not').filter(i=>i.ses?.a).length;return n?n+' ses kaydı':'Kayıt · Kırp · Dikte'},fn:()=>sesKayitAc()},
-  {k:'app:medya',n:'Medya Merkezi',alt:'YouTube · Spotify',fn:()=>medyaMerkezAc()}
+  {k:'app:pdf',n:'PDF Stüdyosu',alt:'9 araç',fn:()=>pdfStudyoAc()},
+  {k:'app:paint',n:'Çizim Stüdyosu',alt:'Paint',fn:()=>paintAc()},
+  {k:'app:ses',n:'Ses Kaydedici',alt:()=>{const n=items('not').filter(i=>i.ses?.a).length;return n?n+' kayıt':'Ses'},fn:()=>sesKayitAc()},
+  {k:'app:medya',n:'Medya Merkezi',alt:'YT · Spotify',fn:()=>medyaMerkezAc()}
 ];
 const kpGz=()=>meta('kapak').gz||[];
 const kpCats=v=>cats('yazi').filter(c=>c.kp===v).sort((a,b)=>(a.o??0)-(b.o??0)||tr(a.name,b.name));
@@ -10314,7 +10314,7 @@ const ssKutu=(sk,W,H,kw)=>{if(sk==='kutu'){const y=Math.max(4,Math.min(16,H*.08)
 /* Şekli olmayan kutuda da boyu elle değişmişse, çok küçükse yahut logosu varsa içindekiler birlikte oranlanır (kullanıcı, 30 Aralık: "herşey uyumlu şekilde boyutlanmalı resimler ortalanmalı"); yazının yaslanışı korunur, logo ortalanır */
 const ssSk=sk=>SSPAY[sk]||sk==='daire'?sk:'kutu',ssLg=e=>!!e.querySelector('b>:is(.ksim,.ksem),:scope>:is(.ksim,.ksem)');
 function ssListe(){const L=[],P=gorM().par||{},A=gorM().all||{},M=document.getElementById('main');if(!M)return L;
-  M.querySelectorAll('.kapak .kpt[data-kpt],.kapak .tile[data-tk],.akl .aklt:not(.kyt)').forEach(e=>{const d=e.closest('.kpt,.kpg')||e,k=e.dataset.akl?'c:'+e.dataset.akl:'t:'+(e.dataset.kpt||e.dataset.tk),sk=[...d.classList].find(x=>/^ps-sk-/.test(x))?.slice(6),t=e.matches('.tile')?e:e.querySelector('.tile'),g=t?.querySelector(':scope>button.g');if(g&&!t.matches('.tekle')&&(ssSk(sk)!=='kutu'||P[k]?.aa||P[k]?.as||P[k]?.ab||t.querySelector(':scope>.kplogo[data-lpv]')||t.clientWidth<120||t.clientHeight<80)&&!L.some(x=>x.e===t))L.push({e:t,C:g,sk:ssSk(sk),c:P[k]||{},kw:P[k]?.kw??A.kw??1,tur:'t'})});
+  M.querySelectorAll('.kapak .kpt[data-kpt],.kapak .tile[data-tk],.akl .aklt:not(.kyt)').forEach(e=>{const d=e.closest('.kpt,.kpg')||e,k=e.dataset.akl?'c:'+e.dataset.akl:'t:'+(e.dataset.kpt||e.dataset.tk),sk=[...d.classList].find(x=>/^ps-sk-/.test(x))?.slice(6),t=e.matches('.tile')?e:e.querySelector('.tile'),g=t?.querySelector(':scope>button.g');if(g&&!t.matches('.tekle')&&(ssSk(sk)!=='kutu'||P[k]?.aa||P[k]?.as||P[k]?.ab||t.querySelector(':scope>.kplogo[data-lpv]')||t.clientWidth<92||t.clientHeight<60)&&!L.some(x=>x.e===t))L.push({e:t,C:g,sk:ssSk(sk),c:P[k]||{},kw:P[k]?.kw??A.kw??1,tur:'t'})});
   M.querySelectorAll('[style*="--ssk:"]').forEach(e=>{const k=e.dataset.bk||(e.dataset.akl||e.matches('.chip')?'c:'+(e.dataset.akl||e.dataset.cat):''),sk=/--ssk:\s*([a-z]+)/.exec(e.getAttribute('style'))?.[1];if(!/^(dl|hz|hp|c|sb):/.test(k)||!(SSPAY[sk]||sk==='daire'))return;const c=P[k]||{};L.push({e,C:e,sk,c,kw:c.kw??1,boylu:ssBoylu(k,c),tur:e.matches('.chip')?(c.en||c.boy?'g':'c'):k.startsWith('sb:')?'s':'g'})});
   const var1=new Set(L.map(x=>x.e));for(const [q,on,yer] of [['.dlkt [data-dlk]','dl:','dl'],['.hifz [data-surah]','hz:','hz'],['.aklc>.chip[data-cat]','c:','']]){const E=[...M.querySelectorAll(q)];if(!E.length)continue;const b=yer?okD(KUTUD.find(t=>t.t===yer)).b||{}:{};for(const e of E){if(var1.has(e))continue;const id=e.dataset.dlk||e.dataset.surah||e.dataset.cat,c=P[on+id]||{};if((yer?b[id]||ssLg(e):c.en||c.boy)||c.aa||yer&&(c.as||c.ab))L.push({e,C:e,sk:'kutu',c,kw:c.kw??1,boylu:yer?!!b[id]:!!(c.en||c.boy),tur:yer||c.en||c.boy?'g':'c'})}}return L}
 /* eğik adın kapladığı fazladan boy ve toplam en */
