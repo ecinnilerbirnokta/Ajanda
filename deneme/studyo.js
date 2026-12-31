@@ -208,7 +208,7 @@ module.exports = {
     await p.fill('#ksAra', 'roket');
     await p.waitForSelector('.lgpane2 .lggrid button[title*="Roket"]');
     await p.click('.lgpane2 .lggrid button[title*="Roket"]');
-    await o.bekle(() => o.e('return !!document.querySelector("#main .zic .zlg[data-lg=\"s-uz-roket\"] svg")'), 'yazıya dolgusuz çizgi logo (Roket) eklenmedi');
+    await o.bekle(() => o.e("return !!document.querySelector('#main .zic .zlg[data-lg=s-uz-roket] svg')"), 'yazıya dolgusuz çizgi logo (Roket) eklenmedi');
     const ser = await o.e('return zSerial(document.querySelector("#main .zic"))');
     iste(ser.includes('{lg:s-uz-roket'), 'yazı içi logo metin olarak serileşmedi: ' + ser);
     const mdHtml = await o.e('return md("Test {lg:s-uz-roket|s:2} son")');
