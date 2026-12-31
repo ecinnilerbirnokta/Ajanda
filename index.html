@@ -428,7 +428,7 @@ main :is(.kapak .kpar,.kapak .kpt,.kapak .kpg,.kapak .kptlar,.aklt).ps-lc ul.l l
 .yzp select{background:#fff!important;color:#1d1d1b!important;border:1px solid rgba(0,0,0,.2)!important;border-radius:6px!important;height:26px;min-height:0!important;padding:0 6px!important;max-width:100%}
 .yzp .mut{color:#6b6458!important}
 /* Biçim paneli */
-body:has(#ovr>.ov,#tmPan,.tams) .bpan{z-index:3100}/* panelden açılan pencere (logo, arka plan, tema, çizim) panelin altında kalmasın */.bpan{width:300px;resize:both;overflow:hidden;min-width:284px;min-height:120px;max-width:calc(100vw - 8px);font-size:11.5px}
+body:has(#ovr>.ov,#tmPan) .bpan{z-index:3100}body:has(.tams) .bpan{z-index:40}/* panelden açılan pencere (logo, arka plan, tema, çizim) panelin altında kalmasın */.bpan{width:300px;resize:both;overflow:hidden;min-width:284px;min-height:120px;max-width:calc(100vw - 8px);font-size:11.5px}
 .bpan.katli{min-height:0;resize:none}
 .bpan .bpi{padding:0;display:flex;flex-direction:column;overflow:hidden}
 /* düğme (öteki pencerelerde de) */
