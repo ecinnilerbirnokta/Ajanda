@@ -15,5 +15,6 @@ contextBridge.exposeInMainWorld('ajandaMasaustu', {
   sayfa: u => ipcRenderer.invoke('sayfa', String(u)),
   denetle: u => ipcRenderer.invoke('denetle', String(u)),
   sayfaPdf: u => ipcRenderer.invoke('sayfaPdf', String(u)),
+  medyaAc: (u, ad) => ipcRenderer.invoke('medyaAc', String(u), String(ad || '')),
 });
 ipcRenderer.on('mod', (e, m) => { try { document.documentElement.dataset.masaustu = m } catch { } });

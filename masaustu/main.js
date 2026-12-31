@@ -162,6 +162,31 @@ ipcMain.handle('onizle', async (e, u) => {
   return o;
 });
 ipcMain.on('aktifIste', e => { if (e.sender === win?.webContents && mod === 'pasif') kilitAc() });
+let medyaWin = null;
+const MEDYA_HOST = /(^|\.)(youtube\.com|youtu\.be|spotify\.com|soundcloud\.com|vimeo\.com|archive\.org|mubi\.com|apple\.com|trtizle\.com|deezer\.com)$/i;
+ipcMain.handle('medyaAc', async (e, u, ad) => {
+  if (e.sender !== win?.webContents) throw new Error('İzin yok');
+  let url; try { url = new URL(String(u)); if (url.protocol !== 'https:' || !MEDYA_HOST.test(url.hostname)) throw new Error('Geçersiz medya adresi') } catch { return { ok: false } }
+  if (!medyaWin || medyaWin.isDestroyed()) {
+    medyaWin = new BrowserWindow({
+      width: 1180, height: 760, show: true, icon: IKON, title: ad || 'Analecta Medya', autoHideMenuBar: true,
+      backgroundColor: '#121418',
+      webPreferences: { partition: 'persist:medya', contextIsolation: true, nodeIntegration: false, sandbox: true }
+    });
+    const ua = medyaWin.webContents.getUserAgent().replace(/\s*Electron\/[\d.]+/i, '');
+    medyaWin.webContents.setUserAgent(ua);
+    medyaWin.webContents.setWindowOpenHandler(({ url: nu }) => {
+      try { const x = new URL(nu); if (x.protocol === 'https:' && (MEDYA_HOST.test(x.hostname) || /(^|\.)(google\.com|accounts\.google\.com)$/i.test(x.hostname))) return { action: 'allow' } } catch { }
+      if (/^https?:/i.test(nu)) shell.openExternal(nu);
+      return { action: 'deny' };
+    });
+    medyaWin.on('closed', () => { medyaWin = null });
+  }
+  if (ad) medyaWin.setTitle(ad + ' · ' + AD());
+  medyaWin.show(); medyaWin.focus();
+  await medyaWin.loadURL(url.href).catch(() => { });
+  return { ok: true };
+});
 
 async function klasorSec() {
   const tahmin = [path.join(app.getPath('home'), 'OneDrive', 'e-Kütüphane'), path.join(app.getPath('home'), 'OneDrive')].find(p => fs.existsSync(p));
