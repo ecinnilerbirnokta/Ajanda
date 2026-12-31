@@ -2306,7 +2306,7 @@ const karis=(a,b,t)=>{const p=x=>{const m=/^#?([0-9a-f]{6})$/i.exec(x||'');retur
 let FONE='#ece1cf',OKT=0,OKM=0;/* kullanıcı: "kutucuklarda bir şeyler titreşip yanıp sönüyor": okunurluk düzeltmesi ekrana çizilmeden önce de yapılır *//* sayfa çizilip bütün ekler konunca (CIZSONRA) bir kez ölçülür; 60 ms sonra yalnız arada bir şey değiştiyse yeniden bakılır */
 let OKKIR=1;const OKMO=new MutationObserver(()=>{OKKIR=1});function okunurSonra(){clearTimeout(OKT);OKT=setTimeout(()=>{if(OKKIR)okunurDuzelt()},60);if(!OKM){OKM=1;queueMicrotask(()=>queueMicrotask(()=>{OKM=0;try{okunurDuzelt()}catch(e){}}))}}
 {const o={attributes:true,attributeFilter:['class','style']},mn=document.getElementById('main');OKMO.observe(document.documentElement,o);OKMO.observe(document.body,o);if(mn)OKMO.observe(mn,{...o,childList:true,subtree:true})}
-function okunurDuzelt(){const mn=document.getElementById('main');if(!mn)return;try{bcSimdi()}catch(e){}/* ilk çağrıda henüz kurulmamış olabilir */const rgb=x=>{const m=String(x).match(/[\d.]+/g);return m?[+m[0],+m[1],+m[2],m[3]==null?1:+m[3]]:null},hx=s=>{const n=parseInt(s.slice(1),16);return [n>>16&255,n>>8&255,n&255]},L=c=>(c[0]*.299+c[1]*.587+c[2]*.114)/255;
+function okunurDuzelt(){const mn=document.getElementById('main');if(!mn)return;try{bcSimdi()}catch(e){}/* ilk çağrıda henüz kurulmamış olabilir */const rgb=x=>{const s=String(x),m=s.match(/[\d.]+/g);if(!m)return null;const k=s.startsWith('color(')?255:1;return [+m[0]*k,+m[1]*k,+m[2]*k,m[3]==null?1:+m[3]]},hx=s=>{const n=parseInt(s.slice(1),16);return [n>>16&255,n>>8&255,n&255]},L=c=>(c[0]*.299+c[1]*.587+c[2]*.114)/255;
   const BG=new Map(),zem=e=>{if(!e||e===document.body||e===document.documentElement)return hx(/^#[0-9a-f]{6}$/i.test(FONE)?FONE:'#ece1cf');if(BG.has(e))return BG.get(e);const cs=getComputedStyle(e);let alt=zem(e.parentElement);const c=rgb(cs.backgroundColor);let z=alt;if(c&&c[3]>0)z=[0,1,2].map(i=>c[i]*c[3]+alt[i]*(1-c[3]));if(cs.backgroundImage&&cs.backgroundImage!=='none'&&e!==mn&&!/gradient/.test(cs.backgroundImage)){}if(e.classList.contains('ukfh')){const q=rgb(e.style.getPropertyValue('--sbg'));if(q)z=[0,1,2].map(i=>q[i]*q[3]+alt[i]*(1-q[3]))}else if(e.classList.contains('ukfs')){const b=e.closest('.ukfh');if(b)z=zem(b.parentElement)}BG.set(e,z);return z};
   for(const e of mn.querySelectorAll('[data-oku]')){e.style.removeProperty('color');e.removeAttribute('data-oku')}
   const YZ=[];for(const e of mn.querySelectorAll('*')){if(e.closest('svg,canvas,img,.kcov,.tkust'))continue;if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName))continue;
@@ -13712,9 +13712,9 @@ html.tamac .arcray,#rdr ~ .arcray{display:none}
 .grid:not(.oks):not(.krg) .card:not(.krd),.kgrid:not(.oks) .kcard:not(.krd){height:100%;display:flex;flex-direction:column}
 .grid .card .bd,.kgrid .kcard .bd{flex:1;display:flex;flex-direction:column}
 .grid .card .bd b,.kgrid .kcard .bd b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.card .im,.kcard .kcov.kbig,.okk .okkcov,.kll .kcov{background:color-mix(in srgb,var(--soft,#e7dfd1) 72%,var(--card,#fbf8f2))!important}
+.card .im,.kcard .kcov.kbig,.okk .okkcov,.kll .kcov{background:var(--soft,#e7dfd1)}
 .card .im img,.kcard .kcov.kbig img,.okk .okkcov img,.kll .kcov img{object-fit:contain!important;width:100%;height:100%}
-.kyr.vdys{background:color-mix(in srgb,var(--card) 85%,var(--soft))!important;border:1.5px solid color-mix(in srgb,var(--line) 80%,var(--acc))!important}
+.kyr.vdys{background:var(--card)!important;border:1.5px solid var(--line)!important}
 .kyr.vdys .kyi{background:transparent!important}
 .okkray{will-change:transform}
 .sfr,.mufk{contain:layout style}
@@ -13737,7 +13737,7 @@ html.tamac .arcray,#rdr ~ .arcray{display:none}
 .etk2 .etk1{background:var(--soft)!important;border:1px solid var(--line)!important;border-radius:10px!important;color:var(--ink)!important;padding:8px 10px!important;height:100%;transition:border-color .14s,box-shadow .14s}
 .etk2 .etk1:hover{border-color:var(--acc)!important;box-shadow:0 4px 12px rgba(20,16,10,.08)}
 .etk1.gorsel img{object-fit:contain!important;background:var(--card);border-radius:6px}
-.etk1 .ettr,.etlr .ettr{display:inline-block;padding:1px 7px;border-radius:999px;background:color-mix(in srgb,var(--acc) 16%,var(--card));color:var(--acc);font-size:11.5px;font-weight:700;width:fit-content}
+.etk1 .ettr,.etlr .ettr{display:inline-block;padding:1px 7px;border-radius:999px;background:var(--card);border:1px solid var(--line);color:var(--acc);font-size:11.5px;font-weight:700;width:fit-content}
 .etlst li{padding:3px 0}.etlr{display:flex;align-items:center;gap:8px;width:100%;text-align:start;background:transparent!important;border:0!important;padding:5px 6px!important;min-height:0!important;border-radius:6px!important}
 .etlr:hover{background:color-mix(in srgb,var(--acc) 12%,transparent)!important}.etlr .etad{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 </style>
