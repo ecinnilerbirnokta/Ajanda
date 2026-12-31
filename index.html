@@ -428,7 +428,7 @@ main :is(.kapak .kpar,.kapak .kpt,.kapak .kpg,.kapak .kptlar,.aklt).ps-lc ul.l l
 .yzp select{background:#fff!important;color:#1d1d1b!important;border:1px solid rgba(0,0,0,.2)!important;border-radius:6px!important;height:26px;min-height:0!important;padding:0 6px!important;max-width:100%}
 .yzp .mut{color:#6b6458!important}
 /* Biçim paneli */
-body:has(#ovr>.ov) .bpan{z-index:3100}/* panelden açılan pencere (logo, arka plan) panelin altında kalmasın */.bpan{width:300px;resize:both;overflow:hidden;min-width:284px;min-height:120px;max-width:calc(100vw - 8px);font-size:11.5px}
+body:has(#ovr>.ov,#tmPan,.tams) .bpan{z-index:3100}/* panelden açılan pencere (logo, arka plan, tema, çizim) panelin altında kalmasın */.bpan{width:300px;resize:both;overflow:hidden;min-width:284px;min-height:120px;max-width:calc(100vw - 8px);font-size:11.5px}
 .bpan.katli{min-height:0;resize:none}
 .bpan .bpi{padding:0;display:flex;flex-direction:column;overflow:hidden}
 /* düğme (öteki pencerelerde de) */
@@ -762,7 +762,7 @@ html.sb-ince *,html.sb-ince{scrollbar-width:thin;scrollbar-color:var(--tm-sbr) v
 html.sb-normal *,html.sb-normal{scrollbar-width:auto;scrollbar-color:var(--tm-sbr) var(--tm-sbz)}
 html.sb-gizli *,html.sb-gizli{scrollbar-width:none}
 html.sb-uzerinde *,html.sb-uzerinde{scrollbar-width:thin;scrollbar-color:transparent transparent}html.sb-uzerinde *:hover,html.sb-uzerinde:hover{scrollbar-color:var(--tm-sbr) var(--tm-sbz)}
-.tmpan{position:fixed;top:70px;right:24px;z-index:3350;width:400px;max-height:calc(100vh - 100px);overflow:auto;background:#f8f2e7;color:#1d1d1b;border:1px solid #c9b48a;border-radius:6px;box-shadow:0 10px 34px rgba(0,0,0,.35);font:13px/1.4 system-ui;padding:0 0 10px}
+.tmpan{position:fixed;top:70px;right:24px;z-index:4600;width:400px;max-height:calc(100vh - 100px);overflow:auto;background:#f8f2e7;color:#1d1d1b;border:1px solid #c9b48a;border-radius:6px;box-shadow:0 10px 34px rgba(0,0,0,.35);font:13px/1.4 system-ui;padding:0 0 10px}
 .tmh{display:flex;align-items:center;padding:10px 14px;border-bottom:1px solid #e0d3bb;cursor:move;position:sticky;top:0;background:#f8f2e7;z-index:1}.tmh b{font-size:14px}.tmh button{background:none;border:0;font-size:15px;cursor:pointer;color:inherit}
 .tmg{padding:8px 14px;border-bottom:1px solid #ece1cf}.tmg h4{margin:4px 0 8px;font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#6b6458;font-weight:600}.tmg h4 small{text-transform:none;letter-spacing:0;font-weight:400}
 .tml{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
