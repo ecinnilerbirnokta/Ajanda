@@ -12857,7 +12857,7 @@ async function logoGaleriAc(opt={}){
           </label>`:''}
         </div>
       </div>
-      ${!w&&flt!=='emoji'?`<div class="chips lgkat">${`<button type="button" class="chip sm ${!kat?'on':''}" data-lgk="">Hepsi (${gList.reduce((s,g)=>s+g.L.length,0)})</button>`+gList.map(g=>`<button type="button" class="chip sm ${kat===g.ad?'on':''}" data-lgk="${h(g.ad)}">${h(g.ad)} <small>${g.L.length}</small></button>`).join('')}</div>`:''}
+      ${!w&&flt!=='emoji'?`<div class="chips lgkat">${`<button type="button" class="chip sm ${!kat?'on':''}" data-lgg="">Hepsi (${gList.reduce((s,g)=>s+g.L.length,0)})</button>`+gList.map(g=>`<button type="button" class="chip sm ${kat===g.ad?'on':''}" data-lgg="${h(g.ad)}">${h(g.ad)} <small>${g.L.length}</small></button>`).join('')}</div>`:''}
       ${flt==='emoji'&&!w
         ?`<div class="lgem-wrap">${SIMGE_KAT.map(([ka,L])=>`<div class="lgem-g"><b class="sm-t mut">${h(ka)}</b><div class="ksgrid">${L.map(e=>`<button type="button" data-ksm="${h(e)}" class="${opt.mevcutSm===e?'on':''}" title="${h(ka)}">${e}</button>`).join('')}</div></div>`).join('')}</div>`
         :`<div class="lggrid">${gosterSv.map((x,n)=>x.tur==='sm'
@@ -12869,7 +12869,7 @@ async function logoGaleriAc(opt={}){
     $('#ksKal').onchange=e=>{kalin=e.target.value;ciz()};
     $('#ksBoy')&&($('#ksBoy').onchange=e=>{boy=e.target.value});
     OV.querySelectorAll('[data-lgf]').forEach(x=>x.onclick=()=>{ara='';kat='';flt=x.dataset.lgf;ciz()});
-    OV.querySelectorAll('[data-lgk]').forEach(x=>x.onclick=()=>{ara='';kat=x.dataset.lgk;ciz()});
+    OV.querySelectorAll('[data-lgg]').forEach(x=>x.onclick=()=>{ara='';kat=x.dataset.lgg;ciz()});
     OV.querySelectorAll('[data-ksm]').forEach(x=>x.onclick=()=>{closeOv();opt.onSecSm?.(x.dataset.ksm)});
     OV.querySelectorAll('[data-lgs]').forEach(x=>x.onclick=()=>{const it=gosterSv[+x.dataset.lgs];if(!it)return;closeOv();opt.onSecSvg?.({id:it.id,t:it.t,sv:kalSvg(it.sv),kalin,boy})});
     $('#ksYok')&&($('#ksYok').onclick=()=>{closeOv();opt.onKaldir?.()});
