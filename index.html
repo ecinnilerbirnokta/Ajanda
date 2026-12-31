@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-258">
+<meta name="ktp-surum" content="ktp-259">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -3454,7 +3454,7 @@ function rdTabs(){if(!RD)return;const b=RD.el.querySelector('.rtabs');if(!b)retu
 function rdDock(){let d=$('#rdock');if(RD||!TABS.length){d?.remove();return}if(!d){d=document.createElement('div');d.id='rdock';document.body.append(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){const t=TABS[+b.dataset.tab];if(t)rdShow(t)}})}
   d.innerHTML=`<span class="mut sm-t">Açık kitaplar</span>`+TABS.map((t,k)=>`<button class="sm" data-tab="${k}" title="${h(t.i.t)}">${h(short(t.i.t))}</button>`).join('')}
 async function openReader(i,src){const ot=TABS.find(t=>t.i.id===i.id);if(ot){rdShow(ot);return}rdHide();while(TABS.length>=8){rdShow(TABS[0]);closeReader();rdHide()}if(i.s==='kutuphane'&&!i.done&&!i.wip&&db){const c=JSON.parse(JSON.stringify(i));c.wip=true;saveItem(c).catch(()=>{})}
-  const el=document.createElement('div');el.id='rdr';el.innerHTML=`<div class="rtabs"></div><div class="rb"><button class="sm geri" data-rd="geri" title="Geri (Esc): açık paneli kapatır, yoksa kitaptan çıkar" aria-label="Geri">‹</button><b class="rt"></b><button class="sm" data-rd="nav" title="Sayfalar, içindekiler, kitapta arama (Ctrl+F)">☰</button><span class="sp"></span><button class="sm" data-rd="prev" aria-label="Önceki sayfa">‹</button><input id="rdN" inputmode="numeric" aria-label="Sayfa"><span class="rN"></span><button class="sm" data-rd="next" aria-label="Sonraki sayfa">›</button><button class="sm" data-rd="out" aria-label="Küçült" title="Küçült">−</button><input type="range" class="sur" data-rz="1" min="50" max="400" step="5" title="Sayfayı büyütüp küçültün" aria-label="Sayfanın boyu"><button class="sm" data-rd="in" aria-label="Büyüt" title="Büyüt">+</button><button class="sm" data-rd="fitw" title="Genişliğe sığdır">↔</button><button class="sm" data-rd="fitp" title="Sayfayı sığdır">▯</button><span class="rsep"></span><button class="sm" data-rd="ses" title="Sayfayı bilgisayarın sesiyle okur; seçtiğiniz yerden başlar">Sesli oku</button><button class="sm" data-rd="studyo" title="Bu PDF'i Kotasız PDF Stüdyosunda düzenle (böl, döndür, sıkıştır, filigran, metin)">PDF Stüdyosu</button><button class="sm" data-rd="list" title="Kitabın notları: notlar, alıntılar, iktibaslar">Not <span class="rcnt"></span></button><select id="rdDir" aria-label="Sayfa kaydırma" title="Sayfa kaydırma"><option value="">Aşağı kaydır</option><option value="yan">Yana kaydır</option><option value="cift">İki sayfa yan yana</option><option value="ciftsag">İki sayfa, sağdan sola</option></select><select id="rdTh" aria-label="Okuma modu" title="Okuma modu"><option value="">Beyaz</option><option value="krem">Krem</option><option value="gri">Gri</option><option value="gece">Gece</option></select><button class="sm" data-rd="x" aria-label="Kapat">×</button></div><div class="rwrap"><div class="rnav" hidden></div><div class="rp"><p class="rmsg">Açılıyor</p></div><div class="rrail" title="Kitapta konum: tıklayarak o yere gidin"></div><div class="rside" hidden></div><div class="rocr" hidden></div></div>`;
+  const el=document.createElement('div');el.id='rdr';el.innerHTML=`<div class="rtabs"></div><div class="rb"><button class="sm geri" data-rd="geri" title="Geri (Esc): açık paneli kapatır, yoksa kitaptan çıkar" aria-label="Geri">‹</button><b class="rt"></b><button class="sm" data-rd="nav" title="Sayfalar, içindekiler, kitapta arama (Ctrl+F)">☰</button><span class="sp"></span><button class="sm" data-rd="prev" aria-label="Önceki sayfa">‹</button><input id="rdN" inputmode="numeric" aria-label="Sayfa"><span class="rN"></span><button class="sm" data-rd="next" aria-label="Sonraki sayfa">›</button><button class="sm" data-rd="out" aria-label="Küçült" title="Küçült">−</button><input type="range" class="sur" data-rz="1" min="50" max="400" step="5" title="Sayfayı büyütüp küçültün" aria-label="Sayfanın boyu"><button class="sm" data-rd="in" aria-label="Büyüt" title="Büyüt">+</button><button class="sm" data-rd="fitw" title="Genişliğe sığdır">↔</button><button class="sm" data-rd="fitp" title="Sayfayı sığdır">▯</button><span class="rsep"></span><button class="sm" data-rd="ses" title="Sayfayı bilgisayarın sesiyle okur; seçtiğiniz yerden başlar">Sesli oku</button><button class="sm" data-rd="studyo" title="Bu PDF'i PDF Stüdyosunda düzenle (böl, döndür, sıkıştır, filigran, metin)">PDF Stüdyosu</button><button class="sm" data-rd="list" title="Kitabın notları: notlar, alıntılar, iktibaslar">Not <span class="rcnt"></span></button><select id="rdDir" aria-label="Sayfa kaydırma" title="Sayfa kaydırma"><option value="">Aşağı kaydır</option><option value="yan">Yana kaydır</option><option value="cift">İki sayfa yan yana</option><option value="ciftsag">İki sayfa, sağdan sola</option></select><select id="rdTh" aria-label="Okuma modu" title="Okuma modu"><option value="">Beyaz</option><option value="krem">Krem</option><option value="gri">Gri</option><option value="gece">Gece</option></select><button class="sm" data-rd="x" aria-label="Kapat">×</button></div><div class="rwrap"><div class="rnav" hidden></div><div class="rp"><p class="rmsg">Açılıyor</p></div><div class="rrail" title="Kitapta konum: tıklayarak o yere gidin"></div><div class="rside" hidden></div><div class="rocr" hidden></div></div>`;
   document.body.append(el);el.querySelector('.rt').textContent=short(i.t);
   const key='kutuphane.sayfa.'+i.id;let saved=1;try{saved=+localStorage.getItem(key)||1}catch(e){}
   RD={el,i,zoom:rdZk(),urls:[],n:0,page:saved,last:saved>1?saved:0,key,back:FROMDET===i.id?i.id:null};FROMDET=null;TABS.push(RD);setTimeout(()=>{rdTabs();rdDock()},0);
@@ -11568,7 +11568,7 @@ async function pdfStudyoAcReader(){
   }catch(e){toast('PDF Stüdyoya aktarılamadı: '+(e.message||e))}
 }
 async function pdfStudyoAc(bas){
-  const G=tamSayfa('pdfst','PDF Stüdyosu Pro','<span class="badge ok" style="margin-left:6px">iLovePDF + Acrobat · %100 Yerel</span>',()=>{PST=null});
+  const G=tamSayfa('pdfst','PDF Stüdyosu','',()=>{PST=null});
   PST={G,sek:bas?.sek||'ana',birl:[],doc:null,sayfalar:[],imgs:[],metin:'',dur:'',sik:'1200|0.72',imzaP:1,imzaMod:'ciz',imzaRenk:'#14387a',imzaMet:'ONAYLANDI',imzaItems:[],imzaPng:null};
   const sekler=[
     ['ana','⊞ Tüm Araçlar'],
@@ -11583,9 +11583,9 @@ async function pdfStudyoAc(bas){
   const hubKart=[
     ['birlestir','#e5322d','⧉','PDF Birleştir','Birden fazla PDF dosyasını istediğiniz sırada tek belgede birleştirin.'],
     ['duzenle','#d97706','✂','Böl, Sırala & Döndür','Sayfaları canlı görerek silin, döndürün, çoğaltın, aralık seçip ayrı PDF yapın.'],
-    ['sikistir','#0d9488','⤓','PDF Sıkıştır','Büyük taranmış kitap ve belgelerin boyutunu kalite seçerek yerel olarak küçültün.'],
+    ['sikistir','#0d9488','⤓','PDF Sıkıştır','Büyük taranmış kitap ve belgelerin boyutunu kalite seçerek küçültün.'],
     ['gorsel','#2563eb','🖼','Görsel ↔ PDF','JPG/PNG görsellerden PDF yapın veya PDF sayfalarını yüksek çözünürlüklü PNG/JPG’e çevirin.'],
-    ['imza','#7c3aed','✍','İmzala & Doldur (Acrobat)','Kendi el yazısı imzanızı veya metin/kaşenizi sayfa üzerinde tıkladığınız yere basın.'],
+    ['imza','#7c3aed','✍','İmzala & Doldur','El yazısı imzanızı veya metin/kaşenizi sayfa üzerinde tıkladığınız yere yerleştirin.'],
     ['filigran','#be123c','❖','Filigran & Sayfa No','Türkçe/Arapça/Farsça filigran, sayfa numarası (1/N) ve belge üstverilerini düzenleyin.'],
     ['metin','#0369a1','¶','Metin Çıkar & Not Yap','PDF içindeki metni sayfa aralığıyla çıkarın, Notlar’a veya Havuz’a tek tıkla aktarın.']
   ];
@@ -11675,8 +11675,7 @@ async function pdfStudyoAc(bas){
     if(!PST)return;
     const s=PST.sek;let gov='';
     if(s==='ana'){
-      gov=`<div class="pst-hero"><h2>Tüm PDF Araçları — Sınırsız & %100 Yerel</h2><p>Belgeleriniz hiçbir sunucuya gönderilmez; bilgisayarınızda anında, kotasız işlenir.</p></div>
-      <div class="pst-hub">${hubKart.map(([k,renk,ik,ad,ac])=>`<button type="button" class="pst-card" style="--pc:${renk}" data-ps="sek|${k}"><span class="pst-ic">${ik}</span><b>${ad}</b><small>${ac}</small></button>`).join('')}</div>`;
+      gov=`<div class="pst-hub">${hubKart.map(([k,renk,ik,ad,ac])=>`<button type="button" class="pst-card" style="--pc:${renk}" data-ps="sek|${k}"><span class="pst-ic">${ik}</span><b>${ad}</b><small>${ac}</small></button>`).join('')}</div>`;
     }else if(s==='birlestir'){
       const topS=PST.birl.reduce((a,x)=>a+x.n,0),topB=PST.birl.reduce((a,x)=>a+x.bytes.byteLength,0);
       gov=`<div class="psdrop" data-psdrop="birl">
@@ -11721,7 +11720,7 @@ async function pdfStudyoAc(bas){
       gov=`${docSecBar()}
       <div class="box" style="margin-top:12px;max-width:780px">
         <h3 style="margin:0 0 4px">PDF Sıkıştır (Boyut Küçült)</h3>
-        <p class="mut sm-t" style="margin:0 0 12px">Taranmış kitap ve ağır PDF dosyalarını %100 yerel olarak küçültür.</p>
+        <p class="mut sm-t" style="margin:0 0 12px">Taranmış kitap ve ağır PDF dosyalarının boyutunu küçültür.</p>
         <div class="pssik-grid">${opts.map(([v,ad,ac])=>`<button type="button" class="pssik-opt ${PST.sik===v?'on':''}" data-ps="siksec|${v}"><b>${ad}</b><small class="mut">${ac}</small></button>`).join('')}</div>
         <div class="row" style="margin-top:14px"><span class="badge" id="psSikSon">${PST.dur||'Düzey seçip başlatın'}</span><span class="sp"></span><button type="button" class="sm" data-ps="sikyap|kit" ${PST.doc?'':'disabled'}>Sıkıştır ve Kütüphaneye Ekle</button><button type="button" class="p sm" data-ps="sikyap|ind" ${PST.doc?'':'disabled'}>Sıkıştır ve İndir</button></div>
       </div>`;
@@ -11751,7 +11750,7 @@ async function pdfStudyoAc(bas){
       gov=`${docSecBar()}
       <div class="psimza-wrap" style="margin-top:12px">
         <div class="box" style="display:flex;flex-direction:column;gap:10px">
-          <h3 style="margin:0">İmzala & Doldur (Acrobat)</h3>
+          <h3 style="margin:0">İmzala & Doldur</h3>
           <div class="row" style="gap:6px">
             <button type="button" class="sm ${PST.imzaMod==='ciz'?'on':''}" data-ps="imod|ciz">✍ İmza Çiz</button>
             <button type="button" class="sm ${PST.imzaMod==='met'?'on':''}" data-ps="imod|met">T Metin / Kaşe</button>
@@ -12063,7 +12062,7 @@ function sesKayitAc(bagId){
     if(SKY.url)try{URL.revokeObjectURL(SKY.url)}catch{}
     SKY=null;
   };
-  const G=tamSayfa('seskay','Ses Kaydedici Pro',bag?`<span class="badge" style="margin-left:8px">Bağlı: ${h(short(bag.t))}</span>`:'<span class="badge ok" style="margin-left:6px">Kayıt · Kırp · Dikte · A-B Tekrar</span>',temiz);
+  const G=tamSayfa('seskay','Ses Kaydedici',bag?`<span class="badge" style="margin-left:8px">Bağlı: ${h(short(bag.t))}</span>`:'',temiz);
   SKY={G,bagId:bagId||'',dur:'hazir',mr:null,stream:null,ac:null,an:null,chunks:[],blob:null,url:'',mime:'audio/webm',basT:0,gecen:0,iv:0,raf:0,damga:[],hiz:1,sr:null,dikteOn:false,dikteDil:'tr-TR',ab:{}};
   const kayitlar=()=>items('not').filter(i=>i.ses?.a).sort((a,b)=>(b.c||0)-(a.c||0));
   const simdiSn=()=>SKY.dur==='kayit'?SKY.gecen+(Date.now()-SKY.basT)/1000:SKY.gecen;
@@ -12317,7 +12316,7 @@ window.pdfStudyoAc=pdfStudyoAc;window.sesKayitAc=sesKayitAc;
 let CIZST=null;
 function paintAc(opt={}){
   const bas=opt.baslik||'Katmanlı Çizim Aracı';
-  const G=tamSayfa('cizimSt',bas,'<span class="badge ok" style="margin-left:6px">Katmanlı · %100 Yerel</span><span class="sp"></span><button type="button" class="sm" data-cz="zoom-" title="Uzaklaştır">−</button><span class="badge" id="czZoomO">%100</span><button type="button" class="sm" data-cz="zoom+" title="Yakınlaştır">＋</button><button type="button" class="sm" data-cz="geri" title="Geri al (Ctrl+Z)">↶ Geri</button><button type="button" class="sm" data-cz="ileri" title="İleri al (Ctrl+Y)">↷ İleri</button><button type="button" class="sm" data-cz="temizle" title="Aktif katmanı temizle">Temizle</button>',()=>{
+  const G=tamSayfa('cizimSt',bas,'<span class="sp"></span><button type="button" class="sm" data-cz="zoom-" title="Uzaklaştır">−</button><span class="badge" id="czZoomO">%100</span><button type="button" class="sm" data-cz="zoom+" title="Yakınlaştır">＋</button><button type="button" class="sm" data-cz="geri" title="Geri al (Ctrl+Z)">↶ Geri</button><button type="button" class="sm" data-cz="ileri" title="İleri al (Ctrl+Y)">↷ İleri</button><button type="button" class="sm" data-cz="temizle" title="Aktif katmanı temizle">Temizle</button>',()=>{
     if(CIZST?.kh)document.removeEventListener('keydown',CIZST.kh,true);
     if(CIZST?.ph)document.removeEventListener('paste',CIZST.ph,true);
     CIZST=null;
@@ -14400,8 +14399,8 @@ function ayListe(){const A=window.KTPA||{},b=A.bilgi?.()||{},kk=(k)=>kkLs(k,1)!=
     ['Taranmış sayfaların dili','Bilgisayarda okunurken',{sec:[['tur','Türkçe (Latin harfli)'],['Arabic','Osmanlıca / Arap harfli'],['ara','Arapça'],['fas','Farsça'],['tur+Arabic','Türkçe + Arap harfli karışık']],v:ocrDil(),koy:v=>ayLs('kutuphane.ocrDil',v)},'ocr tesseract'],
     ['Yapay zeka anahtarları','Claude, Gemini, GPT',{fn:()=>aiKeys()},'yz api']]],
    ['Araçlar',[
-    ['Kotasız PDF Stüdyosu','Birleştir, böl, sayfa döndür/sil, sıkıştır, görsel↔PDF, filigran, metin çıkar — %100 yerel',{fn:()=>pdfStudyoAc()},'pdf ilovepdf acrobat birleştir böl sıkıştır filigran'],
-    ['Yerel Ses Kaydedici','Mikrofon kaydı, ses yükleme ve tıklanabilir zaman damgalı notlar',{fn:()=>sesKayitAc()},'ses kayıt mikrofon sesli not podcast']]],
+    ['PDF Stüdyosu','Birleştir, böl, sayfa döndür/sil, sıkıştır, görsel↔PDF, imzala, filigran, metin çıkar',{fn:()=>pdfStudyoAc()},'pdf birleştir böl sıkıştır filigran imza'],
+    ['Ses Kaydedici','Mikrofon kaydı, ses yükleme, kırpma ve zaman damgalı notlar',{fn:()=>sesKayitAc()},'ses kayıt mikrofon sesli not podcast']]],
    ['Klavye',[['Klavye kısayolları','Bütün kısayolların listesi',{fn:()=>kisaDlg(),kal:1,d:'?'},'tuş'],['Hızlı geçiş','Kayıt, bölüm ve komut arar',{fn:()=>hizliAc(),d:'Ctrl K'},'ara palet']]],
    ['Uygulama',[
     ['Yenile',b.bekliyor?'Yeni sürüm hazır, basınca gelir':'Sayfayı baştan açar, kayıtlar durur',{fn:A.yenile||(()=>location.reload()),d:b.surum||''},'sürüm güncelle ktp'],
