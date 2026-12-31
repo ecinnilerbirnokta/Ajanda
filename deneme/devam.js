@@ -34,7 +34,7 @@ module.exports = {
     await p.click('.kapak [data-dvsif]'); await p.click('#askOk,.ov button.p'); await o.bekle(async () => !(await L(o)).length, 'boşalmadı'); iste(await o.e("return S.items.has('k1')&&kalP(S.items.get('k1'))===45"), 'kayıt yahut yeri silindi');
   },
   async 'devam: üst şerit düğmesi her bölümde, sağ tık, tür gizleme, kapak şeridi'(o) {
-    await kur(o); const { p } = o; await o.e("go('film')"); await o.otur(); await p.click('#dvUst'); iste((await L(o, '#dvMenu')).length === 7, 'açılan liste'); await p.keyboard.press('Escape'); iste(!await p.locator('#dvMenu').count(), 'Esc'); await p.keyboard.press('Alt+s'); await p.waitForSelector('#dvMenu');
+    await kur(o); const { p } = o; await o.e("dvUstYaz(1);go('film')"); await o.otur(); await p.click('#dvUst'); iste((await L(o, '#dvMenu')).length === 7, 'açılan liste'); await p.keyboard.press('Escape'); iste(!await p.locator('#dvMenu').count(), 'Esc'); await p.keyboard.press('Alt+s'); await p.waitForSelector('#dvMenu');
     await p.click('#dvMenu [data-dvne]'); await p.locator('#sagMenu button', { hasText: 'Yazılarım' }).click(); await o.bekle(async () => !(await L(o, '#dvMenu')).includes('i:y1'), 'tür gizlenmedi');
     await p.click('#dvMenu .dvr[data-dv="i:v1"]', { button: 'right' }); await p.locator('#sagMenu button', { hasText: 'İzlendi' }).click(); await o.bekle(() => o.e("return S.items.get('v1').done"), 'bitti işareti'); iste(!(await L(o, '#dvMenu')).includes('i:v1'), 'biten listede'); await p.keyboard.press('Escape');
     await o.e("go('kutuphane');await okSecYaz('kut','dev')"); await p.waitForSelector('#main .okk [data-dvac="i:f1"]'); iste(/21:40/.test(await p.locator('#main .okk [data-dvac="i:p1"] small').first().textContent()), 'şeritte yer');
