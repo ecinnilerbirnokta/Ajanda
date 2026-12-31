@@ -1,0 +1,103 @@
+/* Kotasız PDF Stüdyosu (birleştir, böl, döndür, filigran, metin) ve Yerel Ses Kaydedici (ktp-252) */
+const { dosyalar, iste } = require('./ortak');
+module.exports = {
+  async 'pdf stüdyosu: yerel birleştirme, sayfa düzenle/böl/döndür, Türkçe filigran ve metin çıkarma'(o) {
+    await o.koy(dosyalar()); await o.ac(); await o.otur(); const { p } = o;
+    await p.click('#pdfStBtn'); await p.waitForSelector('#pdfst');
+    // 1) İki gerçek PDF oluşturup Birleştir sekmesinde kütüphaneye ekle
+    const okBirl = await o.e(`
+      const PL = await pdfLibYukle();
+      const mk = async (n, txt) => {
+        const d = await PL.PDFDocument.create();
+        for (let i = 0; i < n; i++) { const pg = d.addPage([400, 500]); if (txt) pg.drawText(txt + ' ' + (i + 1), { x: 40, y: 400, size: 16 }); }
+        return await d.save();
+      };
+      const b1 = await mk(2, 'Optik Sayfa'), b2 = await mk(1, 'Ek Sayfa');
+      PST.birl = [{ name: 'bir.pdf', bytes: b1, n: 2 }, { name: 'iki.pdf', bytes: b2, n: 1 }];
+      document.querySelector('#pdfst [data-ps="sek|birlestir"]').click();
+      return PST.birl.length;
+    `);
+    iste(okBirl === 2, 'birleştirme listesi kurulmadı');
+    await p.click('#pdfst [data-ps="birlyap|kit"]');
+    await o.bekle(() => o.e('return items("kutuphane").some(i=>/bir-birlesik/i.test(i.t))'), 'birleştirilen PDF kütüphaneye eklenmedi');
+    // 2) Düzenle & Böl: 3 sayfalık PDF yükle, aralık seç, döndür, 1 sayfa sil, kaydet
+    await p.click('#pdfst [data-ps="sek|duzenle"]');
+    await o.e(`
+      const PL = await pdfLibYukle();
+      const d = await PL.PDFDocument.create();
+      for (let i = 0; i < 3; i++) { const pg = d.addPage([400, 500]); pg.drawText('Analecta Test Page ' + (i + 1), { x: 40, y: 400, size: 18 }); }
+      const bytes = await d.save();
+      const f = new File([bytes], 'deneme3.pdf', { type: 'application/pdf' });
+      const dt = new DataTransfer(); dt.items.add(f);
+      const inp = document.querySelector('#pdfst [data-ps="docin"]');
+      inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true }));
+    `);
+    await p.waitForSelector('#pdfst .pspg[data-orig="3"]');
+    await p.fill('#psAr', '1, 3'); await p.click('#pdfst [data-ps="ars"]');
+    iste(await p.locator('#pdfst .pspg.sec').count() === 2, 'aralık seçimi 2 sayfa seçmedi');
+    await p.click('#pdfst [data-ps="prot|0|90"]');
+    iste(await o.e('return PST.sayfalar[0].rot === 90'), 'sayfa döndürülmedi');
+    await p.click('#pdfst [data-ps="pdel|1"]');
+    iste(await p.locator('#pdfst .pspg').count() === 2, 'sayfa çıkarılmadı');
+    // 3) Filigran & Sayfa No (Türkçe harflerle WinAnsi hatası olmadan)
+    await p.click('#pdfst [data-ps="sek|filigran"]');
+    await p.fill('#psFilT', 'ÖZEL ARŞİV · ĞŞİÖÜÇ');
+    await p.click('#pdfst [data-ps="filyap|kit"]');
+    await o.bekle(() => o.e('return items("kutuphane").some(i=>/deneme3-isli/i.test(i.t))'), 'filigranlı PDF kaydedilmedi');
+    // 4) Metin Çıkar -> Notlar'a kaydet
+    await p.click('#pdfst [data-ps="sek|metin"]');
+    await p.click('#pdfst [data-ps="metyap"]');
+    await o.bekle(() => o.e('return PST.metin.includes("Analecta Test Page 1")'), 'PDF metni çıkarılamadı');
+    await p.click('#pdfst [data-ps="metnot"]');
+    await o.bekle(() => o.e('return items("not").some(i=>(i.note||"").includes("Analecta Test Page 1"))'), 'çıkarılan metin Notlara kaydedilmedi');
+  },
+  async 'ses kaydedici: ses yükleme, zaman damgalı not, arşive kaydetme ve yeniden açılışta oynatıcı'(o) {
+    await o.koy(dosyalar()); await o.ac(); await o.otur(); const { p } = o;
+    await p.click('#sesKyBtn'); await p.waitForSelector('#seskay');
+    // Minimal geçerli 0.5 sn sessiz WAV dosyası yükle
+    await o.e(`
+      const sr = 8000, n = 4000, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
+      const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+      w(0,'RIFF'); v.setUint32(4, 36 + n, true); w(8,'WAVEfmt '); v.setUint32(16, 16, true);
+      v.setUint16(20, 1, true); v.setUint16(22, 1, true); v.setUint32(24, sr, true);
+      v.setUint32(28, sr, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true);
+      w(36,'data'); v.setUint32(40, n, true); new Uint8Array(buf, 44).fill(128);
+      const f = new File([buf], 'ders.wav', { type: 'audio/wav' });
+      const dt = new DataTransfer(); dt.items.add(f);
+      const inp = document.querySelector('#skYukle');
+      inp.files = dt.files; inp.dispatchEvent(new Event('change', { bubbles: true }));
+    `);
+    await p.waitForSelector('#skAd');
+    await p.fill('#skDmgI', 'Giriş kavramları'); await p.press('#skDmgI', 'Enter');
+    await p.fill('#skAd', 'Optik Ders Kaydı');
+    await p.click('#seskay [data-sk="kaydet"]');
+    await p.waitForSelector('#seskay .skk');
+    iste(await p.locator('#seskay .skk [data-skatla]').count() === 1, 'zaman damgası kaydedilmedi');
+    // Yeniden açılışta ses kaydı ve not içi oynatıcı korunur
+    await o.yaz(); await o.kapat(); await o.ac(); await o.otur();
+    const sid = await o.e('return items("not").find(i=>i.t==="Optik Ders Kaydı")?.id');
+    iste(!!sid, 'yeniden açılışta ses kaydı kalmadı');
+    await o.e('go("not",{note:a[0]});V.nedit=0;render()', sid); await o.otur();
+    iste(await p.locator('#main .sknotb audio').count() === 1, 'not sayfasında ses oynatıcı görünmedi');
+    iste(await p.locator('#main .sknotb [data-skatla]').count() === 1, 'not sayfasında zaman damgası görünmedi');
+  },
+  async 'alt klasör oku: 35+ alt klasörde bile altın altı başlıklar açık gelir ve süzülür'(o) {
+    await o.koy(dosyalar()); await o.ac(); await o.otur(); const { p } = o;
+    await o.e(`
+      await klYaz({id:'b0',s:'kutuphane',name:'Belagat',parent:null});
+      await klYaz({id:'b1',s:'kutuphane',name:'Beyan',parent:'b0'});
+      await klYaz({id:'b2',s:'kutuphane',name:'Mecaz',parent:'b1'});
+      await klYaz({id:'b3',s:'kutuphane',name:'İstiare',parent:'b2'});
+      for(let i=0;i<35;i++)await klYaz({id:'ek'+i,s:'kutuphane',name:'Alt Başlık '+i,parent:'b0'});
+      go('kutuphane');
+    `);
+    await o.otur();
+    await p.locator('#main .kyt[data-akl="b0"] .altok').click();
+    await p.waitForSelector('#sagMenu.altm');
+    // 35+ alt başlık varken bile en derin seviye (İstiare) doğrudan açık ve tıklanabilir
+    iste(await p.locator('#sagMenu [data-altg="c:b3"]').count() === 1, 'altın altı başlık (İstiare) kapalı geldi');
+    await p.fill('#altQ', 'İstiare');
+    await p.locator('#sagMenu [data-altg="c:b3"]').click();
+    iste(await o.e('return V.cat') === 'b3', 'en derin alt başlığa gidilmedi');
+  },
+};
