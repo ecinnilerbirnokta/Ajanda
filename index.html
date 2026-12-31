@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-251">
+<meta name="ktp-surum" content="ktp-252">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -947,7 +947,7 @@ body.fon-ki:is(.fon-silik,.fon-gizli) main::before{opacity:0}
 </head>
 <body>
 <header class="top"><div class="in">
-<div class="hr1"><button class="hgeri" id="hGeri" title="Geri (Alt+Sol ok, farenin geri tuşu)" hidden aria-label="Geri">‹</button><a class="home" href="#home" title="Kapak">Analecta</a><input id="gq" type="search" placeholder="Bütün bölümlerde ara" aria-label="Genel arama"><div id="ksh" class="ksh"></div><span class="sp"></span><button type="button" id="dvUst" title="Devam edenler: kaldığınız yerden sürdürün (Alt S)" aria-haspopup="true" aria-expanded="false">Devam edenler</button><span class="hdate" id="hdate"></span><span class="st" id="st">Yükleniyor</span></div>
+<div class="hr1"><button class="hgeri" id="hGeri" title="Geri (Alt+Sol ok, farenin geri tuşu)" hidden aria-label="Geri">‹</button><a class="home" href="#home" title="Kapak">Analecta</a><input id="gq" type="search" placeholder="Bütün bölümlerde ara" aria-label="Genel arama"><div id="ksh" class="ksh"></div><span class="sp"></span><button type="button" id="pdfStBtn" class="harc" title="Kotasız PDF Stüdyosu (birleştir, böl, döndür, sıkıştır, filigran, görsel, metin)" aria-label="PDF Stüdyosu">PDF</button><button type="button" id="sesKyBtn" class="harc" title="Yerel Ses Kaydedici ve zaman damgalı notlar" aria-label="Ses Kaydedici">🎙</button><button type="button" id="dvUst" title="Devam edenler: kaldığınız yerden sürdürün (Alt S)" aria-haspopup="true" aria-expanded="false">Devam edenler</button><span class="hdate" id="hdate"></span><span class="st" id="st">Yükleniyor</span></div>
 <div class="hr2" hidden></div>
 </div></header>
 <main id="main"><p class="mut">Açılıyor</p></main>
@@ -3259,7 +3259,7 @@ function rdTabs(){if(!RD)return;const b=RD.el.querySelector('.rtabs');if(!b)retu
 function rdDock(){let d=$('#rdock');if(RD||!TABS.length){d?.remove();return}if(!d){d=document.createElement('div');d.id='rdock';document.body.append(d);d.addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b){const t=TABS[+b.dataset.tab];if(t)rdShow(t)}})}
   d.innerHTML=`<span class="mut sm-t">Açık kitaplar</span>`+TABS.map((t,k)=>`<button class="sm" data-tab="${k}" title="${h(t.i.t)}">${h(short(t.i.t))}</button>`).join('')}
 async function openReader(i,src){const ot=TABS.find(t=>t.i.id===i.id);if(ot){rdShow(ot);return}rdHide();while(TABS.length>=8){rdShow(TABS[0]);closeReader();rdHide()}if(i.s==='kutuphane'&&!i.done&&!i.wip&&db){const c=JSON.parse(JSON.stringify(i));c.wip=true;saveItem(c).catch(()=>{})}
-  const el=document.createElement('div');el.id='rdr';el.innerHTML=`<div class="rtabs"></div><div class="rb"><button class="sm geri" data-rd="geri" title="Geri (Esc): açık paneli kapatır, yoksa kitaptan çıkar" aria-label="Geri">‹</button><b class="rt"></b><button class="sm" data-rd="nav" title="Sayfalar, içindekiler, kitapta arama (Ctrl+F)">☰</button><span class="sp"></span><button class="sm" data-rd="prev" aria-label="Önceki sayfa">‹</button><input id="rdN" inputmode="numeric" aria-label="Sayfa"><span class="rN"></span><button class="sm" data-rd="next" aria-label="Sonraki sayfa">›</button><button class="sm" data-rd="out" aria-label="Küçült" title="Küçült">−</button><input type="range" class="sur" data-rz="1" min="50" max="400" step="5" title="Sayfayı büyütüp küçültün" aria-label="Sayfanın boyu"><button class="sm" data-rd="in" aria-label="Büyüt" title="Büyüt">+</button><button class="sm" data-rd="fitw" title="Genişliğe sığdır">↔</button><button class="sm" data-rd="fitp" title="Sayfayı sığdır">▯</button><span class="rsep"></span><button class="sm" data-rd="ses" title="Sayfayı bilgisayarın sesiyle okur; seçtiğiniz yerden başlar">Sesli oku</button><button class="sm" data-rd="list" title="Kitabın notları: notlar, alıntılar, iktibaslar">Not <span class="rcnt"></span></button><select id="rdDir" aria-label="Sayfa kaydırma" title="Sayfa kaydırma"><option value="">Aşağı kaydır</option><option value="yan">Yana kaydır</option><option value="cift">İki sayfa yan yana</option><option value="ciftsag">İki sayfa, sağdan sola</option></select><select id="rdTh" aria-label="Okuma modu" title="Okuma modu"><option value="">Beyaz</option><option value="krem">Krem</option><option value="gri">Gri</option><option value="gece">Gece</option></select><button class="sm" data-rd="x" aria-label="Kapat">×</button></div><div class="rwrap"><div class="rnav" hidden></div><div class="rp"><p class="rmsg">Açılıyor</p></div><div class="rrail" title="Kitapta konum: tıklayarak o yere gidin"></div><div class="rside" hidden></div><div class="rocr" hidden></div></div>`;
+  const el=document.createElement('div');el.id='rdr';el.innerHTML=`<div class="rtabs"></div><div class="rb"><button class="sm geri" data-rd="geri" title="Geri (Esc): açık paneli kapatır, yoksa kitaptan çıkar" aria-label="Geri">‹</button><b class="rt"></b><button class="sm" data-rd="nav" title="Sayfalar, içindekiler, kitapta arama (Ctrl+F)">☰</button><span class="sp"></span><button class="sm" data-rd="prev" aria-label="Önceki sayfa">‹</button><input id="rdN" inputmode="numeric" aria-label="Sayfa"><span class="rN"></span><button class="sm" data-rd="next" aria-label="Sonraki sayfa">›</button><button class="sm" data-rd="out" aria-label="Küçült" title="Küçült">−</button><input type="range" class="sur" data-rz="1" min="50" max="400" step="5" title="Sayfayı büyütüp küçültün" aria-label="Sayfanın boyu"><button class="sm" data-rd="in" aria-label="Büyüt" title="Büyüt">+</button><button class="sm" data-rd="fitw" title="Genişliğe sığdır">↔</button><button class="sm" data-rd="fitp" title="Sayfayı sığdır">▯</button><span class="rsep"></span><button class="sm" data-rd="ses" title="Sayfayı bilgisayarın sesiyle okur; seçtiğiniz yerden başlar">Sesli oku</button><button class="sm" data-rd="studyo" title="Bu PDF'i Kotasız PDF Stüdyosunda düzenle (böl, döndür, sıkıştır, filigran, metin)">PDF Stüdyosu</button><button class="sm" data-rd="list" title="Kitabın notları: notlar, alıntılar, iktibaslar">Not <span class="rcnt"></span></button><select id="rdDir" aria-label="Sayfa kaydırma" title="Sayfa kaydırma"><option value="">Aşağı kaydır</option><option value="yan">Yana kaydır</option><option value="cift">İki sayfa yan yana</option><option value="ciftsag">İki sayfa, sağdan sola</option></select><select id="rdTh" aria-label="Okuma modu" title="Okuma modu"><option value="">Beyaz</option><option value="krem">Krem</option><option value="gri">Gri</option><option value="gece">Gece</option></select><button class="sm" data-rd="x" aria-label="Kapat">×</button></div><div class="rwrap"><div class="rnav" hidden></div><div class="rp"><p class="rmsg">Açılıyor</p></div><div class="rrail" title="Kitapta konum: tıklayarak o yere gidin"></div><div class="rside" hidden></div><div class="rocr" hidden></div></div>`;
   document.body.append(el);el.querySelector('.rt').textContent=short(i.t);
   const key='kutuphane.sayfa.'+i.id;let saved=1;try{saved=+localStorage.getItem(key)||1}catch(e){}
   RD={el,i,zoom:rdZk(),urls:[],n:0,page:saved,last:saved>1?saved:0,key,back:FROMDET===i.id?i.id:null};FROMDET=null;TABS.push(RD);setTimeout(()=>{rdTabs();rdDock()},0);
@@ -3268,7 +3268,7 @@ async function openReader(i,src){const ot=TABS.find(t=>t.i.id===i.id);if(ot){rdS
   el.addEventListener('click',e=>{if(!RD)return;const tb=e.target.closest('[data-tab],[data-tabx]');if(tb){if(tb.dataset.tab==='lib')rdLib();else if(tb.dataset.tabx!==undefined){const t=TABS[+tb.dataset.tabx];if(t){if(t!==RD)rdShow(t);closeReader()}}else{const t=TABS[+tb.dataset.tab];if(t)rdShow(t)}return}const m=e.target.closest('[data-rm]');if(m){setMode(RD.mode===m.dataset.rm?null:m.dataset.rm);return}
     const an=e.target.closest('.an');if(an&&!RD.mode){annPop(+an.dataset.p,an.dataset.aid);return}
     const li=e.target.closest('[data-rgo]');if(li){goPage(+li.dataset.rgo);return}
-    const b=e.target.closest('[data-rd]');if(!b)return;const a=b.dataset.rd;if(a==='geri'){rdBack();return}if(/^qp/.test(a)){qpAct(a,b);return}if(a==='nav'){navToggle();return}if(a==='fitw'||a==='fitp'){fitZoom(a);return}if(a==='x')closeReader();else if(a==='prev')rdCevir(-1);else if(a==='next')rdCevir(1);else if(a==='ses')sesPdf();else if(a==='list'){const sd=RD.el.querySelector('.rside');sd.hidden=!sd.hidden;if(!sd.hidden){if(RD.qp)qpClose();annSide()}}else if(a==='in'||a==='out')zoomBy(a==='in'?1.2:1/1.2);else if(a==='ocr'){const o=RD.el.querySelector('.rocr');o.hidden=!o.hidden;if(!o.hidden){RD.el.querySelector('.rside').hidden=true;ocrShow((curPage(),RD.page||1))}else RD.ocrCtl?.abort()}else if(a==='ocrgo')ocrGo(RD.ocrN);else if(a==='aikeys')aiKeys();else if(a==='ocrbox'){setMode('ocr');toast('Sayfada okunacak yeri sürükleyerek seçin')}else if(a==='ocrre')ocrRun(RD.ocrN,true);else if(a==='ocrstop')RD.ocrCtl?.abort();else if(a==='ocrprev')ocrShow(Math.max(1,RD.ocrN-1));else if(a==='ocrnext')ocrShow(Math.min(RD.n,RD.ocrN+1));else if(a==='ocrhere')ocrShow((curPage(),RD.page||1));else if(a==='ocrcp'){const t=ocrSelOr();if(t)navigator.clipboard?.writeText(t+'\n\n('+kunyeQ(RD.i,RD.ocrN)+')').then(()=>toast('Kopyalandı'),()=>toast('Kopyalanamadı'))}else if(a==='ocrik')ocrIk();else if(a==='ocrtr')ocrTr(RD.ocrN);else if(a==='ocrmore'){RD.ocrMore=!RD.ocrMore;RD.el.querySelector('.ocrmore').hidden=!RD.ocrMore}});
+    const b=e.target.closest('[data-rd]');if(!b)return;const a=b.dataset.rd;if(a==='geri'){rdBack();return}if(/^qp/.test(a)){qpAct(a,b);return}if(a==='nav'){navToggle();return}if(a==='fitw'||a==='fitp'){fitZoom(a);return}if(a==='x')closeReader();else if(a==='prev')rdCevir(-1);else if(a==='next')rdCevir(1);else if(a==='ses')sesPdf();else if(a==='studyo')pdfStudyoAcReader();else if(a==='list'){const sd=RD.el.querySelector('.rside');sd.hidden=!sd.hidden;if(!sd.hidden){if(RD.qp)qpClose();annSide()}}else if(a==='in'||a==='out')zoomBy(a==='in'?1.2:1/1.2);else if(a==='ocr'){const o=RD.el.querySelector('.rocr');o.hidden=!o.hidden;if(!o.hidden){RD.el.querySelector('.rside').hidden=true;ocrShow((curPage(),RD.page||1))}else RD.ocrCtl?.abort()}else if(a==='ocrgo')ocrGo(RD.ocrN);else if(a==='aikeys')aiKeys();else if(a==='ocrbox'){setMode('ocr');toast('Sayfada okunacak yeri sürükleyerek seçin')}else if(a==='ocrre')ocrRun(RD.ocrN,true);else if(a==='ocrstop')RD.ocrCtl?.abort();else if(a==='ocrprev')ocrShow(Math.max(1,RD.ocrN-1));else if(a==='ocrnext')ocrShow(Math.min(RD.n,RD.ocrN+1));else if(a==='ocrhere')ocrShow((curPage(),RD.page||1));else if(a==='ocrcp'){const t=ocrSelOr();if(t)navigator.clipboard?.writeText(t+'\n\n('+kunyeQ(RD.i,RD.ocrN)+')').then(()=>toast('Kopyalandı'),()=>toast('Kopyalanamadı'))}else if(a==='ocrik')ocrIk();else if(a==='ocrtr')ocrTr(RD.ocrN);else if(a==='ocrmore'){RD.ocrMore=!RD.ocrMore;RD.el.querySelector('.ocrmore').hidden=!RD.ocrMore}});
   el.querySelector('.rp').addEventListener('pointerdown',annDown);el.querySelector('.rrail').addEventListener('click',e=>{if(!RD||e.target.closest('.rkal'))return;const b=e.currentTarget.getBoundingClientRect();goPage(Math.round(1+(e.clientY-b.top)/b.height*(RD.n-1)))});
   const qShow=()=>setTimeout(()=>{if(!RD)return;const old=RD.el.querySelector('.rqb');const sel=getSelection();const t=sel&&!sel.isCollapsed?sel.toString().replace(/\s+/g,' ').trim():'';const si=t&&!RD.mode?selInfo(sel):null;
     if(!si){if(!old?.dataset.scan)old?.remove();return}RD.sel={...si,t};selMenu(sel.getRangeAt(0).getBoundingClientRect(),false)},10);
@@ -4400,7 +4400,7 @@ function renderNot(){const q=low(V.q).trim();let ns=items('not').sort((a,b)=>(b.
    ${tags.size?`<div class="chips">${[...tags].sort(tr).map(t=>`<button class="chip sm ${tag===t?'on':''}" data-tagf="${h(t)}">#${h(t)}</button>`).join('')}</div>`:''}
    ${szgHtml('not')}<ul class="l" style="margin-top:8px">${ns.map(n=>`<li data-rid="${h(n.id)}" draggable="true" data-drag="${h(n.id)}"><button class="lnk" data-note="${h(n.id)}" style="${n.id===V.note?'color:var(--acc)':''}">${h(n.t)}</button></li>`).join('')||'<li class="mut">Not yok.</li>'}</ul></div>
    <div>${cur?`<div class="box"><div class="row"><input id="n_t" placeholder="Başlık; boş kalırsa ilk cümle" value="${h(cur.bo&&!(cur.note||'').trim()?'':cur.t)}" style="font-family:Literata,serif;font-size:22px;font-weight:650;border:0;padding:4px 0"><button class="sm" data-surum="${h(cur.id)}">Eski sürümler</button><button class="sm" data-masa="${h(cur.id)}">Yazı masası</button><button class="sm" id="n_mode">${V.nedit?'Önizle':'Düzenle'}</button>${micBtn('n_b')}</div>
-    ${V.nedit?`<textarea id="n_b" style="min-height:320px">${h(cur.note||'')}</textarea><div class="row" style="margin-top:8px"><button class="g" id="delNote" style="color:var(--acc)">Sil</button><span class="sp"></span><span class="mut sm-t" id="n_st">Yazdıkça kaydedilir</span></div>`:`<div class="md" data-mdref="${h(cur.id)}|note">${md(cur.note)||'<p class="mut">Boş not. "Düzenle" ile yazın.</p>'}</div>`}</div>
+    ${V.nedit?`<textarea id="n_b" style="min-height:320px">${h(cur.note||'')}</textarea><div class="row" style="margin-top:8px"><button class="g" id="delNote" style="color:var(--acc)">Sil</button><span class="sp"></span><span class="mut sm-t" id="n_st">Yazdıkça kaydedilir</span></div>`:`${typeof sesNotHtml==='function'?sesNotHtml(cur):''}<div class="md" data-mdref="${h(cur.id)}|note">${md(cur.note)||'<p class="mut">Boş not. "Düzenle" ile yazın.</p>'}</div>`}</div>
     <div class="box" style="margin-top:12px"><h3>Bu nota bağlananlar</h3>${(b=>b.length?`<ul class="l">${b.map(x=>`<li><span class="badge gr">${h(SM[x.s]?.n||'')}</span><button class="lnk" data-open="${h(x.id)}">${h(short(x.t))}</button></li>`).join('')}</ul>`:'<p class="mut sm-t">Henüz yok.</p>')(backlinks(cur))}</div>`:'<div class="empty">Soldan bir not seçin ya da yeni not açın. [[Başlık]] yazınca bağlantı olur; olmayan bir başlığa tıklanınca yeni not açılır.</div>'}</div></div>`}`;try{selBoya()}catch(e){}
 }
 let nT=null;function noteAutosave(){clearTimeout(nT);const st=$('#n_st');if(st)st.textContent='Yazılıyor';nT=setTimeout(notYaz,900)}
@@ -10985,6 +10985,7 @@ function kayitBagHtml(i){
       <button type="button" class="sm" data-kbsec="${h(i.id)}">＋ Arşivden seç</button>
       ${kit?`<button type="button" class="sm" data-kbyeni="${h(i.id)}" title="Yeni YouTube veya podcast bağlantısı ekleyip bu kitaba bağla">＋ Yeni video</button>`:''}
       <button type="button" class="sm" data-mufek1="${h(i.id)}" title="Bu kaydı bir Müfredat listesine ekle">＋ Müfredata ekle</button>
+      <button type="button" class="sm" data-sesbag="${h(i.id)}" title="Bu kayda bağlı ses kaydı ekle">🎙 Ses notu</button>
     </div>
     ${bag.length?`<ul class="l kbl">${bag.map(x=>{const yt=kbYtUrl(x),alt=[x.f?.yazar||x.f?.hoca||x.f?.kanal||x.f?.yonetmen||x.f?.besteci,x.f?.yil].filter(Boolean).join(' · ');
       return `<li><span class="badge gr">${h(mufTurAd(x.s))}</span><div style="flex:1;min-width:0"><button type="button" class="lnk" data-open="${h(x.id)}">${h(short(x.t))}</button>${alt?` <span class="mut sm-t">${h(alt)}</span>`:''}</div>${yt?`<button type="button" class="sm p" data-yt="${h(yt)}" title="Uygulama içinde izle">▶ İzle</button>`:''}<button type="button" class="sm g" data-kbdel="${h(i.id)}|${h(x.id)}" title="Bağı kaldır" aria-label="Bağı kaldır">×</button></li>`}).join('')}</ul>`:`<p class="mut sm-t" style="margin:6px 0 0">${kit?'Bu kitaba henüz kayıt bağlanmadı. Arşivinizden istediğiniz kaydı seçebilir ya da yeni bağlantı ekleyebilirsiniz.':'Bu kayda henüz başka kayıt bağlanmadı.'}</p>`}
@@ -11289,6 +11290,534 @@ addEventListener('change',async e=>{
   const as=e.target.dataset?.mufas;if(as!=null){const ix=+as;if(og[ix]){og[ix].asama=e.target.value;await mufKaydet({...cur,ogeler:og},'Aşama değiştirme')}}
 });
 /*MUFREDAT-SON*/
+/*STUDYO-BAS*/
+/* KOTASIZ PDF STÜDYOSU (iLovePDF + Acrobat, %100 yerel) VE YEREL SES KAYDEDİCİ (ktp-252) */
+async function pdfLibYukle(){if(!window.PDFLib)await loadScript('lib/pdf-lib/pdf-lib.min.js');return window.PDFLib}
+const pdfBoyut=b=>b>=1048576?(b/1048576).toFixed(2)+' MB':b>=1024?Math.round(b/1024)+' KB':(b|0)+' B';
+function pdfArParse(str,max){
+  str=String(str||'').trim();
+  if(!str)return Array.from({length:max},(_,i)=>i+1);
+  const S1=new Set();
+  for(const p of str.split(/[,;\s]+/).filter(Boolean)){
+    const m=p.match(/^(\d+)\s*[-–]\s*(\d+)$/);
+    if(m){let a=Math.max(1,Math.min(max,+m[1])),b=Math.max(1,Math.min(max,+m[2]));if(a>b)[a,b]=[b,a];for(let k=a;k<=b;k++)S1.add(k)}
+    else if(/^\d+$/.test(p)){const n=+p;if(n>=1&&n<=max)S1.add(n)}
+  }
+  return [...S1].sort((a,b)=>a-b);
+}
+async function pdfTextPng(metin,opt={}){
+  const fs=opt.boy||36,renk=opt.renk||'#222222',op=opt.op??0.35,c=document.createElement('canvas'),x=c.getContext('2d');
+  const font=`600 ${fs}px Inter, "Segoe UI", Arial, sans-serif`;
+  x.font=font;const tw=Math.ceil(x.measureText(metin).width)+24,th=Math.ceil(fs*1.5)+12;
+  c.width=Math.max(2,tw*2);c.height=Math.max(2,th*2);
+  x.scale(2,2);x.globalAlpha=op;x.font=font;x.fillStyle=renk;x.textAlign='center';x.textBaseline='middle';
+  x.fillText(metin,tw/2,th/2);
+  const bl=await new Promise(r=>c.toBlob(r,'image/png'));
+  return {bytes:new Uint8Array(await bl.arrayBuffer()),w:tw,h:th};
+}
+async function pdfKitapBytes(i){
+  if(i.pdfA){const r=await fetch(imgUrl(i.pdfA));if(r.ok)return new Uint8Array(await r.arrayBuffer())}
+  const yer=i.f?.yer||'';
+  if(/\.pdf$/i.test(yer)){const f=findFile(yer)||await dskFile(yer,200*1024*1024).catch(()=>null);if(f)return new Uint8Array(await f.arrayBuffer())}
+  return null;
+}
+function pdfKutuphaneSecDlg(coklu,cb){
+  const L0=items('kutuphane').filter(i=>i.pdfA||/\.pdf$/i.test(i.f?.yer||'')).sort((a,b)=>tr(a.t||'',b.t||''));
+  const sec=new Set();let ara='';
+  const ciz=odak=>{
+    const q=araS(ara).trim(),L=L0.filter(i=>!q||araS(i.t+' '+(i.f?.yazar||'')).includes(q)).slice(0,150);
+    const P=ekPen('psKitP',coklu?'Kütüphaneden PDF seç':'Kütüphaneden bir PDF seç',
+      `<input type="search" id="pskQ" placeholder="Kitap veya yazar ara" value="${h(ara)}" style="margin:6px 0;min-height:34px;padding:4px 9px">
+       <div class="klc">${L.map(i=>`<label><input type="${coklu?'checkbox':'radio'}" name="psks" data-pskk="${h(i.id)}" ${sec.has(i.id)?'checked':''}> <span>${h(short(i.t))}</span> <small class="mut">${h(i.f?.yazar||'')}</small></label>`).join('')||'<p class="mut sm-t">Kütüphanede PDF kitap bulunamadı.</p>'}</div>
+       <div class="row" style="margin-top:12px"><span class="mut sm-t" id="pskSay">${sec.size} kitap seçili</span><span class="sp"></span><button type="button" data-close="1">Vazgeç</button><button type="button" class="p" id="pskOk" ${sec.size?'':'disabled'}>Ekle</button></div>`,580);
+    if(odak){const el=P.querySelector('#pskQ');el.focus();el.setSelectionRange(ara.length,ara.length)}
+    P.querySelector('#pskQ').oninput=e=>{if(e.isComposing)return;ara=e.target.value;ciz(1)};
+    P.addEventListener('change',e=>{const id=e.target.dataset.pskk;if(!id)return;if(!coklu)sec.clear();if(e.target.checked)sec.add(id);else sec.delete(id);const s=P.querySelector('#pskSay'),b=P.querySelector('#pskOk');if(s)s.textContent=sec.size+' kitap seçili';if(b)b.disabled=!sec.size});
+    P.querySelector('#pskOk').onclick=async()=>{
+      const ids=[...sec];closeOv();const out=[];
+      for(const id of ids){const it=S.items.get(id);if(!it)continue;const bytes=await pdfKitapBytes(it);if(bytes)out.push({name:safeName(short(it.t))+'.pdf',bytes,cat:it.cat||null})}
+      if(!out.length)return toast('Seçilen PDF dosyası okunamadı');
+      cb(out);
+    };
+  };
+  ciz();
+}
+let PST=null;
+async function pdfStudyoAcReader(){
+  if(!RD?.doc)return pdfStudyoAc();
+  try{
+    const bytes=new Uint8Array(await RD.doc.getData());
+    const ad=safeName(short(RD.i?.t||'belge'))+'.pdf',cat=RD.i?.cat||null;
+    rdHide();
+    await pdfStudyoAc({name:ad,bytes,cat,sek:'duzenle'});
+  }catch(e){toast('PDF Stüdyoya aktarılamadı: '+(e.message||e))}
+}
+async function pdfStudyoAc(bas){
+  const G=tamSayfa('pdfst','Kotasız PDF Stüdyosu','<span class="badge ok" style="margin-left:6px">%100 Yerel · Sınırsız</span>',()=>{PST=null});
+  PST={G,sek:bas?.sek||'birlestir',birl:[],doc:null,sayfalar:[],imgs:[],metin:'',dur:''};
+  const sekler=[['birlestir','1. Birleştir'],['duzenle','2. Düzenle & Böl'],['sikistir','3. Sıkıştır'],['gorsel','4. Görsel ↔ PDF'],['filigran','5. Filigran & No'],['metin','6. Metin Çıkar']];
+  const durum=t=>{if(!PST)return;PST.dur=t||'';const el=G.querySelector('#pstDur');if(el)el.textContent=PST.dur};
+  async function docYukle(name,bytes,cat){
+    durum('PDF okunuyor...');
+    const PL=await pdfLibYukle(),pd=await PL.PDFDocument.load(bytes,{ignoreEncryption:true});
+    const n=pd.getPageCount();
+    PST.doc={name,bytes,n,cat:cat||null,title:pd.getTitle()||'',author:pd.getAuthor()||'',subject:pd.getSubject()||''};
+    PST.sayfalar=Array.from({length:n},(_,i)=>({orig:i+1,rot:0,sec:false,sil:false}));
+    PST.metin='';
+    durum(`${name} yüklendi (${n} sayfa · ${pdfBoyut(bytes.byteLength)})`);
+    ciz();
+    if(PST.sek==='duzenle')onizleCiz();
+  }
+  async function onizleCiz(){
+    if(!PST?.doc)return;
+    const myDoc=PST.doc;
+    try{
+      const J=await pdfLib(),d=await J.getDocument({data:myDoc.bytes.slice(),isEvalSupported:false}).promise;
+      const cards=[...G.querySelectorAll('.pspg[data-orig]')];
+      for(const card of cards){
+        if(!PST||PST.doc!==myDoc)break;
+        const orig=+card.dataset.orig,cv=card.querySelector('canvas');if(!cv||cv.dataset.ok)continue;
+        const pg=await d.getPage(orig),vp0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:150/vp0.width});
+        cv.width=Math.max(1,Math.round(vp.width));cv.height=Math.max(1,Math.round(vp.height));
+        await pg.render({canvasContext:cv.getContext('2d',{alpha:false}),viewport:vp}).promise;
+        cv.dataset.ok='1';
+      }
+      d.destroy?.();
+    }catch(e){console.warn('pdfst thumb',e)}
+  }
+  async function birlEkle(files){
+    const PL=await pdfLibYukle();
+    for(const f of files){
+      const bytes=f.bytes||new Uint8Array(await f.arrayBuffer());
+      const pd=await PL.PDFDocument.load(bytes,{ignoreEncryption:true});
+      PST.birl.push({name:f.name||'belge.pdf',bytes,n:pd.getPageCount()});
+    }
+    durum(PST.birl.length+' PDF birleştirme listesinde');ciz();
+  }
+  async function imgEkle(files){
+    for(const f of files){
+      if(!/^image\//.test(f.type))continue;
+      const url=URL.createObjectURL(f);
+      PST.imgs.push({name:f.name,type:f.type,bytes:new Uint8Array(await f.arrayBuffer()),url});
+    }
+    durum(PST.imgs.length+' görsel hazır');ciz();
+  }
+  async function ciktiVer(bytes,ad,kutup){
+    const bl=new Blob([bytes],{type:'application/pdf'});
+    if(kutup){await addBooks([new File([bl],ad,{type:'application/pdf'})],PST.doc?.cat||null);toastG('Kütüphaneye eklendi: '+ad)}
+    else{await saveFile(ad,bl);toastG('İndirildi: '+ad)}
+  }
+  function docSecBar(ek){
+    return `<div class="row pstbar">
+      <label class="btn sm" style="min-height:34px;padding:4px 11px;cursor:pointer">📄 Bilgisayardan PDF seç<input type="file" accept=".pdf,application/pdf" data-ps="docin" hidden></label>
+      <button type="button" class="sm" data-ps="dockit">📚 Kütüphaneden PDF seç</button>
+      ${PST.doc?`<span class="badge gr">${h(PST.doc.name)} · ${PST.doc.n} sayfa · ${pdfBoyut(PST.doc.bytes.byteLength)}</span>`:'<span class="mut sm-t">Başlamak için bir PDF seçin veya sürükleyip bırakın</span>'}
+      ${ek||''}
+    </div>`;
+  }
+  function ciz(){
+    if(!PST)return;
+    const s=PST.sek;let gov='';
+    if(s==='birlestir'){
+      const topS=PST.birl.reduce((a,x)=>a+x.n,0),topB=PST.birl.reduce((a,x)=>a+x.bytes.byteLength,0);
+      gov=`<div class="psdrop" data-psdrop="birl">
+        <b>PDF Birleştir (Sınırsız)</b><p class="mut sm-t">Birden fazla PDF dosyasını buraya sürükleyin, bilgisayardan veya Kütüphane'nizden seçin.</p>
+        <div class="row" style="justify-content:center;margin-top:8px">
+          <label class="btn sm" style="min-height:34px;padding:4px 12px;cursor:pointer">＋ Bilgisayardan PDF ekle<input type="file" accept=".pdf,application/pdf" multiple data-ps="birlin" hidden></label>
+          <button type="button" class="sm" data-ps="birlkit">📚 Kütüphaneden ekle</button>
+        </div>
+      </div>
+      ${PST.birl.length?`<ul class="l" style="margin:12px 0">${PST.birl.map((x,i)=>`<li><span class="badge gr">${i+1}</span><b style="flex:1">${h(x.name)}</b><span class="mut sm-t">${x.n} sayfa · ${pdfBoyut(x.bytes.byteLength)}</span><button type="button" class="sm g" data-ps="bup|${i}" ${i?'':'disabled'}>↑</button><button type="button" class="sm g" data-ps="bdn|${i}" ${i<PST.birl.length-1?'':'disabled'}>↓</button><button type="button" class="sm g" data-ps="bdel|${i}">×</button></li>`).join('')}</ul>
+      <div class="row"><input id="psBirlAd" value="${h(PST.birl[0].name.replace(/\.pdf$/i,'')+'-birlesik.pdf')}" style="max-width:300px;min-height:34px;padding:4px 9px"><span class="mut sm-t">Toplam ${topS} sayfa · ${pdfBoyut(topB)}</span><span class="sp"></span><button type="button" class="sm" data-ps="birltemiz">Temizle</button><button type="button" class="sm" data-ps="birlyap|kit" ${PST.birl.length<2?'disabled':''}>Kütüphaneye ekle</button><button type="button" class="p sm" data-ps="birlyap|ind" ${PST.birl.length<2?'disabled':''}>Birleştir ve indir</button></div>`:''}`;
+    }else if(s==='duzenle'){
+      const akt=PST.sayfalar.filter(x=>!x.sil),secS=akt.filter(x=>x.sec).length;
+      gov=`${docSecBar()}
+      ${PST.doc?`<div class="row pstbar" style="margin-top:8px">
+        <input id="psAr" placeholder="Aralık seç (ör. 1-5, 8, 12)" style="max-width:210px;min-height:32px;padding:3px 8px">
+        <button type="button" class="sm" data-ps="ars">Aralığı seç</button>
+        <button type="button" class="sm" data-ps="sel|hep">Tümü</button>
+        <button type="button" class="sm" data-ps="sel|hic">Hiçbiri</button>
+        <button type="button" class="sm" data-ps="sel|ters">Tersini</button>
+        <button type="button" class="sm" data-ps="sel|tek">Tek</button>
+        <button type="button" class="sm" data-ps="sel|cift">Çift</button>
+        <span class="sp"></span>
+        <button type="button" class="sm" data-ps="rotsec|90" ${secS?'':'disabled'}>↻ Seçilileri 90° döndür</button>
+        <button type="button" class="sm" data-ps="silsec" ${secS?'':'disabled'}>Seçilileri çıkar (${secS})</button>
+      </div>
+      <div class="psgrid">${akt.map((p,ix)=>`<div class="pspg ${p.sec?'sec':''}" data-orig="${p.orig}" data-ix="${ix}">
+        <div class="pscv"><canvas style="transform:rotate(${p.rot}deg)"></canvas><label class="pschk"><input type="checkbox" data-pschk="${ix}" ${p.sec?'checked':''}><span>s. ${p.orig}${p.rot?` (${p.rot}°)`:''}</span></label></div>
+        <div class="pspa"><button type="button" class="sm g" data-ps="prot|${ix}|-90" title="Sola döndür">↺</button><button type="button" class="sm g" data-ps="prot|${ix}|90" title="Sağa döndür">↻</button><button type="button" class="sm g" data-ps="pmov|${ix}|-1" ${ix?'':'disabled'} title="Öne al">←</button><button type="button" class="sm g" data-ps="pmov|${ix}|1" ${ix<akt.length-1?'':'disabled'} title="Arkaya al">→</button><button type="button" class="sm g" data-ps="pdel|${ix}" title="Sayfayı çıkar">×</button></div>
+      </div>`).join('')}</div>
+      <div class="row pstbar" style="margin-top:12px"><span class="mut sm-t">${akt.length} aktif sayfa (${secS} seçili)</span><span class="sp"></span>
+        <button type="button" class="sm" data-ps="duzyap|bol" ${secS?'':'disabled'}>Seçili sayfaları ayır (Böl)</button>
+        <button type="button" class="sm" data-ps="duzyap|kit" ${akt.length?'':'disabled'}>Kütüphaneye kaydet</button>
+        <button type="button" class="p sm" data-ps="duzyap|ind" ${akt.length?'':'disabled'}>Düzenlenmiş PDF indir</button>
+      </div>`:`<div class="psdrop" data-psdrop="doc"><b>Sayfaları Görerek Düzenle & Böl</b><p class="mut sm-t">Sayfa sil, sırasını değiştir, 90° döndür veya seçili sayfaları ayrı PDF olarak böl.</p></div>`}`;
+    }else if(s==='sikistir'){
+      gov=`${docSecBar()}
+      <div class="box" style="margin-top:12px;max-width:620px">
+        <h3>PDF Boyut Küçült (Sıkıştır)</h3>
+        <p class="mut sm-t" style="margin:6px 0 12px">Özellikle büyük taranmış kitap ve belgeleri bilgisayarınızda yerel olarak küçültür. Sunucuya yüklenmez.</p>
+        <div class="fg">
+          <label class="w">Kalite düzeyi<select id="psSikK"><option value="1600|0.85">Yüksek kalite (1600px · %85 JPEG)</option><option value="1200|0.72" selected>Dengeli (1200px · %72 JPEG · Önerilen)</option><option value="900|0.58">Küçük dosya (900px · %58 JPEG)</option></select></label>
+        </div>
+        <div class="row" style="margin-top:12px"><span class="mut sm-t" id="psSikSon"></span><span class="sp"></span><button type="button" class="sm" data-ps="sikyap|kit" ${PST.doc?'':'disabled'}>Sıkıştır ve Kütüphaneye ekle</button><button type="button" class="p sm" data-ps="sikyap|ind" ${PST.doc?'':'disabled'}>Sıkıştır ve indir</button></div>
+      </div>`;
+    }else if(s==='gorsel'){
+      gov=`<div class="psiki">
+        <div class="box">
+          <h3>Görsellerden PDF Oluştur (JPG/PNG → PDF)</h3>
+          <div class="psdrop" data-psdrop="img" style="margin:10px 0;padding:16px">
+            <label class="btn sm" style="min-height:34px;padding:4px 12px;cursor:pointer">＋ Görsel ekle (JPG/PNG/WebP)<input type="file" accept="image/*" multiple data-ps="imgin" hidden></label>
+          </div>
+          ${PST.imgs.length?`<ul class="l" style="max-height:220px;overflow:auto">${PST.imgs.map((x,i)=>`<li><img src="${x.url}" style="width:32px;height:32px;object-fit:cover;border-radius:4px"><span style="flex:1">${h(x.name)}</span><button type="button" class="sm g" data-ps="iup|${i}" ${i?'':'disabled'}>↑</button><button type="button" class="sm g" data-ps="idn|${i}" ${i<PST.imgs.length-1?'':'disabled'}>↓</button><button type="button" class="sm g" data-ps="idel|${i}">×</button></li>`).join('')}</ul>`:''}
+          <div class="row" style="margin-top:10px"><select id="psImgBoy" style="width:auto;min-height:34px;padding:3px 8px"><option value="orj">Orijinal boyut</option><option value="a4" selected>A4 dikey</option><option value="a4k">A4 kenar boşluklu</option></select><span class="sp"></span><button type="button" class="sm" data-ps="imgpdf|kit" ${PST.imgs.length?'':'disabled'}>Kütüphaneye ekle</button><button type="button" class="p sm" data-ps="imgpdf|ind" ${PST.imgs.length?'':'disabled'}>PDF oluştur</button></div>
+        </div>
+        <div class="box">
+          <h3>PDF Sayfalarını Görsele Çevir (PDF → PNG/JPG)</h3>
+          <div style="margin:10px 0">${docSecBar()}</div>
+          <div class="fg">
+            <label>Biçim<select id="psGFor"><option value="image/png">PNG (kayıpsız)</option><option value="image/jpeg">JPG (küçük boyut)</option></select></label>
+            <label>Çözünürlük<select id="psGCoz"><option value="1200">1200 px (Standart)</option><option value="1800" selected>1800 px (Yüksek)</option><option value="2400">2400 px (Baskı)</option></select></label>
+            <label class="w">Sayfa aralığı (boşsa tümü)<input id="psGAr" placeholder="ör. 1-3, 5"></label>
+          </div>
+          <div class="row" style="margin-top:12px"><span class="mut sm-t">Çoklu sayfalar tek .zip olarak iner</span><span class="sp"></span><button type="button" class="p sm" data-ps="pdfimg" ${PST.doc?'':'disabled'}>Görsel olarak indir</button></div>
+        </div>
+      </div>`;
+    }else if(s==='filigran'){
+      gov=`${docSecBar()}
+      <div class="box" style="margin-top:12px;max-width:680px">
+        <h3>Filigran, Sayfa Numarası ve Üstveri</h3>
+        <div class="fg" style="margin-top:10px">
+          <label class="w">Filigran metni (boşsa eklenmez — Türkçe/Arapça/Farsça destekli)<input id="psFilT" placeholder="ör. ÖZEL ARŞİV · ANALECTA"></label>
+          <label>Şeffaflık<input id="psFilOp" type="range" min="0.06" max="0.55" step="0.02" value="0.18"></label>
+          <label>Açı<select id="psFilAc"><option value="-45" selected>Çapraz (-45°)</option><option value="0">Yatay (0°)</option></select></label>
+          <label class="w" style="display:flex;align-items:center;gap:8px;flex-direction:row"><input type="checkbox" id="psNoOn" checked> Sayfa numarası ekle</label>
+          <label>Konum<select id="psNoKon"><option value="bc" selected>Alt orta</option><option value="br">Alt sağ</option><option value="bl">Alt sol</option><option value="tr">Üst sağ</option></select></label>
+          <label>Biçim<select id="psNoBic"><option value="n">1, 2, 3</option><option value="nt" selected>1 / 24</option><option value="tr">- 1 -</option></select></label>
+          <label>Belge Başlığı (Üstveri)<input id="psMtT" value="${h(PST.doc?.title||'')}"></label>
+          <label>Yazar (Üstveri)<input id="psMtA" value="${h(PST.doc?.author||'')}"></label>
+        </div>
+        <div class="row" style="margin-top:12px"><span class="sp"></span><button type="button" class="sm" data-ps="filyap|kit" ${PST.doc?'':'disabled'}>Uygula ve Kütüphaneye ekle</button><button type="button" class="p sm" data-ps="filyap|ind" ${PST.doc?'':'disabled'}>Uygula ve indir</button></div>
+      </div>`;
+    }else if(s==='metin'){
+      const kel=PST.metin?PST.metin.trim().split(/\s+/).filter(Boolean).length:0;
+      gov=`${docSecBar()}
+      <div class="box" style="margin-top:12px">
+        <div class="row" style="margin-bottom:8px"><input id="psMAr" placeholder="Sayfa aralığı (boşsa tümü, ör. 1-10)" style="max-width:240px;min-height:34px;padding:4px 9px"><button type="button" class="p sm" data-ps="metyap" ${PST.doc?'':'disabled'}>Metni çıkar</button><span class="sp"></span><span class="mut sm-t">${PST.metin?`${kel} kelime · ${PST.metin.length} karakter`:''}</span></div>
+        <textarea id="psMetOut" style="min-height:300px;font-family:Literata,Georgia,serif" placeholder="Çıkarılan metin burada görünür...">${h(PST.metin)}</textarea>
+        <div class="row" style="margin-top:8px"><span class="sp"></span><button type="button" class="sm" data-ps="metkop" ${PST.metin?'':'disabled'}>Kopyala</button><button type="button" class="sm" data-ps="metind" ${PST.metin?'':'disabled'}>.txt İndir</button><button type="button" class="sm" data-ps="metnot" ${PST.metin?'':'disabled'}>Notlar'a kaydet</button><button type="button" class="sm p" data-ps="methav" ${PST.metin?'':'disabled'}>Havuz'a aktar</button></div>
+      </div>`;
+    }
+    G.innerHTML=`<div class="pstwrap">
+      <div class="pstsek">${sekler.map(([k,l])=>`<button type="button" class="chip ${s===k?'on':''}" data-ps="sek|${k}">${l}</button>`).join('')}<span class="sp"></span><span class="mut sm-t" id="pstDur" role="status">${h(PST.dur)}</span></div>
+      <div class="pstic">${gov}</div>
+    </div>`;
+  }
+  G.addEventListener('dragover',e=>{const d=e.target.closest?.('[data-psdrop]');if(d){e.preventDefault();d.classList.add('on')}});
+  G.addEventListener('dragleave',e=>{const d=e.target.closest?.('[data-psdrop]');if(d)d.classList.remove('on')});
+  G.addEventListener('drop',async e=>{
+    const d=e.target.closest?.('[data-psdrop]');if(!d)return;e.preventDefault();d.classList.remove('on');
+    const fs=[...(e.dataTransfer?.files||[])];if(!fs.length)return;
+    const tip=d.dataset.psdrop;
+    if(tip==='birl')await birlEkle(fs.filter(f=>/\.pdf$/i.test(f.name)||f.type==='application/pdf'));
+    else if(tip==='img')await imgEkle(fs);
+    else{const f=fs.find(x=>/\.pdf$/i.test(x.name)||x.type==='application/pdf');if(f)await docYukle(f.name,new Uint8Array(await f.arrayBuffer()))}
+  });
+  G.addEventListener('change',async e=>{
+    const t=e.target;
+    if(t.dataset.pschk!=null){const akt=PST.sayfalar.filter(x=>!x.sil),p=akt[+t.dataset.pschk];if(p){p.sec=t.checked;ciz();onizleCiz()}return}
+    if(t.dataset.ps==='birlin'){await birlEkle([...t.files]);return}
+    if(t.dataset.ps==='imgin'){await imgEkle([...t.files]);return}
+    if(t.dataset.ps==='docin'){const f=t.files[0];if(f)await docYukle(f.name,new Uint8Array(await f.arrayBuffer()));return}
+  });
+  G.addEventListener('click',async e=>{
+    const b=e.target.closest?.('[data-ps]');if(!b)return;
+    const [k,a,c]=b.dataset.ps.split('|');
+    try{
+      if(k==='sek'){PST.sek=a;ciz();if(a==='duzenle'&&PST.doc)onizleCiz();return}
+      if(k==='birlkit')return pdfKutuphaneSecDlg(1,L=>birlEkle(L));
+      if(k==='dockit')return pdfKutuphaneSecDlg(0,L=>{if(L[0])docYukle(L[0].name,L[0].bytes,L[0].cat)});
+      if(k==='bup'){const i=+a;if(i>0){[PST.birl[i-1],PST.birl[i]]=[PST.birl[i],PST.birl[i-1]];ciz()}return}
+      if(k==='bdn'){const i=+a;if(i<PST.birl.length-1){[PST.birl[i],PST.birl[i+1]]=[PST.birl[i+1],PST.birl[i]];ciz()}return}
+      if(k==='bdel'){PST.birl.splice(+a,1);ciz();return}
+      if(k==='birltemiz'){PST.birl=[];ciz();return}
+      if(k==='birlyap'){
+        durum('PDF dosyaları birleştiriliyor...');
+        const PL=await pdfLibYukle(),y=await PL.PDFDocument.create();
+        for(const x of PST.birl){const src=await PL.PDFDocument.load(x.bytes,{ignoreEncryption:true});const pgs=await y.copyPages(src,src.getPageIndices());pgs.forEach(p=>y.addPage(p))}
+        const out=await y.save(),ad=(G.querySelector('#psBirlAd')?.value.trim()||'birlesik.pdf').replace(/(?<!\.pdf)$/i,'.pdf');
+        durum(`Birleştirildi (${y.getPageCount()} sayfa · ${pdfBoyut(out.byteLength)})`);
+        await ciktiVer(out,ad,a==='kit');return;
+      }
+      const akt=PST.sayfalar.filter(x=>!x.sil);
+      if(k==='ars'){const L=new Set(pdfArParse(G.querySelector('#psAr')?.value,akt.length));akt.forEach((p,i)=>p.sec=L.has(i+1));ciz();onizleCiz();return}
+      if(k==='sel'){akt.forEach((p,i)=>{p.sec=a==='hep'?true:a==='hic'?false:a==='ters'?!p.sec:a==='tek'?((i+1)%2===1):((i+1)%2===0)});ciz();onizleCiz();return}
+      if(k==='prot'){const p=akt[+a];if(p){p.rot=(p.rot+(+c)+360)%360;ciz();onizleCiz()}return}
+      if(k==='rotsec'){akt.filter(p=>p.sec).forEach(p=>p.rot=(p.rot+(+a)+360)%360);ciz();onizleCiz();return}
+      if(k==='pmov'){const i=+a,j=i+(+c);if(j>=0&&j<akt.length){const ai=PST.sayfalar.indexOf(akt[i]),aj=PST.sayfalar.indexOf(akt[j]);[PST.sayfalar[ai],PST.sayfalar[aj]]=[PST.sayfalar[aj],PST.sayfalar[ai]];ciz();onizleCiz()}return}
+      if(k==='pdel'){const p=akt[+a];if(p){p.sil=true;ciz();onizleCiz()}return}
+      if(k==='silsec'){akt.filter(p=>p.sec).forEach(p=>{p.sil=true;p.sec=false});ciz();onizleCiz();return}
+      if(k==='duzyap'){
+        const L=a==='bol'?akt.filter(p=>p.sec):akt;if(!L.length)return toast('Sayfa yok');
+        durum('PDF hazırlanıyor...');
+        const PL=await pdfLibYukle(),src=await PL.PDFDocument.load(PST.doc.bytes,{ignoreEncryption:true}),y=await PL.PDFDocument.create();
+        const pgs=await y.copyPages(src,L.map(p=>p.orig-1));
+        pgs.forEach((pg,i)=>{const r=L[i].rot;if(r)pg.setRotation(PL.degrees(((pg.getRotation().angle||0)+r)%360));y.addPage(pg)});
+        const out=await y.save(),ek=a==='bol'?'-secili.pdf':'-duzenli.pdf',ad=PST.doc.name.replace(/\.pdf$/i,'')+ek;
+        durum(`Hazır (${L.length} sayfa · ${pdfBoyut(out.byteLength)})`);
+        await ciktiVer(out,ad,a==='kit');return;
+      }
+      if(k==='sikyap'){
+        if(!PST.doc)return;
+        const [enS,kalS]=(G.querySelector('#psSikK')?.value||'1200|0.72').split('|'),en=+enS,kal=+kalS;
+        const PL=await pdfLibYukle(),J=await pdfLib(),d=await J.getDocument({data:PST.doc.bytes.slice(),isEvalSupported:false}).promise,y=await PL.PDFDocument.create();
+        for(let n=1;n<=d.numPages;n++){
+          durum(`Sıkıştırılıyor: Sayfa ${n} / ${d.numPages}`);
+          const pg=await d.getPage(n),v0=pg.getViewport({scale:1}),sc=Math.min(2,en/v0.width),vp=pg.getViewport({scale:sc}),cv=document.createElement('canvas');
+          cv.width=Math.max(1,Math.round(vp.width));cv.height=Math.max(1,Math.round(vp.height));
+          await pg.render({canvasContext:cv.getContext('2d',{alpha:false}),viewport:vp}).promise;
+          const jb=await psBlob(cv,'image/jpeg',kal),em=await y.embedJpg(await jb.arrayBuffer());
+          y.addPage([v0.width,v0.height]).drawImage(em,{x:0,y:0,width:v0.width,height:v0.height});
+        }
+        d.destroy?.();
+        const out=await y.save(),tas=Math.round((1-out.byteLength/PST.doc.bytes.byteLength)*100);
+        const msg=`${pdfBoyut(PST.doc.bytes.byteLength)} → ${pdfBoyut(out.byteLength)} (${tas>0?'%'+tas+' küçüldü':'zaten sıkışık'})`;
+        durum(msg);const el=G.querySelector('#psSikSon');if(el)el.textContent=msg;
+        await ciktiVer(out,PST.doc.name.replace(/\.pdf$/i,'')+'-kucuk.pdf',a==='kit');return;
+      }
+      if(k==='iup'){const i=+a;if(i>0){[PST.imgs[i-1],PST.imgs[i]]=[PST.imgs[i],PST.imgs[i-1]];ciz()}return}
+      if(k==='idn'){const i=+a;if(i<PST.imgs.length-1){[PST.imgs[i],PST.imgs[i+1]]=[PST.imgs[i+1],PST.imgs[i]];ciz()}return}
+      if(k==='idel'){PST.imgs.splice(+a,1);ciz();return}
+      if(k==='imgpdf'){
+        if(!PST.imgs.length)return;durum('Görsellerden PDF oluşturuluyor...');
+        const PL=await pdfLibYukle(),y=await PL.PDFDocument.create(),mod=G.querySelector('#psImgBoy')?.value||'a4';
+        for(const im of PST.imgs){
+          let g;try{g=/png/i.test(im.type)?await y.embedPng(im.bytes):await y.embedJpg(im.bytes)}catch{
+            const bmp=await createImageBitmap(new Blob([im.bytes],{type:im.type})),cv=document.createElement('canvas');cv.width=bmp.width;cv.height=bmp.height;const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,cv.width,cv.height);x.drawImage(bmp,0,0);bmp.close();
+            g=await y.embedJpg(await(await psBlob(cv,'image/jpeg',.92)).arrayBuffer());
+          }
+          if(mod==='orj'){y.addPage([g.width,g.height]).drawImage(g,{x:0,y:0,width:g.width,height:g.height})}
+          else{const W=595,H=842,pad=mod==='a4k'?36:0,aw=W-pad*2,ah=H-pad*2,sc=Math.min(aw/g.width,ah/g.height),dw=g.width*sc,dh=g.height*sc;
+            y.addPage([W,H]).drawImage(g,{x:(W-dw)/2,y:(H-dh)/2,width:dw,height:dh})}
+        }
+        const out=await y.save();durum(`PDF hazır (${PST.imgs.length} sayfa · ${pdfBoyut(out.byteLength)})`);
+        await ciktiVer(out,'gorseller.pdf',a==='kit');return;
+      }
+      if(k==='pdfimg'){
+        if(!PST.doc)return;
+        const mime=G.querySelector('#psGFor')?.value||'image/png',ext=mime==='image/png'?'png':'jpg',en=+(G.querySelector('#psGCoz')?.value||1800);
+        const J=await pdfLib(),d=await J.getDocument({data:PST.doc.bytes.slice(),isEvalSupported:false}).promise;
+        const L=pdfArParse(G.querySelector('#psGAr')?.value,d.numPages);if(!L.length)return toast('Geçerli sayfa yok');
+        const files=[],kok=PST.doc.name.replace(/\.pdf$/i,'');
+        for(let i=0;i<L.length;i++){
+          durum(`Görsel çiziliyor: ${i+1} / ${L.length}`);
+          const pg=await d.getPage(L[i]),v0=pg.getViewport({scale:1}),vp=pg.getViewport({scale:en/v0.width}),cv=document.createElement('canvas');
+          cv.width=Math.max(1,Math.round(vp.width));cv.height=Math.max(1,Math.round(vp.height));
+          await pg.render({canvasContext:cv.getContext('2d',{alpha:false}),viewport:vp}).promise;
+          const bl=await psBlob(cv,mime,.92);
+          files.push([`${kok}-s${String(L[i]).padStart(3,'0')}.${ext}`,new Uint8Array(await bl.arrayBuffer())]);
+        }
+        d.destroy?.();
+        if(files.length===1){await saveFile(files[0][0],new Blob([files[0][1]],{type:mime}));toastG('Görsel indirildi')}
+        else{const z=zipStore(files);await saveFile(kok+'-gorseller.zip',new Blob([z],{type:'application/zip'}));toastG(files.length+' sayfa .zip olarak indirildi')}
+        durum(files.length+' sayfa görsele çevrildi');return;
+      }
+      if(k==='filyap'){
+        if(!PST.doc)return;durum('Filigran ve sayfa numarası uygulanıyor...');
+        const PL=await pdfLibYukle(),pd=await PL.PDFDocument.load(PST.doc.bytes,{ignoreEncryption:true});
+        const filT=G.querySelector('#psFilT')?.value.trim()||'',op=+(G.querySelector('#psFilOp')?.value||0.18),aci=+(G.querySelector('#psFilAc')?.value||-45);
+        const noOn=!!G.querySelector('#psNoOn')?.checked,noKon=G.querySelector('#psNoKon')?.value||'bc',noBic=G.querySelector('#psNoBic')?.value||'nt';
+        const mtT=G.querySelector('#psMtT')?.value.trim(),mtA=G.querySelector('#psMtA')?.value.trim();
+        if(mtT!=null)pd.setTitle(mtT);if(mtA!=null)pd.setAuthor(mtA);
+        let filImg=null,filD=null;
+        if(filT){filD=await pdfTextPng(filT,{boy:54,renk:'#443322',op});filImg=await pd.embedPng(filD.bytes)}
+        const pgs=pd.getPages(),N=pgs.length;
+        for(let i=0;i<N;i++){
+          const pg=pgs[i],{width:W,height:H}=pg.getSize();
+          if(filImg){const sc=Math.min(1,(W*0.7)/filD.w),dw=filD.w*sc,dh=filD.h*sc;
+            pg.drawImage(filImg,{x:(W-dw)/2,y:(H-dh)/2,width:dw,height:dh,rotate:PL.degrees(aci)})}
+          if(noOn){const txt=noBic==='nt'?`${i+1} / ${N}`:noBic==='tr'?`- ${i+1} -`:String(i+1);
+            const nd=await pdfTextPng(txt,{boy:13,renk:'#333333',op:0.8}),ni=await pd.embedPng(nd.bytes);
+            const x=noKon==='bl'?24:noKon==='br'||noKon==='tr'?W-nd.w-24:(W-nd.w)/2,y=noKon==='tr'?H-nd.h-18:16;
+            pg.drawImage(ni,{x,y,width:nd.w,height:nd.h})}
+        }
+        const out=await pd.save();durum('İşlem tamamlandı ('+pdfBoyut(out.byteLength)+')');
+        await ciktiVer(out,PST.doc.name.replace(/\.pdf$/i,'')+'-isli.pdf',a==='kit');return;
+      }
+      if(k==='metyap'){
+        if(!PST.doc)return;
+        const J=await pdfLib(),d=await J.getDocument({data:PST.doc.bytes.slice(),isEvalSupported:false}).promise;
+        const L=pdfArParse(G.querySelector('#psMAr')?.value,d.numPages),O=[];
+        for(let i=0;i<L.length;i++){
+          durum(`Metin çıkarılıyor: ${i+1} / ${L.length}`);
+          const tc=await(await d.getPage(L[i])).getTextContent();
+          const t=tc.items.map(x=>x.str+(x.hasEOL?'\n':'')).join('').trim();
+          if(t)O.push(`--- Sayfa ${L[i]} ---\n${t}`);
+        }
+        d.destroy?.();PST.metin=O.join('\n\n');durum(L.length+' sayfadan metin çıkarıldı');ciz();return;
+      }
+      if(k==='metkop'){await navigator.clipboard?.writeText(PST.metin);return toastG('Metin kopyalandı')}
+      if(k==='metind'){await saveFile((PST.doc?.name||'metin').replace(/\.pdf$/i,'')+'.txt',new Blob([PST.metin],{type:'text/plain;charset=utf-8'}));return toastG('.txt indirildi')}
+      if(k==='metnot'){const id=uid(),t=(PST.doc?.name||'PDF Metni').replace(/\.pdf$/i,'');await saveItem({id,s:'not',cat:null,t,note:PST.metin,f:{},c:Date.now(),u:Date.now()});toastG('Notlar\'a kaydedildi: '+t);return}
+      if(k==='methav'){await saveItem(sfYeni({tr:'not',t:PST.metin.slice(0,12000),bas:(PST.doc?.name||'PDF').replace(/\.pdf$/i,'')}));toastG('Havuz\'a aktarıldı');return}
+    }catch(err){console.warn('pdfst',err);durum('Hata: '+(err.message||err));toast('İşlem tamamlanamadı: '+(err.message||err))}
+  });
+  ciz();
+  if(bas?.bytes)await docYukle(bas.name||'belge.pdf',bas.bytes,bas.cat);
+}
+
+/* YEREL SES KAYDEDİCİ VE ZAMAN DAMGALI NOTLAR (ktp-252) */
+const skFmt=s=>{s=Math.max(0,Math.floor(s||0));const m=Math.floor(s/60),k=s%60;return String(m).padStart(2,'0')+':'+String(k).padStart(2,'0')};
+function sesNotHtml(cur){
+  if(!cur?.ses?.a)return '';
+  const url=cur.ses.a.startsWith('data:')?cur.ses.a:imgUrl(cur.ses.a),D=cur.ses.damga||[];
+  return `<div class="sknotb" data-sknot="${h(cur.id)}"><div class="row" style="gap:8px;margin-bottom:6px"><b>🎙 Ses kaydı</b><span class="mut sm-t">${skFmt(cur.ses.sure)}</span><span class="sp"></span>${[1,1.25,1.5,2].map(v=>`<button type="button" class="sm g" data-skhiz="${v}">${v}×</button>`).join('')}</div><audio controls src="${h(url)}" style="width:100%;height:38px"></audio>${D.length?`<div class="skdml">${D.map(x=>`<button type="button" class="chip sm" data-skatla="${x.s}"><b>${skFmt(x.s)}</b> ${h(x.t)}</button>`).join('')}</div>`:''}</div>`;
+}
+let SKY=null;
+function sesKayitAc(bagId){
+  const bag=bagId?S.items.get(bagId):null;
+  const temiz=()=>{
+    if(!SKY)return;
+    clearInterval(SKY.iv);cancelAnimationFrame(SKY.raf);
+    try{if(SKY.mr&&SKY.mr.state!=='inactive')SKY.mr.stop()}catch{}
+    try{SKY.stream?.getTracks().forEach(t=>t.stop())}catch{}
+    try{SKY.ac?.close()}catch{}
+    if(SKY.url)try{URL.revokeObjectURL(SKY.url)}catch{}
+    SKY=null;
+  };
+  const G=tamSayfa('seskay','Yerel Ses Kaydedici',bag?`<span class="badge gr" style="margin-left:8px">Bağlı: ${h(short(bag.t))}</span>`:'',temiz);
+  SKY={G,bagId:bagId||'',dur:'hazir',mr:null,stream:null,ac:null,an:null,chunks:[],blob:null,url:'',mime:'audio/webm',basT:0,gecen:0,iv:0,raf:0,damga:[],hiz:1};
+  const kayitlar=()=>items('not').filter(i=>i.ses?.a).sort((a,b)=>(b.c||0)-(a.c||0));
+  const simdiSn=()=>SKY.dur==='kayit'?SKY.gecen+(Date.now()-SKY.basT)/1000:SKY.gecen;
+  function dalgaCiz(){
+    if(!SKY||SKY.dur!=='kayit'||!SKY.an)return;
+    const cv=G.querySelector('#skDalga');if(!cv)return;
+    const x=cv.getContext('2d'),W=cv.width,H=cv.height,D=new Uint8Array(SKY.an.frequencyBinCount);
+    SKY.an.getByteTimeDomainData(D);
+    x.clearRect(0,0,W,H);x.strokeStyle=getComputedStyle(document.documentElement).getPropertyValue('--acc')||'#b88c3a';x.lineWidth=2;x.beginPath();
+    const st=W/D.length;for(let i=0;i<D.length;i++){const y=(D[i]/128)*H/2;if(!i)x.moveTo(0,y);else x.lineTo(i*st,y)}
+    x.stroke();SKY.raf=requestAnimationFrame(dalgaCiz);
+  }
+  function ciz(){
+    if(!SKY)return;
+    const ars=kayitlar(),sn=simdiSn(),kay=SKY.dur==='kayit',durk=SKY.dur==='durak';
+    const dAd=kay?'● Kaydediliyor':durk?'Duraklatıldı':SKY.blob?'Kayıt hazır':'Hazır';
+    G.innerHTML=`<div class="skwrap">
+      <div class="box sksol">
+        <div class="row"><b style="font-size:16px">Kayıt Stüdyosu</b><span class="badge ${kay?'sft-soru':SKY.blob?'ok':'gr'}" id="skDur">${dAd}</span><span class="sp"></span><span class="sksure" id="skSure">${skFmt(sn)}</span></div>
+        <canvas id="skDalga" width="460" height="64" class="skdalga"></canvas>
+        <div class="row" style="gap:8px;margin-top:8px">
+          ${!kay&&!durk?`<button type="button" class="p sm" data-sk="basla">● Kayda başla</button>`:''}
+          ${kay?`<button type="button" class="sm" data-sk="durak">⏸ Duraklat</button>`:''}
+          ${durk?`<button type="button" class="p sm" data-sk="devam">▶ Devam et</button>`:''}
+          ${kay||durk?`<button type="button" class="sm a" data-sk="bitir">■ Durdur</button>`:''}
+          <label class="btn sm" style="min-height:34px;padding:4px 10px;cursor:pointer;background:var(--card);color:var(--ink);border-color:var(--line)">📁 Ses dosyası yükle<input type="file" accept="audio/*" id="skYukle" hidden></label>
+        </div>
+        <form class="row" id="skDmgF" style="margin-top:12px">
+          <input id="skDmgI" placeholder="Zaman damgalı not yaz, Enter'a bas (ör. Önemli tanım)..." style="flex:1;min-height:34px;padding:4px 9px">
+          <button type="submit" class="sm">＋ Damgala</button>
+        </form>
+        ${SKY.damga.length?`<div class="skdml">${SKY.damga.map((d,i)=>`<span class="chip sm"><button type="button" class="lnk" data-sk="oniz|${d.s}"><b>${skFmt(d.s)}</b> ${h(d.t)}</button><button type="button" class="g" style="min-height:0;padding:0 3px" data-sk="dmgx|${i}">×</button></span>`).join('')}</div>`:''}
+        ${SKY.blob?`<div class="skkayb">
+          <audio id="skOnAudio" controls src="${h(SKY.url)}" style="width:100%;height:38px"></audio>
+          <div class="row" style="margin-top:8px"><input id="skAd" value="${h(bag?short(bag.t)+' · Ses notu':'Ses kaydı · '+fmtD(today()))}" placeholder="Kayıt başlığı" style="flex:1;min-height:34px;padding:4px 9px"><button type="button" class="sm" data-sk="indir">İndir</button><button type="button" class="p sm" data-sk="kaydet">Arşive kaydet</button></div>
+        </div>`:''}
+      </div>
+      <div class="box sksag">
+        <div class="row" style="margin-bottom:8px"><b style="font-size:16px">Ses Kayıtlarım</b><span class="mut sm-t">(${ars.length})</span></div>
+        ${ars.length?`<div class="skars">${ars.map(i=>{const u=i.ses.a.startsWith('data:')?i.ses.a:imgUrl(i.ses.a),D=i.ses.damga||[];
+          return `<article class="skk" data-skid="${h(i.id)}">
+            <div class="row"><button type="button" class="lnk" data-sk="ac|${h(i.id)}"><b>${h(short(i.t))}</b></button><span class="mut sm-t">${skFmt(i.ses.sure)}</span><span class="sp"></span>${[1,1.25,1.5,2].map(v=>`<button type="button" class="sm g" data-skhiz="${v}">${v}×</button>`).join('')}<button type="button" class="sm g" data-sk="sil|${h(i.id)}" title="Sil">×</button></div>
+            <audio controls src="${h(u)}" style="width:100%;height:36px;margin:6px 0"></audio>
+            ${D.length?`<div class="skdml">${D.map(x=>`<button type="button" class="chip sm" data-skatla="${x.s}"><b>${skFmt(x.s)}</b> ${h(x.t)}</button>`).join('')}</div>`:''}
+            <form class="row skekd" data-skekd="${h(i.id)}" style="margin-top:6px"><input placeholder="Bu saniyeye not ekle..." style="flex:1;min-height:30px;padding:2px 8px;font-size:13px"><button type="submit" class="sm" style="min-height:30px;padding:2px 8px;font-size:12.5px">＋ Damga</button></form>
+          </article>`}).join('')}</div>`:'<p class="mut sm-t">Henüz kayıtlı ses yok. Soldan mikrofonla kaydedebilir veya ses dosyası yükleyebilirsiniz.</p>'}
+      </div>
+    </div>`;
+    const df=G.querySelector('#skDmgF');
+    if(df)df.onsubmit=e=>{
+      e.preventDefault();const inp=G.querySelector('#skDmgI'),t=inp.value.trim();if(!t)return;
+      const au=G.querySelector('#skOnAudio');
+      const s=SKY.dur==='kayit'||SKY.dur==='durak'?Math.floor(simdiSn()):(au&&!isNaN(au.currentTime)?Math.floor(au.currentTime):0);
+      SKY.damga.push({s,t});SKY.damga.sort((a,b)=>a.s-b.s);inp.value='';ciz();G.querySelector('#skDmgI')?.focus();
+    };
+    G.querySelectorAll('.skekd').forEach(f=>f.onsubmit=async e=>{
+      e.preventDefault();const id=f.dataset.skekd,inp=f.querySelector('input'),t=inp.value.trim();if(!t)return;
+      const it=S.items.get(id),au=f.closest('.skk')?.querySelector('audio');if(!it)return;
+      const s=Math.floor(au?.currentTime||0),D=[...(it.ses?.damga||[]),{s,t}].sort((a,b)=>a.s-b.s);
+      const note=(it.note?it.note+'\n':'')+`- **${skFmt(s)}** ${t}`;
+      await saveItem({...it,note,ses:{...it.ses,damga:D},u:Date.now()});ciz();toastG('Zaman damgası eklendi');
+    });
+  }
+  G.addEventListener('change',async e=>{
+    if(e.target.id!=='skYukle')return;const f=e.target.files[0];if(!f)return;
+    if(SKY.url)URL.revokeObjectURL(SKY.url);
+    SKY.blob=f;SKY.mime=f.type||'audio/mpeg';SKY.url=URL.createObjectURL(f);SKY.dur='hazir';
+    const tmp=new Audio(SKY.url);tmp.onloadedmetadata=()=>{if(SKY&&isFinite(tmp.duration)){SKY.gecen=Math.round(tmp.duration);ciz()}};
+    ciz();
+  });
+  G.addEventListener('click',async e=>{
+    const b=e.target.closest?.('[data-sk]');if(!b)return;
+    const [k,a]=b.dataset.sk.split('|');
+    if(k==='basla'){
+      if(!navigator.mediaDevices?.getUserMedia||!window.MediaRecorder)return toast('Bu tarayıcı mikrofon kaydını desteklemiyor; ses dosyası yükleyebilirsiniz.');
+      try{
+        const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+        const mime=['audio/webm;codecs=opus','audio/webm','audio/ogg;codecs=opus','audio/mp4'].find(m=>MediaRecorder.isTypeSupported(m))||'';
+        const mr=new MediaRecorder(stream,mime?{mimeType:mime}:{});
+        SKY.stream=stream;SKY.mr=mr;SKY.chunks=[];SKY.gecen=0;SKY.basT=Date.now();SKY.dur='kayit';SKY.mime=mime||mr.mimeType||'audio/webm';
+        if(SKY.url){URL.revokeObjectURL(SKY.url);SKY.url='';SKY.blob=null}
+        try{SKY.ac=new(window.AudioContext||window.webkitAudioContext)();const src=SKY.ac.createMediaStreamSource(stream);SKY.an=SKY.ac.createAnalyser();SKY.an.fftSize=256;src.connect(SKY.an)}catch{}
+        mr.ondataavailable=ev=>{if(ev.data?.size)SKY.chunks.push(ev.data)};
+        mr.onstop=()=>{
+          if(!SKY)return;
+          SKY.blob=new Blob(SKY.chunks,{type:SKY.mime});SKY.url=URL.createObjectURL(SKY.blob);SKY.dur='hazir';
+          clearInterval(SKY.iv);cancelAnimationFrame(SKY.raf);
+          try{SKY.stream?.getTracks().forEach(t=>t.stop())}catch{}try{SKY.ac?.close()}catch{}
+          ciz();
+        };
+        mr.start(250);
+        SKY.iv=setInterval(()=>{const el=G.querySelector('#skSure');if(el&&SKY)el.textContent=skFmt(simdiSn())},250);
+        ciz();dalgaCiz();
+      }catch(err){toast('Mikrofon izni alınamadı: '+(err.message||err))}
+      return;
+    }
+    if(k==='durak'){if(SKY.mr?.state==='recording'){SKY.mr.pause();SKY.gecen+=(Date.now()-SKY.basT)/1000;SKY.dur='durak';ciz()}return}
+    if(k==='devam'){if(SKY.mr?.state==='paused'){SKY.mr.resume();SKY.basT=Date.now();SKY.dur='kayit';ciz();dalgaCiz()}return}
+    if(k==='bitir'){if(SKY.mr&&SKY.mr.state!=='inactive'){if(SKY.dur==='kayit')SKY.gecen+=(Date.now()-SKY.basT)/1000;SKY.mr.stop()}return}
+    if(k==='dmgx'){SKY.damga.splice(+a,1);ciz();return}
+    if(k==='oniz'){const au=G.querySelector('#skOnAudio');if(au){au.currentTime=+a;au.play().catch(()=>{})}return}
+    if(k==='indir'){if(!SKY.blob)return;const ext=SKY.mime.includes('ogg')?'ogg':SKY.mime.includes('mp4')?'m4a':SKY.mime.includes('wav')?'wav':'webm';await saveFile(safeName(G.querySelector('#skAd')?.value||'ses-kaydi')+'.'+ext,SKY.blob);return toastG('Ses dosyası indirildi')}
+    if(k==='kaydet'){
+      if(!SKY.blob)return;
+      const ad=G.querySelector('#skAd')?.value.trim()||'Ses kaydı · '+fmtD(today());
+      const ext=SKY.mime.includes('ogg')?'ogg':SKY.mime.includes('mp4')?'m4a':SKY.mime.includes('wav')?'wav':'webm';
+      let aid='';
+      if(assets){const r=await assets.upload(new File([SKY.blob],safeName(ad)+'.'+ext,{type:SKY.mime}));aid=r.id}
+      else{aid=await new Promise(res=>{const fr=new FileReader();fr.onload=()=>res(fr.result);fr.readAsDataURL(SKY.blob)})}
+      const id=uid(),note=SKY.damga.map(d=>`- **${skFmt(d.s)}** ${d.t}`).join('\n');
+      const it={id,s:'not',cat:null,t:ad,note,f:{},ses:{a:aid,sure:Math.round(SKY.gecen),damga:[...SKY.damga],mime:SKY.mime},c:Date.now(),u:Date.now()};
+      await saveItem(it);
+      if(SKY.bagId&&S.items.has(SKY.bagId))await kbBagla(SKY.bagId,id,1);
+      if(SKY.url)URL.revokeObjectURL(SKY.url);
+      SKY.blob=null;SKY.url='';SKY.damga=[];SKY.gecen=0;ciz();toastG('Ses kaydı arşive eklendi');return;
+    }
+    if(k==='ac'){tamsKapa();return go('not',{note:a})}
+    if(k==='sil'){const it=S.items.get(a);if(!it)return;await copItem(it);ciz();return toastG('Ses kaydı silindi')}
+  });
+  ciz();
+}
+document.addEventListener('click',e=>{
+  const t=e.target,q=s=>t.closest?.(s);
+  if(q('#pdfStBtn')){e.preventDefault();return pdfStudyoAc()}
+  if(q('#sesKyBtn')){e.preventDefault();return sesKayitAc()}
+  const sb=q('[data-sesbag]');if(sb){e.preventDefault();closeOv();return sesKayitAc(sb.dataset.sesbag)}
+  const at=q('[data-skatla]');if(at){const box=at.closest('.skk,.sknotb'),au=box?.querySelector('audio');if(au){au.currentTime=+at.dataset.skatla;au.play().catch(()=>{})}return}
+  const hz=q('[data-skhiz]');if(hz){const box=hz.closest('.skk,.sknotb'),au=box?.querySelector('audio');if(au){au.playbackRate=+hz.dataset.skhiz;box.querySelectorAll('[data-skhiz]').forEach(x=>x.classList.toggle('on',x===hz))}return}
+});
+window.pdfStudyoAc=pdfStudyoAc;window.sesKayitAc=sesKayitAc;
+/*STUDYO-SON*/
 /*EK-SON*/
 /* İKİ PARMAKLA YAKINLAŞTIRMA (kullanıcı, 24 Aralık: "parmaklar yaklaşınca küçült açınca büyült, sayfanın istediğim noktasından"): dokunmatik yüzeyde hareket Ctrl'li tekerlek olayı olarak gelir. Bölümlerde ana alan (EZ, ktp.ez), PDF, kitap metni, yazı sayfası, resim ve pencereler kendi ölçeğiyle büyür. Hareket sürerken yalnız transform, bitince gerçek ölçek. */
 var EZ=1;const EZMN=.4,EZMX=4;
@@ -12364,14 +12893,18 @@ function altCiz(){const M=document.getElementById('main');if(!M)return;
 {let bas=null;addEventListener('pointerdown',e=>{bas=e.target.closest?.('.altk [data-altok]')?[e.clientX,e.clientY]:null},true);
 addEventListener('click',e=>{const x=e.target.closest?.('#main .altk [data-altok]');if(!x||e.ctrlKey||e.metaKey||e.shiftKey||document.querySelector('.bpan')||bas&&Math.hypot(e.clientX-bas[0],e.clientY-bas[1])>6)return;e.preventDefault();e.stopImmediatePropagation();
   const R=x.getBoundingClientRect();altMenu(x.dataset.altok,R.left,R.bottom+3)},true)}
-/* ağaç listesi: az klasör varsa hepsi açık gelir, çoksa ▸ ile açılır */
-function altMenu(k,x,y){document.getElementById('sagMenu')?.remove();const say=(q,d=0)=>d>8?0:altCoc(q).reduce((a,c)=>a+1+say(c.k,d+1),0),hep=say(k)<=30,AC=new Set(),m=document.createElement('div');m.id='sagMenu';m.className='sagm altm';m.setAttribute('role','tree');m.setAttribute('aria-label','Alt klasörler');
-  const dal=(q,d)=>d>8?'':altCoc(q).map(c=>{const v=altCoc(c.k).length,a=v&&(hep!==AC.has(c.k));return `<div class="altr" style="padding-inline-start:${d*18}px">${v?`<button type="button" class="altac" data-altac="${h(c.k)}" aria-label="${a?'Kapat':'Aç'}">${a?'▾':'▸'}</button>`:'<i></i>'}<button type="button" data-altg="${h(c.k)}" role="treeitem"${v?` aria-expanded="${!!a}"`:''}>${h(c.ad)}</button></div>`+(a?dal(c.k,d+1):'')}).join(''),
-    ciz=()=>{m.innerHTML=dal(k,0);m.style.left=Math.max(4,Math.min(x,innerWidth-m.offsetWidth-6))+'px';m.style.top=Math.max(4,Math.min(y,innerHeight-m.offsetHeight-6))+'px'};
-  document.body.append(m);ciz();const kapa=()=>{m.remove();document.removeEventListener('pointerdown',dis,true);removeEventListener('keydown',tus,true);removeEventListener('scroll',kay,true)},dis=e=>{if(!m.contains(e.target))kapa()},kay=e=>{if(e.target!==m)kapa()},
+/* ağaç listesi: bütün alt ve altın altı başlıklar son düzeye kadar açık gelir; çok klasör varsa üstte hızlı süzgeç ve tümünü aç/kapat */
+function altMenu(k,x,y){document.getElementById('sagMenu')?.remove();const say=(q,d=0)=>d>14?0:altCoc(q).reduce((a,c)=>a+1+say(c.k,d+1),0),topSay=say(k);let hep=true,ara='';const AC=new Set(),m=document.createElement('div');m.id='sagMenu';m.className='sagm altm';m.setAttribute('role','tree');m.setAttribute('aria-label','Alt klasörler');
+  const esles=(c,q,d=0)=>d>14?false:araS(c.ad).includes(q)||altCoc(c.k).some(x=>esles(x,q,d+1));
+  const dal=(q,d,qf)=>d>14?'':altCoc(q).filter(c=>!qf||esles(c,qf,d)).map(c=>{const coc=altCoc(c.k),v=coc.length,a=v&&(qf?true:(hep!==AC.has(c.k)));return `<div class="altr${d?' altd':''}" style="padding-inline-start:${d*16}px">${v?`<button type="button" class="altac" data-altac="${h(c.k)}" aria-label="${a?'Kapat':'Aç'}">${a?'▾':'▸'}</button>`:'<i></i>'}<button type="button" data-altg="${h(c.k)}" role="treeitem"${v?` aria-expanded="${!!a}"`:''}>${h(c.ad)}</button></div>`+(a?dal(c.k,d+1,qf):'')}).join(''),
+    ciz=(odak)=>{const qf=araS(ara).trim(),ust=topSay>12?`<div class="altust"><input type="search" id="altQ" placeholder="Alt başlıklarda ara (${topSay})" value="${h(ara)}"><button type="button" class="sm g" data-althep="1" title="${hep?'Tümünü daralt':'Tümünü aç'}">${hep?'−':'+'}</button></div>`:'';
+      m.innerHTML=ust+`<div class="altgov">${dal(k,0,qf)||'<p class="mut sm-t" style="padding:6px 10px;margin:0">Eşleşen başlık yok.</p>'}</div>`;
+      m.style.left=Math.max(4,Math.min(x,innerWidth-m.offsetWidth-6))+'px';m.style.top=Math.max(4,Math.min(y,innerHeight-m.offsetHeight-6))+'px';
+      const qi=m.querySelector('#altQ');if(qi){qi.oninput=ev=>{if(ev.isComposing)return;ara=ev.target.value;ciz(1)};if(odak){qi.focus();qi.setSelectionRange(ara.length,ara.length)}}};
+  document.body.append(m);ciz();const kapa=()=>{m.remove();document.removeEventListener('pointerdown',dis,true);removeEventListener('keydown',tus,true);removeEventListener('scroll',kay,true)},dis=e=>{if(!m.contains(e.target))kapa()},kay=e=>{if(!m.contains(e.target))kapa()},
     cevir=q=>{AC.has(q)?AC.delete(q):AC.add(q);ciz();m.querySelector(`[data-altg="${CSS.escape(q)}"]`)?.focus()},
-    tus=e=>{if(!m.isConnected)return kapa();const B=[...m.querySelectorAll('[data-altg]')],i=B.indexOf(document.activeElement),b=B[i];if(e.key==='Escape')kapa();else if(e.key==='ArrowDown')B[(i+1)%B.length].focus();else if(e.key==='ArrowUp')B[(i<1?B.length:i)-1].focus();else if(b&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){if(b.getAttribute('aria-expanded')===String(e.key==='ArrowLeft'))cevir(b.dataset.altg)}else return;e.preventDefault();e.stopImmediatePropagation()};
-  m.onclick=e=>{const a=e.target.closest('[data-altac]'),g=e.target.closest('[data-altg]');if(a)return cevir(a.dataset.altac);if(g){kapa();altGit(g.dataset.altg)}};
+    tus=e=>{if(!m.isConnected)return kapa();if(e.target?.id==='altQ'){if(e.key==='Escape'){kapa();e.preventDefault();e.stopImmediatePropagation()}return}const B=[...m.querySelectorAll('[data-altg]')],i=B.indexOf(document.activeElement),b=B[i];if(e.key==='Escape')kapa();else if(e.key==='ArrowDown')B[(i+1)%B.length]?.focus();else if(e.key==='ArrowUp')B[(i<1?B.length:i)-1]?.focus();else if(b&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){if(b.getAttribute('aria-expanded')===String(e.key==='ArrowLeft'))cevir(b.dataset.altg)}else return;e.preventDefault();e.stopImmediatePropagation()};
+  m.onclick=e=>{if(e.target.closest('[data-althep]')){hep=!hep;AC.clear();return ciz()}const a=e.target.closest('[data-altac]'),g=e.target.closest('[data-altg]');if(a)return cevir(a.dataset.altac);if(g){kapa();altGit(g.dataset.altg)}};
   setTimeout(()=>{if(!m.isConnected)return;document.addEventListener('pointerdown',dis,true);addEventListener('keydown',tus,true);addEventListener('scroll',kay,true);m.querySelector('[data-altg]')?.focus({preventScroll:true})},0)}
 /* sağ tık: alt klasörü olan her klasörde "İçindekiler", menüyü hangi bölüm kurarsa kursun */
 {let H='';addEventListener('contextmenu',e=>{H=altKey(e.target);setTimeout(()=>H='',0)},true);
@@ -12622,6 +13155,9 @@ function ayListe(){const A=window.KTPA||{},b=A.bilgi?.()||{},kk=(k)=>kkLs(k,1)!=
     ['Taranmış sayfaları okuyan','Resim olan sayfadan metin çıkarırken',{sec:OCRM,v:ocrMot(),koy:v=>{ayLs('kutuphane.ocrMotor',v);if(/gemini|gpt/.test(v)&&!aiGet(v,'key')){closeOv();aiKeys()}}},'ocr metin çıkarma'],
     ['Taranmış sayfaların dili','Bilgisayarda okunurken',{sec:[['tur','Türkçe (Latin harfli)'],['Arabic','Osmanlıca / Arap harfli'],['ara','Arapça'],['fas','Farsça'],['tur+Arabic','Türkçe + Arap harfli karışık']],v:ocrDil(),koy:v=>ayLs('kutuphane.ocrDil',v)},'ocr tesseract'],
     ['Yapay zeka anahtarları','Claude, Gemini, GPT',{fn:()=>aiKeys()},'yz api']]],
+   ['Araçlar',[
+    ['Kotasız PDF Stüdyosu','Birleştir, böl, sayfa döndür/sil, sıkıştır, görsel↔PDF, filigran, metin çıkar — %100 yerel',{fn:()=>pdfStudyoAc()},'pdf ilovepdf acrobat birleştir böl sıkıştır filigran'],
+    ['Yerel Ses Kaydedici','Mikrofon kaydı, ses yükleme ve tıklanabilir zaman damgalı notlar',{fn:()=>sesKayitAc()},'ses kayıt mikrofon sesli not podcast']]],
    ['Klavye',[['Klavye kısayolları','Bütün kısayolların listesi',{fn:()=>kisaDlg(),kal:1,d:'?'},'tuş'],['Hızlı geçiş','Kayıt, bölüm ve komut arar',{fn:()=>hizliAc(),d:'Ctrl K'},'ara palet']]],
    ['Uygulama',[
     ['Yenile',b.bekliyor?'Yeni sürüm hazır, basınca gelir':'Sayfayı baştan açar, kayıtlar durur',{fn:A.yenile||(()=>location.reload()),d:b.surum||''},'sürüm güncelle ktp'],
@@ -13036,6 +13572,33 @@ header.top input{border-radius:999px;padding:7px 14px}
 .chip{border-radius:999px;transition:background .14s,border-color .14s,color .14s}
 button.p,a.btn{box-shadow:0 1px 4px rgba(0,0,0,.14);transition:filter .14s,transform .12s}
 button.p:hover,a.btn:hover{filter:brightness(1.08)}
+/* PDF Stüdyosu & Yerel Ses Kaydedici (ktp-252) */
+.harc{min-height:28px!important;padding:3px 9px!important;font-size:12.5px!important;font-weight:600;border-radius:999px!important;background:rgba(255,255,255,.13)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;flex:none}
+.harc:hover{background:rgba(255,255,255,.24)!important;border-color:var(--acc)!important}
+.pstwrap{display:flex;flex-direction:column;height:100%;padding:14px 18px;gap:12px;overflow:auto;background:var(--bg)}
+.pstsek{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.pstbar{gap:8px;align-items:center}
+.psdrop{border:2px dashed color-mix(in srgb,var(--acc) 55%,var(--line));border-radius:12px;padding:24px 16px;text-align:center;background:var(--card);transition:background .15s,border-color .15s}
+.psdrop.on{background:color-mix(in srgb,var(--acc) 12%,var(--card));border-color:var(--acc)}
+.psgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-top:12px}
+.pspg{background:var(--card);border:1.5px solid var(--line);border-radius:10px;padding:8px;display:flex;flex-direction:column;gap:6px;transition:border-color .14s}
+.pspg.sec{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb,var(--acc) 25%,transparent)}
+.pscv{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px}
+.pscv canvas{max-width:100%;max-height:190px;background:#fff;border:1px solid var(--line);border-radius:4px;transition:transform .16s}
+.pschk{display:flex;align-items:center;gap:6px;font-size:12.5px;cursor:pointer}.pschk input{width:16px;height:16px;margin:0}
+.pspa{display:flex;justify-content:center;gap:2px}.pspa button{min-height:26px;padding:1px 6px;font-size:13px}
+.psiki{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:840px){.psiki{grid-template-columns:1fr}}
+.skwrap{display:grid;grid-template-columns:minmax(300px,460px) 1fr;gap:16px;padding:16px 18px;height:100%;overflow:auto;background:var(--bg);align-items:start}
+@media(max-width:900px){.skwrap{grid-template-columns:1fr}}
+.skdalga{width:100%;height:64px;background:var(--soft);border:1px solid var(--line);border-radius:8px;margin-top:10px;display:block}
+.sksure{font-variant-numeric:tabular-nums;font-size:20px;font-weight:700;font-family:Literata,Georgia,serif}
+.skdml{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.skkayb{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.skars{display:flex;flex-direction:column;gap:10px}
+.skk,.sknotb{padding:10px 12px;background:var(--soft);border:1px solid var(--line);border-radius:8px}
+.sknotb{margin-bottom:12px}
+.skk [data-skhiz].on,.sknotb [data-skhiz].on{background:var(--acc)!important;color:#fff!important}
+.altm{max-height:min(78vh,660px)!important}.altust{display:flex;gap:4px;padding:4px 6px 6px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--card);z-index:2}.altust input{flex:1;min-height:28px!important;padding:2px 8px!important;font-size:12.5px!important}.altust button{min-height:28px!important;padding:0 8px!important;font-size:14px!important}.altm .altr.altd{border-inline-start:1px solid color-mix(in srgb,var(--line) 80%,transparent);margin-inline-start:6px}
 </style>
 </body>
 </html>
