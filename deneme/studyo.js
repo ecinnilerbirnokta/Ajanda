@@ -156,4 +156,40 @@ module.exports = {
     await o.e('izAc(null, "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT")');
     await p.waitForSelector('#drd[data-k="sp"] iframe[src*="open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT"]');
   },
+  async 'ktp-255: ana sayfada klasör görünümlü programlar, koyu temada tam kontrast, iLovePDF/Acrobat imza ve katmanlı Paint'(o) {
+    await o.koy(dosyalar()); await o.ac(); await o.otur(); const { p } = o;
+    if (await p.locator('#tsorKapa').count()) await p.click('#tsorKapa');
+    // 1) Ana sayfada (Kapak) 4 program klasör görünümünde yer alır
+    for (const k of ['app:pdf', 'app:paint', 'app:ses', 'app:medya']) {
+      iste(await p.locator(`.kapak .tile[data-tk="${k}"]`).count() === 1, 'Kapak klasör program kutusu eksik: ' + k);
+    }
+    // 2) Koyu temaya geçip Kapak'tan PDF Stüdyosunu aç -> siyah üstünde siyah hatası yok, iLovePDF kartları & Acrobat İmza çalışır
+    await o.e('document.documentElement.dataset.theme="dark"');
+    await p.click('.kapak .tile[data-tk="app:pdf"] button.g');
+    await p.waitForSelector('#pdfst .pst-hub .pst-card');
+    const kontrast = await o.e(`
+      const el = document.querySelector('#pdfst .pst-card');
+      const cs = getComputedStyle(el);
+      const lum = s => { const m = s.match(/\\d+/g).map(Number); return (0.299*m[0]+0.587*m[1]+0.114*m[2]); };
+      return Math.abs(lum(cs.color) - lum(cs.backgroundColor));
+    `);
+    iste(kontrast > 120, 'koyu temada PDF Stüdyosu kontrastı yetersiz: ' + kontrast);
+    await p.click('#pdfst [data-ps="sek|imza"]');
+    await p.waitForSelector('#pdfst #psImzaCv');
+    await p.click('#pdfst [data-tamk]');
+    // 3) Kapak'tan katmanlı Çizim Stüdyosu açılır, yeni katman eklenir
+    await p.click('.kapak .tile[data-tk="app:paint"] button.g');
+    await p.waitForSelector('#cizimSt #czKatL .czkr');
+    await p.click('#cizimSt [data-cz="katEkle"]');
+    iste(await p.locator('#cizimSt #czKatL .czkr').count() === 2, 'Paint katman eklenmedi');
+    await p.click('#cizimSt [data-tamk]');
+    // 4) Kapak'tan Medya Merkezi açılır ve Mini Oynatıcıya küçültülebilir
+    await p.click('.kapak .tile[data-tk="app:medya"] button.g');
+    await p.waitForSelector('#medHub');
+    await p.fill('#mhUrl', 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT');
+    await p.click('#mhForm button[type="submit"]');
+    await p.waitForSelector('#medHub [data-mh="mini"]');
+    await p.click('#medHub [data-mh="mini"]');
+    await p.waitForSelector('#miniMedya iframe');
+  },
 };
