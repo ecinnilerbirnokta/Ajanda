@@ -114,7 +114,7 @@ module.exports = {
     await o.e(`
       await klYaz({id:'kA',s:'kutuphane',name:'Kaynak Klasör',parent:null});
       await klYaz({id:'kB',s:'kutuphane',name:'Hedef Klasör',parent:null});
-      await saveItem({id:'vDil1',s:'video',cat:null,t:'Optik Dersi',f:{hoca:'İbnü\'l-Heysem',dil:'Farsça',konu:'Bilim',kanal:'Akademi'},c:1,u:1});
+      await saveItem({id:'vDil1',s:'video',cat:null,t:'Optik Dersi',f:{hoca:"İbnü'l-Heysem",dil:'Farsça',konu:'Bilim',kanal:'Akademi'},c:1,u:1});
       go('kutuphane');
     `);
     await o.otur();
