@@ -2773,7 +2773,7 @@ const KL_STIL_ANA=['sk','kk','ko','kb','kw','kt','rd','gl','yf','yr','bf','br','
 function klOrtakStil(k){
   const P=gorM().par||{};if(P[k]&&Object.keys(P[k]).length)return P[k];
   let havuz=[];
-  if(k.startsWith('t:')&&k!=='t:+'){const gz=kpGz();havuz=[...SEC.filter(s=>!s.hidden&&!gz.includes(s.k)).map(s=>'t:go:'+s.k),...(meta('kapak').ek||[]).map(x=>'t:kp:'+x.id)].filter(x=>x!==k)}
+  if(k.startsWith('t:')&&k!=='t:+'){const gz=kpGz();havuz=[...SEC.filter(s=>!s.hidden&&!gz.includes(s.k)).map(s=>'t:go:'+s.k),...kpCats(1).map(x=>'t:kp:'+x.id)].filter(x=>x!==k)}
   else if(k.startsWith('c:')){const cat=S.cats.get(k.slice(2));if(cat){let sibs=cats(cat.s).filter(x=>x.id!==cat.id&&(x.parent||null)===(cat.parent||null));if(!sibs.length)sibs=cats(cat.s).filter(x=>x.id!==cat.id);havuz=sibs.map(x=>'c:'+x.id)}}
   if(!havuz.length)return {};
   const dolu=havuz.map(x=>P[x]).filter(o=>o&&Object.keys(o).length);
