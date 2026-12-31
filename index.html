@@ -1634,7 +1634,7 @@ const BOA={not:['note','Yeni not'],yazi:['body','Başlıksız yazı'],belge:['bo
 function ilkCumle(b){for(const l of mdDuz(String(b||'').slice(0,6000)).split('\n')){const t=l.replace(/\u200b/g,'').replace(/^\s*(?:[-*•] (?:\[[ xX]\] )?|\d+[.)] |> )/,'').replace(/(^|[^*])\*([^*]+)\*/g,'$1$2').replace(/\s+/g,' ').trim();if(!/[\p{L}\p{N}]/u.test(t))continue;const m=/^.{12,}?[.!?؟](?=["”»)]?\s+[\p{Lu}\p{Lo}"“«(])/u.exec(t);let c=m?m[0]:t;if(c.length>80)c=c.slice(0,81).replace(/\s+\S*$/,'').slice(0,80).replace(/[,;:]$/,'');return c.replace(/([^.])\.$/,'$1')}return ''}
 function basOto(i){const B=BOA[i?.s];if(!B)return i;const t=String(i.t||'').trim(),o=S.items.get(i.id),c=t&&!i.bo?'':ilkCumle(i[B[0]]);if(t&&!i.bo)return i;if(t&&o&&o.t!==i.t&&t!==c){const {bo,...x}=i;return x}return {...i,t:c||t||o?.t||B[1],bo:1}}
 const saveItem=i=>{const{id,...rest}=basOto(i);if(rest.istek&&(rest.wip||rest.done&&!S.items.get(id)?.done))delete rest.istek;/* başlanan yahut biten kayıt Okunacak'tan çıkar; biten kitap yeniden eklenebilir */if(!rest.c)rest.c=Date.now();if(db)S.items.set(id,{...rest,id,u:Date.now()});BDZ=null;return put('items',id,rest)};
-const saveCat=c=>{const{id,...rest}=c;return put('cats',id,rest)};
+const saveCat=c=>{const{id,...rest}=c,yeni=!S.cats.has(id);if(yeni){try{klYeniStilUygula(c.kp===1?'t:kp:'+id:'c:'+id,c.kp===1?'kapak':'cat',c)}catch(e){}}return put('cats',id,rest)};
 async function ensureCat(sec,name,parent){const f=[...S.cats.values()].find(c=>c.s===sec&&low(c.name)===low(name)&&(c.parent||null)===(parent||null));if(f)return f.id;const id=uid();const c={s:sec,name,parent:parent||null,o:Date.now()};S.cats.set(id,{...c,id});await saveCat({id,...c});return id}
 async function mekanCat(placeId){const p=S.items.get(placeId);if(!p)return null;const root=await ensureCat('iktibas','Mekan',null);return ensureCat('iktibas',short(p.t),root)}
 function meta(k){return S.meta.get(k)||{}}
@@ -1920,7 +1920,7 @@ function bolKur(){const m=S.meta.get('bolumler')||null;if(m===bolSon)return;bolS
   for(let n=SEC.length-1;n>=0;n--)if(SEC[n].bol&&!D.has(SEC[n].k)){delete SM[SEC[n].k];SEC.splice(n,1)}
   for(const b of L){if(SM[b.k])continue;const {ad,ac,open,f,...o}=BMOD[b.m],s={k:b.k,n:b.n,t:'Ad',bol:b.m,...o,f:f()};SEC.push(s);SM[b.k]=s;EKVAR[b.k]=open;for(const A of [SFKYS,SUBK,MUKS])if(!A.includes(b.k))A.push(b.k)}
   ozSon=null;ozUygula();const k=location.hash.slice(1);if(SM[k]?.bol&&V.sec==='home')V.sec=k}
-async function bolEkle(n,m){const k='b'+uid().replace(/[^a-z0-9]/gi,'').toLowerCase(),v={...meta('bolumler')};delete v.id;v.L=[...(v.L||[]),{k,n,m,c:Date.now()}];S.meta.set('bolumler',{...v,id:'bolumler'});await saveMeta('bolumler',v);bolKur();return k}
+async function bolEkle(n,m){const k='b'+uid().replace(/[^a-z0-9]/gi,'').toLowerCase(),v={...meta('bolumler')};delete v.id;v.L=[...(v.L||[]),{k,n,m,c:Date.now()}];S.meta.set('bolumler',{...v,id:'bolumler'});await saveMeta('bolumler',v);bolKur();try{klYeniStilUygula('t:go:'+k,'kapak')}catch(e){}return k}
 const bmodHtml=()=>`<div class="bmod" role="radiogroup" aria-label="Klasör çeşidi">${Object.entries(BMOD).map(([k,b],n)=>`<label><input type="radio" name="bmod" value="${k}" ${n?'':'checked'}><b>${h(b.ad)}</b><small>${h(b.ac)}</small></label>`).join('')}</div>`;
 function kpCount(id){const y=desc(id);return items('yazi').filter(i=>y.has(i.cat)).length+' sayfa'}
 function kpDlg(){const gz=kpGz(),bs=SEC.filter(s=>!s.hidden),mine=kpCats(1),gone=kpCats(2);
@@ -1995,7 +1995,7 @@ async function yapistir(cat){const P=PANO;if(!P)return;if(P.tur==='kayit'){if(P.
   for(const id of P.ids.filter(i=>S.cats.has(i))){if(P.kes){if(await klTasi(id,cat))PANO=null}else await klCogalt(id,cat)}panoBoya()}
 async function kayitCogalt(ids,cat){const yeni=[];for(const id of ids){const i=S.items.get(id);if(!i||i.s==='kutuphane')continue;const c=JSON.parse(JSON.stringify(i)),y=cat===undefined?i.cat||null:cat;c.id=uid();c.cat=y;c.c=Date.now();if((i.cat||null)===y)c.t=(i.t||'')+' (kopya)';delete c.u;await saveItem(c);yeni.push(c.id)}
   if(!yeni.length)return;geriEkle('Çoğaltma',async()=>{for(const id of yeni){const x=S.items.get(id);if(x)await copItem(x)}render()});render();toastG(yeni.length>1?yeni.length+' kayıt çoğaltıldı':'Çoğaltıldı')}
-async function klYaz(c){S.cats.set(c.id,c);await saveCat(c)}
+async function klYaz(c){const yeni=!S.cats.has(c.id);if(yeni){try{klYeniStilUygula(c.kp===1?'t:kp:'+c.id:'c:'+c.id,c.kp===1?'kapak':'cat',c)}catch(e){}}S.cats.set(c.id,c);await saveCat(c)}
 async function klTasi(id,to,geriYok){const c=S.cats.get(id);to=to||null;if(!c)return;if(yzSabit(c)){toast('Bu klasör Kapak\'ta kendi başına durur, taşınmaz');return}if((c.parent||null)===to){toast('Klasör zaten burada');return}if(to&&desc(id).has(to)){toast('Klasör kendi içine taşınamaz');return}
   if(kids(c.s,to).some(k=>k.id!==id&&low(k.name)===low(c.name))){toast('Orada "'+c.name+'" adlı bir klasör var');return}
   const eski=c.parent||null,od=c.s==='kutuphane'?dskAday(id):0;await klYaz({...c,parent:to});if(c.s==='kutuphane')await dskCatYer(id,od);if(!geriYok)geriEkle('Klasör taşıma',()=>klTasi(id,eski,1));render();toast('"'+c.name+'" taşındı: '+(to?catPath(to).map(x=>x.name).join(' › '):c.s==='yazi'?SM.yazi.n:'Ana sayfa'));return 1}
@@ -2770,20 +2770,28 @@ function cerCiz(sk,B){B=B.filter(b=>b[1]>0&&b[2]);if(!B.length||!SKP[sk])return 
   return "url('data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100%' height='100%' preserveAspectRatio='${q?'none':'xMidYMid meet'}'>${m}${g}</svg>`).replace(/[()']/g,x=>({'(':'%28',')':'%29',"'":'%27'})[x])+"')"}
 const cerRenk=x=>/^#|^rgb/.test(x||'')?x:'#b3261e';
 const KL_STIL_ANA=['sk','kk','ko','kb','kw','kt','rd','gl','yf','yr','bf','br','yk','yi','bk','bi','yb','ya','yd','ba','bd','ic','icw','kd','kdr','kdo','kds','kg','am','is','op','yu','yl','boy','bl','blw','lc','lcw','uk','uko','ur','uf','uB','uI','ab','as','aa','al','ae','aec','yh','yut','yuc','ye','yec','ys2','yc','ykw','ysc'];
-function klOrtakStil(k){
-  const P=gorM().par||{};if(P[k]&&Object.keys(P[k]).length)return P[k];
+function klOrtakStil(tur,k,cat){
+  const P=gorM().par||{};
   let havuz=[];
-  if(k.startsWith('t:')&&k!=='t:+'){const gz=kpGz();havuz=[...SEC.filter(s=>!s.hidden&&!gz.includes(s.k)).map(s=>'t:go:'+s.k),...kpCats(1).map(x=>'t:kp:'+x.id)].filter(x=>x!==k)}
-  else if(k.startsWith('c:')){const cat=S.cats.get(k.slice(2));if(cat){let sibs=cats(cat.s).filter(x=>x.id!==cat.id&&(x.parent||null)===(cat.parent||null));if(!sibs.length)sibs=cats(cat.s).filter(x=>x.id!==cat.id);havuz=sibs.map(x=>'c:'+x.id)}}
-  if(!havuz.length)return {};
+  if(tur==='kapak'){const gz=kpGz();havuz=[...SEC.filter(s=>!s.hidden&&!gz.includes(s.k)).map(s=>'t:go:'+s.k),...kpCats(1).map(x=>'t:kp:'+x.id)].filter(x=>x!==k)}
+  else if(tur==='cat'&&cat){let sibs=cats(cat.s).filter(x=>x.id!==cat.id&&(x.parent||null)===(cat.parent||null));if(sibs.length<2)sibs=cats(cat.s).filter(x=>x.id!==cat.id);havuz=sibs.map(x=>'c:'+x.id)}
+  const minH=tur==='kapak'?4:2;
+  if(havuz.length<minH)return {};
   const dolu=havuz.map(x=>P[x]).filter(o=>o&&Object.keys(o).length);
-  const esik=k.startsWith('t:')?Math.max(4,Math.ceil(havuz.length*0.8)):Math.ceil(havuz.length*0.8);
+  const esik=Math.max(minH,Math.ceil(havuz.length*0.8));
   if(dolu.length<esik)return {};
   const out={};
   for(const pr of KL_STIL_ANA){const say=new Map();for(const o of dolu)if(o[pr]!==undefined){const s=JSON.stringify(o[pr]);say.set(s,(say.get(s)||0)+1)}let best=null,bn=0;for(const [s,n] of say)if(n>bn){bn=n;best=s}if(best!==null&&bn>=Math.ceil(dolu.length*0.6))out[pr]=JSON.parse(best)}
   return out;
 }
-function parStil(k){const c=klOrtakStil(k),A=gorM().all||{},cl=[],st=[];const v=(n,x)=>st.push(`${n}:${x}`);
+function klYeniStilUygula(pk,tur,cat){
+  const m=JSON.parse(JSON.stringify(gorM()));m.par=m.par||{};
+  if(m.par[pk]&&Object.keys(m.par[pk]).length)return;
+  const st=klOrtakStil(tur,pk,cat);
+  if(!Object.keys(st).length)return;
+  m.par[pk]=st;S.meta.set('gorunum',m);saveMeta('gorunum',m).catch(()=>{});
+}
+function parStil(k){const P=gorM().par||{},c=(P[k]&&Object.keys(P[k]).length)?P[k]:((k==='t:app:pdf'||k==='t:app:ses')&&!(k in P)?klOrtakStil('kapak',k):{}),A=gorM().all||{},cl=[],st=[];const v=(n,x)=>st.push(`${n}:${x}`);
   /* kullanıcı istedi: kutu biçimi (şekil, iç çerçeve) her kutuda; genel ayar ⚙ > Görünüm, tek tek ⋯ > Düzenle */
   const sk=(c.sk==='_'?'':c.sk)??A.sk??'',ic=c.ic??A.ic,icw=c.icw??A.icw??0;if(sk){cl.push('ps-sk-'+sk);if(SKP[sk]){cl.push('ps-skp');const w=c.kw??A.kw??1,z=cerCiz(sk,[[0,w,cerRenk(c.kb||A.kb),c.kt||A.kt],[w+3,ic?icw:0,ic]]);v('--sk',SKP[sk]);v('--skb',(z?z+' 0 0/100% 100% no-repeat,':'')+(c.kg?c.kg+',':'')+'var(--card,#f8f2e7)');v('--skw','50%')}}
   if(ic&&icw&&!SKP[sk]){cl.push('ps-ic');v('--p-ic',ic);v('--p-icw',icw+'px')}

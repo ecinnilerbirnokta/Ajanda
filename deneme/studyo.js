@@ -174,8 +174,8 @@ module.exports = {
     await o.e(`
       const m = JSON.parse(JSON.stringify(gorM())); m.par = m.par || {};
       for (const s of SEC.filter(x => !x.hidden)) m.par['t:go:' + s.k] = { sk: 'daire', kk: '#263445' };
-      S.meta.set('gorunum', m);
-      await saveCat({ id: 'stilTest1', s: 'yazi', name: 'Yeni Klasör', parent: null, o: 99, kp: 1 });
+      S.meta.set('gorunum', m); await saveMeta('gorunum', m);
+      await klYaz({ id: 'stilTest1', s: 'yazi', name: 'Yeni Klasör', parent: null, o: 99, kp: 1 });
       go('home');
     `);
     await o.otur();
