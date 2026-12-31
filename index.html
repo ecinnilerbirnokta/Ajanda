@@ -12237,7 +12237,25 @@ window.pdfStudyoAc=pdfStudyoAc;window.sesKayitAc=sesKayitAc;
       if(kes&&tur==='kl'&&typeof yzSabit==='function'&&yzSabit(S.cats.get(ids[0])))return;
       e.preventDefault();e.stopImmediatePropagation();
       panoAl(tur,ids,kes);
-      t/*KTP254-BAS*/
+      toast(`${ids.length} ${tur==='kl'?'klasör':'kayıt'} ${kes?'kesildi (hedef klasörde Ctrl+V ile taşıyın)':'kopyalandı (Ctrl+V ile yapıştırın)'}`);
+      return;
+    }
+    if(k==='v'&&PANO){
+      const hedefKl=hovKl&&S.cats.has(hovKl)?hovKl:'';
+      const hSec=hedefKl?S.cats.get(hedefKl).s:ekK();
+      const ozel=!!hedefKl||(V.sec==='mufredat'&&V.muf)||(PANO.tur==='kayit'&&hSec&&PANO.s!==hSec);
+      if(!ozel)return;
+      e.preventDefault();e.stopImmediatePropagation();
+      await panoYapistirHerYerde(hedefKl||(V.cat||null));
+    }
+  },true);
+  document.addEventListener('click',e=>{const q=s=>e.target.closest?.(s);
+    if(q('[data-dvgor]')){e.preventDefault();ayLs('ktp.dvgor',dvGor()==='kart'?'liste':'kart');return render()}
+    if(q('[data-etgor]')){e.preventDefault();ayLs('ktp.etgor',etGor()==='kart'?'liste':'kart');return render()}
+  });
+}
+/*KTP253-SON*/
+/*KTP254-BAS*/
 /* 1) KATMANLI ÇİZİM PALETİ (Düzenle paneli, Logo/Arka Plan, Not/Yazı araç çubuğu ve / komutları içine gömülü)
    2) NOTION / WORD / EXCEL "/" SLASH KOMUT MENÜSÜ (.zic içinde)
    3) VİDEO & MÜZİK OYNATICI YÜKSELTMELERİ (Spotify uygulama içi oynatıcı, Yüzen Mini Oynatıcı, Çalma Sırası, Masaüstü Kalıcı Oturum) */
@@ -12658,9 +12676,10 @@ function spotOpen(url,itemId){
 function vdProBarCiz(){
   const m=document.getElementById('main');if(!m)return;
   const ex=document.getElementById('vdProBar');
-  if(!['video','muzik'].includes(V.sec)){ex?.remove();return}
-  const desk=!!window.ajandaMasaustu?.medyaAc;
-  const html=`<div id="vdProBar" class="vdpro">
+  if(!['video','muzik'].includes(V.sec)){if(ex)ex.remove();return}
+  const desk=!!window.ajandaMasaustu?.medyaAc,sig=V.sec+':'+MHQ.length+':'+(desk?1:0);
+  if(ex&&ex.dataset.sig===sig)return;
+  const html=`<div id="vdProBar" class="vdpro" data-sig="${sig}">
     <button type="button" class="sm vdp-yt" data-vdp="yt" title="${desk?'Tam kalite kalıcı oturumlu YouTube penceresi':'YouTube\'u aç'}">▶ YouTube</button>
     <button type="button" class="sm vdp-sp" data-vdp="sp" title="${desk?'Tam kalite kalıcı oturumlu Spotify penceresi':'Spotify\'ı aç'}">♫ Spotify</button>
     <form id="vdpForm" class="vdp-f"><input id="vdpUrl" type="url" placeholder="YouTube veya Spotify bağlantısı yapıştırıp hemen oynat..." aria-label="Hızlı video veya müzik bağlantısı"><button type="submit" class="sm p">Oynat</button><button type="button" class="sm" data-vdp="mini" title="Bağlantıyı köşede yüzen Mini Oynatıcıda aç">↙ Mini</button><button type="button" class="sm" data-vdp="ekle" title="Bağlantıyı bu bölüme kaydet">＋ Kaydet</button></form>
@@ -12707,20 +12726,6 @@ document.addEventListener('click',e=>{
   const mf=q('[data-mfull]');if(mf){e.preventDefault();return medyaDisAc(mf.dataset.mfull,mf.textContent.trim())}
   const mn=q('[data-mnext]');if(mn){e.preventDefault();return medyaSiradaki()}
   const mm=q('[data-mmini]');if(mm){e.preventDefault();const u=mm.dataset.mmini,ad=mm.dataset.mmad||'Oynatılıyor',id=mm.dataset.mmid||null;drClose();return miniMedyaAc(u,ad,id)}
-});
-/*KTP254-SON*/n=MHQ.shift();aktifUrl=n.u;aktifAd=n.ad;aktifTur=spotInfo(n.u)?'sp':ytId(n.u)?'yt':'';return ciz()}
-    if(k==='qtemiz'){MHQ=[];return ciz()}
-    if(k==='ekle'){const u=G.querySelector('#mhUrl')?.value.trim()||aktifUrl;tamsKapa();return ytDlg(spotInfo(u)?'muzik':'video',u)}
-  });
-  ciz();
-}
-window.medyaMerkezAc=medyaMerkezAc;window.spotOpen=spotOpen;window.spotInfo=spotInfo;window.miniMedyaAc=miniMedyaAc;
-document.addEventListener('click',e=>{
-  const q=s=>e.target.closest?.(s);
-  if(q('#cizimStBtn')){e.preventDefault();return paintAc()}
-  if(q('#medyaStBtn')){e.preventDefault();return medyaMerkezAc()}
-  const mf=q('[data-mfull]');if(mf){e.preventDefault();return medyaDisAc(mf.dataset.mfull,mf.textContent.trim())}
-  const mm=q('[data-mmini]');if(mm){e.preventDefault();drClose();return miniMedyaAc(mm.dataset.mmini,mm.dataset.mmad||'Medya')}
 });
 /*KTP254-SON*/
 /*EK-SON*/
