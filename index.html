@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-255">
+<meta name="ktp-surum" content="ktp-256">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -1050,6 +1050,13 @@ body.fon-ki:is(.fon-silik,.fon-gizli) main::before{opacity:0}
 #miniMedya .mmbar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#fff}
 #miniMedya .mmbar button{min-height:24px;padding:0 7px;font-size:12px;background:#334155;color:#fff;border:0;border-radius:6px;cursor:pointer}
 #miniMedya iframe{width:100%;height:200px;border:0;display:block;background:#000}
+.vdpro{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 10px;padding:7px 10px;background:var(--card,#f8f2e7);color:var(--ink,#1a1d14);border:1px solid var(--line,#d5c6ab);border-radius:10px}
+.vdpro .vdp-f{display:flex;flex:1 1 280px;align-items:center;gap:5px;min-width:200px}
+.vdpro .vdp-f input{flex:1;min-width:120px;min-height:30px;padding:3px 9px;font-size:13px;background:var(--bg,#ece1cf);color:var(--ink,#1a1d14);border:1px solid var(--line,#d5c6ab);border-radius:7px}
+.vdpro button.sm{min-height:30px;padding:2px 10px;font-size:12.5px;border-radius:7px}
+.vdpro .vdp-yt{background:#c62828!important;color:#fff!important;border-color:#c62828!important;font-weight:600}
+.vdpro .vdp-sp{background:#15803d!important;color:#fff!important;border-color:#15803d!important;font-weight:600}
+.vdpro .vdp-q{display:inline-flex;align-items:center;gap:4px}
 /*KTP254-CSS-SON*/
 /*BICIMCSS-SON*/</style>
 </head>
@@ -1059,7 +1066,6 @@ body.fon-ki:is(.fon-silik,.fon-gizli) main::before{opacity:0}
 <div class="hr2" hidden></div>
 </div></header>
 <main id="main"><p class="mut">Açılıyor</p></main>
-<aside id="arcRay" class="arcray" aria-label="Araçlar"><button type="button" id="pdfStBtn" title="Kotasız PDF Stüdyosu (birleştir, böl, döndür, sıkıştır, filigran, görsel, metin)" aria-label="PDF Stüdyosu"><span>PDF</span></button><button type="button" id="sesKyBtn" title="Yerel Ses Kaydedici ve zaman damgalı notlar" aria-label="Ses Kaydedici"><span>🎙</span></button><button type="button" id="cizimStBtn" title="Hızlı Çizim / Paint Stüdyosu (çizim, ok/metin, ekran görüntüsü işaretleme)" aria-label="Çizim Stüdyosu"><span>🖌</span></button><button type="button" id="medyaStBtn" title="YouTube ve Spotify Medya Merkezi (program içinde tam kalite oynatıcı)" aria-label="YouTube ve Spotify"><span>▶</span></button><button type="button" id="tmHizBtn" title="Tema, renk paleti, yazı tipi ve boyutu" aria-label="Tema ve yazı tipi"><span>🎨</span></button></aside>
 <div id="ovr"></div>
 <style>/* İki sekmeli Yaklaşan etkinlikler / Takvim kutusu (ktp-72) */
 .kapak .etk2{display:flex!important;flex-direction:column;min-height:0;overflow:hidden!important}
@@ -1830,9 +1836,7 @@ const RISALE_AD='Bir Garip Tasavvuf Risalesi',risId=()=>cats('yazi').find(c=>/ga
    silinince kp:2 olur: sayfaları yerinde kalır, Yazılarım'da alt başlık olarak görünür, buradan geri getirilir. */
 const KP_APPS=[
   {k:'app:pdf',n:'PDF Stüdyosu',alt:'9 araç',fn:()=>pdfStudyoAc()},
-  {k:'app:paint',n:'Çizim Stüdyosu',alt:'Paint',fn:()=>paintAc()},
-  {k:'app:ses',n:'Ses Kaydedici',alt:()=>{const n=items('not').filter(i=>i.ses?.a).length;return n?n+' kayıt':'Ses'},fn:()=>sesKayitAc()},
-  {k:'app:medya',n:'Medya Merkezi',alt:'YT · Spotify',fn:()=>medyaMerkezAc()}
+  {k:'app:ses',n:'Ses Kaydedici',alt:()=>{const n=items('not').filter(i=>i.ses?.a).length;return n?n+' kayıt':'Ses'},fn:()=>sesKayitAc()}
 ];
 const kpGz=()=>meta('kapak').gz||[];
 const kpCats=v=>cats('yazi').filter(c=>c.kp===v).sort((a,b)=>(a.o??0)-(b.o??0)||tr(a.name,b.name));
@@ -1959,7 +1963,7 @@ const LOGOSUZ={sm:'',im:'',sv:'',iu:'',lp:null,ld:''};
 function logoRenk(k,b,x,y,alan){const an={getBoundingClientRect:()=>({left:x,right:x,top:y,bottom:y,width:0,height:0})},els=()=>document.querySelectorAll(`.kplogo[data-lgk="${CSS.escape(k)}"]`);let son=null;
   renkSec(an,b[alan]||(alan==='ld'?'#e0a070':'#3e3626'),c=>{if(!V.onzMod)son=c;els().forEach(e=>{if(alan==='lr')e.style.color=c;else{e.classList.add('dolu');e.style.setProperty('--lgd',c)}})},async()=>{if(!son)return render();if(alan==='lr'){const id=k.slice(3),K=['c:'+id,'t:'+k,'t:kp:'+id,'ki:'+id].filter(x=>(gorM().par||{})[x]?.lgr);if(K.length)await parYaz(K,{lgr:''},'','Logo rengi')}kimKaydet(k,{[alan]:son})},gorCfg('home').ki)}
 function logoKaldir(k){const b=kimBilgi(k);if(!b||!logoVar(b))return;const once={};for(const a in LOGOSUZ)once[a]=b[a]??LOGOSUZ[a];kimKaydet(k,{...LOGOSUZ});geriEkle('logo kaldırma',()=>kimKaydet(k,once));toast('Logo kaldırıldı; Ctrl+Z ile geri gelir')}
-function logoOge(k,b,x,y){const v=logoVar(b),L=['-',[v?'Logoyu değiştir':'Logo ekle',()=>kimSimge(k)],['Resmi logo yap',()=>logoResim(k)]];
+function logoOge(k,b,x,y){const v=logoVar(b),L=['-',[v?'Logoyu değiştir':'Logo ekle',()=>kimSimge(k)],['Resmi logo yap',()=>logoResim(k)],['Özel logo çiz (Katmanlı)',()=>paintAc({baslik:'Logo Çiz',onLogo:async res=>{if(res.id){const b0=kimBilgi(k);await kimKaydet(k,{...LOGOSUZ,lp:b0?.lp||null,im:res.id});toastG('Logo kaydedildi')}}})]];
   if(svTemiz(b.sv)){L.push(['Logo rengi',()=>logoRenk(k,b,x,y,'lr')],[b.ld?'Dolgu rengini değiştir':'Logonun içini doldur',()=>logoRenk(k,b,x,y,'ld')]);if(b.ld)L.push(['Dolguyu kaldır',()=>kimKaydet(k,{ld:''})]);if(b.lr)L.push(['Logo rengini yazı rengine döndür',()=>kimKaydet(k,{lr:''})])}
   if(b.lp)L.push(['Logoyu ilk yerine koy',()=>kimKaydet(k,{lp:null})]);if(v)L.push(['Logoyu kaldır (klasör kalır)',()=>logoKaldir(k)]);L.push('-');return L}
 /* bölümün kendisi: başlık paneli; arka plan, logo ve yerleşim oradan. Başlığı olmayan bölümde görünüm penceresi */
@@ -2105,7 +2109,7 @@ async function logoDuzen(file,ok){const bmp=await createImageBitmap(file).catch(
    <label class="fl">Hassasiyet <input type="range" min="5" max="140" value="40" data-k="tol"></label>
    <label class="fl">Logo boyutu <select data-k="boy"><option value="128">Küçük (128)</option><option value="256" selected>Orta (256)</option><option value="512">Büyük (512)</option></select></label>
    <p class="mut sm-t" style="margin:4px 0">Çerçeveyi sürükleyerek yerini, köşelerinden boyunu ayarlayın. Asıl resme dokunulmaz.</p>
-   <div class="row"><span class="sp"></span><button type="button" data-k="x">Vazgeç</button><button type="button" class="p" data-k="kay">Kaydet</button></div></div></div></div>`;
+   <div class="row"><button type="button" class="sm" data-k="cz">🖌 Çizimle düzenle</button><span class="sp"></span><button type="button" data-k="x">Vazgeç</button><button type="button" class="p" data-k="kay">Kaydet</button></div></div></div></div>`;
   document.body.appendChild(box);const cv=box.querySelector('.lgsah canvas'),cx=cv.getContext('2d');cx.drawImage(bmp,0,0,W,H);const kes=box.querySelector('.lgkes'),on=box.querySelector('.lgon canvas');
   const px=cx.getImageData(0,0,W,H).data;st.renk=[px[0],px[1],px[2]];
   const yerles=()=>{st.w=Math.max(16,Math.min(st.w,W));st.h=Math.max(16,Math.min(st.h,H));st.x=Math.max(0,Math.min(st.x,W-st.w));st.y=Math.max(0,Math.min(st.y,H-st.h));Object.assign(kes.style,{left:st.x+'px',top:st.y+'px',width:st.w+'px',height:st.h+'px',borderRadius:st.bic==='daire'?'50%':st.bic==='yuv'?'18%':'0'});box.querySelector('.lgrenk').style.background=`rgb(${st.renk})`;onizle()};
@@ -2121,6 +2125,7 @@ async function logoDuzen(file,ok){const bmp=await createImageBitmap(file).catch(
   box.onchange=e=>{const k2=e.target.dataset.k;if(k2==='kare'){st.kare=e.target.checked;if(st.kare)st.w=st.h=Math.min(st.w,st.h)}if(k2==='oy')st.oy=e.target.checked;if(k2==='bic')st.bic=e.target.value;if(k2==='boy')st.boy=+e.target.value;yerles()};
   box.oninput=e=>{if(e.target.dataset.k==='tol'){st.tol=+e.target.value;onizle()}};
   box.onclick=e=>{const b=e.target.closest('[data-k]');if(!b||b.tagName!=='BUTTON')return;if(b.dataset.k==='x')kapa();if(b.dataset.k==='sec'){st.sec=true;box.querySelector('.lgsah').classList.add('secim');toast('Resimde oyulacak renge tıklayın')}
+    if(b.dataset.k==='cz'){const du=cikti(st.boy).toDataURL('image/png');kapa();paintAc({baslik:'Logoyu Çizimle Düzenle',imgUrl:du,onEkle:res=>{if(res.bl)ok(new File([res.bl],'logo.png',{type:'image/png'}))}})}
     if(b.dataset.k==='kay'){cikti(st.boy).toBlob(bl=>{if(!bl)return toast('Logo yapılamadı');kapa();ok(new File([bl],'logo.png',{type:'image/png'}))},'image/png')}};yerles()}
 document.addEventListener('contextmenu',e=>{const c=e.target.closest?.('#main [data-cat]:not([data-cat=""])');if(!c||e.target.closest('.kapak')||!S.cats.get(c.dataset.cat))return;e.preventDefault();e.stopPropagation();V.yolSag=c.dataset.bk?.startsWith('yl:')?c.dataset.bk:'';try{kimMenu('ct:'+c.dataset.cat,e.clientX,e.clientY)}finally{V.yolSag=''}},true);
 let LGUST=null;document.addEventListener('pointerover',e=>{LGUST=e.target.closest?.('.kplogo')||null},true);
@@ -2764,7 +2769,21 @@ function cerCiz(sk,B){B=B.filter(b=>b[1]>0&&b[2]);if(!B.length||!SKP[sk])return 
   for(const [a,w,c,t] of B)if(t==='double'&&w>=3){bant(a,w/3,c);bant(a+w*2/3,w/3,c)}else bant(a,w,c,t);
   return "url('data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' width='100%' height='100%' preserveAspectRatio='${q?'none':'xMidYMid meet'}'>${m}${g}</svg>`).replace(/[()']/g,x=>({'(':'%28',')':'%29',"'":'%27'})[x])+"')"}
 const cerRenk=x=>/^#|^rgb/.test(x||'')?x:'#b3261e';
-function parStil(k){const c=(gorM().par||{})[k]||{},A=gorM().all||{},cl=[],st=[];const v=(n,x)=>st.push(`${n}:${x}`);
+const KL_STIL_ANA=['sk','kk','ko','kb','kw','kt','rd','gl','yf','yr','bf','br','yk','yi','bk','bi','yb','ya','yd','ba','bd','ic','icw','kd','kdr','kdo','kds','kg','am','is','op','yu','yl','boy','bl','blw','lc','lcw','uk','uko','ur','uf','uB','uI','ab','as','aa','al','ae','aec','yh','yut','yuc','ye','yec','ys2','yc','ykw','ysc'];
+function klOrtakStil(k){
+  const P=gorM().par||{};if(P[k]&&Object.keys(P[k]).length)return P[k];
+  let havuz=[];
+  if(k.startsWith('t:')&&k!=='t:+'){const gz=kpGz();havuz=[...SEC.filter(s=>!s.hidden&&!gz.includes(s.k)).map(s=>'t:go:'+s.k),...(meta('kapak').ek||[]).map(x=>'t:kp:'+x.id)].filter(x=>x!==k)}
+  else if(k.startsWith('c:')){const cat=S.cats.get(k.slice(2));if(cat){let sibs=cats(cat.s).filter(x=>x.id!==cat.id&&(x.parent||null)===(cat.parent||null));if(!sibs.length)sibs=cats(cat.s).filter(x=>x.id!==cat.id);havuz=sibs.map(x=>'c:'+x.id)}}
+  if(!havuz.length)return {};
+  const dolu=havuz.map(x=>P[x]).filter(o=>o&&Object.keys(o).length);
+  const esik=k.startsWith('t:')?Math.max(4,Math.ceil(havuz.length*0.8)):Math.ceil(havuz.length*0.8);
+  if(dolu.length<esik)return {};
+  const out={};
+  for(const pr of KL_STIL_ANA){const say=new Map();for(const o of dolu)if(o[pr]!==undefined){const s=JSON.stringify(o[pr]);say.set(s,(say.get(s)||0)+1)}let best=null,bn=0;for(const [s,n] of say)if(n>bn){bn=n;best=s}if(best!==null&&bn>=Math.ceil(dolu.length*0.6))out[pr]=JSON.parse(best)}
+  return out;
+}
+function parStil(k){const c=klOrtakStil(k),A=gorM().all||{},cl=[],st=[];const v=(n,x)=>st.push(`${n}:${x}`);
   /* kullanıcı istedi: kutu biçimi (şekil, iç çerçeve) her kutuda; genel ayar ⚙ > Görünüm, tek tek ⋯ > Düzenle */
   const sk=(c.sk==='_'?'':c.sk)??A.sk??'',ic=c.ic??A.ic,icw=c.icw??A.icw??0;if(sk){cl.push('ps-sk-'+sk);if(SKP[sk]){cl.push('ps-skp');const w=c.kw??A.kw??1,z=cerCiz(sk,[[0,w,cerRenk(c.kb||A.kb),c.kt||A.kt],[w+3,ic?icw:0,ic]]);v('--sk',SKP[sk]);v('--skb',(z?z+' 0 0/100% 100% no-repeat,':'')+(c.kg?c.kg+',':'')+'var(--card,#f8f2e7)');v('--skw','50%')}}
   if(ic&&icw&&!SKP[sk]){cl.push('ps-ic');v('--p-ic',ic);v('--p-icw',icw+'px')}
@@ -5518,7 +5537,7 @@ function bicimCiz(){const W=document.querySelector('.bpan');if(!W)return;const L
   const SK=[['dolgu','Dolgu',dolgu],['cizgi','Çerçeve',cizgi,'Kutunun çerçevesi: rengi, kalınlığı, türü'],['yazi','Yazı',yazi],['paragraf','Paragraf',paragraf],['bas',tk?'Üst şerit':kutuB?'Ad':'Başlık',bas],['kart','Kart',kart],['geo','Boyut',geo,'Boyut, konum ve aralık'],['sekil','Şekil',sekil,'Şekil ve efekt']].filter(x=>x[2].trim()),ac=SK.some(x=>x[0]===BSEK())?BSEK():SK[0][0];
   const arc=(a,ik,t,o='')=>`<button type="button" class="btg" ${a} title="${h(t)}" aria-label="${h(t)}" ${o}>${ik}</button>`;
   W.querySelector('.bpi').innerHTML=`<div class="barac">${arc('data-ba="geri"',BIK.geri,'Geri al (Ctrl+Z)')}${ay}${arc('data-ba="kop"',BIK.kop,'Biçimi kopyala')}${arc('data-ba="yap"',BIK.yap,'Kopyalanan biçimi yapıştır',V.bKopya?'':'disabled')}${arc('data-ba="boya"',BIK.boya,'Biçim boyacısı: bu biçimi alır, sonra tıkladığınız kutuya yahut klasöre uygular (Esc vazgeçer)').replace('class="btg"',`class="btg ${V.boyaci?'on':''}"`)}${ay}${arc('data-ba="hep"',BIK.hep,kl?'Hepsine uygula: bu biçimi bütün klasörlere verir':'Hepsine uygula: bu biçimi aynı türden bütün kutulara verir')}${arc('data-ba="sil"',BIK.sil,'Varsayılana dön: bu öğenin elle verilmiş bütün biçimini kaldırır')}${ay}${arc('data-bkkay="1"',BIK.kay,'Biçimi kaydet: bu biçimi adıyla saklar')}${arc('data-bkkl="1"',BIK.lis+'<small>▾</small>','Kayıtlı biçimler: sakladığınız biçimlerden birini uygular').replace('class="btg"','class="btg bgen"')}</div>
-   <div class="bek"><button type="button" class="btg" data-ba="logo" ${panLogo(L[0])?'':'disabled'} title="${panLogo(L[0])?'Logo ekle, değiştir, resmi logo yap, rengi, kaldır':'Logo klasör ve kategorilere eklenir'}">Logo<small>▾</small></button><button type="button" class="btg" data-ba="fon2" title="Arka fonla eşitle (bütünleştir): zemin saydam olur, arka fon görünür">Bütünleştir<small>▾</small></button><button type="button" class="btg" data-ba="arka" title="Arka plan fotoğrafı: seç, yerleştir, büyüt, kırp, kaldır">Arka plan<small>▾</small></button><button type="button" class="btg" data-ba="yer" ${panYer(L[0]).length?'':'disabled'} title="Yerleşim: diz, sıkılaştır, ızgara, liste, aynı boy, ilk boy, tüm sayfa">Yerleşim<small>▾</small></button><button type="button" class="btg" data-ba="hiza" ${hzMi()?'':'disabled'} title="Hizala: bu sayfanın kutularını aynı boya getirir, satır ve sütunlara dizer, aralarını eşitler; en az iki kutu seçiliyse yalnız onları (Ctrl+Shift+H)">Hizala</button></div>
+   <div class="bek"><button type="button" class="btg" data-ba="logo" ${panLogo(L[0])?'':'disabled'} title="${panLogo(L[0])?'Logo ekle, değiştir, resmi logo yap, rengi, kaldır':'Logo klasör ve kategorilere eklenir'}">Logo<small>▾</small></button><button type="button" class="btg" data-ba="fon2" title="Arka fonla eşitle (bütünleştir): zemin saydam olur, arka fon görünür">Bütünleştir<small>▾</small></button><button type="button" class="btg" data-ba="arka" title="Arka plan fotoğrafı: seç, yerleştir, büyüt, kırp, kaldır">Arka plan<small>▾</small></button><button type="button" class="btg" data-ba="yer" ${panYer(L[0]).length?'':'disabled'} title="Yerleşim: diz, sıkılaştır, ızgara, liste, aynı boy, ilk boy, tüm sayfa">Yerleşim<small>▾</small></button><button type="button" class="btg" data-ba="hiza" ${hzMi()?'':'disabled'} title="Hizala: bu sayfanın kutularını aynı boya getirir, satır ve sütunlara dizer, aralarını eşitler; en az iki kutu seçiliyse yalnız onları (Ctrl+Shift+H)">Hizala</button><button type="button" class="btg" data-ba="ciz" title="Katmanlı çizim paleti: özel logo, arka plan veya işaretleme çiz">Çiz</button><button type="button" class="btg" data-ba="tema" title="Tema, renk paleti, genel yazı tipi ve boyutu">Tema</button></div>
    ${panGrupHtml(L)}${L.every(krMi)&&V.krSec?.length?krSecHtml(L):''}
    ${bHepsi(L).length>L.length&&!L.every(krMi)?`<label class="balt" title="Verdiğiniz her biçim nereye uygulansın">Uygula: <select data-bkap="1" aria-label="Neye uygulansın"><option value="">${L.length>1?'Seçilenler ('+L.length+')':'Yalnız bu'}</option><option value="hep" ${V.bKap==='hep'?'selected':''}>Hepsi (${bHepsi(L).length})</option></select></label>`:''}
    ${altKlas(L).length?`<label class="balt" title="Açıkken verdiğiniz her biçim (şekil, renk, yazı) bu klasörün içindeki bütün alt klasörlere de uygulanır"><input type="checkbox" data-balt="1" ${altAcik()?'checked':''}>İçindeki ${altKlas(L).length} alt klasöre de uygula</label>`:''}
@@ -5589,7 +5608,7 @@ function panYer(k){const A=[],ayir=()=>{if(A.length&&A[A.length-1][0]!=='-')A.pu
   return A}
 function panArka(x,y,L){const sec=V.sec&&V.sec!=='home'?V.sec:'',m=gorM(),oz=(m.s||{})[sec]||{},don=()=>bicimAc(L),al=(scope,a)=>resimAl('Arka plan resmi',async f=>{const R=[];await uploadImgs([f],R,FON_ENB);if(R[0]){await gorSave(scope,{[a]:R[0]});bicimKapa();fonDuzen(scope,a,don)}});
   const O=(scope,a,c,ad)=>c[a]?[['Yerleştir, büyüt, kırp'+ad,()=>{bicimKapa();fonDuzen(scope,a,don)}],['Fotoğrafı değiştir'+ad,()=>al(scope,a)],['Fotoğrafı kaldır'+ad,()=>gorSave(scope,{[a]:''})]]:[['Fotoğraf seç, yerleştir, kırp'+ad,()=>al(scope,a)]];
-  sagMenu(x,y,[...O('all','ki',m.all||{},sec?': bütün uygulama':''),...(sec?['-',...O(sec,'ki',oz,': yalnız '+(SM[sec]?.n||'bu bölüm'))]:[]),...((m.all||{}).ai?['-',...O('all','ai',m.all,': ana alan')]:[]),'-',['Fon rengi, desen ve öteki ayarlar',()=>gorDlg(sec?'sec':'all')]].map(o=>o==='-'?['-']:o))}
+  sagMenu(x,y,[...O('all','ki',m.all||{},sec?': bütün uygulama':''),...(sec?['-',...O(sec,'ki',oz,': yalnız '+(SM[sec]?.n||'bu bölüm'))]:[]),...((m.all||{}).ai?['-',...O('all','ai',m.all,': ana alan')]:[]),'-',['Özel arka plan çiz (Katmanlı)',()=>{bicimKapa();paintAc({baslik:'Arka Plan Çiz',onArka:async res=>{if(res.id){await gorSave(sec||'all',{ki:res.id});toastG('Arka plan kaydedildi')}}})}],['Fon rengi, desen ve öteki ayarlar',()=>gorDlg(sec?'sec':'all')]].map(o=>o==='-'?['-']:o))}
 /* "Uygula: Hepsi": ekrandaki aynı türden bütün klasör ve kutular */
 const bHepsi=L=>{const tr=k=>bkTur(k)||bTur(k),T=tr(L[0]);return L.every(k=>tr(k)===T)&&T!==L[0]&&!L[0].startsWith('us:')?[...new Set([...L,...turHepsi(L[0])])].filter(k=>k&&!k.endsWith(':+')):L},bKapL=L=>V.bKap==='hep'?bHepsi(L):L;
 function bicimBagla(W,L0,C){const L=L0,LA=()=>{const H=bKapL(L0);return altAcik()?[...H,...altKlas(H)]:H},yaz=(p,kip,ad)=>parYaz(LA(),p,kip,ad).then(()=>{});
@@ -5624,6 +5643,8 @@ function bicimBagla(W,L0,C){const L=L0,LA=()=>{const H=bKapL(L0);return altAcik(
     else if(a==='fon2'){const r=b.getBoundingClientRect();if(fePar(L[0]).length<2)neyeUygula(r.left,r.bottom+2,L,bicimTazele);else fonEsitle(r.left,r.bottom+2,L)}
     else if(a==='arka'){const r=b.getBoundingClientRect();panArka(r.left,r.bottom+2,L)}
     else if(a==='oran'){yzYaz('oran',!yzKay('oran'));b.classList.toggle('on')}
+    else if(a==='tema'){temaPan()}
+    else if(a==='ciz'){const lk=panLogo(L[0]),sc=V.sec&&V.sec!=='home'?V.sec:'all';paintAc({baslik:'Düzenle · Katmanlı Çizim',onLogo:lk?async res=>{if(res.id){const b0=kimBilgi(lk);await kimKaydet(lk,{...LOGOSUZ,lp:b0?.lp||null,im:res.id});toastG('Çizim logo olarak uygulandı')}}:null,onArka:async res=>{if(res.id){await gorSave(sc,{ki:res.id});toastG('Çizim arka plan olarak uygulandı')}}})}
     else if(a==='genel'){gorDlg('all')}
     else if(a==='fone'){const R=b.getBoundingClientRect();neyeUygula(R.left,R.bottom+4,L,bicimTazele,b.dataset.fp)}})}
 
@@ -12155,8 +12176,6 @@ function sesKayitAc(bagId){
 }
 document.addEventListener('click',e=>{
   const t=e.target,q=s=>t.closest?.(s);
-  if(q('#pdfStBtn')){e.preventDefault();return pdfStudyoAc()}
-  if(q('#sesKyBtn')){e.preventDefault();return sesKayitAc()}
   const ka=q('[data-kpapp]');if(ka){e.preventDefault();const ap=KP_APPS.find(x=>x.k===ka.dataset.kpapp);if(ap)return ap.fn()}
   const sb=q('[data-sesbag]');if(sb){e.preventDefault();closeOv();return sesKayitAc(sb.dataset.sesbag)}
   const at=q('[data-skatla]');if(at){const box=at.closest('.skk,.sknotb'),au=box?.querySelector('audio');if(au){au.currentTime=+at.dataset.skatla;au.play().catch(()=>{})}return}
@@ -12218,31 +12237,14 @@ window.pdfStudyoAc=pdfStudyoAc;window.sesKayitAc=sesKayitAc;
       if(kes&&tur==='kl'&&typeof yzSabit==='function'&&yzSabit(S.cats.get(ids[0])))return;
       e.preventDefault();e.stopImmediatePropagation();
       panoAl(tur,ids,kes);
-      toast(`${ids.length} ${tur==='kl'?'klasör':'kayıt'} ${kes?'kesildi (hedef klasörde Ctrl+V ile taşıyın)':'kopyalandı (Ctrl+V ile yapıştırın)'}`);
-      return;
-    }
-    if(k==='v'&&PANO){
-      const hedefKl=hovKl&&S.cats.has(hovKl)?hovKl:'';
-      const hSec=hedefKl?S.cats.get(hedefKl).s:ekK();
-      const ozel=!!hedefKl||(V.sec==='mufredat'&&V.muf)||(PANO.tur==='kayit'&&hSec&&PANO.s!==hSec);
-      if(!ozel)return;
-      e.preventDefault();e.stopImmediatePropagation();
-      await panoYapistirHerYerde(hedefKl||(V.cat||null));
-    }
-  },true);
-  document.addEventListener('click',e=>{const q=s=>e.target.closest?.(s);if(q('#tmHizBtn')){e.preventDefault();return temaPan()}
-    if(q('[data-dvgor]')){e.preventDefault();ayLs('ktp.dvgor',dvGor()==='kart'?'liste':'kart');return render()}
-    if(q('[data-etgor]')){e.preventDefault();ayLs('ktp.etgor',etGor()==='kart'?'liste':'kart');return render()}
-  });
-}
-/*KTP253-SON*/
-/*KTP254-BAS*/
-/* 1) KATMANLI ÇİZİM / PAINT STÜDYOSU PRO (Katmanlar, Boya Kovası, Damlalık, Sansür/Mozaik, Fırça, Şekiller, Zoom)
+      t/*KTP254-BAS*/
+/* 1) KATMANLI ÇİZİM PALETİ (Düzenle paneli, Logo/Arka Plan, Not/Yazı araç çubuğu ve / komutları içine gömülü)
    2) NOTION / WORD / EXCEL "/" SLASH KOMUT MENÜSÜ (.zic içinde)
-   3) MEDYA MERKEZİ PRO (YouTube + Spotify, Çalma Sırası, Yüzen Mini Oynatıcı, Masaüstü Kalıcı Oturum) */
+   3) VİDEO & MÜZİK OYNATICI YÜKSELTMELERİ (Spotify uygulama içi oynatıcı, Yüzen Mini Oynatıcı, Çalma Sırası, Masaüstü Kalıcı Oturum) */
 let CIZST=null;
 function paintAc(opt={}){
-  const G=tamSayfa('cizimSt','Çizim / Paint Stüdyosu Pro','<span class="badge ok" style="margin-left:6px">Katmanlı · %100 Yerel</span><span class="sp"></span><button type="button" class="sm" data-cz="zoom-" title="Uzaklaştır">−</button><span class="badge" id="czZoomO">%100</span><button type="button" class="sm" data-cz="zoom+" title="Yakınlaştır">＋</button><button type="button" class="sm" data-cz="geri" title="Geri al (Ctrl+Z)">↶ Geri</button><button type="button" class="sm" data-cz="ileri" title="İleri al (Ctrl+Y)">↷ İleri</button><button type="button" class="sm" data-cz="temizle" title="Aktif katmanı temizle">Temizle</button>',()=>{
+  const bas=opt.baslik||'Katmanlı Çizim Aracı';
+  const G=tamSayfa('cizimSt',bas,'<span class="badge ok" style="margin-left:6px">Katmanlı · %100 Yerel</span><span class="sp"></span><button type="button" class="sm" data-cz="zoom-" title="Uzaklaştır">−</button><span class="badge" id="czZoomO">%100</span><button type="button" class="sm" data-cz="zoom+" title="Yakınlaştır">＋</button><button type="button" class="sm" data-cz="geri" title="Geri al (Ctrl+Z)">↶ Geri</button><button type="button" class="sm" data-cz="ileri" title="İleri al (Ctrl+Y)">↷ İleri</button><button type="button" class="sm" data-cz="temizle" title="Aktif katmanı temizle">Temizle</button>',()=>{
     if(CIZST?.kh)document.removeEventListener('keydown',CIZST.kh,true);
     if(CIZST?.ph)document.removeEventListener('paste',CIZST.ph,true);
     CIZST=null;
@@ -12266,7 +12268,7 @@ function paintAc(opt={}){
       <label class="czgrp sm-t" style="margin:0;cursor:pointer"><input type="checkbox" id="czDolu" style="width:15px;height:15px"> İçi dolu</label>
       <i class="czay"></i>
       <select id="czFon" title="Kağıt türü" style="min-height:28px;padding:2px 7px;font-size:12.5px">
-        <option value="beyaz">Beyaz kağıt</option><option value="parsomen">Parşömen</option><option value="kareli">Kareli defter</option><option value="cizgili">Çizgili defter</option><option value="koyu">Koyu tahta</option>
+        <option value="beyaz">Beyaz kağıt</option><option value="parsomen">Parşömen</option><option value="kareli">Kareli defter</option><option value="cizgili">Çizgili defter</option><option value="koyu">Koyu tahta</option><option value="saydam">Saydam (Logo)</option>
       </select>
       <label class="btn sm" style="margin:0;cursor:pointer;min-height:28px;padding:2px 9px">🖼 Görsel Aç<input type="file" id="czYukle" accept="image/*" hidden></label>
     </div>
@@ -12280,8 +12282,10 @@ function paintAc(opt={}){
     </div>
     <div class="czalt">
       <input id="czAd" value="${h(opt.ad||'Çizim · '+fmtD(today()))}" placeholder="Çizim başlığı" style="flex:1;min-width:160px;min-height:34px;padding:4px 9px">
-      ${opt.onEkle?'<button type="button" class="p sm" data-cz="ekle">Yazıya Ekle</button>':''}
-      <button type="button" class="${opt.onEkle?'sm':'p sm'}" data-cz="not">Notlara Kaydet</button>
+      ${opt.onLogo?'<button type="button" class="p sm" data-cz="logo">Logoya Uygula</button>':''}
+      ${opt.onArka?'<button type="button" class="'+(opt.onLogo?'sm':'p sm')+'" data-cz="arka">Arka Plana Uygula</button>':''}
+      ${opt.onEkle?'<button type="button" class="p sm" data-cz="ekle">Uygula / Ekle</button>':''}
+      <button type="button" class="${opt.onEkle||opt.onLogo||opt.onArka?'sm':'p sm'}" data-cz="not">Notlara Kaydet</button>
       <button type="button" class="sm" data-cz="resim">Resimlere Kaydet</button>
       <button type="button" class="sm" data-cz="kopya">Panoya Kopyala</button>
       <button type="button" class="sm" data-cz="indir">PNG İndir</button>
@@ -12290,6 +12294,7 @@ function paintAc(opt={}){
   const cv=G.querySelector('#czAna'),on=G.querySelector('#czOn'),ctx=cv.getContext('2d'),octx=on.getContext('2d');
   const fonCiz=(c,tur)=>{
     c.save();c.globalCompositeOperation='source-over';c.globalAlpha=1;
+    if(tur==='saydam'){c.clearRect(0,0,W,H);c.restore();return}
     c.fillStyle=tur==='parsomen'?'#fbf6ea':tur==='koyu'?'#151922':'#ffffff';
     c.fillRect(0,0,W,H);
     if(tur==='kareli'||tur==='cizgili'){
@@ -12373,9 +12378,11 @@ function paintAc(opt={}){
   };
   const resimBas=img=>{
     const sc=Math.min(W/img.width,H/img.height,1),dw=img.width*sc,dh=img.height*sc;
-    aktCtx().drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);birlestir();snap();toastG('Görsel aktif katmana yerleştirildi');
+    aktCtx().drawImage(img,(W-dw)/2,(H-dh)/2,dw,dh);birlestir();snap();
   };
+  if(opt.onLogo&&!opt.onArka){st.fon='saydam';G.querySelector('#czFon').value='saydam'}
   birlestir();katCiz();snap();
+  if(opt.imgUrl){const im=new Image();im.crossOrigin='anonymous';im.onload=()=>{resimBas(im)};im.src=opt.imgUrl}
   cv.addEventListener('pointerdown',e=>{
     const [x,y]=pt(e);
     if(st.arac==='doldur')return floodFill(x,y,st.renk);
@@ -12451,7 +12458,9 @@ function paintAc(opt={}){
       catch(err){toast('Pano erişimi yok; PNG İndir düğmesini kullanabilirsiniz')}
       return;
     }
-    if(k==='ekle'&&opt.onEkle){const res=await yukleAl(ad);tamsKapa();opt.onEkle(res);return}
+    if(k==='logo'&&opt.onLogo){const res=await yukleAl(ad);tamsKapa();return opt.onLogo(res)}
+    if(k==='arka'&&opt.onArka){const res=await yukleAl(ad);tamsKapa();return opt.onArka(res)}
+    if(k==='ekle'&&opt.onEkle){const res=await yukleAl(ad);tamsKapa();return opt.onEkle(res)}
     if(k==='not'||k==='resim'){
       const res=await yukleAl(ad),id=uid();
       const it=k==='not'
@@ -12465,13 +12474,22 @@ function paintAc(opt={}){
   G.querySelector('#czOp').oninput=e=>{st.op=(+e.target.value)/100;G.querySelector('#czOpO').textContent='%'+e.target.value};
   G.querySelector('#czDolu').onchange=e=>{st.dolu=e.target.checked};
   G.querySelector('#czFon').onchange=e=>{st.fon=e.target.value;birlestir();snap()};
-  G.querySelector('#czYukle').onchange=e=>{const f=e.target.files?.[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{resimBas(im);URL.revokeObjectURL(u)};im.src=u};
+  G.querySelector('#czYukle').onchange=e=>{const f=e.target.files?.[0];if(!f)return;const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{resimBas(im);URL.revokeObjectURL(u);toastG('Görsel aktif katmana yerleştirildi')};im.src=u};
   const kh=e=>{if(!CIZST||e.target.closest?.('input,textarea,select'))return;if((e.ctrlKey||e.metaKey)&&!e.altKey){const k=e.key.toLowerCase();if(k==='z'){e.preventDefault();e.shiftKey?ileri():geri()}else if(k==='y'){e.preventDefault();ileri()}}};
-  const ph=e=>{if(!CIZST)return;const it=[...(e.clipboardData?.items||[])].find(x=>x.type?.startsWith('image/'));if(!it)return;const f=it.getAsFile();if(!f)return;e.preventDefault();const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{resimBas(im);URL.revokeObjectURL(u)};im.src=u};
+  const ph=e=>{if(!CIZST)return;const it=[...(e.clipboardData?.items||[])].find(x=>x.type?.startsWith('image/'));if(!it)return;const f=it.getAsFile();if(!f)return;e.preventDefault();const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{resimBas(im);URL.revokeObjectURL(u);toastG('Görsel aktif katmana yerleştirildi')};im.src=u};
   document.addEventListener('keydown',kh,true);document.addEventListener('paste',ph,true);
   CIZST={G,st,cv,ctx,snap,geri,ileri,kh,ph};
 }
 window.paintAc=paintAc;
+/* Zengin metin araç çubuğuna doğrudan Çizim düğmesi */
+{
+  const _h=zerHtml,_z=z7Is;
+  zerHtml=function(){return _h()+`<button type="button" class="z7b" data-z7="cz" title="Katmanlı çizim / ekran görüntüsü işaretleme ekle">Çizim</button>`};
+  z7Is=function(ic,k,b){
+    if(k==='cz')return paintAc({baslik:'Yazıya Çizim Ekle',onEkle:res=>{if(res.id)zEkleH(ic,grCip(res.id,'w:75')+'\u200b');else toast('Çizim hazırlandı')}});
+    return _z(ic,k,b);
+  };
+}
 
 /* ---- 2) Notion / Word / Excel "/" Slash Komut Menüsü (.zic içinde) ---- */
 {
@@ -12495,8 +12513,8 @@ window.paintAc=paintAc;
     {k:'tarih',ik:'📅',ad:'Bugünün tarihi',alt:fmtD(today()),ara:'tarih bugun gun date',fn:ic=>{zEkleH(ic,fmtD(today())+' ');zDeg(ic)}},
     {k:'icin',ik:'≡',ad:'İçindekiler',alt:'Başlıklardan otomatik liste',ara:'icindekiler toc basliklar',fn:ic=>zKomut(ic,'icin')},
     {k:'sayfa',ik:'⤓',ad:'Sayfa sonu',alt:'Çıktıda yeni sayfaya geç',ara:'sayfa sonu pagebreak',fn:ic=>{zBlokKoy(ic,'<div data-ps="1" contenteditable="false"></div>');zDeg(ic)}},
-    {k:'cizim',ik:'🖌',ad:'Çizim ekle (Paint)',alt:'Çizim stüdyosunda çizip buraya ekle',ara:'cizim paint resim eskiz',fn:ic=>{
-      paintAc({onEkle:res=>{
+    {k:'cizim',ik:'🖌',ad:'Çizim ekle (Katmanlı)',alt:'Çizip veya ekran görüntüsü işaretleyip ekle',ara:'cizim paint resim eskiz',fn:ic=>{
+      paintAc({baslik:'Yazıya Çizim Ekle',onEkle:res=>{
         if(res.id)zEkleH(ic,grCip(res.id,'w:75')+'\u200b');
         else toast('Çizim hazırlandı');
       }});
@@ -12566,7 +12584,8 @@ window.paintAc=paintAc;
   addEventListener('hashchange',slKapa);
 }
 
-/* ---- 3) Medya Merkezi Pro (YouTube & Spotify + Çalma Sırası + Yüzen Mini Oynatıcı) ---- */
+/* ---- 3) Video & Müzik Oynatıcı Yükseltmeleri (Spotify gömülü, Yüzen Mini Oynatıcı, Çalma Sırası, Masaüstü Tam Kalite) ---- */
+let MHQ=[];
 function spotInfo(u){
   try{
     const x=new URL(String(u||'').trim());
@@ -12586,14 +12605,21 @@ function medyaIframeSrc(u){
   const sp=spotInfo(u);if(sp)return sp.embed;
   return '';
 }
-function miniMedyaAc(url,ad){
+function medyaSiradaki(){
+  if(!MHQ.length)return toast('Çalma sırası boş');
+  const n=MHQ.shift();
+  if(document.getElementById('miniMedya'))return miniMedyaAc(n.u,n.ad,n.id);
+  return izAc(n.id||null,n.u);
+}
+function miniMedyaAc(url,ad,itemId=null){
   const src=medyaIframeSrc(url);if(!src)return toast('Mini oynatıcı YouTube ve Spotify bağlantılarında çalışır');
   document.getElementById('miniMedya')?.remove();
   const d=document.createElement('div');d.id='miniMedya';
-  d.innerHTML=`<div class="mmbar"><b>${h(ad||'Medya')}</b><button type="button" data-mm="buy">↗ Büyüt</button><button type="button" data-mm="x" aria-label="Kapat">×</button></div><iframe src="${h(src)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="${h(ad||'Mini oynatıcı')}"></iframe>`;
+  d.innerHTML=`<div class="mmbar"><b>${h(ad||'Oynatılıyor')}</b>${MHQ.length?`<button type="button" data-mm="sonraki" title="Sıradaki parça/video">Sonraki (${MHQ.length}) ›</button>`:''}<button type="button" data-mm="buy">↗ Büyüt</button><button type="button" data-mm="x" aria-label="Kapat">×</button></div><iframe src="${h(src)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" allowfullscreen title="${h(ad||'Mini oynatıcı')}"></iframe>`;
   d.addEventListener('click',e=>{
     const b=e.target.closest?.('[data-mm]');if(!b)return;
-    d.remove();if(b.dataset.mm==='buy')medyaMerkezAc(url,ad);
+    if(b.dataset.mm==='sonraki')return medyaSiradaki();
+    d.remove();if(b.dataset.mm==='buy')izAc(itemId,url);
   });
   document.body.append(d);
 }
@@ -12603,7 +12629,7 @@ function spotOpen(url,itemId){
   const it=itemId&&S.items.has(itemId)?S.items.get(itemId):null;
   const el=document.createElement('div');el.id='drd';el.dataset.k='sp';
   const desk=!!window.ajandaMasaustu?.medyaAc;
-  el.innerHTML=`<div class="rb"><button class="sm geri" data-dr="geri" title="Geri (Esc)" aria-label="Geri">‹</button><b class="rt">${h(it?short(it.t):'Spotify')}</b><span class="sp"></span><button type="button" class="sm" data-mmini="${h(sp.url)}" data-mmad="${h(it?short(it.t):'Spotify')}">↙ Mini Oynatıcı</button>${desk?`<button type="button" class="sm p" data-mfull="${h(sp.url)}">Tam Kalite Spotify (Masaüstü)</button>`:''}<a class="btn sm" href="${h(sp.url)}" target="_blank" rel="noopener">Spotify'da aç</a><button class="sm" data-dr="x" aria-label="Kapat" title="Kapat">×</button></div><div class="drw"><div class="drm"><div class="spw"><iframe src="${h(sp.embed)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify oynatıcı"></iframe><p class="mut sm-t" style="margin:0;text-align:center">${desk?'Tam albüm ve Premium kalitesi için yukarıdaki "Tam Kalite Spotify (Masaüstü)" düğmesini kullanabilirsiniz.':'Spotify oynatıcı uygulama içinde açıldı. Gezinirken dinlemeye devam etmek için Mini Oynatıcıyı kullanabilirsiniz.'}</p></div></div><div class="drs" hidden></div></div>`;
+  el.innerHTML=`<div class="rb"><button class="sm geri" data-dr="geri" title="Geri (Esc)" aria-label="Geri">‹</button><b class="rt">${h(it?short(it.t):'Spotify')}</b><span class="sp"></span>${MHQ.length?`<button type="button" class="sm" data-mnext="1">Sonraki (${MHQ.length}) ›</button>`:''}<button type="button" class="sm" data-mmini="${h(sp.url)}" data-mmad="${h(it?short(it.t):'Spotify')}" data-mmid="${h(itemId||'')}">↙ Mini Oynatıcı</button>${desk?`<button type="button" class="sm p" data-mfull="${h(sp.url)}">Tam Kalite Spotify (Masaüstü)</button>`:''}<a class="btn sm" href="${h(sp.url)}" target="_blank" rel="noopener">Spotify'da aç</a><button class="sm" data-dr="x" aria-label="Kapat" title="Kapat">×</button></div><div class="drw"><div class="drm"><div class="spw"><iframe src="${h(sp.embed)}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy" title="Spotify oynatıcı"></iframe><p class="mut sm-t" style="margin:0;text-align:center">${desk?'Tam albüm ve Premium kalitesi için yukarıdaki "Tam Kalite Spotify (Masaüstü)" düğmesini kullanabilirsiniz.':'Spotify oynatıcı uygulama içinde açıldı. Gezinirken dinlemeye devam etmek için Mini Oynatıcıyı kullanabilirsiniz.'}</p></div></div><div class="drs" hidden></div></div>`;
   document.body.append(el);
   DR={el,box:el.querySelector('.drm'),i:it||{id:'sp-'+sp.id,t:'Spotify'},kind:'sp',urls:[],ann:{p:{}},key:'kutuphane.sp.'+sp.id,item:it?it.id:null,back:null,fs:18,mode:'krem'};
   DR.kh=e=>{if(!DR||document.documentElement.classList.contains('ustac'))return;if(e.key==='Escape'){drBack();e.stopPropagation();e.preventDefault()}};
@@ -12618,76 +12644,71 @@ function spotOpen(url,itemId){
   const _yt=ytOpen;
   ytOpen=async function(url,itemId){
     const r=await _yt(url,itemId);
-    if(DR?.kind==='yt'&&window.ajandaMasaustu?.medyaAc){
+    if(DR?.kind==='yt'){
       const rb=DR.el.querySelector('.rb .ytx');
-      if(rb&&!DR.el.querySelector('[data-mfull]'))rb.insertAdjacentHTML('beforebegin',`<button type="button" class="sm" data-mfull="${h(rb.href)}" title="Oturum açık tam kalite YouTube penceresi">Tam Kalite YouTube</button>`);
+      if(rb&&!DR.el.querySelector('[data-mmini]')){
+        const ad=DR.i?.t||'YouTube';
+        rb.insertAdjacentHTML('beforebegin',`${MHQ.length?`<button type="button" class="sm" data-mnext="1">Sonraki (${MHQ.length}) ›</button>`:''}<button type="button" class="sm" data-mmini="${h(rb.href)}" data-mmad="${h(short(ad))}" data-mmid="${h(itemId||'')}">↙ Mini Oynatıcı</button>${window.ajandaMasaustu?.medyaAc?`<button type="button" class="sm" data-mfull="${h(rb.href)}" title="Oturum açık tam kalite YouTube penceresi">Tam Kalite YouTube</button>`:''}`);
+      }
     }
     return r;
   };
 }
-let MHQ=[];
-function medyaMerkezAc(basUrl='',basAd=''){
-  const G=tamSayfa('medHub','YouTube & Spotify Medya Merkezi Pro','<span class="badge ok" style="margin-left:6px">Sıra · Mini Oynatıcı · Tam Kalite</span>');
+/* Video/Podcast & Müzik içine gömülü Medya Oynatıcı Çubuğu (#vdProBar): Hızlı YouTube/Spotify oynat, Mini Oynatıcı, Çalma Sırası, Masaüstü Tam Kalite */
+function vdProBarCiz(){
+  const m=document.getElementById('main');if(!m)return;
+  const ex=document.getElementById('vdProBar');
+  if(!['video','muzik'].includes(V.sec)){ex?.remove();return}
   const desk=!!window.ajandaMasaustu?.medyaAc;
-  let ara='',filtre='hep',aktifUrl=basUrl||'',aktifAd=basAd||'',aktifTur=basUrl?(spotInfo(basUrl)?'sp':ytId(basUrl)?'yt':''):'';
-  const liste=()=>{
-    const q=araS(ara).trim();
-    return [...items('video'),...items('muzik')].filter(i=>{
-      const u=izlU(i);if(!u)return false;
-      if(filtre==='yt'&&!ytId(u))return false;
-      if(filtre==='sp'&&!spotInfo(u))return false;
-      if(filtre==='mz'&&i.s!=='muzik')return false;
-      if(filtre==='vd'&&i.s!=='video')return false;
-      if(!q)return true;
-      return araS([i.t,i.f?.kanal,i.f?.besteci,i.f?.icraci,i.f?.hoca].filter(Boolean).join(' ')).includes(q);
-    }).sort((a,b)=>(b.u||b.c||0)-(a.u||a.c||0)).slice(0,50);
-  };
-  const oynatHtml=()=>{
-    if(!aktifUrl)return '<div style="padding:28px;text-align:center;max-width:440px"><p style="margin:0 0 8px;font-size:17px;font-weight:700;color:#fff">YouTube veya Spotify bağlantısı yapıştırın</p><p class="sm-t" style="color:#cbd5e1;margin:0">Uygulama içinde anında oynatın, sıraya ekleyin veya Mini Oynatıcıya küçültüp çalışırken dinlemeye devam edin.</p></div>';
-    const src=medyaIframeSrc(aktifUrl);
-    if(src)return `<iframe src="${h(src)}" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; fullscreen" allowfullscreen title="Medya oynatıcı"></iframe>`;
-    return `<div style="padding:24px;text-align:center;color:#e2e8f0"><p>Bu bağlantı gömülü oynatıcıya uygun değil.</p><button type="button" class="p sm" data-mfull="${h(aktifUrl)}">Pencerede Aç</button></div>`;
-  };
-  const ciz=()=>{
-    const L=liste();
-    G.innerHTML=`
-      <div class="mhsol">
-        <div class="mhplat">
-          <button type="button" class="mhyt" data-mh="yt">▶ YouTube Aç</button>
-          <button type="button" class="mhsp" data-mh="sp">♫ Spotify Aç</button>
-        </div>
-        <small class="mut">${desk?'Masaüstü modunda oturumunuz saklanır ve tam kalite pencere açılır.':'YouTube & Spotify bağlantıları uygulama içinde doğrudan oynatılır.'}</small>
-        <form id="mhForm" class="row" style="gap:6px"><input id="mhUrl" type="url" value="${h(aktifUrl)}" placeholder="YouTube veya Spotify bağlantısı..." style="flex:1;min-height:34px;padding:4px 9px"><button type="submit" class="p sm">Oynat</button></form>
-        <div class="row" style="gap:4px">${[['hep','Tümü'],['yt','YouTube'],['sp','Spotify'],['mz','Müzik'],['vd','Video']].map(([k,l])=>`<button type="button" class="sm ${filtre===k?'on':''}" style="min-height:26px;padding:2px 8px;font-size:12px" data-mhf="${k}">${l}</button>`).join('')}</div>
-        <div class="row" style="gap:6px"><input id="mhAra" type="search" value="${h(ara)}" placeholder="Kayıtlarda ara..." style="flex:1;min-height:32px;padding:3px 9px"><button type="button" class="sm" data-mh="ekle" title="Bağlantıyı arşive kaydet">＋ Arşiv</button></div>
-        <div class="mhlist">${L.length?L.map(i=>{const u=izlU(i),isSp=!!spotInfo(u);return `<div class="mhrow"><span class="badge">${isSp?'Spotify':i.s==='muzik'?'Müzik':'Video'}</span><span class="mht" title="${h(i.t)}">${h(short(i.t))}</span><button type="button" class="sm" style="min-height:26px;padding:0 6px" data-mhq="${h(u)}" data-mhad="${h(short(i.t))}" title="Çalma sırasına ekle">＋</button><button type="button" class="sm p" style="min-height:26px;padding:0 8px" data-mhoyn="${h(u)}" data-mhad="${h(short(i.t))}">▶</button></div>`}).join(''):'<p class="mut sm-t">Bağlantılı kayıt bulunamadı.</p>'}</div>
-        ${MHQ.length?`<div style="border-top:1px solid var(--st-line);padding-top:8px"><div class="row" style="margin-bottom:5px"><b style="font-size:12.5px">Çalma Sırası (${MHQ.length})</b><span class="sp"></span><button type="button" class="sm" style="min-height:24px;padding:0 7px;font-size:11.5px" data-mh="sonraki">Sonraki ›</button><button type="button" class="sm" style="min-height:24px;padding:0 7px;font-size:11.5px" data-mh="qtemiz">Temizle</button></div><div class="mhlist" style="max-height:110px">${MHQ.map((q,ix)=>`<div class="mhrow"><span class="mht">${ix+1}. ${h(q.ad)}</span><button type="button" class="sm" style="min-height:22px;padding:0 6px" data-mhoyn="${h(q.u)}" data-mhad="${h(q.ad)}">▶</button><button type="button" class="sm" style="min-height:22px;padding:0 6px" data-mhqx="${ix}">×</button></div>`).join('')}</div></div>`:''}
-      </div>
-      <div class="mhsag">
-        <div class="row"><b style="font-size:15px">${aktifAd?h(aktifAd):aktifTur==='sp'?'Spotify Oynatıcı':aktifTur==='yt'?'YouTube Oynatıcı':'Medya Sahnesi'}</b><span class="sp"></span>${aktifUrl?`<button type="button" class="sm" data-mh="mini">↙ Mini Oynatıcı</button><button type="button" class="sm" data-mfull="${h(aktifUrl)}">${desk?'Tam Kalite Pencere':'Dışarıda Aç'}</button>`:''}</div>
-        <div class="mhframe">${oynatHtml()}</div>
-      </div>`;
-    G.querySelector('#mhForm').onsubmit=e=>{
-      e.preventDefault();const u=G.querySelector('#mhUrl').value.trim();if(!u)return;
-      aktifUrl=u;aktifAd='';aktifTur=spotInfo(u)?'sp':ytId(u)?'yt':'';ciz();
+  const html=`<div id="vdProBar" class="vdpro">
+    <button type="button" class="sm vdp-yt" data-vdp="yt" title="${desk?'Tam kalite kalıcı oturumlu YouTube penceresi':'YouTube\'u aç'}">▶ YouTube</button>
+    <button type="button" class="sm vdp-sp" data-vdp="sp" title="${desk?'Tam kalite kalıcı oturumlu Spotify penceresi':'Spotify\'ı aç'}">♫ Spotify</button>
+    <form id="vdpForm" class="vdp-f"><input id="vdpUrl" type="url" placeholder="YouTube veya Spotify bağlantısı yapıştırıp hemen oynat..." aria-label="Hızlı video veya müzik bağlantısı"><button type="submit" class="sm p">Oynat</button><button type="button" class="sm" data-vdp="mini" title="Bağlantıyı köşede yüzen Mini Oynatıcıda aç">↙ Mini</button><button type="button" class="sm" data-vdp="ekle" title="Bağlantıyı bu bölüme kaydet">＋ Kaydet</button></form>
+    ${MHQ.length?`<span class="vdp-q"><button type="button" class="sm p" data-vdp="siraOyn" title="Çalma sırasını oynat">▶ Sıra (${MHQ.length})</button><button type="button" class="sm" data-vdp="siraTemiz" title="Çalma sırasını temizle">×</button></span>`:''}
+  </div>`;
+  if(ex){const inp=ex.querySelector('#vdpUrl'),val=inp?.value||'';ex.outerHTML=html;const n=document.getElementById('vdProBar');if(val&&n?.querySelector('#vdpUrl'))n.querySelector('#vdpUrl').value=val;return}
+  const hdr=m.querySelector(':scope > .row');
+  if(hdr)hdr.insertAdjacentHTML('afterend',html);
+  else m.insertAdjacentHTML('afterbegin',html);
+}
+CIZSONRA.push(vdProBarCiz);
+document.addEventListener('submit',e=>{
+  if(e.target?.id!=='vdpForm')return;
+  e.preventDefault();const u=e.target.querySelector('#vdpUrl')?.value.trim();if(!u)return;
+  izAc(null,u);
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest?.('[data-vdp]');if(!b)return;
+  e.preventDefault();const k=b.dataset.vdp,u=document.getElementById('vdpUrl')?.value.trim()||'';
+  if(k==='yt')return medyaDisAc('https://www.youtube.com','YouTube');
+  if(k==='sp')return medyaDisAc('https://open.spotify.com','Spotify');
+  if(k==='mini'){if(!u)return toast('Önce YouTube veya Spotify bağlantısı yapıştırın');return miniMedyaAc(u,spotInfo(u)?'Spotify':'YouTube')}
+  if(k==='ekle')return ytDlg(V.sec==='muzik'?'muzik':'video',u);
+  if(k==='siraOyn')return medyaSiradaki();
+  if(k==='siraTemiz'){MHQ.length=0;vdProBarCiz();toast('Çalma sırası temizlendi')}
+});
+/* Video/Müzik/Film sağ tık menüsüne Çalma Sırası ve Mini Oynatıcı eklenir */
+{
+  const _sm=satirMenu;
+  satirMenu=function(id,x,y){
+    const i=S.items.get(id),u=i&&izlU(i);
+    if(!u||(!ytId(u)&&!spotInfo(u)))return _sm(id,x,y);
+    const _m=sagMenu;
+    sagMenu=function(mx,my,L){
+      const ek=[['Mini oynatıcıda aç',()=>miniMedyaAc(u,short(i.t),i.id)],['Çalma sırasına ekle',()=>{MHQ.push({id:i.id,u,ad:short(i.t)});vdProBarCiz();toastG('Çalma sırasına eklendi ('+MHQ.length+')')}],...(window.ajandaMasaustu?.medyaAc?[['Tam Kalite Pencere (Masaüstü)',()=>medyaDisAc(u,short(i.t))]]:[])];
+      return _m(mx,my,[...ek,'-',...L]);
     };
-    const ar=G.querySelector('#mhAra');
-    ar.oninput=e=>{ara=e.target.value;const pos=ar.selectionStart;ciz();const n=G.querySelector('#mhAra');if(n){n.focus();n.setSelectionRange(pos,pos)}};
+    try{return _sm(id,x,y)}finally{sagMenu=_m}
   };
-  G.addEventListener('click',e=>{
-    const f=e.target.closest?.('[data-mhf]');if(f){filtre=f.dataset.mhf;return ciz()}
-    const o=e.target.closest?.('[data-mhoyn]');
-    if(o){aktifUrl=o.dataset.mhoyn;aktifAd=o.dataset.mhad||'';aktifTur=spotInfo(aktifUrl)?'sp':ytId(aktifUrl)?'yt':'';return ciz()}
-    const q=e.target.closest?.('[data-mhq]');
-    if(q){MHQ.push({u:q.dataset.mhq,ad:q.dataset.mhad||'Kayıt'});toast('Çalma sırasına eklendi');return ciz()}
-    const qx=e.target.closest?.('[data-mhqx]');
-    if(qx){MHQ.splice(+qx.dataset.mhqx,1);return ciz()}
-    const b=e.target.closest?.('[data-mh]');if(!b)return;
-    const k=b.dataset.mh;
-    if(k==='yt')return medyaDisAc('https://www.youtube.com','YouTube');
-    if(k==='sp')return medyaDisAc('https://open.spotify.com','Spotify');
-    if(k==='mini'&&aktifUrl){const u=aktifUrl,a=aktifAd||(aktifTur==='sp'?'Spotify':'YouTube');tamsKapa();return miniMedyaAc(u,a)}
-    if(k==='sonraki'&&MHQ.length){const n=MHQ.shift();aktifUrl=n.u;aktifAd=n.ad;aktifTur=spotInfo(n.u)?'sp':ytId(n.u)?'yt':'';return ciz()}
+}
+window.spotOpen=spotOpen;window.spotInfo=spotInfo;window.miniMedyaAc=miniMedyaAc;window.MHQ=MHQ;
+document.addEventListener('click',e=>{
+  const q=s=>e.target.closest?.(s);
+  const mf=q('[data-mfull]');if(mf){e.preventDefault();return medyaDisAc(mf.dataset.mfull,mf.textContent.trim())}
+  const mn=q('[data-mnext]');if(mn){e.preventDefault();return medyaSiradaki()}
+  const mm=q('[data-mmini]');if(mm){e.preventDefault();const u=mm.dataset.mmini,ad=mm.dataset.mmad||'Oynatılıyor',id=mm.dataset.mmid||null;drClose();return miniMedyaAc(u,ad,id)}
+});
+/*KTP254-SON*/n=MHQ.shift();aktifUrl=n.u;aktifAd=n.ad;aktifTur=spotInfo(n.u)?'sp':ytId(n.u)?'yt':'';return ciz()}
     if(k==='qtemiz'){MHQ=[];return ciz()}
     if(k==='ekle'){const u=G.querySelector('#mhUrl')?.value.trim()||aktifUrl;tamsKapa();return ytDlg(spotInfo(u)?'muzik':'video',u)}
   });
@@ -14041,9 +14062,7 @@ function ayListe(){const A=window.KTPA||{},b=A.bilgi?.()||{},kk=(k)=>kkLs(k,1)!=
     ['Yapay zeka anahtarları','Claude, Gemini, GPT',{fn:()=>aiKeys()},'yz api']]],
    ['Araçlar',[
     ['Kotasız PDF Stüdyosu','Birleştir, böl, sayfa döndür/sil, sıkıştır, görsel↔PDF, filigran, metin çıkar — %100 yerel',{fn:()=>pdfStudyoAc()},'pdf ilovepdf acrobat birleştir böl sıkıştır filigran'],
-    ['Yerel Ses Kaydedici','Mikrofon kaydı, ses yükleme ve tıklanabilir zaman damgalı notlar',{fn:()=>sesKayitAc()},'ses kayıt mikrofon sesli not podcast'],
-    ['Çizim / Paint Stüdyosu','Serbest çizim, şekil, ok, metin, ekran görüntüsü işaretleme — %100 yerel',{fn:()=>paintAc()},'paint çizim resim eskiz boya'],
-    ['YouTube & Spotify Medya Merkezi','YouTube ve Spotify oynatıcı, kayıtlı video ve müziklere hızlı erişim',{fn:()=>medyaMerkezAc()},'youtube spotify müzik video dinle izle']]],
+    ['Yerel Ses Kaydedici','Mikrofon kaydı, ses yükleme ve tıklanabilir zaman damgalı notlar',{fn:()=>sesKayitAc()},'ses kayıt mikrofon sesli not podcast']]],
    ['Klavye',[['Klavye kısayolları','Bütün kısayolların listesi',{fn:()=>kisaDlg(),kal:1,d:'?'},'tuş'],['Hızlı geçiş','Kayıt, bölüm ve komut arar',{fn:()=>hizliAc(),d:'Ctrl K'},'ara palet']]],
    ['Uygulama',[
     ['Yenile',b.bekliyor?'Yeni sürüm hazır, basınca gelir':'Sayfayı baştan açar, kayıtlar durur',{fn:A.yenile||(()=>location.reload()),d:b.surum||''},'sürüm güncelle ktp'],
@@ -14463,10 +14482,6 @@ button.p,a.btn{box-shadow:0 1px 4px rgba(0,0,0,.14);transition:filter .14s,trans
 button.p:hover,a.btn:hover{filter:brightness(1.08)}
 /* PDF Stüdyosu & Yerel Ses Kaydedici (ktp-252) */
 .harc{min-height:28px!important;padding:3px 9px!important;font-size:12.5px!important;font-weight:600;border-radius:999px!important;background:rgba(255,255,255,.13)!important;color:#fff!important;border:1px solid rgba(255,255,255,.28)!important;flex:none}
-.arcray{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:42;display:flex;flex-direction:column;gap:4px;padding:6px 4px 6px 5px;background:color-mix(in srgb,var(--card,#fbf8f2) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--line);border-right:0;border-radius:12px 0 0 12px;box-shadow:-2px 4px 16px rgba(0,0,0,.14);transition:opacity .16s}
-.arcray button{width:34px;height:34px;min-height:0!important;padding:0!important;border-radius:8px!important;border:1px solid transparent!important;background:transparent!important;color:var(--ink)!important;display:grid;place-items:center;font-size:12px;font-weight:700;letter-spacing:-.2px;transition:background .14s,border-color .14s,transform .12s}
-.arcray button:hover{background:color-mix(in srgb,var(--acc) 18%,transparent)!important;border-color:color-mix(in srgb,var(--acc) 45%,transparent)!important;transform:scale(1.06)}
-html.tamac .arcray,#rdr ~ .arcray{display:none}
 .harc:hover{background:rgba(255,255,255,.24)!important;border-color:var(--acc)!important}
 .pstwrap{display:flex;flex-direction:column;height:100%;padding:14px 18px;gap:12px;overflow:auto;background:var(--bg)}
 .pstsek{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--line)}
