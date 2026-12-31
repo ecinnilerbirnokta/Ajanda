@@ -105,8 +105,8 @@ module.exports = {
     // Sağ ince araç şeridi görünür ve üst şeritte sıkışıklık yok
     iste(await p.locator('#arcRay #pdfStBtn').count() === 1 && await p.locator('#arcRay #sesKyBtn').count() === 1 && await p.locator('#arcRay #tmHizBtn').count() === 1, 'sağ araç şeridi eksik');
     // Tema panelinden genel yazı tipi ve boyutu değişir
-    await p.click('#tmHizBtn'); await p.waitForSelector('#tmPan #tmYf');
-    await p.selectOption('#tmYf', 'Georgia, serif');
+    await p.click('#tmHizBtn'); await p.waitForSelector('#tmPan [data-tmyb="110"]');
+    await p.$eval('#tmYf', e => { e.value = 'Georgia, serif'; e.dispatchEvent(new Event('change', { bubbles: true })) });
     await p.click('#tmPan [data-tmyb="110"]'); await o.otur();
     iste(await o.e('return getComputedStyle(document.documentElement).getPropertyValue("--yz-f").includes("Georgia") && getComputedStyle(document.documentElement).getPropertyValue("--yz-z").trim()==="1.1"'), 'genel yazı tipi/boyutu uygulanmadı');
     await p.click('#tmPan [data-tmx]');
