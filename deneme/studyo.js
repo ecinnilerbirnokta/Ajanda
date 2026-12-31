@@ -255,7 +255,7 @@ module.exports = {
     const kst = await o.e('return parStil("t:go:kutuphane").st');
     iste(kst.includes('--skb:') && kst.includes('data:image/svg+xml') && kst.includes('repeat'), 'kapak yuvarlak kutusunda desen --skb içine işlenmedi');
   },
-  async 'ktp-260: Fihrist 9 başvuru uygulaması, 11 kültür dünyası, İstanbul, 4lü süzgeç, Eser/Müellif, iki yönlü Kütüphane/Havuz/Bağlantı köprüsü'(o) {
+  async 'ktp-260: Fihrist 10 başvuru uygulaması (Ansiklopedi, Felsefe, Mitoloji + 7 sözlük), Milliyet/Akım/Dönem süzgeci ve iki yönlü köprü'(o) {
     await o.koy(dosyalar({
       cats: { kt1: { s: 'kutuphane', name: 'Astronomi', parent: null, o: 1, _u: 1 } },
       items: {
@@ -265,16 +265,47 @@ module.exports = {
       }
     }));
     await o.ac(); await o.otur(); const { p } = o;
-    // 1) Fihrist Kapak'ta görünür, ilk açılışta 9 başvuru uygulamasını + 11 kültür dünyasını + 489 eseri kurar
+    if (await p.locator('#tsorKapa').count()) await p.click('#tsorKapa');
+    // 1) Fihrist Kapak'ta görünür, ilk açılışta 10 başvuru uygulamasını + 11 kültür dünyasını + 489 eseri kurar
     await p.waitForSelector('.kapak .tile[data-tk="go:fihrist"]');
     await p.click('.kapak .tile[data-tk="go:fihrist"] button.g');
     await p.waitForSelector('#main .kyt[data-akl="fh-ans"]');
+    await p.waitForSelector('#main .kyt[data-akl="fh-felsefe"]');
+    await p.waitForSelector('#main .kyt[data-akl="fh-mit"]');
+    await p.waitForSelector('#main .kyt[data-akl="fh-tasavvuf"]');
     await p.waitForSelector('#main .kyt[data-akl="fh-ast"]');
     await p.waitForSelector('#main .kyt[data-akl="fh-aruz"]');
     await p.waitForSelector('#main .kyt[data-akl="fh-giyim"]');
-    const say = await o.e('return {kok:kids("fihrist",null).length,d:kids("fihrist","fh-ans").length,ist:!!S.cats.get("fk-tr-ist"),e:items("fihrist").length}');
-    iste(say.kok === 9 && say.d === 11 && say.ist && say.e >= 450, '9 uygulama, 11 dünya, İstanbul ve 450+ eser kurulmadı: ' + JSON.stringify(say));
-    // 2) Ansiklopedi -> Latin Dünyası -> Otomatik Kütüphane PDF eşleştirme + Eser & Müellif + Havuz & Bağlantılar
+    const say = await o.e('return {kok:kids("fihrist",null).length,d:kids("fihrist","fh-ans").length,ist:!!S.cats.get("fk-tr-ist"),mit:kids("fihrist","fh-mit").length,fl:kids("fihrist","fh-felsefe").length,ek:kids("fihrist","fk-fl-ekol").length,dil:!!S.cats.get("fk-fl-dil"),ts:kids("fihrist","fh-tasavvuf").length,tar:kids("fihrist","fk-ts-tar").length,e:items("fihrist").length}');
+    iste(say.kok === 11 && say.d === 11 && say.ist && say.mit === 9 && say.fl === 8 && say.ek === 10 && say.dil && say.ts === 5 && say.tar === 12 && say.e >= 450, '11 uygulama, 11 dünya, Felsefe, Mitoloji, Tasavvuf ve 450+ eser kurulmadı: ' + JSON.stringify(say));
+    // 2) Felsefe: Varsayılan ana görünüm = Filozoflar; Milliyet / Akım / Dönem süzgeci canlı çalışır
+    await p.click('#main .kyt[data-akl="fh-felsefe"] .kyb');
+    await p.waitForSelector('#main [data-fhflt="muellif"].on');
+    await p.waitForSelector('#main [data-fhfd]');
+    await p.selectOption('#main [data-fhfd]', 'Alman Dünyası');
+    await o.otur();
+    const almTxt = await p.locator('#main .fhl').innerText();
+    iste(almTxt.includes('Immanuel Kant') && almTxt.includes('Martin Heidegger') && !almTxt.includes('Platon'), 'Felsefe Milliyet (Alman) süzgeci çalışmadı');
+    await p.selectOption('#main [data-fhfa]', 'Alman İdealizmi');
+    await o.otur();
+    const akmTxt = await p.locator('#main .fhl').innerText();
+    iste(akmTxt.includes('Georg Wilhelm Friedrich Hegel') && !akmTxt.includes('Martin Heidegger'), 'Felsefe Akım süzgeci çalışmadı');
+    await p.click('#main [data-fh="suzsif"]');
+    await p.selectOption('#main [data-fhfdon]', 'Antik Felsefe');
+    await o.otur();
+    iste((await p.locator('#main .fhl').innerText()).includes('Platon'), 'Felsefe Dönem süzgeci çalışmadı');
+    // 3) Mitoloji Sözlüğü: 9 havza ve Ansiklopedi'den çapraz bağlı eserler (Theogonia / Metamorphoses)
+    await p.click('#main .crumb [data-fhcat=""]');
+    await p.waitForSelector('#main .kyt[data-akl="fh-mit"]');
+    await p.click('#main .kyt[data-akl="fh-mit"] .kyb');
+    await p.waitForSelector('#main .kyt[data-akl="fk-mit-mez"]');
+    await p.click('#main [data-fhflt="tumu"]');
+    await o.otur();
+    const mitTxt = await p.locator('#main .fhl').innerText();
+    iste(mitTxt.includes('Theogonia') && mitTxt.includes('Metamorphoses'), 'Mitoloji Sözlüğü çapraz bağlı eserleri göstermedi');
+    // 4) Ansiklopedi -> Latin Dünyası -> Otomatik Kütüphane PDF eşleştirme + Eser & Müellif + Havuz & Bağlantılar
+    await p.click('#main .crumb [data-fhcat=""]');
+    await p.waitForSelector('#main .kyt[data-akl="fh-ans"]');
     await p.click('#main .kyt[data-akl="fh-ans"] .kyb');
     await p.waitForSelector('#main .kyt[data-akl="fd-latin"]');
     await p.click('#main .kyt[data-akl="fd-latin"] .kyb');
@@ -290,6 +321,7 @@ module.exports = {
     const esTxt = await p.locator('#main').innerText();
     iste(esTxt.includes('De rerum natura') && esTxt.includes('Lucretius') && esTxt.includes('atomlardan') && esTxt.includes('İlgili Bağlantılar'), 'Eser sayfasında Müellif, Havuz veya İlgili Bağlantılar eksik');
     // Havuz önerisini bağla + web/video bağlantısı ekle
+    await p.waitForSelector('#main [data-fh="hvtek|hv2"]');
     await p.click('#main [data-fh="hvtek|hv2"]');
     await o.otur();
     iste(await o.e('return (S.items.get(V.fih)?.f?.havuz||[]).includes("hv2")'), 'Havuz kaydı maddeye bağlanmadı');
@@ -301,27 +333,30 @@ module.exports = {
     await p.click('#fhBgW button[type=submit]');
     await o.otur();
     iste((await p.locator('#main .fhbot').innerText()).includes('Stanford Lucretius'), 'İlgili Bağlantılar kaydı eklenmedi');
-    // Müellif sayfası + bilgi kaydı
+    // Müellif sayfası + bilgi kaydı (zengin metin editörü .ze .zic üzerinden)
     await p.click('#main .fhsub [data-fhmu="Lucretius"]');
     await p.waitForSelector('#main .fhmak h1');
     await p.click('#main [data-fh="duz"]');
-    await p.fill('#fhMtx', 'Romali sair ve filozof.');
+    await p.waitForSelector('#main .ze .zic');
+    await p.locator('#main .ze .zic').first().fill('Romali sair ve filozof.');
     await p.click('#main [data-fh="mkay"]');
     await o.otur();
     iste((await p.locator('#main .fhmak').innerText()).includes('Romali sair ve filozof'), 'Müellif bilgisi kaydedilmedi');
-    // 3) Ters istikamet: Kütüphane kitabını açınca Fihrist bağı + Kütüphane Astronomi klasöründe Fihrist geçişi görünür
+    // 5) Ters istikamet: Kütüphane kitabını açınca Fihrist bağı + Kütüphane Astronomi klasöründe Fihrist geçişi görünür
     await o.e('openItem("kit1")');
     await p.waitForSelector('#ovr [data-fhgit]');
     await o.e('closeOv();go("kutuphane",{cat:"kt1"})');
     await p.waitForSelector('#main [data-fhcatgit]');
-    // 4) Astronomi Sözlüğü: A-Z harf çubuğu + 5 dil + örnek ekleme
+    // 6) Astronomi Sözlüğü: A-Z harf çubuğu + 5 dil + örnek ekleme
     await p.click('#main [data-fhcatgit]');
     await p.waitForSelector('#main .fhabc');
     await p.click('#main [data-fh="yenim"]');
+    await p.waitForSelector('#fhYt');
     await p.fill('#fhYt', 'Zühal');
     await p.click('#fhYF button[type=submit]');
     await p.waitForSelector('#main [data-fhdil="fa"]');
     await p.click('#main [data-fh="ornek"]');
+    await p.waitForSelector('#fhOm');
     await p.fill('#fhOm', 'Zühal burcunda parlayan kadim yıldız');
     await p.click('#fhOF button[type=submit]');
     await o.otur();
