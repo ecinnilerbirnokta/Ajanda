@@ -1,9 +1,10 @@
-/* Kotasız PDF Stüdyosu (birleştir, böl, döndür, filigran, metin) ve Yerel Ses Kaydedici (ktp-252) */
+/* Kotasız PDF Stüdyosu Pro, Ses Kaydedici Pro, Düzenle içine gömülü Katmanlı Çizim ve Video/Spotify Oynatıcı yükseltmeleri (ktp-256) */
 const { dosyalar, iste } = require('./ortak');
 module.exports = {
   async 'pdf stüdyosu: yerel birleştirme, sayfa düzenle/böl/döndür, Türkçe filigran ve metin çıkarma'(o) {
     await o.koy(dosyalar()); await o.ac(); await o.otur(); const { p } = o;
-    await p.click('#pdfStBtn'); await p.waitForSelector('#pdfst');
+    if (await p.locator('#tsorKapa').count()) await p.click('#tsorKapa');
+    await p.click('.kapak .tile[data-tk="app:pdf"] button.g'); await p.waitForSelector('#pdfst');
     // 1) İki gerçek PDF oluşturup Birleştir sekmesinde kütüphaneye ekle
     const okBirl = await o.e(`
       const PL = await pdfLibYukle();
@@ -53,8 +54,8 @@ module.exports = {
   },
   async 'ses kaydedici: ses yükleme, zaman damgalı not, arşive kaydetme ve yeniden açılışta oynatıcı'(o) {
     await o.koy(dosyalar()); await o.ac(); await o.otur(); const { p } = o;
-    await p.click('#sesKyBtn'); await p.waitForSelector('#seskay');
-    // Minimal geçerli 0.5 sn sessiz WAV dosyası yükle
+    if (await p.locator('#tsorKapa').count()) await p.click('#tsorKapa');
+    await p.click('.kapak .tile[data-tk="app:ses"] button.g'); await p.waitForSelector('#seskay');
     await o.e(`
       const sr = 8000, n = 4000, buf = new ArrayBuffer(44 + n), v = new DataView(buf);
       const w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
@@ -73,7 +74,6 @@ module.exports = {
     await p.click('#seskay [data-sk="kaydet"]');
     await p.waitForSelector('#seskay .skk');
     iste(await p.locator('#seskay .skk [data-skatla]').count() === 1, 'zaman damgası kaydedilmedi');
-    // Yeniden açılışta ses kaydı ve not içi oynatıcı korunur
     await o.yaz(); await o.kapat(); await o.ac(); await o.otur();
     const sid = await o.e('return items("not").find(i=>i.t==="Optik Ders Kaydı")?.id');
     iste(!!sid, 'yeniden açılışta ses kaydı kalmadı');
@@ -94,76 +94,19 @@ module.exports = {
     await o.otur();
     await p.locator('#main .kyt[data-akl="b0"] .altok').click();
     await p.waitForSelector('#sagMenu.altm');
-    // 35+ alt başlık varken bile en derin seviye (İstiare) doğrudan açık ve tıklanabilir
     iste(await p.locator('#sagMenu [data-altg="c:b3"]').count() === 1, 'altın altı başlık (İstiare) kapalı geldi');
     await p.fill('#altQ', 'İstiare');
     await p.locator('#sagMenu [data-altg="c:b3"]').click();
     iste(await o.e('return V.cat') === 'b3', 'en derin alt başlığa gidilmedi');
   },
-  async 'ktp-253: sağ ince araç şeridi, Ctrl+X/V taşıma, tema yazı tipi, kesilmemiş kapak ve video filtreleri'(o) {
-    await o.koy(dosyalar()); await o.ac(); await o.otur(); const { p } = o;
-    // Sağ ince araç şeridi görünür ve üst şeritte sıkışıklık yok
-    iste(await p.locator('#arcRay #pdfStBtn').count() === 1 && await p.locator('#arcRay #sesKyBtn').count() === 1 && await p.locator('#arcRay #tmHizBtn').count() === 1, 'sağ araç şeridi eksik');
-    // Tema panelinden genel yazı tipi ve boyutu değişir
-    await p.click('#tmHizBtn'); await p.waitForSelector('#tmPan [data-tmyb="110"]');
-    await p.$eval('#tmYf', e => { e.value = 'Georgia, serif'; e.dispatchEvent(new Event('change', { bubbles: true })) });
-    await p.click('#tmPan [data-tmyb="110"]'); await o.otur();
-    iste(await o.e('return getComputedStyle(document.documentElement).getPropertyValue("--yz-f").includes("Georgia") && getComputedStyle(document.documentElement).getPropertyValue("--yz-z").trim()==="1.1"'), 'genel yazı tipi/boyutu uygulanmadı');
-    await p.click('#tmPan [data-tmx]');
-    // Ctrl+X ve Ctrl+V ile klasörü başka klasörün içine doğrudan taşıma
-    await o.e(`
-      await klYaz({id:'kA',s:'kutuphane',name:'Kaynak Klasör',parent:null});
-      await klYaz({id:'kB',s:'kutuphane',name:'Hedef Klasör',parent:null});
-      await saveItem({id:'vDil1',s:'video',cat:null,t:'Optik Dersi',f:{hoca:"İbnü'l-Heysem",dil:'Farsça',konu:'Bilim',kanal:'Akademi'},c:1,u:1});
-      go('kutuphane');
-    `);
-    await o.otur();
-    await p.locator('#main .kyt[data-akl="kA"]').hover();
-    await p.keyboard.press('Control+x');
-    await p.locator('#main .kyt[data-akl="kB"]').hover();
-    await p.keyboard.press('Control+v');
-    await o.bekle(() => o.e('return S.cats.get("kA")?.parent === "kB"'), 'Ctrl+X/V klasörü hedef klasöre taşımadı');
-    // Video/Podcast bölümünde Dil, Konu, Kişi/Hoca ve Kanal filtreleri mevcut
-    await o.e("go('video')"); await o.otur();
-    iste(await o.e("return SM.video.flt.join(',') === 'dil,konu,hoca,kanal'"), 'Video/Podcast filtreleri eksik');
-  },
-  async 'ktp-254: Paint çizim stüdyosu, / slash komut menüsü ve Spotify/YouTube medya merkezi'(o) {
-    await o.koy(dosyalar()); await o.ac(); await o.otur(); const { p } = o;
-    // 1) Sağ araç şeridinde Çizim ve Medya düğmeleri mevcut ve Çizim Stüdyosu çalışır
-    iste(await p.locator('#arcRay #cizimStBtn').count() === 1 && await p.locator('#arcRay #medyaStBtn').count() === 1, 'sağ araç şeridinde Çizim/Medya düğmeleri eksik');
-    await p.click('#cizimStBtn'); await p.waitForSelector('#cizimSt #czAna');
-    await p.fill('#czAd', 'Optik Şema');
-    await p.click('#cizimSt [data-cz="not"]');
-    await o.bekle(() => o.e('return items("not").some(i=>i.t==="Optik Şema")'), 'çizim Notlara kaydedilmedi');
-    await p.click('#cizimSt [data-tamk]');
-    // 2) Not editöründe "/" yazınca slash komut menüsü açılır ve Hesap tablosu TOPLA formülüyle eklenir
-    await o.e('await saveItem({id:"nSl1",s:"not",cat:null,t:"Slash Notu",note:"",f:{},c:1,u:1});go("not",{note:"nSl1"});V.nedit=1;render()');
-    await o.otur();
-    await p.waitForSelector('#main .zic');
-    const ic = p.locator('#main .zic').first();
-    await ic.click();
-    await p.keyboard.type('/hesap');
-    await p.waitForSelector('#slMenu');
-    await p.keyboard.press('Enter');
-    await o.bekle(() => o.e('return document.querySelector("#main .zic table [data-fx]")?.textContent?.trim() === "350"'), 'slash /hesap tablosu TOPLA formülü 350 hesaplamadı');
-    // 3) Medya Merkezi açılır ve Spotify bağlantısı uygulama içi oynatıcıyı yükler
-    await p.click('#medyaStBtn'); await p.waitForSelector('#medHub');
-    await p.fill('#mhUrl', 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT');
-    await p.click('#mhForm button[type="submit"]');
-    await p.waitForSelector('#medHub .mhframe iframe[src*="open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT"]');
-    await p.click('#medHub [data-tamk]');
-    // Doğrudan izAc ile Spotify bağlantısı uygulama içi oynatıcıda açılır
-    await o.e('izAc(null, "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT")');
-    await p.waitForSelector('#drd[data-k="sp"] iframe[src*="open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT"]');
-  },
-  async 'ktp-255: ana sayfada klasör görünümlü programlar, koyu temada tam kontrast, iLovePDF/Acrobat imza ve katmanlı Paint'(o) {
+  async 'ktp-256: sağ panel kalktı, Düzenle paletine gömülü Katmanlı Çizim ve Tema, / slash TOPLA ve oynatıcı içi Spotify/Mini Oynatıcı'(o) {
     await o.koy(dosyalar()); await o.ac(); await o.otur(); const { p } = o;
     if (await p.locator('#tsorKapa').count()) await p.click('#tsorKapa');
-    // 1) Ana sayfada (Kapak) 4 program klasör görünümünde yer alır
-    for (const k of ['app:pdf', 'app:paint', 'app:ses', 'app:medya']) {
-      iste(await p.locator(`.kapak .tile[data-tk="${k}"]`).count() === 1, 'Kapak klasör program kutusu eksik: ' + k);
-    }
-    // 2) Koyu temaya geçip Kapak'tan PDF Stüdyosunu aç -> siyah üstünde siyah hatası yok, iLovePDF kartları & Acrobat İmza çalışır
+    // 1) Sağ panel (#arcRay) yok; Kapak'ta yalnız PDF Stüdyosu ve Ses Kaydedici klasör görünümünde (bağımsız Paint/Medya yok)
+    iste(await p.locator('#arcRay').count() === 0, 'sağ panel (#arcRay) hâlâ ekranda');
+    iste(await p.locator('.kapak .tile[data-tk="app:pdf"]').count() === 1 && await p.locator('.kapak .tile[data-tk="app:ses"]').count() === 1, 'Kapak PDF/Ses klasörleri eksik');
+    iste(await p.locator('.kapak .tile[data-tk="app:paint"], .kapak .tile[data-tk="app:medya"]').count() === 0, 'bağımsız Paint/Medya kutuları Kapak\'tan kalkmamış');
+    // 2) Koyu temada PDF Stüdyosu kontrastı ve Acrobat imza pedi
     await o.e('document.documentElement.dataset.theme="dark"');
     await p.click('.kapak .tile[data-tk="app:pdf"] button.g');
     await p.waitForSelector('#pdfst .pst-hub .pst-card');
@@ -177,19 +120,70 @@ module.exports = {
     await p.click('#pdfst [data-ps="sek|imza"]');
     await p.waitForSelector('#pdfst #psImzaCv');
     await p.click('#pdfst [data-tamk]');
-    // 3) Kapak'tan katmanlı Çizim Stüdyosu açılır, yeni katman eklenir
-    await p.click('.kapak .tile[data-tk="app:paint"] button.g');
-    await p.waitForSelector('#cizimSt #czKatL .czkr');
+    // 3) Düzenle paleti içinde Tema (genel yazı tipi/boyutu) ve Katmanlı Çizim (Logoya Uygula + Arka Plana Uygula)
+    await o.e('bicimAc(["t:go:kutuphane"])');
+    await p.waitForSelector('.bpan [data-ba="tema"]');
+    await p.click('.bpan [data-ba="tema"]');
+    await p.waitForSelector('#tmPan [data-tmyb="110"]');
+    await p.$eval('#tmYf', e => { e.value = 'Georgia, serif'; e.dispatchEvent(new Event('change', { bubbles: true })) });
+    await p.click('#tmPan [data-tmyb="110"]'); await o.otur();
+    iste(await o.e('return getComputedStyle(document.documentElement).getPropertyValue("--yz-f").includes("Georgia") && getComputedStyle(document.documentElement).getPropertyValue("--yz-z").trim()==="1.1"'), 'genel yazı tipi/boyutu uygulanmadı');
+    await p.click('#tmPan [data-tmx]');
+    await p.click('.bpan [data-ba="ciz"]');
+    await p.waitForSelector('#cizimSt [data-cz="logo"]');
     await p.click('#cizimSt [data-cz="katEkle"]');
-    iste(await p.locator('#cizimSt #czKatL .czkr').count() === 2, 'Paint katman eklenmedi');
+    iste(await p.locator('#cizimSt #czKatL .czkr').count() === 2, 'Düzenle içinden açılan çizimde katman eklenmedi');
     await p.click('#cizimSt [data-tamk]');
-    // 4) Kapak'tan Medya Merkezi açılır ve Mini Oynatıcıya küçültülebilir
-    await p.click('.kapak .tile[data-tk="app:medya"] button.g');
-    await p.waitForSelector('#medHub');
-    await p.fill('#mhUrl', 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT');
-    await p.click('#mhForm button[type="submit"]');
-    await p.waitForSelector('#medHub [data-mh="mini"]');
-    await p.click('#medHub [data-mh="mini"]');
-    await p.waitForSelector('#miniMedya iframe');
+    await o.e('bicimKapa()');
+    // 4) Not editöründe araç çubuğunda Çizim düğmesi ve /hesap TOPLA formülü
+    await o.e('await saveItem({id:"nSl1",s:"not",cat:null,t:"Slash Notu",note:"",f:{},c:1,u:1});go("not",{note:"nSl1"});V.nedit=1;render()');
+    await o.otur();
+    await p.waitForSelector('#main .zer [data-z7="cz"]');
+    await p.waitForSelector('#main .zic');
+    const ic = p.locator('#main .zic').first();
+    await ic.click();
+    await p.keyboard.type('/hesap');
+    await p.waitForSelector('#slMenu');
+    await p.keyboard.press('Enter');
+    await o.bekle(() => o.e('return document.querySelector("#main .zic table [data-fx]")?.textContent?.trim() === "350"'), 'slash /hesap tablosu TOPLA formülü 350 hesaplamadı');
+    // 5) Spotify & Video oynatıcı uygulama içinde açılır ve Mini Oynatıcıya küçültülebilir
+    await o.e('izAc(null, "https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT")');
+    await p.waitForSelector('#drd[data-k="sp"] iframe[src*="open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT"]');
+    await p.click('#drd [data-mmini]');
+    await p.waitForSelector('#miniMedya iframe[src*="open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT"]');
+    // 6) Ctrl+X / Ctrl+V klasör taşıma ve Video/Podcast filtreleri
+    await o.e(`
+      await klYaz({id:'kA',s:'kutuphane',name:'Kaynak Klasör',parent:null});
+      await klYaz({id:'kB',s:'kutuphane',name:'Hedef Klasör',parent:null});
+      go('kutuphane');
+    `);
+    await o.otur();
+    await p.locator('#main .kyt[data-akl="kA"]').hover();
+    await p.keyboard.press('Control+x');
+    await p.locator('#main .kyt[data-akl="kB"]').hover();
+    await p.keyboard.press('Control+v');
+    await o.bekle(() => o.e('return S.cats.get("kA")?.parent === "kB"'), 'Ctrl+X/V klasörü hedef klasöre taşımadı');
+    await o.e("go('video')"); await o.otur();
+    iste(await o.e("return SM.video.flt.join(',') === 'dil,konu,hoca,kanal'"), 'Video/Podcast filtreleri eksik');
+    // 7) Video/Podcast bölümünde gömülü YouTube/Spotify hızlı oynatıcı ve Mini Oynatıcı çubuğu mevcut
+    await p.waitForSelector('#vdProBar #vdpUrl');
+    await p.fill('#vdpUrl', 'https://open.spotify.com/track/4cOdK2wGLETKBW3PvgPWqT');
+    await p.click('#vdProBar [data-vdp="mini"]');
+    await p.waitForSelector('#miniMedya iframe[src*="open.spotify.com/embed/track/4cOdK2wGLETKBW3PvgPWqT"]');
+    // 8) Yeni eklenen klasörler ve Kapak araçları mevcut aktif klasör stilini (yuvarlak/daire vb.) kendiliğinden devralır
+    await o.e(`
+      const m = JSON.parse(JSON.stringify(gorM())); m.par = m.par || {};
+      for (const s of SEC.filter(x => !x.hidden)) m.par['t:go:' + s.k] = { sk: 'daire', kk: '#263445' };
+      S.meta.set('gorunum', m); await saveMeta('gorunum', m);
+      await klYaz({ id: 'stilTest1', s: 'yazi', name: 'Yeni Klasör', parent: null, o: 99, kp: 1 });
+      go('home');
+    `);
+    await o.otur();
+    const stilOk = await o.e(`
+      const pdfW = document.querySelector('.kapak .tile[data-tk="app:pdf"]')?.closest('.kpg,.kpt');
+      const yeniW = document.querySelector('.kapak .tile[data-tk="kp:stilTest1"]')?.closest('.kpg,.kpt');
+      return !!pdfW?.classList.contains('ps-sk-daire') && !!yeniW?.classList.contains('ps-sk-daire');
+    `);
+    iste(stilOk, 'yeni eklenen klasör veya PDF kutusu aktif yuvarlak (daire) klasör stilini devralmadı');
   },
 };
