@@ -13848,7 +13848,7 @@ document.addEventListener('click',async e=>{
   if(k==='openi'){return openItem(a)}
   if(k==='sp'){if(typeof medyaOynat==='function')return medyaOynat(a,'Spotify');return window.open(a,'_blank','noopener')}
   if(k==='hvac'){if(typeof sfAc==='function')return sfAc(a);return openItem(a)}
-  const zOku=sel=>{const el=M.querySelector(sel);if(!el)return null;return el.__ze&&typeof zSerial==='function'?zSerial(el.__ze.ic):el.value};
+  const zOku=sel=>{const el=M.querySelector(sel);if(!el)return null;const ic=el.nextElementSibling?.classList?.contains('ze')?el.nextElementSibling.querySelector('.zic'):null;return ic&&typeof zSerial==='function'?zSerial(ic):el.value};
   if(k==='ekay'&&cur){
     const t=M.querySelector('#fhEt')?.value.trim()||cur.t;
     const muellif=M.querySelector('#fhEm')?.value.trim()||'';
