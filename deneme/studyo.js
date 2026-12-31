@@ -216,6 +216,7 @@ module.exports = {
   },
   async 'ktp-258: yuvarlak simgeler için renk/desen önerileri, 24 desen, 12 hazır stil ve tekli/toplu uygulama çalışır'(o) {
     await o.koy(dosyalar({
+      items: {},
       cats: {
         c1: { s: 'kutuphane', name: 'Tarih', parent: null, o: 1, _u: 1 },
         c2: { s: 'kutuphane', name: 'Felsefe', parent: null, o: 2, _u: 1 },
