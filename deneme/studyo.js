@@ -100,4 +100,31 @@ module.exports = {
     await p.locator('#sagMenu [data-altg="c:b3"]').click();
     iste(await o.e('return V.cat') === 'b3', 'en derin alt başlığa gidilmedi');
   },
+  async 'ktp-253: sağ ince araç şeridi, Ctrl+X/V taşıma, tema yazı tipi, kesilmemiş kapak ve video filtreleri'(o) {
+    await o.koy(dosyalar()); await o.ac(); await o.otur(); const { p } = o;
+    // Sağ ince araç şeridi görünür ve üst şeritte sıkışıklık yok
+    iste(await p.locator('#arcRay #pdfStBtn').count() === 1 && await p.locator('#arcRay #sesKyBtn').count() === 1 && await p.locator('#arcRay #tmHizBtn').count() === 1, 'sağ araç şeridi eksik');
+    // Tema panelinden genel yazı tipi ve boyutu değişir
+    await p.click('#tmHizBtn'); await p.waitForSelector('#tmPan #tmYf');
+    await p.selectOption('#tmYf', 'Georgia, serif');
+    await p.click('#tmPan [data-tmyb="110"]'); await o.otur();
+    iste(await o.e('return getComputedStyle(document.documentElement).getPropertyValue("--yz-f").includes("Georgia") && getComputedStyle(document.documentElement).getPropertyValue("--yz-z").trim()==="1.1"'), 'genel yazı tipi/boyutu uygulanmadı');
+    await p.click('#tmPan [data-tmx]');
+    // Ctrl+X ve Ctrl+V ile klasörü başka klasörün içine doğrudan taşıma
+    await o.e(`
+      await klYaz({id:'kA',s:'kutuphane',name:'Kaynak Klasör',parent:null});
+      await klYaz({id:'kB',s:'kutuphane',name:'Hedef Klasör',parent:null});
+      await saveItem({id:'vDil1',s:'video',cat:null,t:'Optik Dersi',f:{hoca:'İbnü\'l-Heysem',dil:'Farsça',konu:'Bilim',kanal:'Akademi'},c:1,u:1});
+      go('kutuphane');
+    `);
+    await o.otur();
+    await p.locator('#main .kyt[data-akl="kA"]').hover();
+    await p.keyboard.press('Control+x');
+    await p.locator('#main .kyt[data-akl="kB"]').hover();
+    await p.keyboard.press('Control+v');
+    await o.bekle(() => o.e('return S.cats.get("kA")?.parent === "kB"'), 'Ctrl+X/V klasörü hedef klasöre taşımadı');
+    // Video/Podcast bölümünde Dil, Konu, Kişi/Hoca ve Kanal filtreleri mevcut
+    await o.e("go('video')"); await o.otur();
+    iste(await o.e("return SM.video.flt.join(',') === 'dil,konu,hoca,kanal'"), 'Video/Podcast filtreleri eksik');
+  },
 };
