@@ -28,5 +28,6 @@ Elle: `cd deneme && npm install && npx playwright install chromium && node calis
 - `hizala.js`: Hizala komutu: her bölümde dağınık kutular aynı boya ve düzgün satırlara gelir, sıra korunur, bir adımda geri alınır; sağ tık, panel, kısayol
 - `panel.js`: düzenleme paneli hangi parçayı düzenliyor: toplu seçim, seçimsiz açma, panel açıkken seçim ve sayfa değişmesi, başlık şeridi
 - `masaustu.js`: Windows programının şifre penceresi ve güncellemesi (taklit güncelleyiciyle); Electron ister, kendiliğinden koşmaz, nasıl koşulacağı dosyanın başında
+- `sayfa.js`: Windows programı sayfayı internetsiz, kendi içinden açıyor mu; eski tarayıcı kayıtları duruyor mu; yeni sürüm taklit GitHub'dan iniyor mu. Masaüstü dosyaları değişince Windows'ta kendiliğinden koşar (`masaustu-deneme.yml`)
 
 Yeni bölüm yahut klasör çeşidi eklenince `bolum.js` onu listeden kendiliğinden bulur.

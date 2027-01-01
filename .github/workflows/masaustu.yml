@@ -21,6 +21,7 @@ jobs:
       - name: Sürüm numarası
         shell: bash
         run: npm version 1.0.${{ github.run_number }} --no-git-tag-version
+      - run: node paketle.js
       - run: npx electron-builder --win nsis --x64 --publish never
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: 'false'
