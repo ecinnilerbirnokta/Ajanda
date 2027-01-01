@@ -2,10 +2,10 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-262">
+<meta name="ktp-surum" content="ktp-263">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
-<link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
+<link rel="manifest" href="manifest.webmanifest?v=3"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png?v=3"><link rel="apple-touch-icon" href="icon-192.png?v=3"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
 <meta name="claude:search" content="Kişisel kütüphane ve defter uygulaması: kitaplar, filmler, videolar, müzik, gezi güncesi, tarifler, notlar, ajanda, alıntılar, kelime kartları, kişi dizini, istek listesi, hafızlık cetveli ve kendi yazıları tek yerde. Her bölümde kendi kategori ağacı, tamamlandı işareti, arama ve çıktı alma vardır. Obsidian benzeri bağlantılı notlar, günlük planlayıcı ve bilgisayardaki kitap klasöründen aktarılan PDF kitapları okuyan bir okuyucu içerir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Inter:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -428,7 +428,7 @@ main :is(.kapak .kpar,.kapak .kpt,.kapak .kpg,.kapak .kptlar,.aklt).ps-lc ul.l l
 .yzp select{background:#fff!important;color:#1d1d1b!important;border:1px solid rgba(0,0,0,.2)!important;border-radius:6px!important;height:26px;min-height:0!important;padding:0 6px!important;max-width:100%}
 .yzp .mut{color:#6b6458!important}
 /* Biçim paneli */
-body:has(#ovr>.ov,#tmPan) .bpan{z-index:3100}body:has(.tams) .bpan{z-index:40}/* panelden açılan pencere (logo, arka plan, tema, çizim) panelin altında kalmasın */.bpan{width:300px;resize:both;overflow:hidden;min-width:284px;min-height:120px;max-width:calc(100vw - 8px);font-size:11.5px}
+body:has(#ovr>.ov,#tmPan,#altmPan) .bpan{z-index:3100}body:has(.tams) .bpan{z-index:40}/* panelden açılan pencere (logo, arka plan, tema, çizim) panelin altında kalmasın */.bpan{width:300px;resize:both;overflow:hidden;min-width:284px;min-height:120px;max-width:calc(100vw - 8px);font-size:11.5px}
 .bpan.katli{min-height:0;resize:none}
 .bpan .bpi{padding:0;display:flex;flex-direction:column;overflow:hidden}
 /* düğme (öteki pencerelerde de) */
@@ -1144,6 +1144,24 @@ body.fon-ki:is(.fon-silik,.fon-gizli) main::before{opacity:0}
 .fhgrp>summary::-webkit-details-marker{display:none}
 .fhgrp .fhl{margin-top:6px}
 .fhgrp .fhr{background:var(--bg,#f2ede4)}
+
+/* === KTP-263: AÇILIR LİSTE KUTUSU DÜZENLEYİCİ (#altmPan) & YENİ ANALECTA LOGOSU === */
+header.top a.home::before{content:'';display:inline-block;width:28px;height:28px;margin-right:7px;vertical-align:-7px;border-radius:50%;background:#fbf8f2 url("logo.png?v=3") center/86% no-repeat;box-shadow:0 0 0 1px rgba(200,162,74,.48);flex:none}
+#altmPan{position:fixed;right:14px;top:58px;z-index:3500;width:min(350px,94vw);max-height:calc(100vh - 76px);overflow:auto;background:var(--card,#fbf8f2);color:var(--ink,#181a1f);border:1px solid var(--line,#d6cab5);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.26);padding:12px 14px;font-size:13px}
+#altmPan .amp-h{display:flex;align-items:center;gap:6px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
+#altmPan .amp-h b{font-size:14.5px}
+#altmPan .amp-g{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
+#altmPan .amp-g h4{margin:0 0 6px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+#altmPan .amp-r{display:flex;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+#altmPan .amp-r>span{min-width:88px;font-size:12.5px;color:var(--mut)}
+#altmPan .amp-r input[type=range]{flex:1;min-width:90px}
+#altmPan .amp-r output{min-width:40px;text-align:right;font-size:12px;color:var(--mut)}
+#altmPan .amp-r select{flex:1;min-height:28px;padding:2px 6px;font-size:12.5px}
+#altmPan .amp-st{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#altmPan .amp-st button{padding:6px 5px;font-size:11.5px;border-radius:8px;min-height:30px}
+#altmPan .amp-st button.on{border-color:var(--acc,#b88c3a);background:color-mix(in srgb,var(--acc,#b88c3a) 16%,transparent);font-weight:600}
+#altmOniz{padding:8px;border-radius:10px;background:repeating-conic-gradient(rgba(128,128,128,.12) 0% 25%,transparent 0% 50%) 0 0/14px 14px;margin-bottom:6px}
+#altmOniz .altm{position:static!important;display:block;max-width:100%!important;margin:0 auto}
 /*KTP254-CSS-SON*/
 /*BICIMCSS-SON*/</style>
 </head>
@@ -5648,7 +5666,7 @@ function bicimCiz(){const W=document.querySelector('.bpan');if(!W)return;const L
   const arc=(a,ik,t,o='')=>`<button type="button" class="btg" ${a} title="${h(t)}" aria-label="${h(t)}" ${o}>${ik}</button>`;
   W.querySelector('.bpi').innerHTML=`<div class="barac">${arc('data-ba="geri"',BIK.geri,'Geri al (Ctrl+Z)')}${ay}${arc('data-ba="kop"',BIK.kop,'Biçimi kopyala')}${arc('data-ba="yap"',BIK.yap,'Kopyalanan biçimi yapıştır',V.bKopya?'':'disabled')}${arc('data-ba="boya"',BIK.boya,'Biçim boyacısı: bu biçimi alır, sonra tıkladığınız kutuya yahut klasöre uygular (Esc vazgeçer)').replace('class="btg"',`class="btg ${V.boyaci?'on':''}"`)}${ay}${arc('data-ba="hep"',BIK.hep,kl?'Hepsine uygula: bu biçimi bütün klasörlere verir':'Hepsine uygula: bu biçimi aynı türden bütün kutulara verir')}${arc('data-ba="sil"',BIK.sil,'Varsayılana dön: bu öğenin elle verilmiş bütün biçimini kaldırır')}${ay}${arc('data-bkkay="1"',BIK.kay,'Biçimi kaydet: bu biçimi adıyla saklar')}${arc('data-bkkl="1"',BIK.lis+'<small>▾</small>','Kayıtlı biçimler: sakladığınız biçimlerden birini uygular').replace('class="btg"','class="btg bgen"')}</div>
    <div class="bek"><button type="button" class="btg" data-ba="logo" ${panLogo(L[0])?'':'disabled'} title="${panLogo(L[0])?'Logo ekle, değiştir, resmi logo yap, rengi, kaldır':'Logo klasör ve kategorilere eklenir'}">Logo<small>▾</small></button><button type="button" class="btg" data-ba="fon2" title="Arka fonla eşitle (bütünleştir): zemin saydam olur, arka fon görünür">Bütünleştir<small>▾</small></button><button type="button" class="btg" data-ba="arka" title="Arka plan fotoğrafı: seç, yerleştir, büyüt, kırp, kaldır">Arka plan<small>▾</small></button><button type="button" class="btg" data-ba="yer" ${panYer(L[0]).length?'':'disabled'} title="Yerleşim: diz, sıkılaştır, ızgara, liste, aynı boy, ilk boy, tüm sayfa">Yerleşim<small>▾</small></button><button type="button" class="btg" data-ba="hiza" ${hzMi()?'':'disabled'} title="Hizala: bu sayfanın kutularını aynı boya getirir, satır ve sütunlara dizer, aralarını eşitler; en az iki kutu seçiliyse yalnız onları (Ctrl+Shift+H)">Hizala</button></div>
-   <div class="bek bek2"><button type="button" class="btg" data-ba="ciz" title="Katmanlı çizim paleti: özel logo, arka plan veya işaretleme çiz">🖌 Katmanlı Çizim</button><button type="button" class="btg" data-ba="tema" title="Tema, renk paleti, genel yazı tipi ve boyutu">🎨 Tema & Yazı</button></div>
+   <div class="bek bek2"><button type="button" class="btg" data-ba="ciz" title="Katmanlı çizim paleti: özel logo, arka plan veya işaretleme çiz">🖌 Katmanlı Çizim</button><button type="button" class="btg" data-ba="tema" title="Tema, renk paleti, genel yazı tipi ve boyutu">🎨 Tema & Yazı</button><button type="button" class="btg" data-ba="altm" title="Klasör okuna basınca açılan liste kutusunun görünümünü düzenle">📋 Açılır Liste</button></div>
    ${panGrupHtml(L)}${L.every(krMi)&&V.krSec?.length?krSecHtml(L):''}
    ${bHepsi(L).length>L.length&&!L.every(krMi)?`<label class="balt" title="Verdiğiniz her biçim nereye uygulansın">Uygula: <select data-bkap="1" aria-label="Neye uygulansın"><option value="">${L.length>1?'Seçilenler ('+L.length+')':'Yalnız bu'}</option><option value="hep" ${V.bKap==='hep'?'selected':''}>Hepsi (${bHepsi(L).length})</option></select></label>`:''}
    ${altKlas(L).length?`<label class="balt" title="Açıkken verdiğiniz her biçim (şekil, renk, yazı) bu klasörün içindeki bütün alt klasörlere de uygulanır"><input type="checkbox" data-balt="1" ${altAcik()?'checked':''}>İçindeki ${altKlas(L).length} alt klasöre de uygula</label>`:''}
@@ -5756,6 +5774,7 @@ function bicimBagla(W,L0,C){const L=L0,LA=()=>{const H=bKapL(L0);return altAcik(
     else if(a==='arka'){const r=b.getBoundingClientRect();panArka(r.left,r.bottom+2,L)}
     else if(a==='oran'){yzYaz('oran',!yzKay('oran'));b.classList.toggle('on')}
     else if(a==='tema'){temaPan()}
+  else if(a==='altm'){altmPan()}
     else if(a==='ciz'){const lk=panLogo(L[0]),sc=V.sec&&V.sec!=='home'?V.sec:'all';paintAc({baslik:'Düzenle · Katmanlı Çizim',onLogo:lk?async res=>{if(res.id){const b0=kimBilgi(lk);await kimKaydet(lk,{...LOGOSUZ,lp:b0?.lp||null,im:res.id});toastG('Çizim logo olarak uygulandı')}}:null,onArka:async res=>{if(res.id){await gorSave(sc,{ki:res.id});toastG('Çizim arka plan olarak uygulandı')}}})}
     else if(a==='genel'){gorDlg('all')}
     else if(a==='fone'){const R=b.getBoundingClientRect();neyeUygula(R.left,R.bottom+4,L,bicimTazele,b.dataset.fp)}})}
@@ -14063,6 +14082,159 @@ document.addEventListener('click',async e=>{
 });
 /*KTP260-SON*/
 
+/*KTP263-BAS*/
+/* Ana sayfada ve bölümlerde klasör okuna basınca çıkan açılır liste kutusunun (.altm) paletten özelleştirilmesi */
+const ALTM_STIL=[
+  ['genel','Genel Tema',{}],
+  ['anafon','Ana Fonla',{anaFon:1,op:76,blur:14,bw:1,rd:12,gl:2}],
+  ['cam','Buzlu Cam',{bg:'#ffffff',op:68,blur:18,bd:'#c9bfa8',bw:1,rd:16,gl:2,yr:'#1c1a17',hv:'#b88c3a'}],
+  ['kagit','Parşömen',{bg:'#f8f2e4',op:98,blur:4,bd:'#cbb894',bw:1,rd:10,gl:1,yr:'#2a2117',yf:'Literata, Georgia, serif',hv:'#a6752a'}],
+  ['gece','Gece Mürekkep',{bg:'#1c222d',op:95,blur:12,bd:'#455066',bw:1,rd:12,gl:3,yr:'#eef1f6',hv:'#d4a84f'}],
+  ['tezhip','Altın Tezhip',{bg:'#f7ebd2',op:98,blur:4,kd:'tezhip',kdr:'#8c5e1a',kdo:26,bd:'#a67c32',bw:2,rd:14,gl:2,yr:'#2b1e0e',yf:'Literata, Georgia, serif',hv:'#b88c3a'}]
+];
+
+function altmAyar(){return gorM().altm||{}}
+
+function altmStilUygula(){
+  const a=altmAyar();
+  let el=document.getElementById('altmStil');
+  if(!el){el=document.createElement('style');el.id='altmStil';document.head.appendChild(el)}
+  if(!a||!Object.keys(a).length){el.textContent='';return}
+  const op=a.op!=null?Math.max(10,Math.min(100,+a.op))/100:0.94;
+  const blur=a.blur!=null?+a.blur:12;
+  const bgCss=a.anaFon
+    ?'color-mix(in srgb,var(--bg,#f2ede4) '+Math.round(op*100)+'%,transparent)'
+    :a.bg?(typeof hexA==='function'?hexA(a.bg,op):a.bg)
+    :'color-mix(in srgb,var(--card,#fbf8f2) '+Math.round(op*100)+'%,transparent)';
+  let dsnCss='';
+  if(a.kd&&typeof desenUrl==='function'){
+    const u=desenUrl(a.kd,a.kdr||'#7a5d2e',a.kdo??28,a.kds||80);
+    if(u)dsnCss='background-image:'+u.url+'!important;background-size:'+u.size+'!important;background-repeat:repeat!important;';
+  }
+  const glMap={0:'none',1:'0 4px 16px rgba(0,0,0,.12)',2:'0 10px 28px rgba(0,0,0,.20)',3:'0 16px 42px rgba(0,0,0,.32)'};
+  const rules=[];
+  rules.push('background-color:'+bgCss+'!important;'+(dsnCss||'background-image:none!important;'));
+  if(blur>=0)rules.push('backdrop-filter:blur('+blur+'px)!important;-webkit-backdrop-filter:blur('+blur+'px)!important;');
+  if(a.bd||a.bw!=null)rules.push('border:'+(a.bw!=null?+a.bw:1)+'px solid '+(a.bd||'var(--line,#d6cab5)')+'!important;');
+  if(a.rd!=null)rules.push('border-radius:'+(+a.rd)+'px!important;');
+  if(a.gl!=null&&glMap[a.gl])rules.push('box-shadow:'+glMap[a.gl]+'!important;');
+  if(a.yr)rules.push('color:'+a.yr+'!important;');
+  if(a.yf)rules.push('font-family:'+a.yf+'!important;');
+  if(a.yb)rules.push('font-size:'+(+a.yb)+'px!important;');
+  if(a.yk)rules.push('font-weight:'+(+a.yk)+'!important;');
+  const wCss=a.w?'min-width:'+Math.min(+a.w,560)+'px!important;max-width:min('+(+a.w)+'px,94vw)!important;':'';
+  const mhCss=a.mh?'max-height:min('+(+a.mh)+'px,86vh)!important;':'';
+  const padCss=a.pad!=null?'padding-top:'+(+a.pad)+'px!important;padding-bottom:'+(+a.pad)+'px!important;':'';
+  const btnRules=[];
+  if(a.yr)btnRules.push('color:'+a.yr+'!important;');
+  if(a.yf)btnRules.push('font-family:'+a.yf+'!important;');
+  if(a.yb)btnRules.push('font-size:'+(+a.yb)+'px!important;');
+  if(a.yk)btnRules.push('font-weight:'+(+a.yk)+'!important;');
+  if(padCss)btnRules.push(padCss);
+  const hvBg=a.hv?(typeof hexA==='function'?hexA(a.hv,0.22):a.hv):'';
+  el.textContent=
+    '.sagm.altm,#altmOniz .altm{'+rules.join('')+'}'
+    +(wCss||mhCss?'.sagm.altm{'+wCss+mhCss+'}':'')
+    +(a.anaFon||a.bg?'.sagm.altm .altust,#altmOniz .altm .altust{background:transparent!important;border-bottom-color:'+(a.bd||'var(--line)')+'!important}':'')
+    +(btnRules.length?'.sagm.altm button,#altmOniz .altm button{'+btnRules.join('')+'}':'')
+    +(hvBg?'.sagm.altm button:hover,#altmOniz .altm button:hover{background:'+hvBg+'!important}':'');
+}
+window.altmStilUygula=altmStilUygula;
+CIZSONRA.push(altmStilUygula);
+
+async function altmYaz(parca,sifirla){
+  const m=JSON.parse(JSON.stringify(gorM()));
+  if(sifirla){delete m.altm}
+  else{m.altm={...(m.altm||{}),...parca}}
+  S.meta.set('gorunum',m);
+  altmStilUygula();
+  await saveMeta('gorunum',m);
+}
+
+function altmPan(){
+  document.getElementById('altmPan')?.remove();
+  const P=document.createElement('aside');
+  P.id='altmPan';
+  P.setAttribute('aria-label','Açılır liste kutusu biçimi');
+  const ciz=()=>{
+    const a=altmAyar();
+    const bgVal=a.bg||'#fbf8f2',bdVal=a.bd||'#d6cab5',yrVal=a.yr||'#181a1f',hvVal=a.hv||'#b88c3a',kdrVal=a.kdr||'#8c5e1a';
+    const op=a.op!=null?+a.op:94,blur=a.blur!=null?+a.blur:12,bw=a.bw!=null?+a.bw:1,rd=a.rd!=null?+a.rd:10,gl=a.gl!=null?+a.gl:2;
+    const yb=a.yb!=null?+a.yb:14,yk=a.yk!=null?+a.yk:400,pad=a.pad!=null?+a.pad:5,w=a.w!=null?+a.w:280,mh=a.mh!=null?+a.mh:560,kdo=a.kdo!=null?+a.kdo:28;
+    const dsnOps=[['','Desen yok'],...(typeof DESEN!=='undefined'?DESEN.map(([i,ad])=>[i,ad]):[])];
+    const ytOps=typeof YTIP!=='undefined'?YTIP:[['','Genel yazı tipi']];
+    P.innerHTML=''
+      +'<div class="amp-h"><b>📋 Açılır Liste Kutusu</b><span class="sp"></span><button type="button" class="sm" data-amp="sifirla" title="Varsayılan görünüme dön">Sıfırla</button><button type="button" class="sm g" data-amp="kapa" aria-label="Kapat">✕</button></div>'
+      +'<div id="altmOniz"><div class="sagm altm" style="padding:4px 0"><div class="altust"><span class="mut sm-t" style="flex:1;padding-left:4px">Önizleme · Alt klasörler</span></div><div class="altgov"><div class="altr"><button type="button" class="altac">▾</button><button type="button">Kütüphane</button></div><div class="altr altd" style="padding-inline-start:16px"><i></i><button type="button">Antik Yunan ve Latin</button></div><div class="altr altd" style="padding-inline-start:16px"><i></i><button type="button">Fars Dili ve Edebiyatı</button></div></div></div></div>'
+      +'<div class="amp-g"><h4>Hazır Stiller</h4><div class="amp-st">'+ALTM_STIL.map(([id,ad])=>'<button type="button" class="sm" data-ampst="'+id+'">'+h(ad)+'</button>').join('')+'</div></div>'
+      +'<div class="amp-g"><h4>Zemin, Cam & Desen</h4>'
+        +'<div class="amp-r"><span>Ana fonla eşitle</span><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" data-ampk="anaFon" '+(a.anaFon?'checked':'')+'> Ana sayfa fonunu kullan</label></div>'
+        +'<div class="amp-r"><span>Zemin rengi</span><input type="color" data-ampk="bg" value="'+h(bgVal)+'"><span style="min-width:auto;margin-left:6px">Vurgu</span><input type="color" data-ampk="hv" value="'+h(hvVal)+'"></div>'
+        +'<div class="amp-r"><span>Saydamlık</span><input type="range" min="15" max="100" step="1" data-ampk="op" value="'+op+'"><output>%'+op+'</output></div>'
+        +'<div class="amp-r"><span>Cam bulanıklık</span><input type="range" min="0" max="24" step="1" data-ampk="blur" value="'+blur+'"><output>'+blur+'px</output></div>'
+        +'<div class="amp-r"><span>Desen</span><select data-ampk="kd">'+dsnOps.map(([k,l])=>'<option value="'+h(k)+'" '+((a.kd||'')===k?'selected':'')+'>'+h(l)+'</option>').join('')+'</select></div>'
+        +(a.kd?'<div class="amp-r"><span>Desen rengi</span><input type="color" data-ampk="kdr" value="'+h(kdrVal)+'"><input type="range" min="5" max="80" step="5" data-ampk="kdo" value="'+kdo+'"><output>%'+kdo+'</output></div>':'')
+      +'</div>'
+      +'<div class="amp-g"><h4>Çerçeve, Köşe & Gölge</h4>'
+        +'<div class="amp-r"><span>Çerçeve</span><input type="color" data-ampk="bd" value="'+h(bdVal)+'"><input type="range" min="0" max="6" step="1" data-ampk="bw" value="'+bw+'"><output>'+bw+'px</output></div>'
+        +'<div class="amp-r"><span>Köşe</span><input type="range" min="0" max="28" step="1" data-ampk="rd" value="'+rd+'"><output>'+rd+'px</output></div>'
+        +'<div class="amp-r"><span>Gölge</span><select data-ampk="gl">'+[['0','Yok'],['1','Hafif'],['2','Orta'],['3','Belirgin']].map(([k,l])=>'<option value="'+k+'" '+(String(gl)===k?'selected':'')+'>'+l+'</option>').join('')+'</select></div>'
+      +'</div>'
+      +'<div class="amp-g"><h4>Yazı & Boyut</h4>'
+        +'<div class="amp-r"><span>Yazı tipi</span><select data-ampk="yf">'+ytOps.map(([k,l])=>'<option value="'+h(k)+'" '+((a.yf||'')===k?'selected':'')+'>'+h(l)+'</option>').join('')+'</select></div>'
+        +'<div class="amp-r"><span>Yazı rengi</span><input type="color" data-ampk="yr" value="'+h(yrVal)+'"><select data-ampk="yk" style="max-width:110px">'+[['400','Normal'],['500','Orta'],['600','Yarı kalın'],['700','Kalın']].map(([k,l])=>'<option value="'+k+'" '+(String(yk)===k?'selected':'')+'>'+l+'</option>').join('')+'</select></div>'
+        +'<div class="amp-r"><span>Yazı boyutu</span><input type="range" min="11" max="22" step="1" data-ampk="yb" value="'+yb+'"><output>'+yb+'px</output></div>'
+        +'<div class="amp-r"><span>Satır boşluğu</span><input type="range" min="2" max="14" step="1" data-ampk="pad" value="'+pad+'"><output>'+pad+'px</output></div>'
+        +'<div class="amp-r"><span>Kutu genişliği</span><input type="range" min="180" max="560" step="10" data-ampk="w" value="'+w+'"><output>'+w+'px</output></div>'
+        +'<div class="amp-r"><span>En fazla boy</span><input type="range" min="220" max="780" step="20" data-ampk="mh" value="'+mh+'"><output>'+mh+'px</output></div>'
+      +'</div>';
+    altmStilUygula();
+  };
+  document.body.appendChild(P);
+  ciz();
+  let tmr=0;
+  const uyg=(parca,yeniden)=>{
+    const m=JSON.parse(JSON.stringify(gorM()));
+    m.altm={...(m.altm||{}),...parca};
+    S.meta.set('gorunum',m);
+    altmStilUygula();
+    if(yeniden)ciz();
+    clearTimeout(tmr);
+    tmr=setTimeout(()=>saveMeta('gorunum',S.meta.get('gorunum')),160);
+  };
+  P.addEventListener('click',async e=>{
+    const st=e.target.closest('[data-ampst]');
+    if(st){
+      const bul=ALTM_STIL.find(x=>x[0]===st.dataset.ampst);
+      if(bul){await altmYaz(bul[2],!Object.keys(bul[2]).length);ciz();toastG('Açılır liste stili: '+bul[1])}
+      return;
+    }
+    const b=e.target.closest('[data-amp]');if(!b)return;
+    if(b.dataset.amp==='kapa'){P.remove();return}
+    if(b.dataset.amp==='sifirla'){await altmYaz({},true);ciz();toast('Açılır liste varsayılana döndü')}
+  });
+  P.addEventListener('input',e=>{
+    const k=e.target.dataset?.ampk;if(!k)return;
+    let v=e.target.type==='checkbox'?(e.target.checked?1:0):e.target.type==='range'?+e.target.value:e.target.value;
+    if(e.target.type==='range'&&e.target.nextElementSibling?.tagName==='OUTPUT'){
+      e.target.nextElementSibling.textContent=(k==='op'||k==='kdo'?'%'+v:v+'px');
+    }
+    const parca={[k]:v};
+    if(k==='bg')parca.anaFon=0;
+    uyg(parca,false);
+  });
+  P.addEventListener('change',e=>{
+    const k=e.target.dataset?.ampk;if(!k)return;
+    let v=e.target.type==='checkbox'?(e.target.checked?1:0):e.target.type==='range'?+e.target.value:e.target.value;
+    const parca={[k]:v};
+    if(k==='bg')parca.anaFon=0;
+    uyg(parca,k==='kd'||k==='anaFon');
+  });
+}
+window.altmPan=altmPan;
+/*KTP263-SON*/
+
+
 
 
 /*EK-SON*/
@@ -15144,14 +15316,14 @@ addEventListener('click',e=>{const x=e.target.closest?.('#main .altk [data-altok
 function altMenu(k,x,y){document.getElementById('sagMenu')?.remove();const say=(q,d=0)=>d>14?0:altCoc(q).reduce((a,c)=>a+1+say(c.k,d+1),0),topSay=say(k);let hep=true,ara='';const AC=new Set(),m=document.createElement('div');m.id='sagMenu';m.className='sagm altm';m.setAttribute('role','tree');m.setAttribute('aria-label','Alt klasörler');
   const esles=(c,q,d=0)=>d>14?false:araS(c.ad).includes(q)||altCoc(c.k).some(x=>esles(x,q,d+1));
   const dal=(q,d,qf)=>d>14?'':altCoc(q).filter(c=>!qf||esles(c,qf,d)).map(c=>{const coc=altCoc(c.k),v=coc.length,a=v&&(qf?true:(hep!==AC.has(c.k)));return `<div class="altr${d?' altd':''}" style="padding-inline-start:${d*16}px">${v?`<button type="button" class="altac" data-altac="${h(c.k)}" aria-label="${a?'Kapat':'Aç'}">${a?'▾':'▸'}</button>`:'<i></i>'}<button type="button" data-altg="${h(c.k)}" role="treeitem"${v?` aria-expanded="${!!a}"`:''}>${h(c.ad)}</button></div>`+(a?dal(c.k,d+1,qf):'')}).join(''),
-    ciz=(odak)=>{const qf=araS(ara).trim(),ust=topSay>12?`<div class="altust"><input type="search" id="altQ" placeholder="Alt başlıklarda ara (${topSay})" value="${h(ara)}"><button type="button" class="sm g" data-althep="1" title="${hep?'Tümünü daralt':'Tümünü aç'}">${hep?'−':'+'}</button></div>`:'';
+    ciz=(odak)=>{const qf=araS(ara).trim(),ust=`<div class="altust">${topSay>12?`<input type="search" id="altQ" placeholder="Alt başlıklarda ara (${topSay})" value="${h(ara)}"><button type="button" class="sm g" data-althep="1" title="${hep?'Tümünü daralt':'Tümünü aç'}">${hep?'−':'+'}</button>`:'<span class="mut sm-t" style="flex:1;padding-left:4px">Alt klasörler</span>'}<button type="button" class="sm g" data-altmduz="1" title="Bu liste kutusunun görünümünü düzenle" aria-label="Liste kutusunu düzenle">✎</button></div>`;
       m.innerHTML=ust+`<div class="altgov">${dal(k,0,qf)||'<p class="mut sm-t" style="padding:6px 10px;margin:0">Eşleşen başlık yok.</p>'}</div>`;
       m.style.left=Math.max(4,Math.min(x,innerWidth-m.offsetWidth-6))+'px';m.style.top=Math.max(4,Math.min(y,innerHeight-m.offsetHeight-6))+'px';
       const qi=m.querySelector('#altQ');if(qi){qi.oninput=ev=>{if(ev.isComposing)return;ara=ev.target.value;ciz(1)};if(odak){qi.focus();qi.setSelectionRange(ara.length,ara.length)}}};
   document.body.append(m);ciz();const kapa=()=>{m.remove();document.removeEventListener('pointerdown',dis,true);removeEventListener('keydown',tus,true);removeEventListener('scroll',kay,true)},dis=e=>{if(!m.contains(e.target))kapa()},kay=e=>{if(!m.contains(e.target))kapa()},
     cevir=q=>{AC.has(q)?AC.delete(q):AC.add(q);ciz();m.querySelector(`[data-altg="${CSS.escape(q)}"]`)?.focus()},
     tus=e=>{if(!m.isConnected)return kapa();if(e.target?.id==='altQ'){if(e.key==='Escape'){kapa();e.preventDefault();e.stopImmediatePropagation()}return}const B=[...m.querySelectorAll('[data-altg]')],i=B.indexOf(document.activeElement),b=B[i];if(e.key==='Escape')kapa();else if(e.key==='ArrowDown')B[(i+1)%B.length]?.focus();else if(e.key==='ArrowUp')B[(i<1?B.length:i)-1]?.focus();else if(b&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){if(b.getAttribute('aria-expanded')===String(e.key==='ArrowLeft'))cevir(b.dataset.altg)}else return;e.preventDefault();e.stopImmediatePropagation()};
-  m.onclick=e=>{if(e.target.closest('[data-althep]')){hep=!hep;AC.clear();return ciz()}const a=e.target.closest('[data-altac]'),g=e.target.closest('[data-altg]');if(a)return cevir(a.dataset.altac);if(g){kapa();altGit(g.dataset.altg)}};
+  m.onclick=e=>{if(e.target.closest('[data-altmduz]')){kapa();return altmPan()}if(e.target.closest('[data-althep]')){hep=!hep;AC.clear();return ciz()}const a=e.target.closest('[data-altac]'),g=e.target.closest('[data-altg]');if(a)return cevir(a.dataset.altac);if(g){kapa();altGit(g.dataset.altg)}};
   setTimeout(()=>{if(!m.isConnected)return;document.addEventListener('pointerdown',dis,true);addEventListener('keydown',tus,true);addEventListener('scroll',kay,true);m.querySelector('[data-altg]')?.focus({preventScroll:true})},0)}
 /* sağ tık: alt klasörü olan her klasörde "İçindekiler", menüyü hangi bölüm kurarsa kursun */
 {let H='';addEventListener('contextmenu',e=>{H=altKey(e.target);setTimeout(()=>H='',0)},true);
