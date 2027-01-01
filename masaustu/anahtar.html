@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>GitHub anahtarı</title>
+<style>
+html,body{margin:0;height:100%;background:#f8f2e7;color:#1d1d1b;font:14px/1.5 system-ui,'Segoe UI',sans-serif}
+.bar{background:#4b5a2a;color:#fff;padding:10px 14px;font:600 17px Georgia,serif;-webkit-app-region:drag;display:flex;align-items:center}
+.bar span{flex:1}.bar button{-webkit-app-region:no-drag;background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4);border-radius:3px;cursor:pointer;padding:0 8px;font-size:15px}
+form{padding:12px 18px}p{margin:0 0 8px}ol{margin:0 0 12px;padding-left:20px}li{margin:5px 0}
+input{box-sizing:border-box;width:100%;font:14px system-ui;padding:7px 9px;border:1px solid #c9b48a;border-radius:3px;background:#fff}
+.row{display:flex;gap:8px;align-items:flex-start;margin-top:10px}.msg{flex:1;min-height:42px;font-size:13px;color:#a3261e}.msg.iyi{color:#4b5a2a}
+.ok{white-space:nowrap;background:#4b5a2a;color:#fff;border:0;border-radius:3px;padding:7px 16px;font:14px system-ui;cursor:pointer}.ok:disabled{background:#8d8a78}
+.bag{background:none;border:0;padding:0;color:#2f5d8a;text-decoration:underline;font:inherit;cursor:pointer}
+</style></head><body>
+<div class="bar"><span>GitHub anahtarı</span><button id="x" title="Kapat">×</button></div>
+<form id="f">
+  <p>Depo gizliyken yeni sürümler bu anahtarla iner. Anahtar yalnız okuyabilir ve bu bilgisayarda şifreli saklanır.</p>
+  <ol>
+    <li><button class="bag" id="g" type="button">GitHub'ın anahtar sayfasını açın</button>. Ad, süre ve izin dolu gelir.</li>
+    <li><b>Repository access</b> altında <b>Only select repositories</b> deyip <b>Ajanda</b>'yı seçin.</li>
+    <li>En alttaki <b>Generate token</b> düğmesine basın, çıkan yazıyı kopyalayın.</li>
+    <li>Buraya yapıştırıp <b>Kaydet</b> deyin.</li>
+  </ol>
+  <input id="p" type="password" autocomplete="off" placeholder="github_pat_…" aria-label="GitHub anahtarı" autofocus>
+  <div class="row"><div class="msg" id="m" role="alert"></div><button class="ok" id="b">Kaydet</button></div>
+</form>
+<script>
+const $=i=>document.getElementById(i),de=(t,iyi)=>{$('m').textContent=t;$('m').className='msg'+(iyi?' iyi':'')};
+anahtar.durum().then(v=>{if(v)de('Kayıtlı bir anahtar var. Yenisini yapıştırırsanız onun yerine geçer.',1)});
+$('g').onclick=()=>anahtar.github();$('x').onclick=()=>anahtar.kapat();addEventListener('keydown',e=>{if(e.key==='Escape')anahtar.kapat()});
+$('f').onsubmit=async e=>{e.preventDefault();if(!$('p').value.trim())return de('Anahtarı yapıştırın.');$('b').disabled=true;de('GitHub\'a soruluyor…',1);const r=await anahtar.kaydet($('p').value);$('b').disabled=false;if(r.ok){$('p').value='';de('Anahtar kaydedildi. Pencereyi kapatabilirsiniz.',1)}else de(r.msg)};
+</script></body></html>

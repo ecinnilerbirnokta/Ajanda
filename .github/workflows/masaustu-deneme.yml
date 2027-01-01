@@ -1,0 +1,27 @@
+name: Masaüstü denemesi
+on:
+  pull_request:
+    paths: ['masaustu/**', 'deneme/sayfa.js', '.github/workflows/masaustu*.yml']
+permissions:
+  contents: read
+jobs:
+  windows: # programı derler ve açar; hiçbir şey yayımlamaz
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && node node_modules/electron/install.js && node paketle.js && npx electron-builder --win nsis --x64 --publish never
+        working-directory: masaustu
+        shell: bash
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+      - run: npm install --no-audit --no-fund
+        working-directory: deneme
+      - run: node sayfa.js
+        working-directory: deneme
+        shell: bash
+        env:
+          EXE: ${{ github.workspace }}/masaustu/dist/win-unpacked/Ajanda.exe

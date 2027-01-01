@@ -4,6 +4,7 @@ const { app, BrowserWindow, ipcMain, dialog, Tray, Menu, globalShortcut, Notific
 const path = require('path'), fs = require('fs'), fsp = fs.promises, crypto = require('crypto');
 
 const ADRES = process.env.AJANDA_ADRES || 'https://ecinnilerbirnokta.github.io/Ajanda/';
+const sayfa = require('./sayfa.js'); // sayfayı internetten değil bilgisayardan verir
 const KISAYOL = 'Control+Alt+A';
 const IKON = path.join(__dirname, 'icon.png');
 // Bilgisayar açılırken başlatıldıysa (oturum açılışı) şifre sorulmaz, doğrudan pasif fon olarak gelir.
@@ -216,7 +217,7 @@ function anaPencere() {
     skipTaskbar: true, focusable: false, backgroundColor: '#ece1cf', icon: IKON, title: AD(),
     webPreferences: { preload: path.join(__dirname, 'preload.js'), contextIsolation: true, sandbox: true, spellcheck: true },
   });
-  win.setMenu(null);
+  win.setMenu(null); sayfa.guven(win.webContents.session);
   // Yazım denetimi: Türkçe ve İngilizce; önerileri Shift ile sağ tık gösterir
   try { const ses = win.webContents.session, L = ses.availableSpellCheckerLanguages || []; ses.setSpellCheckerLanguages(['tr', 'tr-TR', 'en-US'].filter(x => L.includes(x))) } catch { }
   win.webContents.on('context-menu', (e, p) => {
@@ -389,10 +390,39 @@ function trayMenu() {
     { label: 'Sürüm ' + app.getVersion() + (hazirGuncelleme ? ' (yenisi indi)' : ''), enabled: false },
     ...(acilisSatiri() ? [{ label: acilisSatiri(), enabled: false }] : []),
     ...(gDurum ? [{ label: gDurum, enabled: false }] : []),
+    ...(sDurum ? [{ label: sDurum, enabled: false }] : []),
     { label: 'Şimdi güncelle', click: () => simdiGuncelle() },
+    { label: 'GitHub anahtarı', click: () => mod === 'aktif' ? anahtarAc() : kilitAc() },
     { label: 'Kapat (' + AD() + ')', click: () => { app.isQuitting = true; app.quit() } },
   ]));
 }
+
+/* ---------- Sayfanın güncellenmesi ve GitHub anahtarı ---------- */
+let sDurum = '', anahtarWin = null, anahtarSoylendi = false;
+async function sayfaBak() {
+  if (!sayfa.acik()) return;
+  const s = await sayfa.guncelle();
+  sDurum = { yeni: 'Sayfa yenilendi (' + saat() + ')', guncel: 'Sayfa güncel (' + saat() + ' denetlendi)', anahtar: 'Yeni sürümler için GitHub anahtarı gerekli', hata: 'Sayfa denetlenemedi (' + saat() + ')' }[s]; trayMenu();
+  if (s === 'yeni') win?.webContents.executeJavaScript('void window.ktpSurumBak?.()').catch(() => { }); // sayfa kendi yenileme kuralıyla (yazı yazılırken bekleyerek) yenilenir
+  if (s === 'anahtar' && !anahtarSoylendi) { anahtarSoylendi = true; bildir('Yeni sürümler inemiyor. Sağ alttaki simgeye sağ tıklayıp "GitHub anahtarı"nı açın.') }
+  if (s === 'yeni' || s === 'guncel') anahtarSoylendi = false;
+}
+function anahtarAc() {
+  if (anahtarWin && !anahtarWin.isDestroyed()) return anahtarWin.focus();
+  anahtarWin = new BrowserWindow({
+    width: 520, height: 400, frame: false, resizable: false, alwaysOnTop: false, show: false, center: true, parent: win || undefined, backgroundColor: '#f8f2e7', icon: IKON, title: 'GitHub anahtarı',
+    webPreferences: { preload: path.join(__dirname, 'anahtar-preload.js'), contextIsolation: true, sandbox: true },
+  });
+  anahtarWin.setMenu(null); anahtarWin.loadFile(path.join(__dirname, 'anahtar.html'));
+  anahtarWin.once('ready-to-show', () => { anahtarWin.show(); anahtarWin.focus() }); anahtarWin.on('closed', () => { anahtarWin = null });
+}
+const anahtardan = e => anahtarWin && e.sender === anahtarWin.webContents;
+ipcMain.handle('anahtar-durum', async e => anahtardan(e) ? !!await sayfa.anahtarOku() : null);
+ipcMain.handle('anahtar-kaydet', async (e, t) => { if (!anahtardan(e)) return { ok: false }; const r = await sayfa.anahtarYaz(t); if (r.ok) { await kaynakSec(); sayfaBak(); gBak() } return r });
+ipcMain.on('anahtar-github', e => { if (anahtardan(e)) shell.openExternal('https://github.com/settings/personal-access-tokens/new?name=Ajanda&description=' + encodeURIComponent('Ajanda programı yeni sürümleri indirir') + '&target_name=ecinnilerbirnokta&expires_in=none&contents=read') });
+ipcMain.on('anahtar-kapat', e => { if (anahtardan(e)) anahtarWin.close() });
+// Anahtar varsa programın kurulum dosyası da onunla iner (depo gizlenince herkese açık indirme adresi kapanır)
+async function kaynakSec() { const token = await sayfa.anahtarOku(); if (token && guncelleyici) guncelleyici.setFeedURL({ provider: 'github', owner: 'ecinnilerbirnokta', repo: 'Ajanda', private: true, token }) }
 
 /* ---------- Açılışta başlama, eski Chrome kısayolunu kaldırma ---------- */
 function baslangic() {
@@ -465,7 +495,7 @@ function simdiGuncelle() {
   if (hazirGuncelleme) return kurVeYenidenAc(true);
   if (!guncelleyici) return bildir('Program yeni açıldı. Güncelleme için 10 saniye sonra yeniden deneyin.');
   if (istendi) return bildir('Güncelleme sürüyor.');
-  istendi = true; gBak();
+  istendi = true; gBak(); sayfaBak();
 }
 const istekBitti = t => { if (istendi) { istendi = false; bildir(t) } };
 let gDurum = '', gBak = () => { };
@@ -489,7 +519,7 @@ function guncelle() {
     gBak = () => { if (!hazirGuncelleme) autoUpdater.checkForUpdates().catch(() => { }) };
     // İnen sürüm, bilgisayar kullanılmıyorken kurulur
     setInterval(() => { if (hazirGuncelleme) kurVeYenidenAc() }, 60 * 1000);
-    setTimeout(gBak, 15 * 1000); setInterval(gBak, 10 * 60 * 1000);
+    kaynakSec().catch(e => console.error(e)).then(() => setTimeout(gBak, 7 * 1000)); setInterval(gBak, 10 * 60 * 1000);
   } catch (e) { console.error(e) }
 }
 
@@ -504,6 +534,7 @@ app.whenReady().then(() => {
   setTimeout(() => { baslangic(); duvarGeriKoy() }, 3000);
   let sessiz = false; try { sessiz = fs.existsSync(BAYRAK()); if (sessiz) fs.unlinkSync(BAYRAK()) } catch { }
   if (!sessiz && !BASLANGIC) kilitAc();
+  setTimeout(sayfaBak, 5000); setInterval(sayfaBak, 5 * 60 * 1000);
   setTimeout(guncelle, 8000); // güncelleyicinin yüklenmesi ilk görüntüyü geciktirmesin
   try { tray = new Tray(nativeImage.createFromPath(IKON).resize({ width: 16, height: 16 })); tray.on('click', () => mod === 'aktif' ? (win.show(), win.focus()) : kilitAc()); trayMenu() } catch (e) { console.error(e) }
   try { globalShortcut.register(KISAYOL, () => mod === 'aktif' ? pasif() : kilitAc()) } catch { }
