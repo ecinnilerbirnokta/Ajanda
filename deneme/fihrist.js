@@ -39,6 +39,10 @@ module.exports = {
     iste(await p.locator('#main .fhoz').count() === 0, 'konu maddesinde boş bahir kutusu çıktı');
     await o.e("const e=S.items.get('e1');await saveItem({...e,f:{...e.f,bahir:'Uydurma bahir'}});render()"); await o.otur();
     iste(await p.locator('#main .fhoz').count() === 1, 'bahri yazılan maddede bahir kutusu görünmedi');
+    await o.e("const e=S.items.get('e1');await saveItem({...e,f:{...e.f,takti:'. – – / . –'}});render()"); await o.otur();
+    iste((await p.locator('#main .fhoz .fhtk').textContent()) === '. – – / . –', 'vezin sayfasında açık ve kapalı heceler görünmedi');
+    await o.e("go('fihrist',{cat:S.items.get('e1').cat})"); await o.otur();
+    iste(await p.locator('#main [data-fhok="e1"] > summary .fhtk').count() === 1, 'listede vezin satırında heceler görünmedi');
     iste(!o.hata.length, 'sayfa hatası: ' + o.hata);
   },
 };
