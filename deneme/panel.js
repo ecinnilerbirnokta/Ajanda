@@ -1,5 +1,5 @@
 /* Düzenleme paneli hangi parçayı düzenliyor: klasörler topluca seçilince, hiç seçim yokken, panel açıkken seçim yahut sayfa değişince; başlık şeridi yalnız istenince */
-const { ornek, dosyalar, iste } = require('./ortak');
+const { ornek, dosyalar, iste, V } = require('./ortak');
 const Q = '#main .aklt,#main .aklc>.chip,#main [data-dlk],#main .sbsatir,#main .hifz [data-surah]';
 const veri = () => { const O = ornek(40); for (const s of ['film', 'not', 'muzik', 'gitgel', 'site', 'resim']) for (const k of [0, 1]) { O.cats['c-' + s + k] = { s, name: 'Klasör ' + s + k, parent: null, o: k, _u: 1 }; for (const j of [0, 1]) O.cats[`c-${s}${k}-${j}`] = { s, name: `Alt ${s} ${k}${j}`, parent: 'c-' + s + k, o: j, _u: 1 } } return O };
 const kur = async o => { await o.koy(dosyalar(veri())); await o.ac(); await o.p.waitForSelector('.kapak .tile[data-tk]'); await o.p.waitForTimeout(1500); await o.otur() };
@@ -34,6 +34,32 @@ module.exports = {
         const D = await o.e('return a[0].map(k=>(gorM().par[k]||{})[a[1]]||"")', H, key), P = await o.e('return JSON.stringify(gorM().par)'); iste(D.every(x => /^#/.test(x) && x === D[0]) && !P.includes('undefined'), `${sec} ${key}: ` + P.slice(0, 300))
       }
     }
+  },
+  'gül görünüşü: açılınca düzen gelir, kutu yerleri ve biçimler saklanır, kapanınca aynen döner': async o => {
+    const { items, cats } = ornek(); cats['c-alt'] = { s: 'kutuphane', name: 'Alt klasör', parent: 'c-kutuphane0', o: 0, _u: 1 }; items.x0.cat = 'c-alt';
+    const duz = { klasor: { x: 0, y: 0, w: 60, h: 90 }, devam: { x: 62, y: 0, w: 30, h: 40 }, etk: { x: 62, y: 45, w: 30, h: 40 }, takvim: { x: 62, y: 45, w: 30, h: 40 } };
+    await o.koy(dosyalar({ items, cats }, { [V + 'meta.json']: JSON.stringify({ kapak: { duz, ks: 1, tp: { 'go:film': { x: 5, y: 50, w: 12, h: 15 } }, _u: 1 }, gorunum: { par: { 't:go:film': { kk: '#112233' }, 'c:c-film0': { kk: '#445566' } }, _u: 1 }, altkl: { 'kutuphane|': { sira: ['c-kutuphane1', 'c-kutuphane0'] }, _u: 1 } }) }));
+    await o.ac(); await o.otur();
+    const hal = () => o.e(`const k=meta('kapak'),g=gorM().par||{};return JSON.stringify([k.duz,k.ks,k.tp['go:film'],g['t:go:film'],g['c:c-film0']])`), once = await hal();
+    /* açılışın bir kerelik işi alt klasörleri köke alır; alt klasör ondan sonra kurulur */await o.e(`await saveCat({...S.cats.get('c-alt'),parent:'c-kutuphane0'})`);
+    await o.e(`V.sec='home';await gulYaz(1)`); await o.p.waitForSelector('#main .kapak>.gulsus');
+    iste(await o.e(`const g=gorM().par||{};return !g['t:go:film']&&g['c:c-film0'].kk==='#445566'&&!meta('kapak').ks`), 'eski kutu biçimleri kenara alınmadı yahut klasör biçimi silindi');
+    iste(await o.e(`const r=document.querySelector('#main .kapak>.gulsus img').getBoundingClientRect(),m=document.querySelector('#main .kapak').getBoundingClientRect();return Math.abs(r.left+r.width/2-m.left-m.width/2)<2`), 'gül ortada değil');
+    await o.p.click('#main .kapak .tile[data-tk="go:kutuphane"] button.g'); await o.p.waitForSelector('#main .gulh [data-cat="c-kutuphane0"]');
+    iste(await o.p.locator('#main .gulk .aklt[data-akl="c-alt"]').count() === 1, 'alt klasör başlığın altında değil');
+    await o.p.click('#main .gulk [data-cat="c-alt"]'); await o.p.waitForFunction(() => document.querySelector('#main .gulad')?.textContent === 'Alt klasör');
+    iste((await o.p.textContent('#main .gulyol')).replace(/\s+/g, ' ').trim() === 'Kapak » Kütüphane » Klasör kutuphane 0 »', 'yol yanlış: ' + await o.p.textContent('#main .gulyol'));
+    await o.p.click('#main .gulyol [data-cat="c-kutuphane0"]'); await o.p.waitForFunction(() => document.querySelector('#main .gulad')?.textContent === 'Klasör kutuphane 0');
+    await o.e(`await aklYaz({...aklD(),sira:['c-alt']},'');`); iste(await o.e(`return JSON.stringify(aklM()['kutuphane|'])===JSON.stringify({sira:['c-kutuphane1','c-kutuphane0']})&&!!aklM()['kutuphane|c-kutuphane0|g']`), 'yeni görünüşün yerleşimi eskisine yazıldı');
+    await o.e('await gulYaz(0)'); iste(await hal() === once, 'eski görünüş aynen dönmedi');
+    iste(await o.p.locator('#main .gulsus,#main .gulyol,#main .gulad,#main .gulk').count() === 0, 'gül düzeninden parça kaldı');
+    await o.yaz(); const m = await o.json(V + 'meta.json'); iste(m.gul.a === 0 && m.kapak.ks === 1, 'dosyaya yazılmadı');
+  },
+  'panel: Gül renkleri her renk seçicide hazır, tıklanınca uygulanır; Tema penceresinde Gül var': async o => {
+    await kur(o); const { p } = o; await git(o, 'not'); await o.e('bicimAc(panHedef())'); const H = await o.e('return V.bHedef');
+    await p.click('.bpan [data-bsek=dolgu]'); await p.click('.bpan [data-bsay=dolgu] [data-brk=kk]'); iste(await p.locator('.rks2 .rgul [data-rk]').count() === 9, 'renkler eksik');
+    await p.click('.rks2 .rgul [data-rk="#900f26"]'); await p.waitForTimeout(200); await p.click('.rks2 [data-rkok]'); const D = await o.e('return a[0].map(k=>(gorM().par[k]||{}).kk)', H); iste(D.length && D.every(x => x === '#900f26'), 'uygulanmadı: ' + D);
+    await o.e('bicimKapa();temaPan()'); await p.locator('#tmPan .tmt', { hasText: /^Gül$/ }).click(); await p.waitForTimeout(500); iste(await o.e('return temaA().acc+temaA().bg') === '#900f26#fbf5ee', 'tema uygulanmadı')
   },
   'panel: köşeli ve yuvarlak şekilde klasör yazısı şeklin içinde kalır, boy değişince de': async o => {
     await kur(o); const { p } = o; for (const sec of ['home', 'dil', 'hafiz', 'not', 'film']) for (const sk of ['besgen', 'altigen', 'sekizgen', 'daire', 'oval']) {
