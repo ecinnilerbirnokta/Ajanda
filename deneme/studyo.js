@@ -401,4 +401,28 @@ module.exports = {
     const secD = await o.e('return V.fihDuns');
     iste(secD.includes('Fransız Dünyası') && secD.includes('Alman Dünyası') && secD.includes('Türk Dünyası') && secD.includes('Fars Dünyası') && !secD.includes('Antik Yunan Dünyası'), 'Çoklu Avrupa + Türk + Fars seçimi çalışmadı: ' + JSON.stringify(secD));
   },
+  async 'ktp-263: Düzenle paletinde Açılır Liste kutusu özelleştirme (hazır stil, desen, yazı boyutu, genişlik ve kalıcılık)'(o) {
+    await o.koy(dosyalar({
+      items: {},
+      cats: { k1: { s: 'kutuphane', name: 'Felsefe', parent: null, o: 1, _u: 1 }, k2: { s: 'kutuphane', name: 'Antik Yunan', parent: 'k1', o: 1, _u: 1 } }
+    }));
+    await o.ac(); await o.otur(); const { p } = o;
+    // 1) Düzenle paletinde Açılır Liste düğmesi görünür ve önizlemeli paneli açar
+    await o.e('bicimAc(["t:go:kutuphane"])');
+    await p.waitForSelector('.bpan [data-ba="altm"]');
+    await p.click('.bpan [data-ba="altm"]');
+    await p.waitForSelector('#altmPan #altmOniz .altm');
+    // 2) Altın Tezhip hazır stilini uygula, ardından yazı boyutu ve kutu genişliğini değiştir
+    await p.click('#altmPan [data-ampst="tezhip"]');
+    await o.otur();
+    await p.locator('#altmPan [data-ampk="yb"]').evaluate(el => { el.value = '17'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+    await p.locator('#altmPan [data-ampk="w"]').evaluate(el => { el.value = '380'; el.dispatchEvent(new Event('input', { bubbles: true })); el.dispatchEvent(new Event('change', { bubbles: true })); });
+    await o.bekle(() => o.e('return gorM().altm?.kd === "tezhip" && gorM().altm?.yb === 17 && gorM().altm?.w === 380'), 'Açılır liste biçimi gorunum.altm içine kaydedilmedi');
+    await p.click('#altmPan [data-amp="kapa"]');
+    // 3) Gerçek açılır liste kutusunu aç ve stillerin uygulandığını doğrula
+    await o.e('bicimKapa();altMenu("go:kutuphane",40,80)');
+    await p.waitForSelector('#sagMenu.altm');
+    const st = await o.e('const e=document.querySelector("#sagMenu.altm");const cs=getComputedStyle(e);return {fs:parseFloat(cs.fontSize),bg:cs.backgroundImage,rd:parseFloat(cs.borderTopLeftRadius),duz:!!e.querySelector("[data-altmduz]")}');
+    iste(st.fs === 17 && st.bg.includes('data:image/svg+xml') && st.rd === 14 && st.duz, 'Açılır liste kutusuna özel stil uygulanmadı: ' + JSON.stringify(st));
+  },
 };
