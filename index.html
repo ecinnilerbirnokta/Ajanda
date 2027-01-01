@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-260">
+<meta name="ktp-surum" content="ktp-261">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -1135,6 +1135,15 @@ body.fon-ki:is(.fon-silik,.fon-gizli) main::before{opacity:0}
 .fhgal{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
 .fhgal img{width:110px;height:84px;object-fit:cover;border-radius:7px;border:1px solid var(--line);cursor:zoom-in}
 .fhoz{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;padding:8px 10px;margin:0 0 12px;background:var(--bg,#f2ede4);border:1px solid var(--line);border-radius:9px;font-size:12.5px}
+
+.fhbolge{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:0 0 8px;padding:6px 9px;background:var(--card,#fbf8f2);border:1px solid var(--line,#d6cab5);border-radius:10px}
+.fhbolge .chip{min-height:24px;padding:1px 8px;font-size:12px}
+.fhbolge .fhsep2{width:1px;height:16px;background:var(--line,#d6cab5);margin:0 3px}
+.fhgrp{margin:8px 0 0;background:var(--card,#fbf8f2);border:1px solid var(--line,#d6cab5);border-radius:10px;padding:6px 10px}
+.fhgrp>summary{cursor:pointer;font-weight:600;font-size:14px;display:flex;align-items:center;gap:8px;padding:3px 2px;list-style:none}
+.fhgrp>summary::-webkit-details-marker{display:none}
+.fhgrp .fhl{margin-top:6px}
+.fhgrp .fhr{background:var(--bg,#f2ede4)}
 /*KTP254-CSS-SON*/
 /*BICIMCSS-SON*/</style>
 </head>
@@ -1757,7 +1766,7 @@ async function boot(){
 function appIcon(){const c=document.createElement('canvas');c.width=c.height=256;const x=c.getContext('2d');x.fillStyle='#4b5a2a';x.fillRect(0,0,256,256);x.fillStyle='#f8f2e7';x.fillRect(58,52,62,152);x.fillRect(136,52,62,152);x.fillStyle='#c9b48a';x.fillRect(120,52,16,152);x.fillStyle='#4b5a2a';for(const y of [82,104,126])x.fillRect(70,y,38,6),x.fillRect(148,y,38,6);return c.toDataURL('image/png')}
 
 /* ---------- Yönlendirme ---------- */
-function go(sec,opt={}){V={...V,sec,cat:null,q:'',fc:'',fv:{},st:'all',from:'',to:'',sel:new Set(),tab:null,fih:null,fihM:null,fihEdit:0,fihFlt:'',fihHarf:'',fihFm:'',fihFt:'',fihFa:'',fihFdon:'',fihFd:'',fihFs:'',...opt};if(location.hash!=='#'+sec)location.hash=sec;else render();window.scrollTo(0,0)}
+function go(sec,opt={}){V={...V,sec,cat:null,q:'',fc:'',fv:{},st:'all',from:'',to:'',sel:new Set(),tab:null,fih:null,fihM:null,fihEdit:0,fihFlt:'',fihHarf:'',fihFm:'',fihFt:'',fihAlt:'',fihFa:'',fihFdon:'',fihFd:'',fihDuns:[],fihOz:'',fihFs:'',...opt};if(location.hash!=='#'+sec)location.hash=sec;else render();window.scrollTo(0,0)}
 addEventListener('hashchange',()=>{closeOv();const k=location.hash.slice(1)||'home';if(k!==V.sec){V.sec=SM[k]||k==='ara'?k:'home';V.cat=null;V.fv={};V.sel=new Set();V.tab=null}render()});
 
 /* ---------- Markdown + [[bağlantı]] ---------- */
@@ -4785,7 +4794,7 @@ document.addEventListener('click',async e=>{
   if(d.open){closeOv();const it=S.items.get(d.open);if(it?.s==='gitgel'&&V.sec==='gitgel'&&!el.closest('.plcp')){selPlace(d.open);return}openItem(d.open);return}
   if(d.wl){openWiki(d.wl,el.closest('[data-mdref]')?.dataset.mdref.split('|')[0]);return}
   if(d.person){closeOv();V.q=d.person;V.st='all';$('#gq').value=d.person;go('ara',{q:d.person});return;const p=items('kisi').find(x=>low(x.t).trim()===low(d.person).trim());if(p)openItem(p.id);else{await ensurePerson(d.person,'');setTimeout(()=>{const q=items('kisi').find(x=>low(x.t).trim()===low(d.person).trim());if(q)openItem(q.id)},300)}return}
-  if(d.cat!==undefined&&!d.go){if(V.sec==='not'){if($('#n_b')){clearTimeout(nT);await notYaz()}V.note=null}if(V.sec==='fihrist'){V.fih=null;V.fihM=null;V.fihEdit=0;V.fihFlt='';V.fihHarf='';V.fihFm='';V.fihFt='';V.fihFa='';V.fihFdon='';V.fihFd='';}V.cat=d.cat||null;V.sel=new Set();render();return}
+  if(d.cat!==undefined&&!d.go){if(V.sec==='not'){if($('#n_b')){clearTimeout(nT);await notYaz()}V.note=null}if(V.sec==='fihrist'){V.fih=null;V.fihM=null;V.fihEdit=0;V.fihFlt='';V.fihHarf='';V.fihFm='';V.fihFt='';V.fihAlt='';V.fihFa='';V.fihFdon='';V.fihFd='';V.fihDuns=[];V.fihOz='';}V.cat=d.cat||null;V.sel=new Set();render();return}
   if(d.tab){V.tab=d.tab;render();return}
   if(el.id==='add'){return editItem(null,V.sec)}
   if(el.id==='addev')return editItem(null,'etkinlik');
@@ -13118,6 +13127,13 @@ let FH_KUR_IS=false;
 const FH_ABC='ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ'.split('');
 const FH_TURLER={eser:'Eser',muellif:'Sanatçı / Müellif',terim:'Terim / Sözlük',dergi:'Dergi / Gazete',film:'Film / Sinema',muzik:'Müzik',resim:'Resim / Sanat',harita:'Harita / Sınır',kavram:'Kavram / Dönem'};
 const FH_DURUM={taranacak:'Taranacak',inceleniyor:'İnceleniyor',tarandi:'Tarandı'};
+const FH_BOLGELER=[{id:'avrupa',ad:'Avrupa',dunyalar:['Fransız Dünyası','İtalyan Dünyası','Alman Dünyası','İngiliz Dünyası','Rus Dünyası']},{id:'islam',ad:'İslam / Doğu',dunyalar:['Türk Dünyası','Fars Dünyası','Arap Dünyası']},{id:'antik',ad:'Antik Akdeniz',dunyalar:['Antik Yunan Dünyası','Latin Dünyası']}];
+const FH_TUM_DUN=['Türk Dünyası','Fars Dünyası','Arap Dünyası','Antik Yunan Dünyası','Latin Dünyası','Fransız Dünyası','İtalyan Dünyası','Alman Dünyası','İngiliz Dünyası','Rus Dünyası','Hint Dünyası'];
+const FH_DON_SIRA=['Arkaik Dönem (MÖ 8.–6. yy)','Klasik Dönem (MÖ 5.–4. yy)','Helenistik Dönem (MÖ 3.–1. yy)','Cumhuriyet Dönemi (MÖ 3.–1. yy)','Augustus / Altın Çağ','İmparatorluk / Gümüş Çağ (MS 1.–2. yy)','Roma / Geç Antik Dönem (MS 1.–5. yy)','Antik Felsefe','Geç Antik ve Orta Çağ Latin','Cahiliye Dönemi','Emevî Dönemi','Abbâsî Dönemi','Endülüs ve Geç Klasik','Orta Çağ ve İslam Felsefesi','Horasan Üslubu / Erken Klasik (9.–11. yy)','Irak Üslubu / Klasik Zirve (12.–15. yy)','Sebk-i Hindî / Safevî–Bâbürlü (16.–18. yy)','Bâzgeşt ve Meşrutiyet (19. yy)','Çağdaş Fars Edebiyatı (20. yy–günümüz)','İslâm Öncesi & İlk İslâmî (11.–13. yy)','Klasik / Divan (14.–18. yy)','Tanzimat – Meşrutiyet (19. yy – 1923)','Cumhuriyet ve Modern (1923–günümüz)','Orta Çağ (5.–14. yy)','Rönesans ve Barok (15.–16. yy)','Rönesans ve Erken Modern','17.–18. Yüzyıl (Klasisizm & Aydınlanma)','Aydınlanma ve 19. Yüzyıl','19. Yüzyıl (Romantizm & Realizm)','20. Yüzyıl ve Çağdaş','20. Yüzyıl ve Çağdaş Felsefe','Modern Dönem'];
+const FH_ONERI_ALT=['Epik Şiir','Lirik ve Pastoral Şiir','Lirik Şiir','Didaktik Şiir','Hiciv ve Epigram','Mesnevî','Gazel','Kasîde','Rubâî','Dîvân / Şiir','Muallaka / Kasîde','Şiir','Tragedya','Komedi','Tiyatro','Roman ve Nesir','Öykü','Makâme','Nesir ve Edeb','Tezkire','Seyahatnâme','Deneme','Felsefe','Tarih ve Biyografi','Retorik ve Eleştiri','Belâgat ve Nakd','Astronomi ve Bilim','Coğrafya ve Doğa Tarihi','Mitoloji ve Din','Sözlük ve Gramer'];
+const FH_ONERI_AKM=['Sokrates Öncesi','Platonculuk','Aristotelesçilik','Stoacılık','Epikürcülük','Yeni Platonculuk','Meşşâîlik','Sebk-i Horâsânî','Sebk-i Irâkî','Sebk-i Hindî','Mahallîleşme','Hikemî Üslup','Şiir-i Nev','Tanzimat','Servet-i Fünûn','Garip','İkinci Yeni','Hümanizm','Barok','Klasisizm','Aydınlanma','Romantizm','Realizm','Natüralizm','Sembolizm','Modernizm','Alman İdealizmi','Rasyonalizm','Ampirizm','Fenomenoloji','Varoluşçuluk','Analitik Felsefe','Postyapısalcılık','Rus Biçimciliği'];
+const fhDonIx=s=>{const i=FH_DON_SIRA.indexOf(s);return i<0?999:i};
+const fhDlHtml=()=>'<datalist id="fhAltDl">'+FH_ONERI_ALT.map(x=>'<option value="'+h(x)+'">').join('')+'</datalist><datalist id="fhDonDl">'+FH_DON_SIRA.map(x=>'<option value="'+h(x)+'">').join('')+'</datalist><datalist id="fhAkmDl">'+FH_ONERI_AKM.map(x=>'<option value="'+h(x)+'">').join('')+'</datalist>';
 const fhNorm=s=>araS(String(s||'')).replace(/['’‘`".,:;!?()\[\]\-]+/g,' ').replace(/\s+/g,' ').trim();
 
 function fihristKanonYukle(){
@@ -13134,7 +13150,7 @@ function fihristKanonYukle(){
 async function fihristKur(zorla){
   if(FH_KUR_IS)return;
   const curM=meta('fihrist');
-  if(!zorla&&curM.kurulu&&(curM.surum||0)>=261&&cats('fihrist').length)return;
+  if(!zorla&&curM.kurulu&&(curM.surum||0)>=262&&cats('fihrist').length)return;
   FH_KUR_IS=true;
   try{
     const K=await fihristKanonYukle();
@@ -13156,25 +13172,32 @@ async function fihristKur(zorla){
       d.eserler.forEach((row,idx)=>{
         const [muellif,eser,cids,ast,ek]=row;
         const id='fh-e-'+d.id.slice(3)+'-'+(idx+1);
-        const f={tur:'eser',muellif:muellif||'',ast:ast?1:0,dunya:d.ad,kitaplar:[],havuz:[],baglar:[],bes:[],etk:[],ornekler:[],diller:{},donem:ek?.donem||'',akim:ek?.akim||'',yil:ek?.yil!=null?String(ek.yil):'',durum:''};
+        const f={tur:'eser',muellif:muellif||'',alttur:ek?.alttur||'',ast:ast?1:0,dunya:d.ad,kitaplar:[],havuz:[],baglar:[],bes:[],etk:[],ornekler:[],diller:{},donem:ek?.donem||'',akim:ek?.akim||'',yil:ek?.yil!=null?String(ek.yil):'',durum:''};
         itemList.push({id,s:'fihrist',t:eser,cat:cids[0]||d.id,ck:cids.slice(1),note:'',f,c:now+idx,u:now,_u:now});
       });
     }
     GSUS++;
     try{
       for(const c of catList){if(!S.cats.has(c.id)){S.cats.set(c.id,c);const{id,...r}=c;await db.collection('cats').doc(id).set(r)}}
+      const eskiSet=new Set(K.eskiCat||[]);
       for(const it of itemList){
         const old=S.items.get(it.id);
         if(!old){S.items.set(it.id,it);const{id,...r}=it;await db.collection('items').doc(id).set(r)}
         else{
-          const nCk=[...new Set([...(old.ck||[]),...(it.ck||[])])].filter(x=>x!==old.cat);
-          const of=old.f||{},nf={...of,donem:of.donem||it.f.donem||'',akim:of.akim||it.f.akim||'',yil:of.yil||it.f.yil||''};
-          if(nCk.length!==(old.ck||[]).length||nf.donem!==of.donem||nf.akim!==of.akim||nf.yil!==of.yil){
-            const upd={...old,ck:nCk,f:nf};S.items.set(it.id,upd);const{id,...r}=upd;await db.collection('items').doc(id).set(r);
+          const newCat=eskiSet.has(old.cat)?it.cat:old.cat;
+          const nCk=[...new Set([...(old.ck||[]).filter(x=>!eskiSet.has(x)),...(it.ck||[])])].filter(x=>x!==newCat);
+          const of=old.f||{},nf={...of,alttur:of.alttur||it.f.alttur||'',donem:it.f.donem||of.donem||'',akim:of.akim||it.f.akim||'',yil:of.yil||it.f.yil||''};
+          if(newCat!==old.cat||nCk.join(',')!==(old.ck||[]).join(',')||nf.alttur!==of.alttur||nf.donem!==of.donem||nf.akim!==of.akim||nf.yil!==of.yil){
+            const upd={...old,cat:newCat,ck:nCk,f:nf};S.items.set(it.id,upd);const{id,...r}=upd;await db.collection('items').doc(id).set(r);
           }
         }
       }
-      const m={...meta('fihrist'),kurulu:1,surum:261};delete m.id;
+      for(const ec of eskiSet){
+        if(!S.cats.has(ec))continue;
+        const kull=items('fihrist').some(i=>i.cat===ec||(i.ck||[]).includes(ec));
+        if(!kull){S.cats.delete(ec);try{await db.collection('cats').doc(ec).delete()}catch(e){}}
+      }
+      const m={...meta('fihrist'),kurulu:1,surum:262};delete m.id;
       S.meta.set('fihrist',m);await saveMeta('fihrist',m);
     }finally{GSUS--}
   }catch(e){console.warn('fihristKur',e);toast('Fihrist kurulamadı: '+(e.message||e))}
@@ -13443,11 +13466,13 @@ function fhYeniEserKitapDlg(parentId,kokTip){
     ?'<form id="fhYF" class="fg">'
       +'<label class="w">Başlık / Eser, Terim, Kavram veya Sanatçı Adı<input id="fhYt" required placeholder="'+(soz?'ör. Zühal, Remel, Teşbih, Kaftan...':kokTip==='felsefe'?'ör. Etika, Varlık ve Hiçlik, İdea...':'ör. De rerum natura, Cahiers du Cinéma, Debussy...')+'"></label>'
       +'<label>Tür<select id="fhYtr">'+Object.entries(FH_TURLER).map(([k,l])=>'<option value="'+k+'" '+((soz&&k==='terim')||(!soz&&k==='eser')?'selected':'')+'>'+h(l)+'</option>').join('')+'</select></label>'
+      +'<label>Alt Tür / Biçim<input id="fhYalt" list="fhAltDl" placeholder="ör. Mesnevî, Epik Şiir, Didaktik Şiir, Roman..."></label>'
       +'<label>'+(kokTip==='felsefe'?'Filozof / Müellif':'Sanatçı / Müellif')+'<input id="fhYm" placeholder="Varsa filozof, yazar, besteci..."></label>'
-      +'<label>Milliyet / Kültür<input id="fhYmil" value="'+h(dunDef)+'" placeholder="ör. Alman, Antik Yunan, Fransız, Arap, Türk..."></label>'
+      +'<label>Milliyet / Kültür<input id="fhYmil" value="'+h(dunDef)+'" placeholder="ör. Türk Dünyası, Fars Dünyası, Alman Dünyası..."></label>'
       +'<label>Yıl (sayı, MÖ için -)<input id="fhYy" type="number" placeholder="ör. -450 veya 1923"></label>'
-      +'<label>Dönem<input id="fhYdon" placeholder="ör. Antik Felsefe, Aydınlanma, 20. Yüzyıl..."></label>'
-      +'<label>Akım / Ekol<input id="fhYak" placeholder="ör. Stoacılık, Fenomenoloji, Sembolizm..."></label>'
+      +'<label>Dönem<input id="fhYdon" list="fhDonDl" placeholder="ör. Klasik Dönem, Klasik / Divan, 19. Yüzyıl..."></label>'
+      +'<label>Akım / Ekol / Üslup<input id="fhYak" list="fhAkmDl" placeholder="ör. Sebk-i Hindî, Stoacılık, Sembolizm..."></label>'
+      +fhDlHtml()
       +'<label style="display:flex;align-items:center;gap:6px;flex-direction:row;margin-top:16px"><input type="checkbox" id="fhYa"> ★ Astronomi Çekirdeği</label>'
       +'<div class="row w" style="margin-top:8px"><span class="sp"></span><button type="submit" class="p sm">Oluştur ve Aç</button></div>'
     +'</form>'
@@ -13460,9 +13485,9 @@ function fhYeniEserKitapDlg(parentId,kokTip){
   P.querySelector('#fhYF')?.addEventListener('submit',async e=>{
     e.preventDefault();
     const t=P.querySelector('#fhYt').value.trim();if(!t)return;
-    const tur=P.querySelector('#fhYtr').value,muellif=P.querySelector('#fhYm').value.trim(),yil=P.querySelector('#fhYy').value.trim(),donem=P.querySelector('#fhYdon').value.trim()||yil,akim=P.querySelector('#fhYak').value.trim(),dunya=P.querySelector('#fhYmil').value.trim()||dunDef,ast=P.querySelector('#fhYa').checked?1:0;
+    const tur=P.querySelector('#fhYtr').value,alttur=P.querySelector('#fhYalt')?.value.trim()||'',muellif=P.querySelector('#fhYm').value.trim(),yil=P.querySelector('#fhYy').value.trim(),donem=P.querySelector('#fhYdon').value.trim()||yil,akim=P.querySelector('#fhYak').value.trim(),dunya=P.querySelector('#fhYmil').value.trim()||dunDef,ast=P.querySelector('#fhYa').checked?1:0;
     const id=uid(),now=Date.now();
-    await saveItem({id,s:'fihrist',t,cat:parentId,ck:[],note:'',f:{tur,muellif,yil,donem,akim,ast,dunya,kitaplar:[],havuz:[],baglar:[],bes:[],etk:[],ornekler:[],diller:{},durum:''},c:now,u:now});
+    await saveItem({id,s:'fihrist',t,cat:parentId,ck:[],note:'',f:{tur,alttur,muellif,yil,donem,akim,ast,dunya,kitaplar:[],havuz:[],baglar:[],bes:[],etk:[],ornekler:[],diller:{},durum:''},c:now,u:now});
     closeOv();go('fihrist',{cat:parentId,fih:id});toastG('Madde eklendi');
   });
   P.querySelector('#fhKF')?.addEventListener('submit',async e=>{
@@ -13531,7 +13556,7 @@ function fhOrneklerPanelHtml(ornekler){
 
 async function renderFihrist(){
   const fm0=meta('fihrist');
-  if(S.ok&&(!fm0.kurulu||(fm0.surum||0)<261||!cats('fihrist').length)&&!FH_KUR_IS){
+  if(S.ok&&(!fm0.kurulu||(fm0.surum||0)<262||!cats('fihrist').length)&&!FH_KUR_IS){
     M.innerHTML=banner()+'<div class="box" style="margin-top:16px"><b>Fihrist hazırlanıyor…</b><p class="mut sm-t">10 başvuru uygulaması (Ansiklopedi, Felsefe, Mitoloji ve sözlükler), 11 kültür dünyası ve kanon iskeleti kuruluyor.</p></div>';
     await fihristKur();
     return render();
@@ -13601,6 +13626,7 @@ async function renderFihrist(){
         +'<div class="fhsub">'
           +(muAd?'<button type="button" class="lnk" data-fhmu="'+h(muAd)+'" style="font-weight:600">'+h(muAd)+'</button><span>·</span>':'')
           +'<span>'+h(FH_TURLER[f.tur]||'Madde')+'</span>'
+          +(f.alttur?'<span class="badge gr">'+h(f.alttur)+'</span>':'')
           +(f.yil?'<span>· '+h(f.yil)+'</span>':f.donem?'<span>· '+h(f.donem)+'</span>':'')
           +(f.akim?'<span class="badge">'+h(f.akim)+'</span>':'')
           +(f.ast?'<span class="badge ok">★ Astronomi</span>':'')
@@ -13612,9 +13638,11 @@ async function renderFihrist(){
             +'<label>Sanatçı / Müellif / Filozof<input id="fhEm" value="'+h(muAd)+'"></label>'
             +'<label>Milliyet / Kültür<input id="fhEmil" value="'+h(f.dunya||'')+'" placeholder="ör. Antik Yunan, Alman, Fransız, Arap..."></label>'
             +'<label>Tür<select id="fhEtr">'+Object.entries(FH_TURLER).map(([k,l])=>'<option value="'+k+'" '+((f.tur||'eser')===k?'selected':'')+'>'+h(l)+'</option>').join('')+'</select></label>'
+            +'<label>Alt Tür / Biçim<input id="fhEalt" list="fhAltDl" value="'+h(f.alttur||'')+'" placeholder="ör. Mesnevî, Epik Şiir, Didaktik Şiir, Roman..."></label>'
             +'<label>Yıl (sayı, MÖ -)<input id="fhEy" type="number" value="'+h(f.yil||'')+'"></label>'
-            +'<label>Dönem<input id="fhEd" value="'+h(f.donem||'')+'" placeholder="ör. Antik Felsefe, 19. Yüzyıl"></label>'
-            +'<label>Akım / Ekol<input id="fhEak" value="'+h(f.akim||'')+'" placeholder="ör. Stoacılık, Alman İdealizmi, Sembolizm"></label>'
+            +'<label>Dönem<input id="fhEd" list="fhDonDl" value="'+h(f.donem||'')+'" placeholder="ör. Klasik Dönem, Klasik / Divan, 19. Yüzyıl"></label>'
+            +'<label>Akım / Ekol<input id="fhEak" list="fhAkmDl" value="'+h(f.akim||'')+'" placeholder="ör. Sebk-i Hindî, Stoacılık, Alman İdealizmi"></label>'
+            +fhDlHtml()
             +(kokTip==='aruz'?'<label>Bahir<input id="fhEbah" value="'+h(f.bahir||'')+'" placeholder="ör. Remel, Hezec"></label><label>Vezin Kalıbı<input id="fhEkal" value="'+h(f.kalip||'')+'" placeholder="fâilâtün fâilâtün..."></label>':'')
             +(kokTip==='benzetme'?'<label>Benzeyen<input id="fhEbz1" value="'+h(f.benzeyen||'')+'"></label><label>Benzetilen<input id="fhEbz2" value="'+h(f.benzetilen||'')+'"></label><label class="w">Benzetme Yönü<input id="fhEbz3" value="'+h(f.byon||'')+'"></label>':'')
             +'<label>Tarama Durumu<select id="fhEdu"><option value="">Belirtilmedi</option>'+Object.entries(FH_DURUM).map(([k,l])=>'<option value="'+k+'" '+(f.durum===k?'selected':'')+'>'+h(l)+'</option>').join('')+'</select></label>'
@@ -13638,7 +13666,7 @@ async function renderFihrist(){
       +'<h4>Bilgi Kutusu</h4><dl>'
         +'<dt>Alan</dt><dd>'+h(fhDunyaBul(cur.cat)?.name||kok?.name||'—')+'</dd>'
         +'<dt>Müellif</dt><dd>'+(muAd?'<button type="button" class="lnk" data-fhmu="'+h(muAd)+'">'+h(muAd)+'</button>':'—')+'</dd>'
-        +'<dt>Tür</dt><dd>'+h(FH_TURLER[f.tur]||'Madde')+'</dd>'
+        +'<dt>Tür</dt><dd>'+h(FH_TURLER[f.tur]||'Madde')+(f.alttur?' · <b>'+h(f.alttur)+'</b>':'')+'</dd>'
         +'<dt>Yıl / Dön.</dt><dd>'+h([f.yil,f.donem].filter(Boolean).join(' · ')||'—')+'</dd>'
         +'<dt>Akım</dt><dd>'+h(f.akim||'—')+'</dd>'
         +'<dt>Durum</dt><dd><select data-fhdur="1" style="min-height:24px;padding:1px 5px;font-size:12px"><option value="">—</option>'+Object.entries(FH_DURUM).map(([k,l])=>'<option value="'+k+'" '+(f.durum===k?'selected':'')+'>'+h(l)+'</option>').join('')+'</select></dd>'
@@ -13658,35 +13686,43 @@ async function renderFihrist(){
     return;
   }
 
-  /* 3) FİHRİST KÖK / UYGULAMA / DÜNYA / FELSEFE / MİTOLOJİ / ALT BAŞLIK LİSTESİ (MİLLİYET + FİLOZOF/SANATÇI + AKIM + DÖNEM + TÜR + KRONOLOJİK) */
+  /* 3) FİHRİST KÖK / UYGULAMA / DÜNYA / ALT BAŞLIK — 7 DİNAMİK DİZİLİM, ÇOKLU KÜLTÜR/BÖLGE VE HİYERARŞİK GENİŞLEYEN SÜZGEÇ */
   const curCat=V.cat&&S.cats.get(V.cat)?.s==='fihrist'?S.cats.get(V.cat):null;
   if(V.cat&&!curCat)V.cat=null;
   const path=curCat?catPath(curCat.id):[];
   const kok=curCat?fhKokBul(curCat.id):null,kokTip=kok?.tip||'ansiklopedi',sozlukMu=['sozluk','aruz','benzetme','tasavvuf'].includes(kokTip),felsMi=kokTip==='felsefe';
+  const edebMi=!!curCat?.id?.endsWith('-edeb');
   const alt=kids('fihrist',curCat?.id||null);
   const altHtml=alt.length?altKlHtml(SM.fihrist,alt):'';
-  const flt=V.fihFlt||(felsMi&&(curCat?.id==='fh-felsefe'||curCat?.id?.startsWith('fk-ek-')||curCat?.id==='fk-fl-dil')?'muellif':alt.length?'klasor':'tumu');
-  const harf=V.fihHarf||'',q=V.q||'',fm=V.fihFm||'',ft=V.fihFt||'',fa=V.fihFa||'',fdon=V.fihFdon||'',fd=V.fihFd||'',fs=V.fihFs||'';
+  const varsayFlt=(felsMi&&(curCat?.id==='fh-felsefe'||curCat?.id?.startsWith('fk-ek-')||curCat?.id==='fk-fl-dil'))||edebMi?'muellif':alt.length?'klasor':'tumu';
+  const flt=V.fihFlt||varsayFlt;
+  const harf=V.fihHarf||'',q=V.q||'',fm=V.fihFm||'',ft=V.fihFt||'',falt=V.fihAlt||'',fa=V.fihFa||'',fdon=V.fihFdon||'',foz=V.fihOz||'',fs=V.fihFs||'';
+  const duns=Array.isArray(V.fihDuns)?V.fihDuns:(V.fihFd?[V.fihFd]:[]);
+  const dunSet=new Set(duns);
   const dSet=curCat?desc(curCat.id):null;
   const tumEser=items('fihrist').filter(i=>i.f?.tur!=='muellif'&&fhItemInCat(i,dSet));
-  /* Süzgeç seçeneklerini mevcut klasörden otomatik topla */
-  const milSec=[...new Set(tumEser.map(i=>i.f?.dunya).filter(Boolean))].sort(tr);
+
+  const milMevcut=[...new Set(tumEser.map(i=>i.f?.dunya).filter(Boolean))];
+  const gosterBolge=!fhDunyaBul(curCat?.id)&&(milMevcut.length>1||!curCat||curCat.id==='fh-ans'||curCat.id==='fh-felsefe'||curCat.id==='fh-mit');
+  const milListe=gosterBolge?[...new Set([...FH_TUM_DUN,...milMevcut])]:milMevcut;
+  const altSec=[...new Set(tumEser.map(i=>i.f?.alttur).filter(Boolean))].sort(tr);
   const muSec=[...new Set(tumEser.map(i=>i.f?.muellif).filter(x=>x&&x!=='Anonim'))].sort(tr);
   const akimSec=[...new Set(tumEser.map(i=>i.f?.akim).filter(Boolean))].sort(tr);
-  const donSec=[...new Set(tumEser.map(i=>i.f?.donem).filter(Boolean))].sort(tr);
+  const donSec=[...new Set(tumEser.map(i=>i.f?.donem).filter(Boolean))].sort((a,b)=>fhDonIx(a)-fhDonIx(b)||tr(a,b));
 
   const wq=fhNorm(q).split(' ').filter(Boolean);
   let L=tumEser.filter(i=>{
-    if(flt==='ast'&&!i.f?.ast)return false;
-    if(flt==='pdf'&&!(i.f?.kitaplar?.length))return false;
-    if(flt==='yok'&&(i.f?.kitaplar?.length))return false;
-    if(fd&&i.f?.dunya!==fd)return false;
+    if(foz==='ast'&&!i.f?.ast)return false;
+    if(foz==='pdf'&&!(i.f?.kitaplar?.length))return false;
+    if(foz==='yok'&&(i.f?.kitaplar?.length))return false;
+    if(dunSet.size&&!dunSet.has(i.f?.dunya||''))return false;
     if(fm&&i.f?.muellif!==fm)return false;
     if(ft&&(i.f?.tur||'eser')!==ft)return false;
+    if(falt&&i.f?.alttur!==falt)return false;
     if(fa&&i.f?.akim!==fa)return false;
     if(fdon&&i.f?.donem!==fdon)return false;
     if(harf&&!i.t.toLocaleUpperCase('tr').startsWith(harf))return false;
-    if(wq.length&&!wq.every(t=>fhNorm([i.t,i.f?.muellif,i.f?.dunya,i.f?.akim,i.f?.donem,i.note,Object.values(i.f?.diller||{}).join(' ')].join(' ')).includes(t)))return false;
+    if(wq.length&&!wq.every(t=>fhNorm([i.t,i.f?.muellif,i.f?.dunya,i.f?.alttur,i.f?.akim,i.f?.donem,i.note,Object.values(i.f?.diller||{}).join(' ')].join(' ')).includes(t)))return false;
     return true;
   });
   const yilVal=y=>{const v=parseInt(y,10);return isNaN(v)?999999:v};
@@ -13697,89 +13733,139 @@ async function renderFihrist(){
   }
 
   const ktpHedef=curCat?.ktp?fhKtpCatBul(curCat.ktp):null;
-  const aktifSuz=!!q||!!harf||!!fm||!!ft||!!fa||!!fdon||!!fd||fs==='kron';
-  const gosterListe=!alt.length||flt!=='klasor'||aktifSuz;
-  const muellifMap=new Map();
-  if(flt==='muellif'){
+  const aktifSuz=!!q||!!harf||!!fm||!!ft||!!falt||!!fa||!!fdon||!!foz||dunSet.size>0||fs==='kron';
+  const satirHtml=e=>{
+    const pc=(e.f?.kitaplar||[]).length,hc=(e.f?.havuz||[]).length,bc=(e.f?.baglar||[]).length;
+    return '<li class="fhr">'
+      +(e.f?.yil?'<span class="badge sm">'+h(e.f.yil)+'</span>':'')
+      +(e.f?.muellif?'<button type="button" class="fhmu" data-fhmu="'+h(e.f.muellif)+'" title="Kişi / müellif sayfasını aç">'+h(e.f.muellif)+'</button><span class="fhsep">–</span>':'')
+      +'<button type="button" class="fhes" data-fhac="'+h(e.id)+'" title="Madde sayfasını aç">'+h(e.t)+'</button>'
+      +'<span class="fhrz">'
+        +(gosterBolge&&e.f?.dunya?'<span class="badge gr">'+h(e.f.dunya.replace(/ Dünyası$/,''))+'</span>':'')
+        +(e.f?.alttur?'<span class="badge sm">'+h(e.f.alttur)+'</span>':'')
+        +(e.f?.akim?'<span class="badge sm">'+h(e.f.akim)+'</span>':'')
+        +(e.f?.ast?'<span class="badge ok">★ Astronomi</span>':'')
+        +(pc?'<button type="button" class="badge" style="cursor:pointer;border:1px solid var(--line)" data-fh="'+(pc===1?'ktpac|'+h(e.f.kitaplar[0]):'ac|'+h(e.id))+'" title="Bağlı PDF’i aç">📄 '+pc+'</button>':'')
+        +(hc?'<span class="badge">🌊 '+hc+'</span>':'')
+        +(bc?'<span class="badge">🔗 '+bc+'</span>':'')
+        +(e.f?.durum==='tarandi'?'<span class="badge ok">✓</span>':'')
+      +'</span></li>';
+  };
+
+  const gruplaHtml=(anahtarFn,siraFn,ikon)=>{
+    const G=new Map();
+    for(const e of L){
+      const k=anahtarFn(e)||'Belirtilmemiş';
+      if(!G.has(k))G.set(k,[]);
+      G.get(k).push(e);
+    }
+    const keys=[...G.keys()].sort((a,b)=>{
+      if(a==='Belirtilmemiş')return 1;if(b==='Belirtilmemiş')return -1;
+      return siraFn?siraFn(a,b):tr(a,b);
+    });
+    if(!keys.length)return '<p class="mut sm-t" style="padding:12px 4px">Bu süzgeçte kayıt bulunamadı.</p>';
+    return keys.map(k=>{
+      const arr=G.get(k);
+      return '<details class="fhgrp" open><summary><span>'+ikon+' '+h(k)+'</span><span class="badge">'+arr.length+'</span></summary><ul class="fhl">'+arr.slice(0,120).map(satirHtml).join('')+'</ul></details>';
+    }).join('');
+  };
+
+  let icHtml='';
+  const gorMod=(flt==='klasor'&&aktifSuz)?'tumu':flt;
+  if(gorMod==='klasor'&&altHtml){
+    icHtml=altHtml;
+  }else if(gorMod==='muellif'){
+    const muellifMap=new Map();
     for(const e of L){
       const m=e.f?.muellif||'';if(!m||m==='Anonim')continue;
-      const o=muellifMap.get(m)||{ad:m,n:0,dunya:new Set(),akim:new Set(),donem:new Set(),yil:999999,yilStr:''};
+      const o=muellifMap.get(m)||{ad:m,n:0,dunya:new Set(),akim:new Set(),donem:new Set(),alttur:new Set(),yil:999999,yilStr:''};
       o.n++;
       if(e.f?.dunya)o.dunya.add(e.f.dunya);
       if(e.f?.akim)o.akim.add(e.f.akim);
       if(e.f?.donem)o.donem.add(e.f.donem);
+      if(e.f?.alttur)o.alttur.add(e.f.alttur);
       const yv=yilVal(e.f?.yil);if(yv<o.yil){o.yil=yv;o.yilStr=String(e.f.yil)}
       muellifMap.set(m,o);
     }
+    const muellifList=[...muellifMap.values()].sort((a,b)=>fs==='kron'?(a.yil-b.yil||tr(a.ad,b.ad)):tr(a.ad,b.ad));
+    icHtml='<ul class="fhl">'+(muellifList.map(o=>{
+      const mk=fhMuellifKayit(o.ad),dun=[...o.dunya][0]||mk?.f?.dunya||'',ak=[...o.akim][0]||mk?.f?.akim||'',dn=[...o.donem][0]||mk?.f?.donem||'',at=[...o.alttur].slice(0,2).join(', ');
+      return '<li class="fhr">'
+        +(o.yilStr?'<span class="badge sm">'+h(o.yilStr)+'</span>':'')
+        +'<button type="button" class="fhes" data-fhmu="'+h(o.ad)+'">👤 '+h(o.ad)+'</button>'
+        +(dun?'<span class="badge gr">'+h(dun.replace(/ Dünyası$/,''))+'</span>':'')
+        +(ak?'<span class="badge sm">'+h(ak)+'</span>':at?'<span class="badge sm">'+h(at)+'</span>':'')
+        +(dn?'<span class="mut sm-t">'+h(dn)+'</span>':'')
+        +'<span class="fhrz"><span class="badge">'+o.n+' eser</span>'+(mk?.note?'<span class="badge ok">Notlu</span>':'')+'</span></li>';
+    }).join('')||'<li class="mut sm-t" style="padding:10px 4px">'+(felsMi?'Seçili süzgeçlere uyan filozof bulunamadı.':'Seçili süzgeçlere uyan kişi bulunamadı.')+'</li>')+'</ul>';
+  }else if(gorMod==='donem'){
+    icHtml=gruplaHtml(e=>e.f?.donem,(a,b)=>fhDonIx(a)-fhDonIx(b)||tr(a,b),'⏳');
+  }else if(gorMod==='alttur'){
+    icHtml=gruplaHtml(e=>e.f?.alttur,tr,'🎭');
+  }else if(gorMod==='akim'){
+    icHtml=gruplaHtml(e=>e.f?.akim,tr,'🧭');
+  }else if(gorMod==='kultur'){
+    icHtml=gruplaHtml(e=>e.f?.dunya,tr,'🌍');
+  }else{
+    icHtml='<ul class="fhl">'+(L.slice(0,250).map(satirHtml).join('')||'<li class="mut sm-t" style="padding:12px 4px">'+(sozlukMu?'Henüz madde yok — sağ üstten <b>＋ Yeni Madde</b> ile ekleyebilirsiniz.':'Bu görünümde madde yok.')+'</li>')+'</ul>'+(L.length>250?'<p class="mut sm-t" style="margin-top:8px">İlk 250 / '+L.length+' madde gösteriliyor — aramayı veya süzgeçleri kullanın.</p>':'');
   }
-  const muellifList=[...muellifMap.values()].sort((a,b)=>fs==='kron'?(a.yil-b.yil||tr(a.ad,b.ad)):tr(a.ad,b.ad));
+
   const astSay=tumEser.filter(i=>i.f?.ast),astTam=astSay.filter(i=>i.f?.durum==='tarandi').length;
-  const sekmeler=felsMi
-    ?[['muellif','Filozoflar ('+muSec.length+')'],['klasor','Dönemler / Klasörler'],['tumu','Eser / Kavram ('+tumEser.length+')'],['pdf','PDF Bağlı'],['yok','PDF Eksik']]
-    :[['klasor','Klasörler'],['tumu','Eser / Tümü ('+tumEser.length+')'],['ast','★ Astronomi'],['pdf','PDF Bağlı'],['yok','PDF Eksik'],['muellif','Sanatçı / Müellif']];
+  const dizilimler=[
+    ...(alt.length?[['klasor','📁 Klasörler']]:[]),
+    ['muellif',felsMi?'👤 Filozoflar':'👤 Kişiler'],
+    ['donem','⏳ Dönemler'],
+    ['alttur','🎭 Alt Türler'],
+    ['akim','🧭 Akımlar'],
+    ...(gosterBolge?[['kultur','🌍 Kültürler']]:[]),
+    ['tumu','📚 Eserler ('+L.length+')']
+  ];
+  const ustHedef=path.length>1?(path[0].id==='fh-ans'&&curCat.id!=='fh-ans'?'fh-ans':''):'';
 
   M.innerHTML=banner()+'<div class="row" style="gap:8px;flex-wrap:wrap">'
     +'<button type="button" class="sm geri" data-geri="1" title="Geri">‹</button>'
     +'<h2 data-kimh="go:fihrist">'+kimIk(SM.fihrist)+'<button type="button" class="lnk h2l" data-fhcat="">'+h(SM.fihrist.n)+'</button></h2>'
     +(ktpHedef?'<button type="button" class="chip sm" data-fh="ktpcat|'+h(ktpHedef.id)+'" title="Kütüphanedeki karşılık klasörüne git">📚 Kütüphane: '+h(ktpHedef.name)+'</button>':'')
-    +(flt==='ast'&&astSay.length?'<span class="badge ok">Tarandı: '+astTam+' / '+astSay.length+'</span>':'')
+    +(foz==='ast'&&astSay.length?'<span class="badge ok">Tarandı: '+astTam+' / '+astSay.length+'</span>':'')
     +'<span class="sp"></span>'
     +'<button type="button" class="sm" data-fh="esle" title="Kütüphanenizdeki PDF’leri Fihrist maddeleriyle otomatik eşleştir">✨ Kütüphaneyle Eşleştir</button>'
     +(curCat?'<button type="button" class="sm" data-fh="altkl">＋ Alt Başlık</button><button type="button" class="sm p" data-fh="yenim">＋ Yeni Madde</button>':'<button type="button" class="sm p" data-fh="yenik">＋ Yeni Uygulama / Sözlük</button>')
   +'</div>'
   +(path.length?'<div class="crumb"><button type="button" class="lnk" data-fhcat="">Fihrist</button>'+path.map((c,i)=>i===path.length-1?' › <b>'+h(c.name)+'</b>':' › <button type="button" class="lnk" data-fhcat="'+h(c.id)+'">'+h(c.name)+'</button>').join('')+'</div>':'')
   +'<div class="fhtop">'
-    +'<input type="search" id="fhAra" value="'+h(q)+'" placeholder="'+(curCat?h(curCat.name)+' içinde ara...':'Fihrist’te filozof, eser, sanatçı, akım, terim, 5 dilde ara...')+'" aria-label="Fihrist ara">'
+    +'<input type="search" id="fhAra" value="'+h(q)+'" placeholder="'+(curCat?h(curCat.name)+' içinde ara...':'Fihrist’te kişi, eser, alt tür, dönem, akım, 5 dilde ara...')+'" aria-label="Fihrist ara">'
     +'<div class="fhbar" style="flex:1">'
-      +sekmeler.map(([k,ad])=>'<button type="button" class="chip sm '+(flt===k?'on':'')+'" data-fhflt="'+k+'">'+ad+'</button>').join('')
+      +dizilimler.map(([k,ad])=>'<button type="button" class="chip sm '+(flt===k?'on':'')+'" data-fhflt="'+k+'">'+ad+'</button>').join('')
+      +'<span class="fhsep2" style="width:1px;height:16px;background:var(--line);margin:0 2px"></span>'
+      +[['ast','★ Astronomi'],['pdf','PDF Bağlı'],['yok','PDF Eksik']].map(([k,ad])=>'<button type="button" class="chip sm '+(foz===k?'on':'')+'" data-fhoz="'+k+'">'+ad+'</button>').join('')
     +'</div>'
   +'</div>'
+  +(gosterBolge?'<div class="fhbolge" aria-label="Kültür ve bölge çoklu süzgeci">'
+    +'<span class="mut sm-t" style="margin-right:2px">Bölge:</span>'
+    +FH_BOLGELER.map(b=>{const hepsi=b.dunyalar.every(x=>dunSet.has(x));return '<button type="button" class="chip sm '+(hepsi?'on':'')+'" data-fhbolge="'+b.id+'">'+h(b.ad)+'</button>'}).join('')
+    +'<span class="fhsep2"></span>'
+    +milListe.map(m=>'<button type="button" class="chip sm '+(dunSet.has(m)?'on':'')+'" data-fhdun="'+h(m)+'">'+h(m.replace(/ Dünyası$/,''))+'</button>').join('')
+    +(dunSet.size?'<button type="button" class="sm" data-fh="dunsif" style="min-height:22px;padding:0 6px;font-size:11.5px;margin-left:auto">Temizle</button>':'')
+  +'</div>':'')
   +'<div class="fhflt4">'
-    +(milSec.length?'<select data-fhfd="1" aria-label="Milliyet / Kültür süz"><option value="">Milliyet / Kültür: Tümü</option>'+milSec.map(m=>'<option value="'+h(m)+'" '+(fd===m?'selected':'')+'>'+h(m)+'</option>').join('')+'</select>':'')
-    +'<select data-fhfm="1" aria-label="'+(felsMi?'Filozof':'Sanatçı / Müellif')+' süz"><option value="">'+(felsMi?'Filozof':'Sanatçı / Müellif')+': Tümü</option>'+muSec.map(m=>'<option value="'+h(m)+'" '+(fm===m?'selected':'')+'>'+h(m)+'</option>').join('')+'</select>'
-    +(akimSec.length?'<select data-fhfa="1" aria-label="Akım / Ekol süz"><option value="">Akım / Ekol: Tümü</option>'+akimSec.map(a=>'<option value="'+h(a)+'" '+(fa===a?'selected':'')+'>'+h(a)+'</option>').join('')+'</select>':'')
+    +(altSec.length?'<select data-fhalt="1" aria-label="Alt Tür / Biçim süz"><option value="">Alt Tür / Biçim: Tümü</option>'+altSec.map(a=>'<option value="'+h(a)+'" '+(falt===a?'selected':'')+'>'+h(a)+'</option>').join('')+'</select>':'')
     +(donSec.length?'<select data-fhfdon="1" aria-label="Dönem süz"><option value="">Dönem: Tümü</option>'+donSec.map(d=>'<option value="'+h(d)+'" '+(fdon===d?'selected':'')+'>'+h(d)+'</option>').join('')+'</select>':'')
+    +(akimSec.length?'<select data-fhfa="1" aria-label="Akım / Ekol süz"><option value="">Akım / Ekol: Tümü</option>'+akimSec.map(a=>'<option value="'+h(a)+'" '+(fa===a?'selected':'')+'>'+h(a)+'</option>').join('')+'</select>':'')
+    +'<select data-fhfm="1" aria-label="'+(felsMi?'Filozof':'Kişi / Müellif')+' süz"><option value="">'+(felsMi?'Filozof':'Kişi / Müellif')+': Tümü</option>'+muSec.map(m=>'<option value="'+h(m)+'" '+(fm===m?'selected':'')+'>'+h(m)+'</option>').join('')+'</select>'
     +'<select data-fhft="1" aria-label="Tür süz"><option value="">Tür: Tümü</option>'+Object.entries(FH_TURLER).map(([k,l])=>'<option value="'+k+'" '+(ft===k?'selected':'')+'>'+h(l)+'</option>').join('')+'</select>'
-    +'<select data-fhfs="1" aria-label="Sıralama"><option value="">Sıra: Alfabetik</option><option value="kron" '+(fs==='kron'?'selected':'')+'>Sıra: Tarihe göre (Kronolojik)</option></select>'
+    +'<select data-fhfs="1" aria-label="Sıralama"><option value="">Sıra: Alfabetik</option><option value="kron" '+(fs==='kron'?'selected':'')+'>Sıra: Kronolojik (Tarihe göre)</option></select>'
+    +(aktifSuz&&path.length?'<button type="button" class="sm" data-fh="genislet|'+h(ustHedef)+'" title="Bu filtreyi üst klasöre genişlet">↑ '+(ustHedef==='fh-ans'?'Tüm Ansiklopedi’de genişlet':'Tüm Fihrist’te genişlet')+'</button>':'')
     +(aktifSuz?'<button type="button" class="sm" data-fh="suzsif">Sıfırla</button>':'')
   +'</div>'
   +(sozlukMu?'<div class="fhabc"><button type="button" class="sm '+(!harf?'on':'')+'" data-fhh="">Tümü</button>'+FH_ABC.map(ch=>'<button type="button" class="sm '+(harf===ch?'on':'')+'" data-fhh="'+ch+'">'+ch+'</button>').join('')+'</div>':'')
-  +(altHtml&&flt==='klasor'&&!aktifSuz?altHtml:'')
-  +(flt==='muellif'
-    ?'<ul class="fhl">'+(muellifList.map(o=>{
-        const mk=fhMuellifKayit(o.ad),dun=[...o.dunya][0]||mk?.f?.dunya||'',ak=[...o.akim][0]||mk?.f?.akim||'',dn=[...o.donem][0]||mk?.f?.donem||'';
-        return '<li class="fhr">'
-          +(o.yilStr?'<span class="badge sm">'+h(o.yilStr)+'</span>':'')
-          +'<button type="button" class="fhes" data-fhmu="'+h(o.ad)+'">👤 '+h(o.ad)+'</button>'
-          +(dun?'<span class="badge gr">'+h(dun.replace(/ Dünyası$/,''))+'</span>':'')
-          +(ak?'<span class="badge sm">'+h(ak)+'</span>':'')
-          +(dn?'<span class="mut sm-t">'+h(dn)+'</span>':'')
-          +'<span class="fhrz"><span class="badge">'+o.n+' eser</span>'+(mk?.note?'<span class="badge ok">Notlu</span>':'')+'</span></li>';
-      }).join('')||'<li class="mut sm-t">'+(felsMi?'Seçili süzgeçlere uyan filozof bulunamadı.':'Müellif / sanatçı bulunamadı.')+'</li>')+'</ul>'
-    :(gosterListe?'<ul class="fhl">'+(L.slice(0,250).map(e=>{
-        const pc=(e.f?.kitaplar||[]).length,hc=(e.f?.havuz||[]).length,bc=(e.f?.baglar||[]).length;
-        return '<li class="fhr">'
-          +(e.f?.yil?'<span class="badge sm">'+h(e.f.yil)+'</span>':'')
-          +(e.f?.muellif?'<button type="button" class="fhmu" data-fhmu="'+h(e.f.muellif)+'" title="Müellif / filozof sayfasını aç">'+h(e.f.muellif)+'</button><span class="fhsep">–</span>':'')
-          +'<button type="button" class="fhes" data-fhac="'+h(e.id)+'" title="Madde sayfasını aç">'+h(e.t)+'</button>'
-          +'<span class="fhrz">'
-            +(felsMi&&e.f?.dunya?'<span class="badge gr">'+h(e.f.dunya.replace(/ Dünyası$/,''))+'</span>':'')
-            +(e.f?.akim?'<span class="badge sm">'+h(e.f.akim)+'</span>':'')
-            +(e.f?.ast?'<span class="badge ok">★ Astronomi</span>':'')
-            +(pc?'<button type="button" class="badge" style="cursor:pointer;border:1px solid var(--line)" data-fh="'+(pc===1?'ktpac|'+h(e.f.kitaplar[0]):'ac|'+h(e.id))+'" title="Bağlı PDF’i aç">📄 '+pc+'</button>':'')
-            +(hc?'<span class="badge">🌊 '+hc+'</span>':'')
-            +(bc?'<span class="badge">🔗 '+bc+'</span>':'')
-            +(e.f?.durum==='tarandi'?'<span class="badge ok">✓</span>':'')
-          +'</span></li>';
-      }).join('')||'<li class="mut sm-t" style="padding:12px 4px">'+(sozlukMu?'Henüz madde yok — sağ üstten <b>＋ Yeni Madde</b> ile ekleyebilirsiniz.':'Bu görünümde madde yok.')+'</li>')+'</ul>'+(L.length>250?'<p class="mut sm-t" style="margin-top:8px">İlk 250 / '+L.length+' madde gösteriliyor — aramayı veya süzgeçleri kullanın.</p>':'')
-    :''));
+  +icHtml;
 
   const araEl=M.querySelector('#fhAra');
   if(araEl){
     let tm=0;
     araEl.oninput=e=>{clearTimeout(tm);const val=e.target.value;tm=setTimeout(()=>{V.q=val;render();const el=document.getElementById('fhAra');if(el){el.focus();el.setSelectionRange(val.length,val.length)}},160)};
   }
-  M.querySelector('[data-fhfd]')?.addEventListener('change',e=>{V.fihFd=e.target.value;render()});
+  M.querySelector('[data-fhalt]')?.addEventListener('change',e=>{V.fihAlt=e.target.value;render()});
   M.querySelector('[data-fhfm]')?.addEventListener('change',e=>{V.fihFm=e.target.value;render()});
   M.querySelector('[data-fhft]')?.addEventListener('change',e=>{V.fihFt=e.target.value;render()});
   M.querySelector('[data-fhfa]')?.addEventListener('change',e=>{V.fihFa=e.target.value;render()});
@@ -13817,9 +13903,37 @@ document.addEventListener('click',async e=>{
   if(V.sec!=='fihrist')return;
   const q=s=>e.target.closest?.(s);
   const catBtn=q('[data-fhcat]');
-  if(catBtn){e.preventDefault();V.fih=null;V.fihM=null;V.fihEdit=0;V.fihFlt='';V.fihHarf='';V.fihFm='';V.fihFt='';V.fihFa='';V.fihFdon='';V.fihFd='';V.cat=catBtn.dataset.fhcat||null;return render()}
+  if(catBtn){
+    e.preventDefault();
+    const hedef=catBtn.dataset.fhcat||null;
+    const eskiYol=V.cat?catPath(V.cat).map(x=>x.id):[];
+    const usteCik=!hedef||eskiYol.includes(hedef);
+    const filtreVar=!!(V.fihAlt||V.fihFa||V.fihFdon||V.fihFt||V.fihOz||V.q||(V.fihDuns&&V.fihDuns.length));
+    V.fih=null;V.fihM=null;V.fihEdit=0;V.cat=hedef;
+    if(!(usteCik&&filtreVar)){V.fihFlt='';V.fihHarf='';V.fihFm='';V.fihFt='';V.fihAlt='';V.fihFa='';V.fihFdon='';V.fihFd='';V.fihDuns=[];V.fihOz='';}
+    else if(V.fihFlt==='klasor'){V.fihFlt='kultur'}
+    return render();
+  }
   const fltBtn=q('[data-fhflt]');
   if(fltBtn){e.preventDefault();V.fihFlt=fltBtn.dataset.fhflt;return render()}
+  const ozBtn=q('[data-fhoz]');
+  if(ozBtn){e.preventDefault();V.fihOz=V.fihOz===ozBtn.dataset.fhoz?'':ozBtn.dataset.fhoz;return render()}
+  const bolBtn=q('[data-fhbolge]');
+  if(bolBtn){
+    e.preventDefault();
+    const b=FH_BOLGELER.find(x=>x.id===bolBtn.dataset.fhbolge);if(!b)return;
+    const set=new Set(Array.isArray(V.fihDuns)?V.fihDuns:[]);
+    const hepsi=b.dunyalar.every(x=>set.has(x));
+    b.dunyalar.forEach(x=>hepsi?set.delete(x):set.add(x));
+    V.fihDuns=[...set];return render();
+  }
+  const dunBtn=q('[data-fhdun]');
+  if(dunBtn){
+    e.preventDefault();
+    const set=new Set(Array.isArray(V.fihDuns)?V.fihDuns:[]);
+    const m=dunBtn.dataset.fhdun;set.has(m)?set.delete(m):set.add(m);
+    V.fihDuns=[...set];return render();
+  }
   const hBtn=q('[data-fhh]');
   if(hBtn){e.preventDefault();V.fihHarf=hBtn.dataset.fhh;return render()}
   const acBtn=q('[data-fhac]');
@@ -13836,7 +13950,9 @@ document.addEventListener('click',async e=>{
     if(V.fih){V.fih=null;V.fihEdit=0;return render()}
     return go('home');
   }
-  if(k==='suzsif'){V.q='';V.fihHarf='';V.fihFm='';V.fihFt='';V.fihFa='';V.fihFdon='';V.fihFd='';V.fihFs='';return render()}
+  if(k==='suzsif'){V.q='';V.fihHarf='';V.fihFm='';V.fihFt='';V.fihAlt='';V.fihFa='';V.fihFdon='';V.fihFd='';V.fihDuns=[];V.fihOz='';V.fihFs='';return render()}
+  if(k==='dunsif'){V.fihDuns=[];V.fihFd='';return render()}
+  if(k==='genislet'){V.cat=a||null;if(!V.fihFlt||V.fihFlt==='klasor')V.fihFlt='kultur';return render()}
   if(k==='ac'){V.fih=a;V.fihM=null;V.fihEdit=0;return render()}
   if(k==='duz'){V.fihEdit=V.fihEdit?0:1;return render()}
   if(k==='esle')return fihristKtpEsleDlg();
@@ -13854,13 +13970,14 @@ document.addEventListener('click',async e=>{
     const muellif=M.querySelector('#fhEm')?.value.trim()||'';
     const dunya=M.querySelector('#fhEmil')?.value.trim()||cur.f?.dunya||'';
     const tur=M.querySelector('#fhEtr')?.value||cur.f?.tur||'eser';
+    const alttur=M.querySelector('#fhEalt')?.value.trim()||'';
     const yil=M.querySelector('#fhEy')?.value.trim()||'';
     const donem=M.querySelector('#fhEd')?.value.trim()||'';
     const akim=M.querySelector('#fhEak')?.value.trim()||'';
     const durum=M.querySelector('#fhEdu')?.value||'';
     const ast=M.querySelector('#fhEa')?.checked?1:0;
     const note=zOku('#fhEtx')??cur.note??'';
-    const nf={...(cur.f||{}),muellif,dunya,tur,yil,donem,akim,durum,ast};
+    const nf={...(cur.f||{}),muellif,dunya,tur,alttur,yil,donem,akim,durum,ast};
     if(M.querySelector('#fhEbah'))nf.bahir=M.querySelector('#fhEbah').value.trim();
     if(M.querySelector('#fhEkal'))nf.kalip=M.querySelector('#fhEkal').value.trim();
     if(M.querySelector('#fhEbz1'))nf.benzeyen=M.querySelector('#fhEbz1').value.trim();
