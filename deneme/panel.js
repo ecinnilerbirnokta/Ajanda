@@ -61,6 +61,20 @@ module.exports = {
     await p.click('.rks2 .rgul [data-rk="#900f26"]'); await p.waitForTimeout(200); await p.click('.rks2 [data-rkok]'); const D = await o.e('return a[0].map(k=>(gorM().par[k]||{}).kk)', H); iste(D.length && D.every(x => x === '#900f26'), 'uygulanmadı: ' + D);
     await o.e('bicimKapa();temaPan()'); await p.locator('#tmPan .tmt', { hasText: /^Gül$/ }).click(); await p.waitForTimeout(500); iste(await o.e('return temaA().acc+temaA().bg') === '#900f26#fbf5ee', 'tema uygulanmadı')
   },
+  'panel: Yazı ve Ad sekmesinde seçilen renk klasör adında görünür ve orta koyulukta fonda da kalır, tek ve toplu, iki görünüşte': async o => {
+    await kur(o); const { p } = o, R = 'rgb(192, 146, 47)'; await o.e('window.__f=setInterval(()=>{FONE="#8f8a80"},5)');
+    for (const gul of [0, 1]) { await o.e('await gulYaz(a[0])', gul); for (const sec of ['home', 'not', 'kutuphane']) for (const [sek, key] of [['yazi', 'yr'], ['bas', 'br']]) for (const tek of [1, 0]) {
+      await o.e('bicimKapa();V.asec=new Set;V.xsec=new Set;V.ksec=new Set;S.meta.set("gorunum",{...gorM(),par:{}});V.cat=null;go(a[0]);render()', sec); await o.otur(); await p.waitForTimeout(250);
+      const H = await o.e('let H=panHedef();if(a[0])H=H.slice(0,1);bicimAc(H);return H', tek), ad = `${gul ? 'gül ' : ''}${sec} ${key} ${H.length}: `; iste(tek || H.length > 1, ad + 'toplu hedef yok'); iste(/^[tc]:/.test(H[0]), ad + 'hedef klasör değil ' + H[0]);
+      await p.click(`.bpan [data-bsek=${sek}]`); await p.click(`.bpan [data-bsay=${sek}] [data-brk=${key}]`); await p.click('.rks2 .rgul [data-rk="#c0922f"]'); await p.waitForTimeout(150); await p.click('.rks2 [data-rkok]'); await p.mouse.move(2, 2); await p.waitForTimeout(450);
+      const L = await o.e('return a[0].map(k=>{const E=k[0]==="t"?document.querySelector(`.kapak .tile[data-tk="${CSS.escape(k.slice(2))}"]`):bEl(k);return getComputedStyle(E.querySelector("b,.cad")||E).color})', H); iste(L.every(x => x === R), ad + L.filter(x => x !== R)[0])
+    } }
+  },
+  'gül görünüşü: bölümün ilk sayfasındaki başlık ve kutular Ctrl+A ve Ctrl+tık ile seçilir, panel hepsini düzenler': async o => {
+    await kur(o); const { p } = o; await o.e('await gulYaz(1)'); await git(o, 'not').catch(() => { }); await p.waitForSelector('#main .gulg [data-gulh]'); await p.hover('#main .gulk .aklt'); await p.keyboard.press('Control+a'); const n = await o.e('return [V.asec.size,document.querySelectorAll("#main .gulg [data-gulh],#main .gulk .aklt").length]'); iste(n[0] === n[1] && n[0] > 2, 'Ctrl+A: ' + n);
+    await bosDuz(o); iste((await o.e('return V.bHedef.length')) === n[0], 'panel seçime geçmedi'); await o.e('bicimKapa()'); await p.keyboard.press('Escape'); iste(await o.e('return V.asec.size') === 0, 'Esc bırakmadı');
+    await p.click('#main .gulg [data-gulh]', { modifiers: ['Control'] }); await p.click('#main .gulk .aklt', { modifiers: ['Control'] }); iste(await o.e('return V.asec.size===2&&!V.cat') && await p.locator('#main .gulg .ksecili').count() === 2, 'Ctrl+tık seçmedi')
+  },
   'panel: köşeli ve yuvarlak şekilde klasör yazısı şeklin içinde kalır, boy değişince de': async o => {
     await kur(o); const { p } = o; for (const sec of ['home', 'dil', 'hafiz', 'not', 'film']) for (const sk of ['besgen', 'altigen', 'sekizgen', 'daire', 'oval']) {
       await o.e('bicimKapa();V.asec=new Set;V.xsec=new Set;S.meta.set("gorunum",{...gorM(),par:{}});S.meta.set("altkl",{"not|":{yuv:0},"film|":{yuv:0}});await saveMeta("altkl",{"not|":{yuv:0},"film|":{yuv:0}});V.cat=null;V.dk="";V.surah=null;go(a[0])', sec); await p.waitForSelector(sec === 'home' ? '.kapak .tile[data-tk]' : Q); await p.waitForTimeout(150);

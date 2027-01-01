@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-264">
+<meta name="ktp-surum" content="ktp-265">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -1182,7 +1182,7 @@ body.gul main .kapak .tiles{gap:0!important;margin:0!important;row-gap:10px!impo
 :where(body.gul main .kapak) .tile.tile.tile button.g b{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.25!important;padding:0!important;text-shadow:0 0 9px #fff8ee,0 0 4px #fff8ee;text-align:center}
 :where(body.gul main .kapak) .tile.tile.tile button.g span{text-shadow:0 0 6px #fff8ee,0 0 3px #fff8ee}
 body.gul main .kapak .tile:not(.tekle):not(#_) button.g b{font-size:clamp(14px,1.45vw,22px)!important}body.gul main .kapak .tile:not(.tekle):not(#_) button.g span{font-size:clamp(11px,.9vw,13.5px)!important}body.gul main .kapak .tile.tile{border-radius:0!important}
-body.gul main .kapak :is(.tiles,:is(.kpg,.kpt):not(.ps-br))>.tile.tile button.g b{color:#7d0a1f!important}body.gul main .kapak :is(.tiles,:is(.kpg,.kpt):not(.ps-yr))>.tile.tile button.g span{color:#2b1f1e!important}
+body.gul main .kapak :is(.tiles,:is(.kpg,.kpt):not(.ps-br))>.tile.tile:not(.ps-br *) button.g b{color:#7d0a1f!important}body.gul main .kapak :is(.tiles,:is(.kpg,.kpt):not(.ps-yr))>.tile.tile:not(.ps-yr *) button.g span{color:#2b1f1e!important}
 body.gul main .kapak .tile:hover button.g b{text-decoration:underline;text-decoration-color:#c0922f;text-decoration-thickness:1px;text-underline-offset:5px}
 @media(max-width:700px){.kapak>.gulsus{position:static;height:64px}}
 body.gul main:not(:has(.kapak)){--acc:#900f26;--band:#900f26;--line:#e3cfa4;--ink:#2b1f1e;--mut:#705e58;--soft:#fdf7ef;--kd-ink:#2b1f1e;--kd-mut:#705e58;--kd-line:#e3cfa4;background:rgba(255,252,246,.94);color:#2b1f1e;border:1px solid #e3cfa4;border-top:4px solid #900f26;box-shadow:inset 0 2px 0 #c0922f,0 8px 28px #3a121a40;border-radius:14px;box-sizing:border-box;padding:16px 28px 60px;margin-top:14px;margin-bottom:24px}
@@ -1193,7 +1193,7 @@ body.gul main .gulr.row{justify-content:flex-end}
 :where(body.gul main) .gulr>h2{flex:1 0 100%;text-align:center;justify-content:center;font-size:25px;font-weight:600;color:#900f26}
 body.gul main .gulr>.geri,body.gul main .gulr.gulkl>h2,body.gul main .gulr.gulkl~.crumb>:is(button[data-cat],span.mut){display:none!important}
 body.gul main .gulr>.sp{flex:0 1 0}
-.gulh{display:flex;align-items:center;gap:16px;margin:22px 0 11px;color:#900f26}.gulh::before,.gulh::after{content:"";flex:1;height:1px;background:#c0922f;opacity:.6}.gulh>*{font-family:Literata,Georgia,serif!important;font-size:16px!important;font-weight:600!important;color:#900f26!important;background:transparent!important;text-decoration:none!important;min-height:0!important;padding:0!important}.gulh .lnk:hover{text-decoration:underline!important;text-underline-offset:4px}
+.gulh{display:flex;align-items:center;gap:16px;margin:22px 0 11px;color:#900f26}.gulh::before,.gulh::after{content:"";flex:1;height:1px;background:#c0922f;opacity:.6}.gulh>*{font-family:var(--gh-f,Literata,Georgia,serif)!important;font-size:16px!important;font-weight:var(--gh-k,600)!important;color:var(--gh-r,#900f26)!important;font-style:var(--gh-i,normal);background:transparent!important;text-decoration:none!important;min-height:0!important;padding:0!important}.gulh .lnk.ksecili{outline:2px solid #2f6fd6!important;outline-offset:3px}.gulh .lnk.bhedef:not(.ksecili){outline:1px dashed #2f6fd6;outline-offset:3px}.gulh .lnk:hover{text-decoration:underline!important;text-underline-offset:4px}
 .gulk,body.gul #main .akl:not(.serbest):not(.kyuv){display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));grid-auto-rows:minmax(50px,auto);gap:9px}
 .gulk .aklt{position:relative;min-width:0}.gulk .tile{height:100%;box-sizing:border-box;display:flex;padding:0!important;overflow:hidden}
 :where(body.gul main) .aklt.aklt>.tile{background:#fdf7ef!important;border:1px solid #e3cfa4!important;border-radius:10px!important;box-shadow:none}body.gul main .aklt>.tile:hover{border-color:#c0922f!important}
@@ -2575,11 +2575,14 @@ const karis=(a,b,t)=>{const p=x=>{const m=/^#?([0-9a-f]{6})$/i.exec(x||'');retur
 let FONE='#ece1cf',OKT=0,OKM=0;/* kullanıcı: "kutucuklarda bir şeyler titreşip yanıp sönüyor": okunurluk düzeltmesi ekrana çizilmeden önce de yapılır *//* sayfa çizilip bütün ekler konunca (CIZSONRA) bir kez ölçülür; 60 ms sonra yalnız arada bir şey değiştiyse yeniden bakılır */
 let OKKIR=1;const OKMO=new MutationObserver(()=>{OKKIR=1});function okunurSonra(){clearTimeout(OKT);OKT=setTimeout(()=>{if(OKKIR)okunurDuzelt()},60);if(!OKM){OKM=1;queueMicrotask(()=>queueMicrotask(()=>{OKM=0;try{okunurDuzelt()}catch(e){}}))}}
 {const o={attributes:true,attributeFilter:['class','style']},mn=document.getElementById('main');OKMO.observe(document.documentElement,o);OKMO.observe(document.body,o);if(mn)OKMO.observe(mn,{...o,childList:true,subtree:true})}
-function okunurDuzelt(){const mn=document.getElementById('main');if(!mn)return;try{bcSimdi()}catch(e){}/* ilk çağrıda henüz kurulmamış olabilir */const rgb=x=>{const s=String(x),m=s.match(/[\d.]+/g);if(!m)return null;const k=s.startsWith('color(')?255:1;return [+m[0]*k,+m[1]*k,+m[2]*k,m[3]==null?1:+m[3]]},hx=s=>{const n=parseInt(s.slice(1),16);return [n>>16&255,n>>8&255,n&255]},L=c=>(c[0]*.299+c[1]*.587+c[2]*.114)/255;
+/* kullanıcının panelden elle seçtiği yazı rengi olduğu gibi kalır (kullanıcı, 1 Ocak 2027: "ana sayfada klasör adlarının rengini değişemedim": orta koyulukta fonda seçilen renk hemen siyaha dönüyordu); yalnız zeminden hiç ayrılmayan renk düzeltilir */
+let ELR=null;function elleRenk(e,c,z){if(Math.hypot(c[0]-z[0],c[1]-z[1],c[2]-z[2])<45)return false;if(!ELR){ELR=new Map();for(const [k,p] of Object.entries(gorM().par||{}))for(const a of ['yr','br','ur','cr','ct'])if(/^#[0-9a-f]{6}$/i.test(p?.[a]||'')){const n=parseInt(p[a].slice(1),16),r=[n>>16&255,n>>8&255,n&255].join();ELR.set(r,[...(ELR.get(r)||[]),k])}}
+  return (ELR.get(c.slice(0,3).map(Math.round).join())||[]).some(k=>(bEl(k)||(k.startsWith('t:')?document.querySelector(`.kapak .tile[data-tk="${CSS.escape(k.slice(2))}"]`):null))?.contains(e))}
+function okunurDuzelt(){ELR=null;const mn=document.getElementById('main');if(!mn)return;try{bcSimdi()}catch(e){}/* ilk çağrıda henüz kurulmamış olabilir */const rgb=x=>{const s=String(x),m=s.match(/[\d.]+/g);if(!m)return null;const k=s.startsWith('color(')?255:1;return [+m[0]*k,+m[1]*k,+m[2]*k,m[3]==null?1:+m[3]]},hx=s=>{const n=parseInt(s.slice(1),16);return [n>>16&255,n>>8&255,n&255]},L=c=>(c[0]*.299+c[1]*.587+c[2]*.114)/255;
   const BG=new Map(),zem=e=>{if(!e||e===document.body||e===document.documentElement)return hx(/^#[0-9a-f]{6}$/i.test(FONE)?FONE:'#ece1cf');if(BG.has(e))return BG.get(e);const cs=getComputedStyle(e);let alt=zem(e.parentElement);const c=rgb(cs.backgroundColor);let z=alt;if(c&&c[3]>0)z=[0,1,2].map(i=>c[i]*c[3]+alt[i]*(1-c[3]));if(cs.backgroundImage&&cs.backgroundImage!=='none'&&e!==mn&&!/gradient/.test(cs.backgroundImage)){}if(e.classList.contains('ukfh')){const q=rgb(e.style.getPropertyValue('--sbg'));if(q)z=[0,1,2].map(i=>q[i]*q[3]+alt[i]*(1-q[3]))}else if(e.classList.contains('ukfs')){const b=e.closest('.ukfh');if(b)z=zem(b.parentElement)}BG.set(e,z);return z};
   for(const e of mn.querySelectorAll('[data-oku]')){e.style.removeProperty('color');e.removeAttribute('data-oku')}
   const YZ=[];for(const e of mn.querySelectorAll('*')){if(e.closest('svg,canvas,img,.kcov,.tkust'))continue;if(![...e.childNodes].some(n=>n.nodeType===3&&n.textContent.trim())&&!/^(INPUT|SELECT|TEXTAREA)$/.test(e.tagName))continue;
-    const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;const c=rgb(cs.color);if(!c)continue;const z=zem(e);const lz=L(z);if(Math.abs(L(c)-lz)>=.38)continue;
+    const cs=getComputedStyle(e);if(cs.visibility==='hidden'||cs.display==='none')continue;const c=rgb(cs.color);if(!c)continue;const z=zem(e);const lz=L(z);if(Math.abs(L(c)-lz)>=.38||elleRenk(e,c,z))continue;
     YZ.push([e,lz<.5?'#f4efe6':'#1d1d1b'])}
   /* yazmalar okumalar bitince: aralarında yazmak her öğede sayfayı baştan hesaplatıyordu */for(const [e,r] of YZ){e.style.setProperty('color',r,'important');e.setAttribute('data-oku','1')}OKMO.takeRecords();OKKIR=0}
 window.okunurDuzelt=okunurDuzelt;
@@ -2964,9 +2967,9 @@ function parStil(k){const P=gorM().par||{},c=(P[k]&&Object.keys(P[k]).length)?P[
   if(c.lgd)v('--g-lgd',c.lgd);if(c.boy)v('min-height',c.boy+'px!important');
   for(const [a,x] of yaziEk(c))v(a,x);
   const d=k==='takvim'?'d':'';
-  const ukS=c.uko===0?'transparent':c.uk?hexA(c.uk,(c.uko??100)/100):'';if(ukS&&!d){cl.push('ps-bz');if(c.uko===0)cl.push('ps-ukf');v('--p-uk',ukS);if(!c.br){cl.push('ps-br');v('--p-br',lum(c.uk&&(c.uko??100)>=50?c.uk:/^#[0-9a-f]{6}$/i.test(FONE)?FONE:'#ece1cf')<.5?'#f4efe6':'#1d1d1b')}}
+  const ukS=c.uko===0?'transparent':c.uk?hexA(c.uk,(c.uko??100)/100):'';if(ukS&&!d){cl.push('ps-bz');if(c.uko===0)cl.push('ps-ukf');v('--p-uk',ukS);if(!c.br&&!(c.yr&&(k==='klasor'||/^[tc]:/.test(k)))){cl.push('ps-br');v('--p-br',lum(c.uk&&(c.uko??100)>=50?c.uk:/^#[0-9a-f]{6}$/i.test(FONE)?FONE:'#ece1cf')<.5?'#f4efe6':'#1d1d1b')}}
   if(ukS&&d){cl.push('ps-uk');v('--p-uk',ukS);if(!c.ur){cl.push('ps-ur');v('--p-ur',lum((c.uko??100)>=50&&c.uk?c.uk:/^#[0-9a-f]{6}$/i.test(FONE)?FONE:'#ece1cf')<.5?'#f4efe6':'#1d1d1b')}}if(c.ur){cl.push('ps-ur');v('--p-ur',c.ur)}if(c.uf){cl.push('ps-uf');v('--p-uf',c.uf)}if(c.uB)cl.push('ps-uB');if(c.uI)cl.push('ps-uI');
-  if(c.yf){cl.push('ps-'+d+'yf');v('--p-yf',c.yf)}if(c.yr){cl.push('ps-'+d+'yr');v('--p-yr',c.yr)}if(c.bf){cl.push('ps-bf');v('--p-bf',c.bf)}if(c.br){cl.push('ps-br');v('--p-br',c.br)}
+  if(c.yf){cl.push('ps-'+d+'yf');v('--p-yf',c.yf)}if(c.yr){cl.push('ps-'+d+'yr');v('--p-yr',c.yr)}if(c.bf){cl.push('ps-bf');v('--p-bf',c.bf)}const br=c.br||(k==='klasor'||/^[tc]:/.test(k)?c.yr:'');if(br){cl.push('ps-br');v('--p-br',br)}/* klasör kutusunda Yazı sekmesindeki renk ada da işler (yuvarlaklarda zaten öyleydi); adın kendi rengi varsa o geçer */
   if(c.yk)cl.push('ps-'+d+'yk');if(c.yi)cl.push('ps-'+d+'yi');if(c.bk)cl.push('ps-bk');if(c.bi)cl.push('ps-bi');if(c.yb&&c.yb!==100){cl.push('ps-yb');v('--p-z',c.yb/100)}
   /* kullanıcı istedi: kutunun her parçası Düzenle'den (kartlar, seçili sekme, desen) */
   if(c.ck||c.cko===0){cl.push('ps-ck');v('--p-ck',c.cko===0?'transparent':hexA(c.ck,(c.cko??100)/100))}
@@ -5690,7 +5693,7 @@ function bicimCiz(){const W=document.querySelector('.bpan');if(!W)return;const L
   const kutuB=L.every(klasorMu),basY=kutuB?yer9('ba','bd','Adın yeri','Yalnız adın yeri; sayı yerinde kalır'):tk?'':btns('ba','Yeri',[['start',BIK.start,'Sola'],['center',BIK.center,'Ortaya'],['end',BIK.end,'Sağa']]);
   const yazi=yer9('ya','yd','Yazının yeri','Yazının kutunun içindeki yeri')+cub(yt('yf'))+dk('yb','Boyut',{min:50,max:200,step:5,u:'%',def:100})
     +cub(tg('yk','<b>K</b>','Kalın')+tg('yi','<i>E</i>','Eğik')+tg('yu','<u>A</u>','Altı çizili')+tg('ys','<s>Ü</s>','Üstü çizili')+ay+dug('yv',[['super','x²','Üst simge'],['sub','x₂','Alt simge']],1)+ay+dug('ya',[['start',BIK.start,'Sola yasla'],['center',BIK.center,'Ortala'],['end',BIK.end,'Sağa yasla'],['justify',BIK.justify,'İki yana yasla']],1))
-    +rb('yr',kl?'Sayı rengi':'Renk')+rb('yh','Vurgu',{def:'#fff176',t:'Vurgu rengi: fosforlu kalem gibi yazının arkasını boyar'})
+    +rb('yr','Renk',kutuB?{t:'Yazı rengi: klasörün adı ve sayısı. Adın ayrı rengi Ad sekmesindedir'}:{})+rb('yh','Vurgu',{def:'#fff176',t:'Vurgu rengi: fosforlu kalem gibi yazının arkasını boyar'})
     +sel('yut','Alt çizgi',[['','Tek'],['double','Çift'],['dotted','Noktalı'],['dashed','Kesik'],['wavy','Dalgalı']])+rb('yuc','Çizgi rengi',{def:'#b3261e'})
     +sel('ye','Efekt',[['','Yok'],['golge','Gölge'],['dis','Dış çizgi (içi boş)'],['parla','Parlama'],['kabart','Kabartma'],['oyma','Oyma']])+rb('yec','Efekt rengi',{def:'#c8a24a'})
     +sel('ys2','Üst çizgi',[['','Tek'],['double','Çift']])+sel('yc','Harfler',[['','Normal'],['upper','TAMAMI BÜYÜK'],['lower','tamamı küçük'],['capitalize','Her Kelimenin İlk Harfi'],['kucuk','Küçük büyük harf'],['tkucuk','Tümü küçük büyük harf']])
@@ -5700,7 +5703,7 @@ function bicimCiz(){const W=document.querySelector('.bpan');if(!W)return;const L
     +alt('Girinti')+dk('ygs','Sol',{min:0,max:160,u:'px',def:0})+dk('ygr','Sağ',{min:0,max:160,u:'px',def:0})+sel('ygt','Özel',[['','Yok'],['ilk','İlk satır'],['asili','Asılı']])+dk('ygd','Ölçüsü',{min:0,max:100,u:'px',def:24});
   const simge=L.some(k=>{const e=bEl(k);return e&&e.querySelector?.('.kyr,.kplogo')})?dk('is','Simge boyu',{min:24,max:260,step:4,u:'px',def:80}):'';
   const bas=!basVar?'':basY+(tk?cub(yt('uf')+tg('uB','<b>K</b>','Kalın')+tg('uI','<i>E</i>','Eğik'))+rb('uk','Zemin',{ek:'uko'})+dk('uko','Saydamlık',{min:0,max:100,u:'%',def:100})+rb('ur','Yazı')+rb('bl','Alt çizgi',{ek:'blw'})+dk('blw','Kalınlık',{min:0,max:6,u:'px',def:1})
-    :cub(yt('bf')+tg('bk','<b>K</b>','Kalın')+tg('bi','<i>E</i>','Eğik'))+rb('uk','Zemin',{ek:'uko'})+dk('uko','Saydamlık',{min:0,max:100,u:'%',def:100})+rb('br','Yazı')+(kutuB?dk('ab','Boyut',{min:50,max:200,step:5,u:'%',def:100})+dk('as','Yatıklık',{min:-30,max:30,u:'°',def:0})+dk('aa','Açı',{min:-45,max:45,u:'°',def:0})+dk('al','Harf aralığı',{min:-5,max:30,u:'',def:0})+sel('ae','Efekt',[['','Yok'],['golge','Gölge'],['dis','Dış çizgi (içi boş)'],['parla','Parlama'],['kabart','Kabartma'],['oyma','Oyma']])+rb('aec','Efekt rengi',{def:'#c8a24a'}):'')+rb('bl','Alt çizgi',{ek:'blw'})+dk('blw','Kalınlık',{min:0,max:6,u:'px',def:1})+(et?rb('so','Sekme',{t:'Seçili sekmenin çizgisi'}):''));
+    :cub(yt('bf')+tg('bk','<b>K</b>','Kalın')+tg('bi','<i>E</i>','Eğik'))+rb('uk','Zemin',{ek:'uko'})+dk('uko','Saydamlık',{min:0,max:100,u:'%',def:100})+rb('br','Yazı',kutuB?{t:'Adın rengi'}:{})+(kutuB?dk('ab','Boyut',{min:50,max:200,step:5,u:'%',def:100})+dk('as','Yatıklık',{min:-30,max:30,u:'°',def:0})+dk('aa','Açı',{min:-45,max:45,u:'°',def:0})+dk('al','Harf aralığı',{min:-5,max:30,u:'',def:0})+sel('ae','Efekt',[['','Yok'],['golge','Gölge'],['dis','Dış çizgi (içi boş)'],['parla','Parlama'],['kabart','Kabartma'],['oyma','Oyma']])+rb('aec','Efekt rengi',{def:'#c8a24a'}):'')+rb('bl','Alt çizgi',{ek:'blw'})+dk('blw','Kalınlık',{min:0,max:6,u:'px',def:1})+(et?rb('so','Sekme',{t:'Seçili sekmenin çizgisi'}):''));
   const kart=et?rb('ck','Zemin',{ek:'cko'})+dk('cko','Saydamlık',{min:0,max:100,u:'%',def:100})+rb('cb','Çerçeve',{ek:'cbw'})+dk('cbw','Kalınlık',{min:0,max:6,u:'px',def:1})+rb('cr','Ad')+rb('ct','Tarih')+dk('cw','Genişlik',{min:100,max:360,step:10,u:'px',def:150})+dk('cg','Görsel',{min:30,max:120,step:5,u:'%',def:62})+dk('crd','Köşe',{min:0,max:24,u:'px',def:4})+dk('cgp','Ara boşluk',{min:0,max:30,u:'px',def:8}):'';
   const geo=(/^us:/.test(L[0])&&L[0]!=='us:ara'?'':bGeo(L))+pmPan(L)+(/^us:/.test(L[0])?'':araSat());
   const skI=(k,ad)=>[k,`<i class="bks" style="${(KYS[{yuv:'yuvkare',oval:'daire'}[ad]||ad]||KYS.kare)[1]}${ad==='oval'?';width:17px;height:11px':!ad||ad==='_'?';width:17px;height:12px':''}"></i>`];
@@ -14189,13 +14192,15 @@ const GULSUS='<div class="gulsus" aria-hidden="true"><i></i><img src="resim/gul.
 /* klasör kutuları: kendi yerleşimi ayrı tutulur ('|g'), sırası eski görünüşten gelir. Gitgel ve Yazılarım bugünkü düzeninde kalır */
 const gulBol=()=>gulAc()&&!['gitgel','yazi','risale','klasor'].includes(V.sec);
 {const _a=aklKey,_d=aklD;aklKey=function(){return _a()+(gulBol()?'|g':'')};aklD=function(){if(!gulBol())return _d();const e=aklM()[_a()]||{},y=aklM()[aklKey()]||{};return {...(e.sira?{sira:e.sira}:{}),...(e.diz?{diz:e.diz}:{}),yuv:0,kut:1,...y}}}
+/* başlık olarak yazılan ana klasörün adı da düzenleme panelindeki rengi, yazı tipini alır */
+function gulhStil(id){const c=(gorM().par||{})['c:'+id]||{},r=c.br||c.yr,o=[];if(r)o.push('--gh-r:'+r);if(c.bf)o.push('--gh-f:'+c.bf);if(c.bk)o.push('--gh-k:800');if(c.bi)o.push('--gh-i:italic');return h(o.join(';'))}
 /* bölümün ilk sayfası: ana klasörler başlık, alt klasörleri altında kutu */
 {const _h=altKlHtml;altKlHtml=function(s,ch){const d=aklD();if(!gulBol()||V.cat||d.lst||d.yuv||d.ks||!kids||s.k==='site')return _h(s,ch);
   const A=ch.filter(c=>kids(s.k,c.id).length);if(!A.length)return _h(s,ch);
   const sr=L=>(d.sira&&(!d.diz||d.diz==='elle'))?[...L].sort((a,b)=>(d.sira.indexOf(a.id)+1||1e6)-(d.sira.indexOf(b.id)+1||1e6)):dizSirala(L.map(c=>({k:'c:'+c.id,n:c.name,say:dizAltSay(s.k,c.id),c})),d.diz).map(x=>x.c);
   const kutu=L=>`<div class="gulk">${L.map(c=>{const P=parStil('c:'+c.id);return `<div class="aklt ${P.cl}" data-akl="${h(c.id)}" style="${P.st}"><div class="tile" data-ctk="${h(c.id)}" data-drop="${h(c.id)}"><button class="g" data-cat="${h(c.id)}"><b>${h(c.name)}${kids(s.k,c.id).length?' ›':''}</b><span>${h(aklSay(s,c))}</span></button></div></div>`}).join('')}</div>`;
   const tek=ch.filter(c=>!kids(s.k,c.id).length);
-  return `<div class="gulg">${sr(A).map(c=>`<div class="gulh"><button type="button" class="lnk" data-cat="${h(c.id)}" data-drop="${h(c.id)}" data-gulh="${h(c.id)}">${h(c.name)}</button></div>${kutu(kids(s.k,c.id))}`).join('')}${tek.length?`<div class="gulh"><span>Öteki klasörler</span></div>${kutu(sr(tek))}`:''}</div>`}}
+  return `<div class="gulg">${sr(A).map(c=>`<div class="gulh"><button type="button" class="lnk" data-cat="${h(c.id)}" data-drop="${h(c.id)}" data-gulh="${h(c.id)}" style="${gulhStil(c.id)}">${h(c.name)}</button></div>${kutu(kids(s.k,c.id))}`).join('')}${tek.length?`<div class="gulh"><span>Öteki klasörler</span></div>${kutu(sr(tek))}`:''}</div>`}}
 document.addEventListener('contextmenu',e=>{const t=e.target.closest?.('#main .gulk .aklt,#main [data-gulh]');if(!t)return;e.preventDefault();e.stopPropagation();aklMenu(t.dataset.akl||t.dataset.gulh,e.clientX,e.clientY)},true);
 /* sayfa başı: yol, başlık, iki çizgi arasında gül. Başlık satırının kendisi durur (adı, biçimi, düğmeleri aynı), yalnız ortalanır */
 function gulBas(){const on=gulAc(),M=document.getElementById('main'),B=document.body;B.classList.toggle('gul',on);if(!on){M.querySelectorAll('.gulsus,.gulyol,.gulad').forEach(x=>x.remove());return}
@@ -14326,6 +14331,15 @@ CIZSONRA.push(panoBoya);
 const cipler=()=>[...document.querySelectorAll('#main .aklc>.chip[data-cat]')];
 {const _k=aklKeys,_b=aklBoya;aklKeys=()=>{const L=_k();return L.length?L:cipler().map(c=>c.dataset.cat)};aklBoya=()=>{_b();cipler().forEach(c=>{c.classList.toggle('cipsec',V.asec.has(c.dataset.cat));c.dataset.akl=c.dataset.cat})}}
 CIZSONRA.push(()=>{if(cipler().some(c=>!c.dataset.akl))aklBoya()});
+/* Gül görünüşünün ilk sayfasındaki başlık ve kutular da öteki klasörler gibi seçilir, topluca düzenlenir */
+const GULKL='#main .gulg [data-gulh],#main .gulk .aklt[data-akl]',gulId=e=>e.dataset.gulh||e.dataset.akl;
+{const _k=aklKeys,_b=aklBoya,_e=bEl;aklKeys=()=>{const L=_k();return L.length?L:[...document.querySelectorAll(GULKL)].map(gulId)};
+  aklBoya=()=>{_b();document.querySelectorAll('#main .gulg [data-gulh]').forEach(e=>{const k=e.dataset.gulh;e.classList.toggle('ksecili',V.asec.has(k));e.classList.toggle('bhedef',!!V.bHedef?.includes('c:'+k))})};
+  bEl=function(k){return _e(k)||(k.startsWith('c:')?document.querySelector(`#main .gulg [data-gulh="${CSS.escape(k.slice(2))}"]`):null)}}
+CIZSONRA.push(()=>{if(V.asec.size&&document.querySelector(GULKL))aklBoya()});
+addEventListener('click',e=>{const t=e.target.closest?.(GULKL);if(!t||!(e.ctrlKey||e.metaKey||e.shiftKey))return;e.preventDefault();e.stopImmediatePropagation();const k=gulId(t);V.asec.has(k)?V.asec.delete(k):V.asec.add(k);aklBoya()},true);
+addEventListener('keydown',e=>{if(!V.sec||V.sec==='home'||!document.querySelector(GULKL)||!panoBos(e))return;if(e.key==='Escape'&&V.asec.size&&!document.querySelector('.bpan,.rks2')){e.stopImmediatePropagation();aklSecTemizle()}
+  else if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&e.key.toLowerCase()==='a'&&(V.asec.size||document.querySelector('#main .gulg:hover')||!document.querySelector('#main [data-rid]'))){e.preventDefault();e.stopImmediatePropagation();V.asec=new Set(aklKeys());aklBoya();toast(V.asec.size+' klasör seçildi')}},true);
 addEventListener('click',e=>{if(!(e.ctrlKey||e.metaKey||e.shiftKey))return;const c=e.target.closest?.('#main .aklc>.chip[data-cat]');if(!c)return;e.preventDefault();e.stopImmediatePropagation();const k=c.dataset.cat,L=aklKeys();
   if(e.shiftKey&&V.asec.size){const a=L.indexOf([...V.asec][0]),z=L.indexOf(k);for(let i=Math.min(a,z);i<=Math.max(a,z);i++)V.asec.add(L[i])}else V.asec.has(k)?V.asec.delete(k):V.asec.add(k);aklBoya()},true);
 addEventListener('keydown',e=>{if(!V.sec||V.sec==='home'||!cipler().length||!panoBos(e))return;if(e.key==='Escape'&&V.asec.size&&!document.querySelector('.bpan,.rks2')){e.stopImmediatePropagation();aklSecTemizle()}
