@@ -38,13 +38,15 @@ module.exports = {
   'gül görünüşü: açılınca düzen gelir, kutu yerleri ve biçimler saklanır, kapanınca aynen döner': async o => {
     const { items, cats } = ornek(); cats['c-alt'] = { s: 'kutuphane', name: 'Alt klasör', parent: 'c-kutuphane0', o: 0, _u: 1 }; items.x0.cat = 'c-alt';
     const duz = { klasor: { x: 0, y: 0, w: 60, h: 90 }, devam: { x: 62, y: 0, w: 30, h: 40 }, etk: { x: 62, y: 45, w: 30, h: 40 }, takvim: { x: 62, y: 45, w: 30, h: 40 } };
-    await o.koy(dosyalar({ items, cats }, { [V + 'meta.json']: JSON.stringify({ kapak: { duz, ks: 1, tp: { 'go:film': { x: 5, y: 50, w: 12, h: 15 } }, _u: 1 }, gorunum: { par: { 't:go:film': { kk: '#112233' }, 'c:c-film0': { kk: '#445566' } }, _u: 1 }, altkl: { 'kutuphane|': { sira: ['c-kutuphane1', 'c-kutuphane0'] }, _u: 1 } }) }));
+    await o.koy(dosyalar({ items, cats }, { [V + 'meta.json']: JSON.stringify({ kapak: { duz, ks: 1, tp: { 'go:film': { x: 5, y: 50, w: 12, h: 15 } }, _u: 1 }, gorunum: { par: { 't:go:film': { kk: '#112233' }, 'c:c-film0': { kk: '#445566' }, 'us:ad': { yr: '#123456' } }, _u: 1 }, uygad: { st: { b: 1 }, _u: 1 }, altkl: { 'kutuphane|': { sira: ['c-kutuphane1', 'c-kutuphane0'] }, _u: 1 } }) }));
     await o.ac(); await o.otur();
-    const hal = () => o.e(`const k=meta('kapak'),g=gorM().par||{};return JSON.stringify([k.duz,k.ks,k.tp['go:film'],g['t:go:film'],g['c:c-film0']])`), once = await hal();
+    const hal = () => o.e(`const k=meta('kapak'),g=gorM().par||{};return JSON.stringify([k.duz,k.ks,k.tp['go:film'],g['t:go:film'],g['c:c-film0'],g['us:ad'],meta('uygad').st])`), once = await hal();
     /* açılışın bir kerelik işi alt klasörleri köke alır; alt klasör ondan sonra kurulur */await o.e(`await saveCat({...S.cats.get('c-alt'),parent:'c-kutuphane0'})`);
-    await o.e(`V.sec='home';await gulYaz(1)`); await o.p.waitForSelector('#main .kapak>.gulsus');
+    await o.e(`V.sec='home';await gulYaz(1)`); await o.p.waitForSelector('#main .kapak');
     iste(await o.e(`const g=gorM().par||{};return !g['t:go:film']&&g['c:c-film0'].kk==='#445566'&&!meta('kapak').ks`), 'eski kutu biçimleri kenara alınmadı yahut klasör biçimi silindi');
-    iste(await o.e(`const r=document.querySelector('#main .kapak>.gulsus img').getBoundingClientRect(),m=document.querySelector('#main .kapak').getBoundingClientRect();return Math.abs(r.left+r.width/2-m.left-m.width/2)<2`), 'gül ortada değil');
+    iste(await o.e(`const ev=document.querySelector('header.top a.home');return getComputedStyle(ev,'::before').backgroundImage.includes('gul.png')&&getComputedStyle(ev).color==='rgb(122, 6, 28)'&&getComputedStyle(ev).textTransform==='none'&&!document.querySelector('#main .gulsus,#main img[src*="gul.png"]')`), 'gül üst köşede değil yahut ana sayfada kaldı');
+    /* ktp-264'te açılmış görünüş bir kez yenilenir: adın eski biçimi kenara alınır, ana sayfa yukarı gelir */await o.e(`const c=x=>JSON.parse(JSON.stringify(x)),G=c(gorM()),K=c(meta('kapak')),m=c(meta('gul'));G.par['us:ad']=m.sak.par['us:ad'];delete m.sak.par['us:ad'];S.meta.set('uygad',{...meta('uygad'),st:m.sak.st});delete m.sak.st;m.v=1;K.duz.klasor={x:12,y:13,w:76,h:53};S.meta.set('gorunum',G);S.meta.set('kapak',K);S.meta.set('gul',m);render()`);
+    await o.e(`for(let i=0;i<50&&meta('gul').v!==2;i++)await new Promise(r=>setTimeout(r,50))`); iste(await o.e(`return meta('gul').v===2&&!gorM().par['us:ad']&&meta('gul').sak.par['us:ad'].yr==='#123456'&&meta('kapak').duz.klasor.y===4`), 'eski gül görünüşü yenilenmedi');
     await o.p.click('#main .kapak .tile[data-tk="go:kutuphane"] button.g'); await o.p.waitForSelector('#main .gulh [data-cat="c-kutuphane0"]');
     iste(await o.p.locator('#main .gulk .aklt[data-akl="c-alt"]').count() === 1, 'alt klasör başlığın altında değil');
     await o.p.click('#main .gulk [data-cat="c-alt"]'); await o.p.waitForFunction(() => document.querySelector('#main .gulad')?.textContent === 'Alt klasör');
