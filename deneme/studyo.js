@@ -294,6 +294,7 @@ module.exports = {
     await p.selectOption('#main [data-fhfdon]', 'Klasik Dönem (MÖ 5.–4. yy)');
     await o.otur();
     iste((await p.locator('#main .fhl').innerText()).includes('Platon'), 'Felsefe Dönem süzgeci çalışmadı');
+    await p.click('#main [data-fh="suzsif"]');
     // 3) Mitoloji Sözlüğü: 9 havza ve Ansiklopedi'den çapraz bağlı eserler (Theogonia / Metamorphoses)
     await p.click('#main .crumb [data-fhcat=""]');
     await p.waitForSelector('#main .kyt[data-akl="fh-mit"]');
