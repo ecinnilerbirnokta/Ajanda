@@ -5,7 +5,7 @@
 <meta name="ktp-surum" content="ktp-263">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
-<link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
+<link rel="manifest" href="manifest.webmanifest?v=3"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png?v=3"><link rel="apple-touch-icon" href="icon-192.png?v=3"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
 <meta name="claude:search" content="Kişisel kütüphane ve defter uygulaması: kitaplar, filmler, videolar, müzik, gezi güncesi, tarifler, notlar, ajanda, alıntılar, kelime kartları, kişi dizini, istek listesi, hafızlık cetveli ve kendi yazıları tek yerde. Her bölümde kendi kategori ağacı, tamamlandı işareti, arama ve çıktı alma vardır. Obsidian benzeri bağlantılı notlar, günlük planlayıcı ve bilgisayardaki kitap klasöründen aktarılan PDF kitapları okuyan bir okuyucu içerir.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500;7..72,650&family=Inter:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -428,7 +428,7 @@ main :is(.kapak .kpar,.kapak .kpt,.kapak .kpg,.kapak .kptlar,.aklt).ps-lc ul.l l
 .yzp select{background:#fff!important;color:#1d1d1b!important;border:1px solid rgba(0,0,0,.2)!important;border-radius:6px!important;height:26px;min-height:0!important;padding:0 6px!important;max-width:100%}
 .yzp .mut{color:#6b6458!important}
 /* Biçim paneli */
-body:has(#ovr>.ov,#tmPan) .bpan{z-index:3100}body:has(.tams) .bpan{z-index:40}/* panelden açılan pencere (logo, arka plan, tema, çizim) panelin altında kalmasın */.bpan{width:300px;resize:both;overflow:hidden;min-width:284px;min-height:120px;max-width:calc(100vw - 8px);font-size:11.5px}
+body:has(#ovr>.ov,#tmPan,#altmPan) .bpan{z-index:3100}body:has(.tams) .bpan{z-index:40}/* panelden açılan pencere (logo, arka plan, tema, çizim) panelin altında kalmasın */.bpan{width:300px;resize:both;overflow:hidden;min-width:284px;min-height:120px;max-width:calc(100vw - 8px);font-size:11.5px}
 .bpan.katli{min-height:0;resize:none}
 .bpan .bpi{padding:0;display:flex;flex-direction:column;overflow:hidden}
 /* düğme (öteki pencerelerde de) */
@@ -1145,8 +1145,9 @@ body.fon-ki:is(.fon-silik,.fon-gizli) main::before{opacity:0}
 .fhgrp .fhl{margin-top:6px}
 .fhgrp .fhr{background:var(--bg,#f2ede4)}
 
-/* === KTP-263: AÇILIR LİSTE KUTUSU DÜZENLEYİCİ (#altmPan) === */
-#altmPan{position:fixed;right:14px;top:58px;z-index:160;width:min(350px,94vw);max-height:calc(100vh - 76px);overflow:auto;background:var(--card,#fbf8f2);color:var(--ink,#181a1f);border:1px solid var(--line,#d6cab5);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.22);padding:12px 14px;font-size:13px}
+/* === KTP-263: AÇILIR LİSTE KUTUSU DÜZENLEYİCİ (#altmPan) & YENİ ANALECTA LOGOSU === */
+header.top a.home::before{content:'';display:inline-block;width:28px;height:28px;margin-right:7px;vertical-align:-7px;border-radius:50%;background:#fbf8f2 url("logo.png?v=3") center/86% no-repeat;box-shadow:0 0 0 1px rgba(200,162,74,.48);flex:none}
+#altmPan{position:fixed;right:14px;top:58px;z-index:3500;width:min(350px,94vw);max-height:calc(100vh - 76px);overflow:auto;background:var(--card,#fbf8f2);color:var(--ink,#181a1f);border:1px solid var(--line,#d6cab5);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.26);padding:12px 14px;font-size:13px}
 #altmPan .amp-h{display:flex;align-items:center;gap:6px;margin:0 0 8px;padding-bottom:6px;border-bottom:1px solid var(--line)}
 #altmPan .amp-h b{font-size:14.5px}
 #altmPan .amp-g{margin-top:10px;padding-top:8px;border-top:1px solid var(--line)}
