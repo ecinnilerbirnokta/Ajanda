@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-263">
+<meta name="ktp-surum" content="ktp-264">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -5490,6 +5490,8 @@ function belgeRenkleri(){const S0=new Set(),gez=o=>{if(!o||typeof o!=='object')r
 
 /* ---- Renk seçici (her yerde aynı): ton/doygunluk alanı, ton çubuğu, saydamlık çubuğu, HEX/RGB/HSL, damlalık, son kullanılanlar, belgedeki renkler, resimden renkler, kayıtlı paletler, uyumlu renkler, hazır renkler, gradyan.
    Yüzen pencere: taşınır, yeri kaydedilir. Eski çağrılar aynı imzayla çalışır: renkSec(düğme, renk, seçince, kapanınca, resim, {alfa, alfaDeg, gradyan, gradDeg}) */
+/* Gül renkleri (kullanıcı 1 Ocak 2027: "bu renkleri varsayılan olarak seçeneklere ekle palette"): çok dilli edebiyat kütüphanesinin gül logolu görünüşündeki renkler; her renk seçicide hazır durur, Tema penceresinde "Gül" teması aynı renklerdendir */
+const GUL_RENK=[['Bordo','#900f26'],['Altın','#c0922f'],['Açık altın','#e3cfa4'],['Saman','#f6e2a8'],['Krem zemin','#fbf5ee'],['Krem kutu','#fdf7ef'],['Kağıt','#fffdf9'],['Kahve','#705e58'],['Koyu kahve','#2b1f1e']];
 const renkSecEski=renkSec;
 renkSec=function(btn,cur,onPick,onDone,resim,o={}){document.querySelector('.rks2')?.remove();document.querySelector('.rks:not(.pgor)')?.remove();
   let hex=/^#[0-9a-f]{6}$/i.test(cur||'')?cur.toLowerCase():'#e0a070',A=o.alfa??100;let [Hh,Ss,Vv]=rgb2hsv(...hex2rgb(hex));
@@ -5506,6 +5508,7 @@ renkSec=function(btn,cur,onPick,onDone,resim,o={}){document.querySelector('.rks2
    <div class="rgir"><span class="ron"><i></i></span><label>HEX<input class="rhex" maxlength="7" spellcheck="false"></label>${window.EyeDropper?'<button type="button" class="sm rdam" data-rkd="1" title="Ekrandan, resimden de renk alır">💧</button>':''}<label class="sm rnat" title="Sistemin renk penceresi">…<input type="color"></label></div>
    <div class="rgir2"><span class="rsel"><button type="button" data-rbi="rgb" class="on">RGB</button><button type="button" data-rbi="hsl">HSL</button></span><span class="rsay"></span>${o.alfa!=null?dkHtml('ra',A,{min:0,max:100,u:'%',ad:'Saydamlık'}):''}</div>
    <details class="rgrp" data-rg="son" open><summary>Son kullanılanlar</summary><div class="rgw rson"></div></details>
+   <details class="rgrp" data-rg="gul" open><summary>Gül renkleri</summary><div class="rgw rgul">${GUL_RENK.map(([a,x])=>`<i class="rsw" data-rk="${x}" style="background:${x}" title="${a} ${x}"></i>`).join('')}</div></details>
    <details class="rgrp" data-rg="belge" open><summary>Belgedeki renkler</summary><div class="rgw rbel"></div></details>
    <details class="rgrp rres" data-rg="res" open hidden><summary>Resimden renkler</summary><div class="rgw rresw"></div></details>
    <details class="rgrp" data-rg="uyum" open><summary>Uyumlu renkler</summary><div class="rgw ruyum"></div></details>
@@ -6698,7 +6701,8 @@ const TEMAH=[
   ['Bordo Cilt',{acc:'#8a2f3a',acc2:'#3f6f8f',band:'#441a21',bg:'#f2ebe6',card:'#fcf8f5',soft:'#e6dad3',line:'#d3c2b8',ink:'#211618',mut:'#685458',dark:0}],
   ['Lavanta',{acc:'#6755a3',acc2:'#a85c7a',band:'#2c2445',bg:'#f1eff5',card:'#faf9fc',soft:'#e5e1ee',line:'#cfc9dc',ink:'#1d1a26',mut:'#605a70',dark:0}],
   ['Turkuaz',{acc:'#1a7c7c',acc2:'#b5652a',band:'#14383b',bg:'#eef2f1',card:'#f8fbfa',soft:'#dee7e5',line:'#c4d3d0',ink:'#142021',mut:'#4e6365',dark:0}],
-  ['Kömür Minimal',{acc:'#3b3f47',acc2:'#8c6d3f',band:'#1f2126',bg:'#f1f1ef',card:'#fafafa',soft:'#e5e5e2',line:'#d2d2ce',ink:'#1a1b1e',mut:'#5c5e64',dark:0,sbk:'uzerinde'}]
+  ['Kömür Minimal',{acc:'#3b3f47',acc2:'#8c6d3f',band:'#1f2126',bg:'#f1f1ef',card:'#fafafa',soft:'#e5e5e2',line:'#d2d2ce',ink:'#1a1b1e',mut:'#5c5e64',dark:0,sbk:'uzerinde'}],
+  ['Gül',{acc:'#900f26',acc2:'#c0922f',band:'#900f26',bg:'#fbf5ee',card:'#fffdf9',soft:'#fdf7ef',line:'#e3cfa4',ink:'#2b1f1e',mut:'#705e58',dark:0}]
 ];
 const temaM=()=>meta('tema')||{};const temaA=()=>({...TEMA0,...(temaM().a||{})});
 function temaUygula(){const t=temaA(),b=(temaM().b||{})[V.sec||''],acc=b||t.acc,R=document.documentElement.style,gm=(typeof gorM==='function'?gorM():{})||{};

@@ -35,6 +35,12 @@ module.exports = {
       }
     }
   },
+  'panel: Gül renkleri her renk seçicide hazır, tıklanınca uygulanır; Tema penceresinde Gül var': async o => {
+    await kur(o); const { p } = o; await git(o, 'not'); await o.e('bicimAc(panHedef())'); const H = await o.e('return V.bHedef');
+    await p.click('.bpan [data-bsek=dolgu]'); await p.click('.bpan [data-bsay=dolgu] [data-brk=kk]'); iste(await p.locator('.rks2 .rgul [data-rk]').count() === 9, 'renkler eksik');
+    await p.click('.rks2 .rgul [data-rk="#900f26"]'); await p.waitForTimeout(200); await p.click('.rks2 [data-rkok]'); const D = await o.e('return a[0].map(k=>(gorM().par[k]||{}).kk)', H); iste(D.length && D.every(x => x === '#900f26'), 'uygulanmadı: ' + D);
+    await o.e('bicimKapa();temaPan()'); await p.locator('#tmPan .tmt', { hasText: /^Gül$/ }).click(); await p.waitForTimeout(500); iste(await o.e('return temaA().acc+temaA().bg') === '#900f26#fbf5ee', 'tema uygulanmadı')
+  },
   'panel: köşeli ve yuvarlak şekilde klasör yazısı şeklin içinde kalır, boy değişince de': async o => {
     await kur(o); const { p } = o; for (const sec of ['home', 'dil', 'hafiz', 'not', 'film']) for (const sk of ['besgen', 'altigen', 'sekizgen', 'daire', 'oval']) {
       await o.e('bicimKapa();V.asec=new Set;V.xsec=new Set;S.meta.set("gorunum",{...gorM(),par:{}});S.meta.set("altkl",{"not|":{yuv:0},"film|":{yuv:0}});await saveMeta("altkl",{"not|":{yuv:0},"film|":{yuv:0}});V.cat=null;V.dk="";V.surah=null;go(a[0])', sec); await p.waitForSelector(sec === 'home' ? '.kapak .tile[data-tk]' : Q); await p.waitForTimeout(150);
