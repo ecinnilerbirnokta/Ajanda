@@ -321,6 +321,8 @@ module.exports = {
     await p.waitForSelector('#main .fhmak h1');
     const esTxt = await p.locator('#main').innerText();
     iste(esTxt.includes('De rerum natura') && esTxt.includes('Lucretius') && esTxt.includes('atomlardan') && esTxt.includes('İlgili Bağlantılar'), 'Eser sayfasında Müellif, Havuz veya İlgili Bağlantılar eksik');
+    await p.waitForSelector('#main button[data-read="kit1"]');
+    iste(!esTxt.includes('PDF Bağla') && !esTxt.includes('Kütüphane PDF'), 'Eser sayfasında gereksiz PDF etiketi kaldı');
     // Havuz önerisini bağla + web/video bağlantısı ekle
     await p.waitForSelector('#main [data-fh="hvtek|hv2"]');
     await p.click('#main [data-fh="hvtek|hv2"]');
