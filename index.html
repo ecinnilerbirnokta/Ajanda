@@ -1171,7 +1171,40 @@ body.fon-ki:is(.fon-silik,.fon-gizli) main::before{opacity:0}
 .mdq{margin:8px 0;padding:8px 14px;border-inline-start:3px solid var(--acc,#b88c3a);background:rgba(184,140,58,.08);border-radius:6px;unicode-bidi:plaintext;text-align:start}
 .mdq:dir(rtl){font-size:1.15em;line-height:1.95}
 /*KTP254-CSS-SON*/
-/*BICIMCSS-SON*/</style>
+/*BICIMCSS-SON*//* GÜL GÖRÜNÜŞÜ: temel biçim :where ile düşük ağırlıkta; düzenleme panelinin verdiği biçim (ps-*) hep üstün gelir */
+.gulsus{display:flex;align-items:center;justify-content:center;gap:14px;pointer-events:none}.gulsus i{width:84px;height:1px;background:linear-gradient(90deg,transparent,#c0922f)}.gulsus i:last-child{transform:scaleX(-1)}.gulsus img{width:28px;height:auto;display:block}
+.kapak>.gulsus{position:absolute;left:0;right:0;top:0;height:12%;gap:22px}.kapak>.gulsus img{width:auto;height:min(76px,92%)}.kapak>.gulsus i{width:min(230px,18vw);height:1.5px}
+body.gul main .kapak .kplogo,body.gul main .tile .usk,body.gul main .gulr .usk{display:none!important}
+body.gul main .kapak .tiles{gap:0!important;margin:0!important;row-gap:10px!important}
+:where(body.gul main .kapak) .tile.tile{background:transparent!important;border:0!important;box-shadow:none!important;border-radius:0!important;backdrop-filter:none!important}
+@media(min-width:701px){body.gul main .kapak :is(.tiles>*:not(:nth-child(4n+1)),.tiles>.kpg:not(:nth-child(4n+1))>.tile,.kpt.gulc>.tile){box-shadow:-1.5px 0 0 #b07f22!important}body.gul main .kpt.gulc>.tile{overflow:visible}}
+:where(body.gul main .kapak) .tile button.g{display:flex!important;flex-direction:column;align-items:center!important;justify-content:center!important;text-align:center!important;background:transparent!important;padding:2px 10px!important}
+:where(body.gul main .kapak) .tile.tile.tile button.g b{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.25!important;padding:0!important;text-shadow:0 0 9px #fff8ee,0 0 4px #fff8ee;text-align:center}
+:where(body.gul main .kapak) .tile.tile.tile button.g span{text-shadow:0 0 6px #fff8ee,0 0 3px #fff8ee}
+body.gul main .kapak .tile:not(.tekle):not(#_) button.g b{font-size:clamp(14px,1.45vw,22px)!important}body.gul main .kapak .tile:not(.tekle):not(#_) button.g span{font-size:clamp(11px,.9vw,13.5px)!important}body.gul main .kapak .tile.tile{border-radius:0!important}
+body.gul main .kapak :is(.tiles,:is(.kpg,.kpt):not(.ps-br))>.tile.tile button.g b{color:#7d0a1f!important}body.gul main .kapak :is(.tiles,:is(.kpg,.kpt):not(.ps-yr))>.tile.tile button.g span{color:#2b1f1e!important}
+body.gul main .kapak .tile:hover button.g b{text-decoration:underline;text-decoration-color:#c0922f;text-decoration-thickness:1px;text-underline-offset:5px}
+@media(max-width:700px){.kapak>.gulsus{position:static;height:64px}}
+body.gul main:not(:has(.kapak)){--acc:#900f26;--band:#900f26;--line:#e3cfa4;--ink:#2b1f1e;--mut:#705e58;--soft:#fdf7ef;--kd-ink:#2b1f1e;--kd-mut:#705e58;--kd-line:#e3cfa4;background:rgba(255,252,246,.94);color:#2b1f1e;border:1px solid #e3cfa4;border-top:4px solid #900f26;box-shadow:inset 0 2px 0 #c0922f,0 8px 28px #3a121a40;border-radius:14px;box-sizing:border-box;padding:16px 28px 60px;margin-top:14px;margin-bottom:24px}
+body.gul main .gulr.row{justify-content:flex-end}
+.gulyol{flex:1 0 100%;text-align:center;font-size:13px;color:#705e58;margin-bottom:-6px}.gulyol :is(a,.lnk){color:#705e58!important;text-decoration:none;font-size:13px!important;font-weight:400!important;min-height:0!important;padding:0!important;background:transparent!important}.gulyol :is(a,.lnk):hover{color:#900f26!important;text-decoration:underline}
+.gulad{flex:1 0 100%;text-align:center;font-family:Literata,Georgia,serif;font-size:25px;font-weight:600;line-height:1.25;color:#900f26}
+.gulr>.gulsus{flex:1 0 100%;margin:-4px 0 2px}
+:where(body.gul main) .gulr>h2{flex:1 0 100%;text-align:center;justify-content:center;font-size:25px;font-weight:600;color:#900f26}
+body.gul main .gulr>.geri,body.gul main .gulr.gulkl>h2,body.gul main .gulr.gulkl~.crumb>:is(button[data-cat],span.mut){display:none!important}
+body.gul main .gulr>.sp{flex:0 1 0}
+.gulh{display:flex;align-items:center;gap:16px;margin:22px 0 11px;color:#900f26}.gulh::before,.gulh::after{content:"";flex:1;height:1px;background:#c0922f;opacity:.6}.gulh>*{font-family:Literata,Georgia,serif!important;font-size:16px!important;font-weight:600!important;color:#900f26!important;background:transparent!important;text-decoration:none!important;min-height:0!important;padding:0!important}.gulh .lnk:hover{text-decoration:underline!important;text-underline-offset:4px}
+.gulk,body.gul #main .akl:not(.serbest):not(.kyuv){display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));grid-auto-rows:minmax(50px,auto);gap:9px}
+.gulk .aklt{position:relative;min-width:0}.gulk .tile{height:100%;box-sizing:border-box;display:flex;padding:0!important;overflow:hidden}
+:where(body.gul main) .aklt.aklt>.tile{background:#fdf7ef!important;border:1px solid #e3cfa4!important;border-radius:10px!important;box-shadow:none}body.gul main .aklt>.tile:hover{border-color:#c0922f!important}
+:where(body.gul) .aklt>.tile>button.g{flex:1;display:flex!important;flex-direction:column;align-items:center!important;justify-content:center!important;text-align:center!important;background:transparent!important;border:0;padding:6px 8px!important;width:100%;cursor:pointer}
+:where(body.gul) .gulk .tile button.g b{font-family:Literata,Georgia,serif;font-size:14.5px;font-weight:500;color:#2b1f1e;line-height:1.3;text-align:center}.gulk .tile button.g span{font-size:12px;color:#705e58}
+body.gul #main .akl:not(.kyuv) .kplogo{display:none}
+body.gul #main#main .akl:not(.serbest):not(.kyuv){gap:min(var(--ara,9px),14px)!important}
+body.gul #main#main#main#main .akl:not(.serbest) .aklt:not([class*=ps-sk])>.tile>button.g{padding:6px 8px!important;gap:0!important}body.gul #main#main#main#main .akl:not(.serbest) .aklt:not([class*=ps-sk])>.tile>button.g b{font-size:14.5px!important;padding:0!important}body.gul #main#main#main#main .akl:not(.serbest) .aklt:not([class*=ps-sk])>.tile>button.g span{font-size:12px!important}
+main:where(body.gul :not(:has(.kapak,.eyc,.eydz))){max-width:1266px}body.gul #main#main#main .akl .aklt .tile>button.g>span{display:block!important}:where(body.gul main) .gulr>h2>.h2l{color:inherit;text-decoration:none;font-weight:600}
+.gulr>.gulsus{margin-top:0!important}
+</style>
 </head>
 <body>
 <header class="top"><div class="in">
@@ -6014,9 +6047,9 @@ function bGeoYaz(L,k,v,son){if(L.every(krMi))return krGeoYaz(L,k,v,son);if(genel
 const AKKEN=['n','s','e','w','ne','nw','se','sw'];
 V.asec=V.asec||new Set();
 /* Yazılarım'da alt başlıklar sekme gibi durur: seçili olan V.cat'tır, kutular hep kökün kutularıdır */
-const aklUst=()=>V.sec==='yazi'?null:V.sec==='gitgel'?gsUst():V.cat,aklKey=()=>V.sec+'|'+(aklUst()||'');
+const aklUst=()=>V.sec==='yazi'?null:V.sec==='gitgel'?gsUst():V.cat;let aklKey=()=>V.sec+'|'+(aklUst()||'');
 const aklM=()=>meta('altkl')||{};
-const aklD=()=>aklM()[aklKey()]||{};
+let aklD=()=>aklM()[aklKey()]||{};
 const AKGOR=[['cip','küçük düğme olarak','Düğme'],['yuv','yuvarlak','Yuvarlak'],['kut','kutu olarak','Kutu'],['lst','liste olarak','Liste']],aklLstsiz=()=>['not','yazi'].includes(ekK()),/* bu iki bölümde liste seçilince de küçük düğme çizilir */aklGorL=()=>AKGOR.filter(x=>!(x[0]==='cip'&&YUVK.includes(V.sec))&&!(x[0]==='lst'&&aklLstsiz())),aklSu=()=>{const d=aklD();return d.lst?aklLstsiz()?'cip':'lst':yuvMu(V.sec,d)?'yuv':aklCip(V.sec,d)?'cip':'kut'},aklGorVar=()=>V.sec&&V.sec!=='home'&&(V.sec!=='site'||V.cat)&&kids(ekK(),aklUst()).length>0,aklGor=q=>aklYaz({...aklD(),lst:+(q==='lst'),yuv:+(q==='yuv'),...(q==='lst'?{}:{kut:+(q==='kut')}),...(q==='yuv'||q==='cip'?{ks:0}:{})},'Kategori görünümü').then(bicimTazele);
 const aklSerbest=()=>!!aklD().ks;
 const aklTp=()=>aklD().tp||{};
@@ -14138,6 +14171,40 @@ document.addEventListener('click',async e=>{
     });
   }
 });
+/* GÜL GÖRÜNÜŞÜ (kullanıcı, 1 Ocak 2027: "bu arayüzü bizim programa taşıyamaz mıyız sadece arayüz veriler bizdeki gibi olacak"; "diğer sayfalarda iki çizgi arasına logo koymuşun ya öyle olsun anada da düzen bu olsun sadece daha küçülecek").
+   Kayıtlara dokunmaz. Kapak'ın yerleşimi ve klasör biçimleri bilinen yerlerinde durur (meta kapak, gorunum.par), öteki görünüşünküler meta gul.sak'ta bekler; açıp kapatınca yer değiştirirler. Böylece taşıma, seçme ve düzenleme paneli iki görünüşte de aynı çalışır. */
+const gulAc=()=>!!meta('gul').a,GULKAP=['duz','tp','ks','ts'],gulPar=k=>/^(t|bs):/.test(k)||KPAR.includes(k);
+const GULILK=()=>({k:{duz:{klasor:{x:12,y:13,w:76,h:53},devam:{x:12,y:69,w:37,h:31},etk:{x:51,y:69,w:37,h:31},takvim:{x:51,y:69,w:37,h:31},etkG:{x:51,y:69,w:37,h:31}}},par:{}});
+async function gulYaz(on){on=on?1:0;const m=meta('gul');if(!!m.a===!!on&&m.v)return;if(!m.a&&!on){const v={...m,a:0,v:1};S.meta.set('gul',{...v,id:'gul'});return saveMeta('gul',v)}
+  const kln=x=>JSON.parse(JSON.stringify(x||{})),K=kln(meta('kapak')),G=kln(gorM());G.par=G.par||{};
+  const sak={k:{},par:{}};for(const a of GULKAP)if(a in K){sak.k[a]=K[a];delete K[a]}for(const a of Object.keys(G.par))if(gulPar(a)){sak.par[a]=G.par[a];delete G.par[a]}
+  const y=m.sak?kln(m.sak):on?GULILK():{k:{},par:{}};Object.assign(K,y.k);Object.assign(G.par,y.par);
+  const v={...m,a:on,v:1,sak};for(const [k,d] of [['kapak',K],['gorunum',G],['gul',v]]){delete d.id;S.meta.set(k,{...d,id:k})}
+  V.ksec?.clear();V.asec?.clear();render();for(const [k,d] of [['gul',v],['kapak',K],['gorunum',G]])await saveMeta(k,d)}
+window.gulYaz=gulYaz;
+/* bir kerelik: kullanıcının seçtiği görünüş ilk açılışta kendiliğinden gelir; sonra Ayarlar > Görünüm'den kapatılır */
+let gulIlk=false;CIZSONRA.push(()=>{if(gulIlk||!S.ok||window.KTP_TEST_OPFS||meta('gul').v)return;gulIlk=true;setTimeout(()=>gulYaz(1).catch(e=>console.warn(e)),0)});
+const GULSUS='<div class="gulsus" aria-hidden="true"><i></i><img src="resim/gul.png" alt=""><i></i></div>';
+{const _k=kpKolon;kpKolon=function(n,KB){return gulAc()?Math.max(1,Math.min(4,n)):_k(n,KB)}}
+/* klasör kutuları: kendi yerleşimi ayrı tutulur ('|g'), sırası eski görünüşten gelir. Gitgel ve Yazılarım bugünkü düzeninde kalır */
+const gulBol=()=>gulAc()&&!['gitgel','yazi','risale','klasor'].includes(V.sec);
+{const _a=aklKey,_d=aklD;aklKey=function(){return _a()+(gulBol()?'|g':'')};aklD=function(){if(!gulBol())return _d();const e=aklM()[_a()]||{},y=aklM()[aklKey()]||{};return {...(e.sira?{sira:e.sira}:{}),...(e.diz?{diz:e.diz}:{}),yuv:0,kut:1,...y}}}
+/* bölümün ilk sayfası: ana klasörler başlık, alt klasörleri altında kutu */
+{const _h=altKlHtml;altKlHtml=function(s,ch){const d=aklD();if(!gulBol()||V.cat||d.lst||d.yuv||d.ks||!kids||s.k==='site')return _h(s,ch);
+  const A=ch.filter(c=>kids(s.k,c.id).length);if(!A.length)return _h(s,ch);
+  const sr=L=>(d.sira&&(!d.diz||d.diz==='elle'))?[...L].sort((a,b)=>(d.sira.indexOf(a.id)+1||1e6)-(d.sira.indexOf(b.id)+1||1e6)):dizSirala(L.map(c=>({k:'c:'+c.id,n:c.name,say:dizAltSay(s.k,c.id),c})),d.diz).map(x=>x.c);
+  const kutu=L=>`<div class="gulk">${L.map(c=>{const P=parStil('c:'+c.id);return `<div class="aklt ${P.cl}" data-akl="${h(c.id)}" style="${P.st}"><div class="tile" data-ctk="${h(c.id)}" data-drop="${h(c.id)}"><button class="g" data-cat="${h(c.id)}"><b>${h(c.name)}${kids(s.k,c.id).length?' ›':''}</b><span>${h(aklSay(s,c))}</span></button></div></div>`}).join('')}</div>`;
+  const tek=ch.filter(c=>!kids(s.k,c.id).length);
+  return `<div class="gulg">${sr(A).map(c=>`<div class="gulh"><button type="button" class="lnk" data-cat="${h(c.id)}" data-drop="${h(c.id)}" data-gulh="${h(c.id)}">${h(c.name)}</button></div>${kutu(kids(s.k,c.id))}`).join('')}${tek.length?`<div class="gulh"><span>Öteki klasörler</span></div>${kutu(sr(tek))}`:''}</div>`}}
+document.addEventListener('contextmenu',e=>{const t=e.target.closest?.('#main .gulk .aklt,#main [data-gulh]');if(!t)return;e.preventDefault();e.stopPropagation();aklMenu(t.dataset.akl||t.dataset.gulh,e.clientX,e.clientY)},true);
+/* sayfa başı: yol, başlık, iki çizgi arasında gül. Başlık satırının kendisi durur (adı, biçimi, düğmeleri aynı), yalnız ortalanır */
+function gulBas(){const on=gulAc(),M=document.getElementById('main'),B=document.body;B.classList.toggle('gul',on);if(!on){M.querySelectorAll('.gulsus,.gulyol,.gulad').forEach(x=>x.remove());return}
+  const K=M.querySelector(':scope>.kapak');if(K){if(!K.querySelector(':scope>.gulsus'))K.insertAdjacentHTML('afterbegin',GULSUS);/* elle taşınan bölümler: en soldakiler dışında altın çizgi sürer */const P=[...K.querySelectorAll('.kpt')],x0=Math.min(...P.map(p=>parseFloat(p.style.left)||0));P.forEach(p=>p.classList.toggle('gulc',(parseFloat(p.style.left)||0)>x0+3));return}
+  const H=M.querySelector('h2[data-kimh]');if(!H)return;const R=H.closest('.row'),s=SM[ekK()]||SM[V.sec],yol=V.cat&&s&&S.cats.get(V.cat)?.s===s.k&&V.sec!=='fihrist'&&V.sec!=='yazi'&&V.sec!=='risale'&&V.sec!=='klasor'?catPath(V.cat):[];
+  const Y=`<a href="#home">Kapak</a> » ${yol.length?`<button type="button" class="lnk" data-cat="">${h(SM[V.sec]?.n||s.n)}</button> » `+yol.slice(0,-1).map(c=>`<button type="button" class="lnk" data-cat="${h(c.id)}" data-drop="${h(c.id)}">${h(c.name)}</button> » `).join(''):''}`,k=Y+(yol.at(-1)?.name||'');
+  const E=R||H;if(E.dataset.gul===k&&M.querySelector('.gulsus'))return;M.querySelectorAll('.gulsus,.gulyol,.gulad').forEach(x=>x.remove());E.dataset.gul=k;
+  E.classList.add('gulr');E.classList.toggle('gulkl',!!yol.length);H.insertAdjacentHTML('beforebegin',`<div class="gulyol">${Y}</div>${yol.length?`<div class="gulad" data-gulh="${h(V.cat)}">${h(yol.at(-1).name)}</div>`:''}`);H.insertAdjacentHTML('afterend',GULSUS)}
+CIZSONRA.push(gulBas);
 /*KTP260-SON*/
 
 
@@ -15454,6 +15521,7 @@ const ayLs=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 function ayListe(){const A=window.KTPA||{},b=A.bilgi?.()||{},kk=(k)=>kkLs(k,1)!==0;
   return [['Görünüm',[
     ['Renkler ve arka plan resmi','Bütün uygulamanın yahut bir bölümün rengi, yazısı, duvar kağıdı',{fn:()=>gorDlg()},'görünüm tema duvar kağıdı font yazı tipi'],
+    ['Gül görünüşü','Gül logolu düzen; kapatınca eski görünüş ve kutu yerleriniz geri gelir',{ac:gulAc(),koy:v=>gulYaz(v)},'yeni eski arayüz logo düzen'],
     ['Tema','Vurgu rengi, tikler, kaydırma çubuğu',{fn:()=>temaPan()},'renk onay kutusu'],
     ['Düzenleme paneli','Açık sayfadaki kutuların boyu, rengi, şekli',{fn:()=>!V.sec||V.sec==='home'?bicimAc(['klasor']):secDuz()},'biçim kutu boyut'],
     ['Yakınlaştırma','İki parmakla yahut Ctrl ve tekerlekle de değişir; Ctrl 0 sıfırlar',{sl:[50,200,5],v:Math.round(EZ*100),koy:v=>ezKoy(v/100)},'büyüt küçült zoom boy'],
