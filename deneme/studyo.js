@@ -281,8 +281,8 @@ module.exports = {
     // 2) Felsefe: Varsayılan ana görünüm = Filozoflar; Milliyet / Akım / Dönem süzgeci canlı çalışır
     await p.click('#main .kyt[data-akl="fh-felsefe"] .kyb');
     await p.waitForSelector('#main [data-fhflt="muellif"].on');
-    await p.waitForSelector('#main [data-fhfd]');
-    await p.selectOption('#main [data-fhfd]', 'Alman Dünyası');
+    await p.waitForSelector('#main [data-fhdun="Alman Dünyası"]');
+    await p.click('#main [data-fhdun="Alman Dünyası"]');
     await o.otur();
     const almTxt = await p.locator('#main .fhl').innerText();
     iste(almTxt.includes('Immanuel Kant') && almTxt.includes('Martin Heidegger') && !almTxt.includes('Platon'), 'Felsefe Milliyet (Alman) süzgeci çalışmadı');
@@ -291,7 +291,7 @@ module.exports = {
     const akmTxt = await p.locator('#main .fhl').innerText();
     iste(akmTxt.includes('Georg Wilhelm Friedrich Hegel') && !akmTxt.includes('Martin Heidegger'), 'Felsefe Akım süzgeci çalışmadı');
     await p.click('#main [data-fh="suzsif"]');
-    await p.selectOption('#main [data-fhfdon]', 'Antik Felsefe');
+    await p.selectOption('#main [data-fhfdon]', 'Klasik Dönem (MÖ 5.–4. yy)');
     await o.otur();
     iste((await p.locator('#main .fhl').innerText()).includes('Platon'), 'Felsefe Dönem süzgeci çalışmadı');
     // 3) Mitoloji Sözlüğü: 9 havza ve Ansiklopedi'den çapraz bağlı eserler (Theogonia / Metamorphoses)
@@ -361,5 +361,41 @@ module.exports = {
     await p.click('#fhOF button[type=submit]');
     await o.otur();
     iste((await p.locator('#main').innerText()).includes('Zühal burcunda'), 'Sözlük örneği eklenmedi');
+  },
+  async 'ktp-261: tek Edebiyat klasörü, 7 dinamik Dizilim, çoklu Kültür/Bölge (Avrupa + Türk + Fars) ve üste genişleyen Alt Tür filtresi'(o) {
+    await o.koy(dosyalar()); await o.ac(); await o.otur(); const { p } = o;
+    if (await p.locator('#tsorKapa').count()) await p.click('#tsorKapa');
+    await p.click('.kapak .tile[data-tk="go:fihrist"] button.g');
+    await p.waitForSelector('#main .kyt[data-akl="fh-ans"]');
+    // 1) Kültür içinde parçalanmış Epik/Lirik/Didaktik klasörleri yok, tek Edebiyat klasörü var
+    await p.click('#main .kyt[data-akl="fh-ans"] .kyb');
+    await p.waitForSelector('#main .kyt[data-akl="fd-yunan"]');
+    await p.click('#main .kyt[data-akl="fd-yunan"] .kyb');
+    await p.waitForSelector('#main .kyt[data-akl="fk-yu-edeb"]');
+    iste(await o.e('return !S.cats.has("fk-yu-epik") && !S.cats.has("fk-la-didak") && !!S.cats.get("fk-tr-edeb") && !!S.cats.get("fk-fa-edeb")'), 'Eski alt-tür klasörleri sadeleştirilmedi');
+    // 2) Antik Yunan > Edebiyat varsayılan olarak Kişiler görünümünde açılır; Dönemlere göre Arkaik -> Klasik -> Helenistik -> Roma sırasıyla dizilir
+    await p.click('#main .kyt[data-akl="fk-yu-edeb"] .kyb');
+    await p.waitForSelector('#main [data-fhflt="muellif"].on');
+    await p.click('#main [data-fhflt="donem"]');
+    await p.waitForSelector('#main .fhgrp summary');
+    const donBas = await p.locator('#main .fhgrp > summary').allInnerTexts();
+    iste(donBas[0].includes('Arkaik') && donBas[1].includes('Klasik') && donBas[2].includes('Helenistik'), 'Antik Yunan dönem sırası yanlış: ' + JSON.stringify(donBas));
+    // 3) Hiyerarşik genişleyen Alt Tür filtresi: Antik Yunan'da Didaktik Şiir yalnız Hesiodos/Aratos; üste (Ansiklopedi) genişletince Latin Lucretius/Manilius da gelir!
+    await p.selectOption('#main [data-fhalt]', 'Didaktik Şiir');
+    await o.otur();
+    const yuDid = await p.locator('#main').innerText();
+    iste(yuDid.includes('Aratos') && !yuDid.includes('Lucretius'), 'Antik Yunan Didaktik Şiir filtresi sadece Yunanı göstermedi');
+    await p.click('#main [data-fh="genislet|fh-ans"]');
+    await o.otur();
+    const hepDid = await p.locator('#main').innerText();
+    iste(hepDid.includes('Aratos') && hepDid.includes('Lucretius') && hepDid.includes('Manilius'), 'Üst klasöre genişletince Latin Didaktik Şiir eserleri gelmedi');
+    // 4) Çoklu Kültür / Bölge kısayolu: Avrupa + Türk + Fars birlikte seçilebilir
+    await p.click('#main [data-fh="suzsif"]');
+    await p.click('#main [data-fhbolge="avrupa"]');
+    await p.click('#main [data-fhdun="Türk Dünyası"]');
+    await p.click('#main [data-fhdun="Fars Dünyası"]');
+    await o.otur();
+    const secD = await o.e('return V.fihDuns');
+    iste(secD.includes('Fransız Dünyası') && secD.includes('Alman Dünyası') && secD.includes('Türk Dünyası') && secD.includes('Fars Dünyası') && !secD.includes('Antik Yunan Dünyası'), 'Çoklu Avrupa + Türk + Fars seçimi çalışmadı: ' + JSON.stringify(secD));
   },
 };
