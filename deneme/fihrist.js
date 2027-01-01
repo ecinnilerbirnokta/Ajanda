@@ -35,6 +35,10 @@ module.exports = {
     await p.fill('#fhAra', 'zambak'); await o.bekle(async () => await p.locator('#main .fhok[data-fhok^="e"]').count() === 1 && await p.locator('[data-fhok="e1"]>summary').isVisible(), 'arama süzmedi');
     await p.click('[data-fhok="e1"] [data-fhac]'); await o.otur();
     iste(await p.locator('#main .fhoz').count() === 0, 'eser maddesinde boş bahir kutusu çıktı');
+    await o.e("const {id,...r}=S.items.get('e1');await saveItem({...r,id,f:{...r.f,tur:'kavram'}});render()"); await o.otur();
+    iste(await p.locator('#main .fhoz').count() === 0, 'konu maddesinde boş bahir kutusu çıktı');
+    await o.e("const e=S.items.get('e1');await saveItem({...e,f:{...e.f,bahir:'Uydurma bahir'}});render()"); await o.otur();
+    iste(await p.locator('#main .fhoz').count() === 1, 'bahri yazılan maddede bahir kutusu görünmedi');
     iste(!o.hata.length, 'sayfa hatası: ' + o.hata);
   },
 };

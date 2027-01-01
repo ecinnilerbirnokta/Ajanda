@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-266">
+<meta name="ktp-surum" content="ktp-267">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -13718,7 +13718,7 @@ async function renderFihrist(){
     const tumCat=[cur.cat,...(cur.ck||[])].filter(Boolean).map(id=>S.cats.get(id)).filter(Boolean);
     const diller=f.diller||{},imgs=cur.img||[];
     const ozelBar=kokTip==='aruz'
-      ?(f.tur==='eser'&&!f.bahir&&!f.kalip)?'':'<div class="fhoz"><div><small class="mut">Bahir</small><br><b>'+h(f.bahir||'—')+'</b></div><div><small class="mut">Vezin Kalıbı / Tef’ile</small><br><b>'+h(f.kalip||'—')+'</b></div></div>'
+      ?(!f.bahir&&!f.kalip)?'':'<div class="fhoz"><div><small class="mut">Bahir</small><br><b>'+h(f.bahir||'—')+'</b></div><div><small class="mut">Vezin Kalıbı / Tef’ile</small><br><b>'+h(f.kalip||'—')+'</b></div></div>'
       :kokTip==='benzetme'
       ?'<div class="fhoz"><div><small class="mut">Benzeyen</small><br><b>'+h(f.benzeyen||'—')+'</b></div><div><small class="mut">Benzetilen</small><br><b>'+h(f.benzetilen||'—')+'</b></div><div><small class="mut">Benzetme Yönü</small><br><b>'+h(f.byon||'—')+'</b></div></div>'
       :'';
