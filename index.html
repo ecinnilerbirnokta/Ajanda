@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="ktp-surum" content="ktp-262">
+<meta name="ktp-surum" content="ktp-263">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Analecta</title><script>try{var _a=localStorage.getItem('ktp.ad');if(_a)document.title=_a}catch(e){}</script>
 <link rel="manifest" href="manifest.webmanifest?v=2"><meta name="theme-color" content="#3e3626"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><script src="lib/anthropic.js"></script><script src="shell.js"></script>
@@ -1144,6 +1144,32 @@ body.fon-ki:is(.fon-silik,.fon-gizli) main::before{opacity:0}
 .fhgrp>summary::-webkit-details-marker{display:none}
 .fhgrp .fhl{margin-top:6px}
 .fhgrp .fhr{background:var(--bg,#f2ede4)}
+.fhoklar{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.fhok{background:var(--card,#fbf8f2);border:1px solid var(--line,#d6cab5);border-radius:9px}
+.fhok>summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px;padding:8px 12px;font-size:14.5px}
+.fhok>summary::-webkit-details-marker{display:none}
+.fhok>summary::before{content:'▸';flex:none;width:12px;color:var(--acc,#b88c3a);transition:transform .15s}
+.fhok[open]>summary::before{transform:rotate(90deg)}
+.fhok>summary:focus-visible{outline:2px solid var(--acc,#b88c3a);outline-offset:1px;border-radius:9px}
+.fhokk>summary{font-size:16px}
+.fhokad{flex:1;min-width:0}
+.fhokas{flex:0 1 auto;min-width:0;max-width:45%;color:var(--mut,#5d5a52);font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fhokic{padding:2px 12px 12px 34px}
+.fhokk>.fhokic{padding:2px 10px 10px 22px;display:flex;flex-direction:column;gap:5px}
+.fhokic .fhmet{min-height:0;max-width:860px}
+@media(max-width:640px){.fhok>summary{flex-wrap:wrap}.fhokas{max-width:100%;padding-left:22px}.fhokic{padding-left:14px}.fhokk>.fhokic{padding-left:8px}}
+.fhokkt{display:flex;flex-direction:column;gap:4px;min-width:0}
+.fhokkt .lnk{text-align:left;text-decoration:underline;text-underline-offset:3px}
+.fhokb{flex:none;min-height:26px;padding:1px 9px;font-size:12.5px}
+#main .fhdp{all:unset;cursor:pointer;color:#8a5f14;font-size:.72em;vertical-align:super;line-height:1;padding:0 2px;font-weight:700}
+#main .fhdp:hover{text-decoration:underline}
+#main .fhdp:focus-visible{outline:2px solid currentColor;border-radius:3px}
+.fhdips{margin-top:16px;padding-top:10px;border-top:1px solid var(--line,#d6cab5);font-size:.9em;line-height:1.55}
+.fhdip{display:flex;gap:6px;margin-top:5px;padding:1px 4px;border-radius:5px}
+.fhdip span{min-width:0;unicode-bidi:plaintext}
+.fhdsec{background:rgba(184,140,58,.28)!important;border-radius:5px}
+.mdq{margin:8px 0;padding:8px 14px;border-inline-start:3px solid var(--acc,#b88c3a);background:rgba(184,140,58,.08);border-radius:6px;unicode-bidi:plaintext;text-align:start}
+.mdq:dir(rtl){font-size:1.15em;line-height:1.95}
 /*KTP254-CSS-SON*/
 /*BICIMCSS-SON*/</style>
 </head>
@@ -1883,6 +1909,7 @@ function md(src){
   let inCk=false;lines.forEach((l,ln)=>{let ps='';const pm=l.match(/^\{¶([^}]*)\}/);if(pm){ps=zStilP(pm[1]);l=l.slice(pm[0].length)}
     const ck=l.match(CKRE);if(ck){if(inList){out+='</ul>';inList=false}if(!inCk){out+='<ul class="mdcl">';inCk=true}const x=ck[2]!==' ';out+=`<li><input type="checkbox" class="mdck" data-ln="${ln}" ${x?'checked':''}><span class="${x?'ckd':''}">${inl(l.replace(CKRE,''))}</span></li>`;return}
     if(inCk){out+='</ul>';inCk=false}
+    const aq=l.match(/^> ?(.*)/);if(aq){if(inList){out+='</ul>';inList=false}if(aq[1].trim())out+='<blockquote class="mdq" dir="auto">'+inl(aq[1])+'</blockquote>';return}
     if(/^\s*[-*] /.test(l)){if(!inList){out+='<ul>';inList=true}out+='<li>'+inl(l.replace(/^\s*[-*] /,''))+'</li>';return}
     if(inList){out+='</ul>';inList=false}
     const m=l.match(/^(#{1,3}) (.*)/);
@@ -13554,6 +13581,48 @@ function fhOrneklerPanelHtml(ornekler){
   +'</div>';
 }
 
+/* Dipnotlar: metinde ¹²³, sonda "**Dipnotlar**" başlığı altında "¹ kaynak" satırları. Numara tıklanınca kaynağına, kaynağın numarası metne döner; üstünde durunca kaynak okunur. */
+const DIPU='⁰¹²³⁴⁵⁶⁷⁸⁹',DIPR=/[⁰¹²³⁴⁵⁶⁷⁸⁹]+/g,dipSay=s=>[...s].map(c=>DIPU.indexOf(c)).join('');
+function fhMd(src){
+  const s=String(src||''),y=s.search(/^\*\*Dipnotlar\*\*\s*$/m);if(y<0)return md(s);
+  const D=new Map();for(const l of s.slice(y).split('\n')){const m=l.match(/^([⁰¹²³⁴⁵⁶⁷⁸⁹]+)\s+(.+)/);if(m)D.set(dipSay(m[1]),m[2])}
+  const ust=md(s.slice(0,y)).replace(/>[^<]+/g,x=>x.replace(DIPR,u=>{const n=dipSay(u);return D.has(n)?'<button type="button" class="fhdp" data-fhdp="'+n+'" title="'+h(mdDuz(D.get(n)).replace(BAGR,(m,t)=>bagAd(t)))+'">'+n+'</button>':u}));
+  return ust+'<div class="fhdips"><b>Dipnotlar</b>'+[...D].map(([n,t])=>'<div class="fhdip" data-fhdn="'+n+'"><button type="button" class="fhdp" data-fhdg="'+n+'" title="Metne dön">'+n+'</button><span>'+md(t).replace(/^<p>|<\/p>$/g,'')+'</span></div>').join('')+'</div>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest?.('.fhdp');if(!b)return;const k=b.closest('.fhmet'),d=b.dataset,x=k&&k.querySelector(d.fhdp?'[data-fhdn="'+d.fhdp+'"]':'[data-fhdp="'+d.fhdg+'"]');if(!x)return;e.preventDefault();
+  k.querySelectorAll('.fhdsec').forEach(y=>y.classList.remove('fhdsec'));x.classList.add('fhdsec');x.scrollIntoView({block:'center',behavior:'smooth'})});
+
+/* Okla açılan liste (kullanıcı, 1 Ocak: "okla açılabilir, her şeyi iç içe yuvarlak dosya yapmak gerekmez"):
+   alt başlıklar ve maddeler aynı sayfada iç içe açılır. Maddenin içi ancak açılınca çizilir; açık olanlar FH_ACIK'ta durur. */
+const FH_ACIK=new Set();
+const fhOkSira=(a,b)=>(a.f?.sira??1e6)-(b.f?.sira??1e6)||tr(a.t,b.t);
+function fhOkMadde(e){
+  const ktp=(e.f?.kitaplar||[]).find(k=>S.items.has(k)),d=e.f?.diller||{},asil=[d.ar,d.fa].filter(Boolean).join(' · '),ac=FH_ACIK.has(e.id);
+  return '<details class="fhok" data-fhok="'+h(e.id)+'"'+(ac?' open':'')+'><summary><span class="fhokad"><b>'+h(e.t)+'</b>'+(e.f?.muellif?'<span class="mut"> · '+h(e.f.muellif)+'</span>':'')+'</span>'
+    +(asil?'<span class="fhokas" dir="auto">'+h(asil)+'</span>':'')
+    +(ktp?'<button type="button" class="sm fhokb" data-fh="openi|'+h(ktp)+'" title="'+h(S.items.get(ktp).t)+'">Kütüphanede ›</button>':'')
+    +(e.f?.eldeyok&&!ktp?'<span class="badge gr">Elimizde yok</span>':'')
+  +'</summary><div class="fhokic">'+(ac?fhOkIc(e):'')+'</div></details>';
+}
+function fhOkIc(e){
+  const k=(e.f?.kitaplar||[]).map(x=>S.items.get(x)).filter(Boolean);
+  return '<div class="fhmet">'+(e.note?fhMd(e.note):'<p class="mut">Bilgi henüz eklenmedi.</p>')+'</div>'
+    +'<div class="row" style="gap:6px;margin-top:8px;flex-wrap:wrap">'+(k.length?'<div class="fhokkt"><b class="mut">Kütüphanede</b>'+k.map(x=>'<div class="row" style="gap:8px"><button type="button" class="lnk" data-fh="openi|'+h(x.id)+'" title="Kitabın sayfasına git">'+h(x.t)+'</button><button type="button" class="sm" data-read="'+h(x.id)+'">Oku</button></div>').join('')+'</div>':'')
+    +'<span class="sp"></span><button type="button" class="sm" data-fhac="'+h(e.id)+'">Sayfası ve düzenleme</button></div>';
+}
+function fhOklaHtml(catId,L,suz){
+  const dal=id=>{
+    const ic=cats('fihrist').filter(c=>(c.parent||null)===(id||null)).map(c=>{const g=desc(c.id),n=L.filter(i=>fhItemInCat(i,g)).length;if(suz&&!n)return '';
+      return '<details class="fhok fhokk" data-fhok="'+h(c.id)+'"'+(suz||FH_ACIK.has(c.id)?' open':'')+'><summary><span class="fhokad"><b>'+h(c.name)+'</b></span><span class="badge">'+n+'</span></summary><div class="fhokic">'+(dal(c.id)||'<p class="mut sm-t" style="margin:4px 2px">Henüz madde yok.</p>')+'</div></details>'}).join('');
+    return ic+L.filter(i=>i.cat===id||(i.ck||[]).includes(id)).sort(fhOkSira).map(fhOkMadde).join('');
+  };
+  return '<div class="fhoklar">'+(dal(catId)||'<p class="mut sm-t">'+(suz?'Aramaya uyan madde bulunamadı.':'Henüz madde yok.')+'</p>')+'</div>';
+}
+document.addEventListener('toggle',e=>{const t=e.target;if(!t.matches?.('details[data-fhok]'))return;const id=t.dataset.fhok;
+  if(t.open)FH_ACIK.add(id);else FH_ACIK.delete(id);
+  const it=S.items.get(id),ic=t.querySelector(':scope>.fhokic');if(t.open&&it&&ic&&!ic.innerHTML){ic.innerHTML=fhOkIc(it);try{okunurSonra()}catch(x){}}
+},true);
+
 async function renderFihrist(){
   const fm0=meta('fihrist');
   if(S.ok&&(!fm0.kurulu||(fm0.surum||0)<262||!cats('fihrist').length)&&!FH_KUR_IS){
@@ -13609,7 +13678,7 @@ async function renderFihrist(){
     const tumCat=[cur.cat,...(cur.ck||[])].filter(Boolean).map(id=>S.cats.get(id)).filter(Boolean);
     const diller=f.diller||{},imgs=cur.img||[];
     const ozelBar=kokTip==='aruz'
-      ?'<div class="fhoz"><div><small class="mut">Bahir</small><br><b>'+h(f.bahir||'—')+'</b></div><div><small class="mut">Vezin Kalıbı / Tef’ile</small><br><b>'+h(f.kalip||'—')+'</b></div></div>'
+      ?(f.tur==='eser'&&!f.bahir&&!f.kalip)?'':'<div class="fhoz"><div><small class="mut">Bahir</small><br><b>'+h(f.bahir||'—')+'</b></div><div><small class="mut">Vezin Kalıbı / Tef’ile</small><br><b>'+h(f.kalip||'—')+'</b></div></div>'
       :kokTip==='benzetme'
       ?'<div class="fhoz"><div><small class="mut">Benzeyen</small><br><b>'+h(f.benzeyen||'—')+'</b></div><div><small class="mut">Benzetilen</small><br><b>'+h(f.benzetilen||'—')+'</b></div><div><small class="mut">Benzetme Yönü</small><br><b>'+h(f.byon||'—')+'</b></div></div>'
       :'';
@@ -13651,7 +13720,7 @@ async function renderFihrist(){
           +'</div>'
           +'<textarea id="fhEtx" style="min-height:220px" placeholder="Tanım, genel bilgi, içerik özeti ve [[diğer madde]] bağlantıları...">'+h(cur.note||'')+'</textarea>'
           +'<div class="row" style="margin-top:8px"><button type="button" class="sm" data-fh="sil" style="color:#b3261e">Maddeyi Sil</button><span class="sp"></span><button type="button" class="p sm" data-fh="ekay">Kaydet</button></div>'
-          :'<div class="fhmet">'+(cur.note?md(cur.note):'<p class="mut">Genel bilgi henüz eklenmedi. Dilediğiniz zaman <b>Düzenle</b> düğmesinden doldurabilirsiniz.</p>')+'</div>')
+          :'<div class="fhmet">'+(cur.note?fhMd(cur.note):'<p class="mut">Genel bilgi henüz eklenmedi. Dilediğiniz zaman <b>Düzenle</b> düğmesinden doldurabilirsiniz.</p>')+'</div>')
       +'</article>'
       +(muAd&&muAd!=='Anonim'?'<div class="fhkut" style="margin-top:14px"><h3>👤 Müellif / Sanatçı Hakkında: <button type="button" class="lnk" data-fhmu="'+h(muAd)+'">'+h(muAd)+'</button><span class="sp"></span><button type="button" class="sm" data-fhmu="'+h(muAd)+'">Müellif Sayfası →</button></h3>'
         +(muKay?.note?'<div class="fhmet" style="min-height:0;font-size:14px">'+md(muKay.note)+'</div>':'<p class="mut sm-t" style="margin:0">'+h(muAd)+' hakkında bilgi henüz yazılmadı — <b>Müellif Sayfası</b>’ndan ekleyebilirsiniz.</p>')
@@ -13695,7 +13764,8 @@ async function renderFihrist(){
   const edebMi=!!curCat?.id?.endsWith('-edeb');
   const alt=kids('fihrist',curCat?.id||null);
   const altHtml=alt.length?altKlHtml(SM.fihrist,alt):'';
-  const varsayFlt=(felsMi&&(curCat?.id==='fh-felsefe'||curCat?.id?.startsWith('fk-ek-')||curCat?.id==='fk-fl-dil'))||edebMi?'muellif':alt.length?'klasor':'tumu';
+  const oklaMi=kokTip==='aruz';
+  const varsayFlt=oklaMi?'okla':(felsMi&&(curCat?.id==='fh-felsefe'||curCat?.id?.startsWith('fk-ek-')||curCat?.id==='fk-fl-dil'))||edebMi?'muellif':alt.length?'klasor':'tumu';
   const flt=V.fihFlt||varsayFlt;
   const harf=V.fihHarf||'',q=V.q||'',fm=V.fihFm||'',ft=V.fihFt||'',falt=V.fihAlt||'',fa=V.fihFa||'',fdon=V.fihFdon||'',foz=V.fihOz||'',fs=V.fihFs||'';
   const duns=Array.isArray(V.fihDuns)?V.fihDuns:(V.fihFd?[V.fihFd]:[]);
@@ -13763,7 +13833,9 @@ async function renderFihrist(){
 
   let icHtml='';
   const gorMod=(flt==='klasor'&&aktifSuz)?'tumu':flt;
-  if(gorMod==='klasor'&&altHtml){
+  if(gorMod==='okla'){
+    icHtml=fhOklaHtml(curCat?.id||null,L,aktifSuz);
+  }else if(gorMod==='klasor'&&altHtml){
     icHtml=altHtml;
   }else if(gorMod==='muellif'){
     const muellifMap=new Map();
@@ -13799,6 +13871,7 @@ async function renderFihrist(){
 
   const astSay=tumEser.filter(i=>i.f?.ast),astTam=astSay.filter(i=>i.f?.durum==='tarandi').length;
   const dizilimler=[
+    ...(curCat?[['okla','▾ Okla açılan liste']]:[]),
     ...(alt.length?[['klasor','📁 Klasörler']]:[]),
     ['muellif',felsMi?'👤 Filozoflar':'👤 Kişiler'],
     ['donem','⏳ Dönemler'],
